@@ -3,13 +3,13 @@
  "title": "Mr. Yoon's PORTAL",
  "sections": [
   {
-   "title": "SLI GFC",
+   "title": "컨설팅 테마",
    "sort": false,
    "pin": false,
    "groups": [
     {
-     "title": "컨설팅 테마",
-     "pin": true,
+     "title": "정관",
+     "pin": false,
      "links": [
       {
        "label": "정관 컨설팅 개요",
@@ -18,11 +18,13 @@
         "정관"
        ],
        "pin": true
-      },
-      {
-       "br": true,
-       "pin": true
-      },
+      }
+     ]
+    },
+    {
+     "title": "정부지원제도",
+     "pin": false,
+     "links": [
       {
        "label": "중소기업 정부지원정책 보기",
        "url": "https://yangji-madang.github.io/SLGFC/consult/gov_support.html",
@@ -35,17 +37,6 @@
        "pin": true
       },
       {
-       "label": "정부지원제도별 필요서류",
-       "url": "https://yangji-madang.github.io/SLGFC/consult/gov_support_doc.html",
-       "tags": [
-        "정부",
-        "지원",
-        "제도",
-        "서류"
-       ],
-       "pin": true
-      },
-      {
        "label": "내 회사에 맞는 정부지원정책 찾기",
        "url": "https://yangji-madang.github.io/SLGFC/consult/gov_support_match.html",
        "tags": [
@@ -54,24 +45,25 @@
         "정책",
         "내회사"
        ],
-       "pin": true
+       "pin": false
+      },
+      {
+       "label": "정부지원제도별 필요서류",
+       "url": "https://yangji-madang.github.io/SLGFC/consult/gov_support_doc.html",
+       "tags": [
+        "정부",
+        "지원",
+        "제도",
+        "서류"
+       ],
+       "pin": false
       },
       {
        "br": true,
        "pin": false
       },
       {
-       "label": "고용유지지원제도",
-       "url": "https://yangji-madang.github.io/SLGFC/consult/empkeep_info_graph.html",
-       "tags": [
-        "고용",
-        "지원",
-        "제도"
-       ],
-       "pin": false
-      },
-      {
-       "label": "고용 정부지원 통합",
+       "label": "고용지원제도 통합",
        "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_info_graph.html",
        "tags": [
         "고용",
@@ -82,7 +74,7 @@
        "pin": false
       },
       {
-       "label": "우리 회사 고용지원제도 찾기",
+       "label": "내 회사에 맞는 고용지원제도 찾기",
        "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_finder.html",
        "tags": [
         "고용",
@@ -90,6 +82,20 @@
         "제도",
         "Yes/No"
        ],
+       "pin": false
+      },
+      {
+       "label": "고용유지 지원제도",
+       "url": "https://yangji-madang.github.io/SLGFC/consult/empkeep_info_graph.html",
+       "tags": [
+        "고용",
+        "지원",
+        "제도"
+       ],
+       "pin": false
+      },
+      {
+       "br": true,
        "pin": false
       },
       {
@@ -103,7 +109,14 @@
        "pin": false
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "title": "SLI GFC",
+   "sort": false,
+   "pin": false,
+   "groups": [
     {
      "title": "세제",
      "pin": true,
