@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko" data-ver="1795906825731"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>전체 질문 지도 | 고용 정부지원</title>
+<style>
+:root{--navy:#17294a;--blue:#2f5d9a;--sky:#eaf2fb;--gold:#b08435;--goldl:#f6edd6;--gold2:#e0a43a;--ink:#1d2433;--mut:#566074;--line:#d5dbe6;--soft:#f3f6fb;--mint:#e7f4ee;--mintd:#1f6f50;--rose:#fdeceb;--rosed:#a5372f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#e9edf3}
+body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans CJK KR',sans-serif;color:var(--ink);font-size:11pt;line-height:1.38;word-break:keep-all;overflow-wrap:normal;text-wrap:pretty;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar{display:flex;gap:6px;width:210mm;max-width:100%;margin:8px auto -4px;justify-content:flex-end;flex-wrap:wrap;align-items:center}
+.bar button,.bar a.lk{font:inherit;font-size:12px;padding:5px 12px;border:1px solid var(--navy);border-radius:4px;cursor:pointer;text-decoration:none}
+.bar button{background:var(--navy);color:#fff}
+.bar a.lk{background:#fff;color:var(--navy)}
+.sheet{width:210mm;height:296.5mm;margin:10px auto;background:#fff;padding:5.5mm 6.5mm 5mm;display:flex;flex-direction:column;box-shadow:0 2px 14px rgba(20,40,80,.18);overflow:hidden;position:relative;page-break-after:always;break-after:page}
+.sheet:last-of-type{page-break-after:auto;break-after:auto}
+.main{display:flex;flex-direction:column;justify-content:space-between;gap:2.4mm;flex:1 1 auto}
+/* 제목 : 공간 최소화 */
+.ttl{position:relative;display:flex;align-items:center;gap:3mm;border-radius:2.4mm;padding:2.6mm 4mm 1.8mm;color:#fff;border-bottom:.9mm solid var(--gold2);background:radial-gradient(70% 220% at 100% 0%,rgba(224,164,58,.38),transparent 62%),linear-gradient(110deg,#17294a 0%,#244a80 55%,#2f6aa8 100%)}
+.ttl h1{flex:none;font-size:18pt;line-height:1.1;white-space:nowrap;letter-spacing:-.01em;font-weight:800}
+.ttl .sub{font-size:9.2pt;font-weight:700;line-height:1.34;flex:1;border-left:1px solid rgba(255,255,255,.6);padding-left:3.2mm;min-width:0}
+.ttl .chips{flex:none;display:flex;flex-direction:column;gap:1mm;align-items:flex-end;padding-top:1.4mm}
+.ttl .chips span{background:rgba(10,24,52,.42);border:1px solid rgba(255,255,255,.6);border-radius:5mm;padding:.2mm 2.2mm;font-size:8.4pt;font-weight:700;white-space:nowrap}
+.ttl .chips b{color:#ffe08a}
+.ttl .qd{position:absolute;top:.8mm;right:3.4mm;font-size:6.8pt;white-space:nowrap;font-weight:600}
+.i{position:absolute;top:1.2mm;right:1.2mm;width:3.6mm;height:3.6mm;line-height:3.6mm;border-radius:50%;background:var(--blue);color:#fff;font-size:6.6pt;text-align:center;font-style:italic;font-family:Georgia,serif}
+[data-p]{cursor:pointer;position:relative}
+[data-p]:hover{box-shadow:0 0 0 1.6px var(--gold2) inset}
+.ic{display:block;width:100%;height:100%}
+.gh{display:flex;align-items:center;gap:2mm;font-size:14pt;font-weight:800;color:var(--navy);margin-bottom:1.6mm}
+.gh:before{content:"";width:1.8mm;height:5.4mm;border-radius:1mm;background:linear-gradient(var(--blue),var(--gold2))}
+.gh small{margin-left:auto;font-size:8.8pt;font-weight:500;color:#6a7488}
+/* 1 흐름 */
+.hero{display:grid;grid-template-columns:1fr 7mm 1fr 7mm 1fr 7mm 1fr;align-items:center;background:var(--sky);border:1px solid #cfe0f3;border-radius:3mm;padding:3mm 3mm 2.6mm}
+.hn{display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:2.4mm;padding:1.2mm .6mm .8mm}
+.hn .ib{width:20mm;height:20mm;border-radius:50%;background:#fff;border:1.2mm solid #b9d2ee;padding:3mm;margin-bottom:1.2mm}
+.hn b{font-size:15.5pt;line-height:1.15;color:var(--navy);white-space:nowrap}
+.hn small{font-size:10.4pt;color:#3d4f6e;font-weight:700;line-height:1.32;margin-top:.5mm}
+.hn.hl .ib{background:#fff6e2;border-color:var(--gold2)}
+.hn.hl b{color:#8a5d10}
+.op{text-align:center;font-size:20pt;font-weight:800;color:var(--gold);line-height:1}
+.fm2{margin-top:1.8mm;text-align:center;background:var(--navy);color:#fff;border-radius:2mm;padding:1.5mm 3mm;font-size:12.6pt;font-weight:800}
+.fm2 i{font-style:normal;color:#ffd277;padding:0 1mm}
+.fm2 span{display:block;font-size:9.6pt;font-weight:600;color:#cfdcf2;margin-top:.3mm}
+/* 2 비율과 예시 */
+.two{display:grid;grid-template-columns:1.06fr .94fr;gap:3mm}
+.box{border:1px solid #d3deee;border-radius:3mm;padding:2.6mm 3mm;background:#fff}
+.rb{display:flex;flex-direction:column;gap:1.7mm;margin-top:.6mm}
+.rr{display:grid;grid-template-columns:31mm 1fr;align-items:center;gap:2mm}
+.rr .nm{font-size:10.6pt;font-weight:800;color:var(--navy);line-height:1.22}
+.rr .nm small{display:block;font-size:8.8pt;font-weight:600;color:var(--mut)}
+.trk{height:9.4mm;background:#eef2f8;border-radius:1.8mm;overflow:hidden}
+.fil{height:100%;display:flex;align-items:center;padding-left:2.2mm;color:#fff;font-size:13.6pt;font-weight:800;white-space:nowrap;background:linear-gradient(90deg,#2f5d9a,#4d86c6)}
+.fil.g{background:linear-gradient(90deg,#b08435,#e0a43a)}
+.fil.m{background:linear-gradient(90deg,#1f6f50,#3aa57d)}
+.fil.s{background:linear-gradient(90deg,#7a8aa6,#9db0cc)}
+.cap{margin-top:2mm;display:flex;gap:2mm}
+.cap div{flex:1;background:var(--goldl);border:1px solid #ead9b0;border-radius:2mm;padding:1.1mm 2mm;text-align:center;font-size:9.6pt;font-weight:700;color:#6b4d12;line-height:1.28}
+.cap b{display:block;font-size:13pt;color:#8a5d10;white-space:nowrap}
+.ex{display:flex;flex-direction:column;gap:1.1mm;margin-top:.6mm;padding-right:4.6mm}.ex .i{right:0;top:0}.ex .tot{margin-right:-4.6mm}
+.ex .r{display:flex;align-items:baseline;justify-content:space-between;gap:2mm;font-size:10.4pt;border-bottom:1px dashed #cdd8ea;padding-bottom:.9mm}
+.ex .r span{color:#2f3b52;font-weight:600}
+.ex .r b{font-size:12.4pt;color:var(--navy);white-space:nowrap}
+.ex .r.g b{color:var(--mintd)}
+.ex .tot{margin-top:.6mm;background:var(--navy);border-radius:2mm;color:#fff;text-align:center;padding:1.4mm 2mm}
+.ex .tot small{display:block;font-size:9.6pt;color:#cfdcf2;font-weight:600}
+.ex .tot b{font-size:20pt;line-height:1.1;color:#ffd277}
+.ex .tot em{font-style:normal;font-size:10pt;font-weight:700;margin-left:1.4mm}
+.pri{position:relative;margin-top:2mm;background:var(--sky);border:1px solid #cfe0f3;border-radius:2mm;padding:1.4mm 5mm 1.4mm 2.4mm;font-size:9.6pt;line-height:1.38;color:#2d3850}.pri b{color:var(--navy)}.pri u{text-decoration:none;font-weight:700;color:var(--navy)}
+.stkc{margin-top:1.8mm;font-size:9.6pt;font-weight:700;color:#2f3b52}.stk{display:flex;height:8.4mm;border-radius:1.8mm;overflow:hidden;margin-top:.8mm;font-size:11pt;font-weight:800;color:#fff}.stk div{display:flex;align-items:center;justify-content:center;white-space:nowrap}.stk .s1{width:66.7%;background:linear-gradient(90deg,#1f6f50,#3aa57d)}.stk .s2{width:33.3%;background:linear-gradient(90deg,#6c7c99,#92a5c4)}
+.assume{font-size:8.4pt;color:#6a7488;margin-top:.6mm}
+/* 3 요건 */
+.req{display:grid;grid-template-columns:repeat(5,1fr);gap:2mm}
+.rq{position:relative;border:1px solid #cfe0f3;border-top:1.2mm solid var(--blue);border-radius:2.2mm;background:var(--sky);padding:1.6mm 1.8mm 1.6mm;text-align:center}
+.rq .n{width:6.4mm;height:6.4mm;line-height:6.4mm;margin:0 auto 1mm;border-radius:50%;background:var(--navy);color:#ffd277;font-weight:800;font-size:11pt}
+.rq b{display:block;font-size:11.4pt;line-height:1.24;color:var(--navy);margin-bottom:.6mm}
+.rq p{font-size:9.6pt;line-height:1.3;color:#34425c}
+.rq p u{text-decoration:none;font-weight:800;color:var(--rosed)}
+/* 4 절차 */
+.tl{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:2mm;padding-top:1mm}
+.tl:before{content:"";position:absolute;left:10%;right:10%;top:8.6mm;height:1.2mm;border-radius:1mm;background:linear-gradient(90deg,var(--gold2),var(--blue))}
+.tn{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:2.4mm;padding:0 1mm .8mm}
+.tn .ib{position:relative;z-index:1;width:15.5mm;height:15.5mm;border-radius:50%;background:#fff;border:1.2mm solid var(--gold2);padding:2.4mm}
+.tn .st{margin-top:1.1mm;font-size:9.4pt;font-weight:800;color:var(--gold)}
+.tn .tt{font-size:12.2pt;font-weight:800;color:var(--navy);line-height:1.22}
+.tn p{font-size:9.8pt;color:#3d4a63;line-height:1.32;margin-top:.4mm}
+.tn p u{text-decoration:none;font-weight:800;color:var(--rosed)}
+.tn.hl .ib{border-color:var(--blue);background:var(--sky)}
+.warn{margin-top:1.8mm;display:flex;align-items:center;gap:2.4mm;background:var(--rose);border:1px solid #efc0bb;border-radius:2.4mm;padding:1.4mm 3mm;color:#7a231c;font-size:11pt;font-weight:700;line-height:1.3}
+.warn .wi{width:7.4mm;height:7.4mm;flex:none}
+.warn b{color:var(--rosed);font-size:12.2pt}
+/* 5 카드 */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm}
+.gc{display:flex;gap:2.8mm;align-items:flex-start;border:1px solid #d3deee;border-left:1.4mm solid var(--blue);border-radius:2.4mm;background:#fff;padding:2mm 3mm 2mm 2.6mm}
+.gc .ib{flex:none;width:15mm;height:15mm;border-radius:50%;background:var(--sky);padding:2.4mm;border:1px solid #cfe0f3}
+.gc b{display:block;font-size:12.6pt;line-height:1.25;color:var(--navy);margin-bottom:.8mm}
+.gc p{font-size:10.2pt;line-height:1.4;color:#2d3850}
+.gc p u{text-decoration:none;font-weight:800;color:var(--rosed)}
+/* 6 연계 */
+.lk3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4mm}
+.lc{position:relative;border:1px solid #ead9b0;background:#fffaf0;border-radius:2.4mm;padding:1.8mm 2.6mm 1.8mm}
+.lc b{display:block;font-size:11.6pt;color:#7a540f;line-height:1.25;margin-bottom:.6mm}
+.lc p{font-size:9.8pt;line-height:1.36;color:#3a3226}
+.lc p u{text-decoration:none;font-weight:800;color:#8a5d10}
+/* CTA */
+.cta{border-radius:3mm;color:#fff;padding:2.2mm 4mm 2.4mm;background:linear-gradient(110deg,#17294a 0%,#244a80 60%,#2f6aa8 100%)}
+.cta .ct{font-size:13.4pt;font-weight:800;margin-bottom:1.2mm}
+.cta .ct small{font-size:9.4pt;font-weight:600;color:#cfdcf2;margin-left:2mm}
+.cta .ck{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4mm}
+.cta .ck div{display:flex;align-items:center;gap:1.8mm;background:rgba(10,24,52,.34);border:1px solid rgba(255,255,255,.38);border-radius:2mm;padding:1.3mm 2mm;font-size:10.4pt;font-weight:700;line-height:1.3}
+.cta .ck svg{width:6mm;height:6mm;flex:none}
+/* 바닥 */
+.ft{margin-top:2.4mm;border-top:1.4px solid var(--gold);background:var(--soft);border-radius:0 0 1.5mm 1.5mm;padding:1.3mm 2.5mm 1.4mm;flex-shrink:0}
+.law a{color:inherit;text-decoration:underline dotted;text-underline-offset:1px}.law a:hover{color:#1763ad}
+.ft .law{font-size:6.4pt;color:var(--mut);line-height:1.36}
+.ft .row{display:flex;justify-content:space-between;align-items:center;margin-top:.8mm;font-size:7.6pt;gap:3mm}
+.ft .row .l{color:var(--navy);font-weight:700}
+.ft .row .r{color:var(--navy);font-weight:400;font-size:7pt;margin-left:auto;white-space:nowrap}
+/* 팝업(드래그 이동) */
+.pop{position:fixed;z-index:20;width:min(400px,92vw);background:#fff;border-radius:8px;box-shadow:0 8px 30px rgba(10,25,55,.35);border:1px solid #c8d2e3;font-size:13px;line-height:1.6}
+.pop[hidden]{display:none}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;background:linear-gradient(115deg,#1b2f55,#35598a);color:#f6e6bd;border-radius:8px 8px 0 0;cursor:move;touch-action:none;user-select:none}
+.ph b{font-size:14px}
+.ph button{border:0;background:transparent;color:#fff;font-size:20px;line-height:1;cursor:pointer;padding:0 4px}
+.pb{padding:10px 14px 12px;max-height:68vh;overflow:auto;color:#222}
+.pb p{margin-bottom:7px}
+.pb em{display:inline-block;font-style:normal;font-weight:700;font-size:11px;background:var(--goldl);color:#7a5a1e;border-radius:3px;padding:0 6px;margin-right:6px}
+.pb .lw{margin-top:8px;padding-top:6px;border-top:1px dashed #ccd4e2;font-size:11.5px;color:#5a6577}
+.lw a,.pb a{color:#1763ad}
+@page{size:A4 portrait;margin:0}
+@media print{html,body{background:#fff}.sheet{margin:0;box-shadow:none;zoom:1!important}.bar,.pop{display:none!important}.i{display:none}[data-p]:hover{box-shadow:none}}
+
+.mx{width:100%;table-layout:fixed;border-collapse:collapse;font-size:8.5pt;line-height:1.3}
+.mx th{background:var(--navy);color:#fff;padding:1.1mm 1.2mm;font-size:8.8pt;font-weight:800;border:1px solid var(--navy)}
+.mx td{border:1px solid var(--line);padding:.9mm 1.3mm;vertical-align:middle}
+.mx td.g{width:15mm;text-align:center;font-weight:800;color:#fff;font-size:8.8pt;line-height:1.25}
+.mx td.nm{width:36mm;font-weight:800;color:var(--navy);font-size:9pt}
+.mx td.nm small{display:block;font-weight:600;color:var(--mut);font-size:7.4pt}
+.mx td.tg{width:46mm}
+.mx td.sc{width:58mm;font-weight:700;color:#6b4d12;background:#fffaf0}
+.mx tr[data-p]{cursor:pointer}.mx tr[data-p]:hover td:not(.g){background:#fff3d6}
+.pn{display:inline-block}.sg{display:inline-block}.mx td.tg,.mx td.sc,.mx td.rq,.c2 p,.dtb td{text-wrap:balance}
+.pdg{max-width:210mm;margin:2mm auto;padding:1.6mm 3mm;background:#fdecea;border:1px solid #efc0bb;color:#a12622;font-size:9pt;border-radius:2mm}@media print{.pdg{display:none}}
+.main.top{justify-content:flex-start;gap:3mm}
+.ck{display:inline-block;margin-left:1mm;padding:0 1.2mm;border-radius:2mm;background:var(--rose);border:1px solid #efc0bb;color:var(--rosed);font-size:6.8pt;font-weight:800;font-style:normal;white-space:nowrap;vertical-align:1px}
+.lg{display:flex;gap:3mm;align-items:center;font-size:8pt;color:var(--mut);flex-wrap:wrap}
+.lg span.sw{display:inline-block;width:3mm;height:3mm;border-radius:.8mm;margin-right:1mm;vertical-align:-.5mm}
+.cd2{display:grid;grid-template-columns:1fr 1fr;gap:2mm}
+.c2{border:1px solid #d3deee;border-left:1.4mm solid var(--blue);border-radius:2mm;background:#fff;padding:1.2mm 2mm;font-size:8.2pt;line-height:1.3;cursor:pointer}
+.c2:hover{box-shadow:0 0 0 1.4px var(--gold2) inset}
+.c2 h3{font-size:9.6pt;color:var(--navy);display:flex;gap:1.4mm;align-items:baseline;line-height:1.2;margin-bottom:.5mm}
+.c2 h3 small{margin-left:auto;font-size:7pt;color:var(--mut);font-weight:600}
+.c2 p{margin-top:.3mm}.c2 p b{color:var(--navy);margin-right:1mm}.c2 p.w b{color:var(--rosed)}
+.dt{border:1px solid #cfd8e6;border-radius:2mm;overflow:hidden}
+.dh{color:#fff;padding:1mm 2.4mm;font-weight:800;font-size:10.6pt;display:flex;gap:2mm;align-items:baseline}
+.dh small{margin-left:auto;font-weight:600;font-size:7.8pt;color:#e8eefb}
+.dtb{width:100%;border-collapse:collapse;font-size:8.6pt;line-height:1.32}
+.dtb th{width:17mm;background:var(--soft);color:var(--navy);text-align:center;font-weight:800;border:1px solid var(--line);padding:.8mm .8mm;vertical-align:top}
+.dtb td{border:1px solid var(--line);padding:.8mm 1.8mm;vertical-align:top}
+.dtb ul{list-style:none}.dtb li{padding-left:2.6mm;position:relative}.dtb li:before{content:"•";position:absolute;left:.4mm;color:var(--gold)}
+.dtb tr.cx th{background:var(--rose);color:var(--rosed)}.dtb tr.cx td{background:#fff7f6;color:#7a231c}
+.gd{width:100%;border-collapse:collapse;font-size:9pt;line-height:1.35}
+.gd th{background:var(--navy);color:#fff;padding:1.2mm;border:1px solid var(--navy)}
+.gd td{border:1px solid var(--line);padding:1mm 1.6mm;vertical-align:middle}
+
+.gd{table-layout:fixed}.gd td.gg{background:var(--navy);color:#fff;text-align:center;font-weight:800;width:14mm}
+.gd td.sit{font-weight:800;color:var(--navy);background:var(--soft)}
+.gd td:first-child{width:auto}
+.chip{display:inline-block;margin:.3mm .6mm .3mm 0;padding:.2mm 1.6mm;border-radius:2mm;background:var(--goldl);border:1px solid #ead9b0;color:#6b4d12;font-weight:700;font-size:8pt;cursor:pointer}
+.nt{font-size:9pt;line-height:1.4;color:#2d3850}.nt li{margin:.4mm 0 .4mm 4mm}
+
+.sheet{height:auto;min-height:0;padding-bottom:3mm}
+.main{justify-content:flex-start;gap:2.2mm;flex:none}
+.tp{display:grid;grid-template-columns:repeat(9,1fr);gap:1.4mm}
+.tp button{font:inherit;border:1px solid #cfe0f3;background:var(--sky);border-radius:2mm;padding:1.1mm .8mm;cursor:pointer;text-align:center;color:var(--navy);line-height:1.2}
+.tp button b{display:block;font-size:9.6pt}.tp button small{display:block;font-size:7.2pt;color:var(--mut);margin-top:.3mm}
+.tp button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.tp button.on small{color:#cfdcf2}
+.tp button:hover{box-shadow:0 0 0 1.6px var(--gold2) inset}
+.gh{margin-bottom:1.2mm;font-size:12.6pt}
+.flow{display:flex;flex-direction:column;align-items:center}
+.nd{width:100%;border:1.2px solid #b9d2ee;background:#fff;border-radius:2mm;padding:1.1mm 8mm 1.1mm 3mm;text-align:center;position:relative}
+.nd .q{font-size:10.4pt;font-weight:800;color:var(--navy);line-height:1.35}.nd .h{font-size:8.4pt;color:var(--mut);margin-top:.4mm}
+.nd.cur{border:2px solid var(--gold2);background:#fffaf0}.nd.done{background:var(--soft);padding-top:.7mm;padding-bottom:.7mm}.nd.done .q{font-size:9.4pt}
+.nd .ib2{position:absolute;right:2mm;top:50%;transform:translateY(-50%);width:5mm;height:5mm;line-height:5mm;border-radius:50%;background:var(--blue);color:#fff;font:italic 8pt Georgia,serif;cursor:pointer;text-align:center}
+.cb{margin-top:.8mm;border:1px solid #d6e2f3;border-radius:1.6mm;background:#f7fbff;padding:.7mm 2mm;text-align:left;font-size:8.4pt;line-height:1.35}
+.cb .bd{display:inline-block;font-weight:800;font-size:7.8pt;padding:0 1.6mm;border-radius:2mm;margin-bottom:.3mm}
+.cb .and{background:#dff1ff;color:#0b5394}.cb .or{background:#fff1d6;color:#8a5a00}
+.cb ul{margin:0;padding-left:4mm}.cb li{margin:0}.cb ul ul{margin-top:.2mm}
+.nd.done .cb{display:none}.nd.done .cs{display:block}.cs{display:none;font-size:8pt;color:var(--mut);margin-top:.2mm}
+.lk2{font:inherit;font-size:8.6pt;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:2mm;padding:.3mm 3mm;text-decoration:none;font-weight:700;margin-left:2mm}
+.tm{color:#1763ad;text-decoration:underline dotted;text-underline-offset:2px;cursor:help}
+.arw{display:flex;flex-direction:column;align-items:center;height:5mm;position:relative}
+.arw:before{content:"";width:1.2px;flex:1;background:#8aa2c4}
+.arw:after{content:"";border:1.4mm solid transparent;border-top:1.8mm solid #8aa2c4;border-bottom:0}
+.arw span{position:absolute;left:calc(50% + 3mm);top:.6mm;font-size:8.4pt;font-weight:800;padding:0 1.6mm;border-radius:2mm}
+.arw .y{background:var(--mint);color:var(--mintd)}.arw .n{background:var(--rose);color:var(--rosed)}
+.yn{display:flex;gap:3mm;justify-content:center;margin-top:1.2mm}
+.yn button{font:inherit;font-size:10.6pt;font-weight:800;border:0;border-radius:2mm;padding:1.1mm 12mm;cursor:pointer;color:#fff}
+.yn .y{background:var(--mintd)}.yn .n{background:var(--rosed)}
+.ctl{display:flex;gap:2mm;justify-content:center;margin-top:1.2mm;flex-wrap:wrap}
+.ctl button{font:inherit;font-size:8.8pt;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:2mm;padding:.5mm 3mm;cursor:pointer}
+.ctl button.pri2{background:var(--navy);color:#fff;font-weight:800}
+.res{width:100%;border:2px solid var(--mintd);border-radius:2mm;background:#f2faf6;padding:1.2mm 2.2mm}
+.res.none{border-color:#c9a8a4;background:var(--rose)}
+.res .nt2{font-size:9pt;font-weight:700;color:#2d3850}
+.bag{display:grid;grid-template-columns:1fr 1fr;gap:1.4mm}
+.bg1{border:1px solid #cfd8e6;border-left:1.4mm solid var(--blue);border-radius:2mm;background:#fff;padding:.9mm 2mm;font-size:8.5pt;line-height:1.3;text-wrap:balance}
+.bg1 h4{font-size:9.4pt;color:var(--navy);display:flex;gap:1.4mm;align-items:baseline}
+.bg1 h4 input{margin-right:.4mm}.bg1 p b{color:var(--navy);margin-right:1mm}
+.bg1 a.mo{font-size:8pt;color:#1763ad;cursor:pointer;text-decoration:underline}
+.empty{font-size:9pt;color:var(--mut);text-align:center;padding:2mm}
+.mapw{overflow:auto;border:1px solid var(--line);border-radius:2mm;padding:2.4mm;background:#fff}
+.mp{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top}
+.mp>.b{border:1.2px solid #b9d2ee;background:var(--sky);border-radius:2mm;padding:.8mm 1.8mm;font-size:8.4pt;font-weight:700;color:var(--navy);max-width:62mm;text-align:center}
+.mp>.b.lf{border-color:var(--mintd);background:var(--mint);font-weight:600}.mp>.b.lf.no{border-color:#c9a8a4;background:var(--rose)}
+.mp>.b.hit{outline:2.4px solid var(--gold2)}
+.mp>.kids{display:flex;gap:4mm;margin-top:1.6mm;position:relative;padding-top:3.4mm}
+.mp>.kids:before{content:"";position:absolute;top:0;left:25%;right:25%;border-top:1.2px solid #8aa2c4}
+.mp .kid{display:flex;flex-direction:column;align-items:center;position:relative;padding-top:2.6mm}
+.mp .kid:before{content:"";position:absolute;top:0;height:2.6mm;border-left:1.2px solid #8aa2c4}
+.mp .kid>em{position:absolute;top:-1mm;left:50%;transform:translateX(3px);font-style:normal;font-size:7.8pt;font-weight:800}
+.mp .kid.y>em{color:var(--mintd)}.mp .kid.n>em{color:var(--rosed)}
+.vw{display:none}.show .vw{display:block}
+.dt{margin-bottom:2mm;break-inside:avoid}
+.sm{width:100%;border-collapse:collapse;font-size:8.8pt;line-height:1.3}
+.sm th{background:var(--navy);color:#fff;padding:1mm;border:1px solid var(--navy)}
+.sm td{border:1px solid var(--line);padding:.7mm 1.4mm;vertical-align:middle}
+.sm td.n{width:36mm;font-weight:800;color:var(--navy)}.sm td.f{color:#2d3850}.sm td.r{width:26mm;text-align:right;font-weight:800;color:var(--navy);background:#fffaf0;white-space:nowrap}
+.sm tr.sub td{background:var(--navy);color:#fff;font-weight:800;border-color:var(--navy)}.sm tr.sub td.r{color:#ffd277;font-size:11pt}
+.sm label{display:grid;grid-template-columns:36mm 26mm;align-items:center;gap:2mm;margin:0 0 .8mm;font-size:8.6pt;white-space:nowrap}.sm label:last-child{margin-bottom:0}.sm label span{text-align:left;color:var(--navy);font-weight:700}.sm label input[type=checkbox]{justify-self:start;width:auto}
+.sm input,.sm select{font:inherit;font-size:8.6pt;border:1px solid #b8c4d8;border-radius:2px;padding:.3mm 1mm;width:100%;text-align:right;background:#fff}
+.sm select{text-align:left}
+.cr{border:1px dashed #cdd8ea;border-radius:1.4mm;padding:.8mm 1.4mm 1mm;margin-bottom:1mm}
+.rh{display:flex;justify-content:space-between;font-size:8pt;color:var(--mut);margin-bottom:.6mm}.rh b{color:var(--navy)}
+.rh button,.addr{font:inherit;font-size:8pt;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:1.6mm;padding:.2mm 2mm;cursor:pointer}
+.rr{font-weight:800;color:var(--mintd);margin-right:1mm}
+.asm{font-size:8pt;line-height:1.4;color:#3d4a63;background:var(--soft);border:1px solid var(--line);border-radius:2mm;padding:1.2mm 2.2mm;margin-top:1.2mm}
+.hid{display:none}
+.pf{border:1px solid #cfe0f3;background:var(--sky);border-radius:2mm;padding:1.4mm 2.4mm}
+.pf .g9{display:grid;grid-template-columns:repeat(4,1fr);gap:1mm 2.4mm}
+.pf label>span{display:block}.pf label a.tm{font-weight:700}.pf label{display:flex;flex-direction:column;font-size:7.8pt;font-weight:700;color:var(--navy);line-height:1.2}
+.pf select,.pf input{font:inherit;font-size:8.8pt;border:1px solid #b8c4d8;border-radius:2px;padding:.4mm 1mm;background:#fff;width:100%}
+.psum{display:none;font-size:8.8pt;color:#2d3850}
+.grp{font-size:9pt;font-weight:800;margin:1mm 0 .6mm;padding:0 1.6mm;border-radius:1.4mm;display:inline-block}
+.grp.ok{background:var(--mint);color:var(--mintd)}.grp.chk{background:#fff3d6;color:#7a540f}.grp.no{background:var(--rose);color:var(--rosed)}
+.bg1.chk{border-left-color:var(--gold2)}.bg1.no{border-left-color:#c9a8a4;background:#fbf5f4}
+.bg1 .why{color:#7a540f;font-size:8pt}.bg1.no .why{color:var(--rosed)}
+@page{size:A4;margin:7mm 7mm 22mm}
+@media print{.rh button,.addr{display:none}.pf{display:none}.psum{display:block}html,body{background:#fff}.bar,.pop,.tp,.yn,.ctl,.mapw,.vw,.bg1 input,.ib2,.nolink{display:none!important}
+ .sheet{width:auto;height:auto;margin:0;padding:0;box-shadow:none;break-after:auto}.main{display:block}.main>section{margin-bottom:2.4mm}
+ .ft{position:fixed;left:0;right:0;bottom:-17mm;margin:0}
+ #simw{break-inside:avoid}
+ .sm input,.sm select{border:0;background:transparent;appearance:none;-webkit-appearance:none;padding:0}
+ .nd.cur{display:none}.tm{text-decoration:none;color:inherit}}
+
+.sheet{height:296.5mm;overflow:hidden;padding-bottom:5mm}.main{flex:1 1 auto;min-height:0;justify-content:flex-start;gap:2mm}
+.tw{flex:1 1 auto;min-height:0;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:2mm;background:#fff}
+.tw .in{position:absolute;left:0;top:0;transform-origin:0 0;padding:3mm}
+.tw .mp{display:inline-flex;flex-direction:row;align-items:center}
+.tw .mp>.b{max-width:42mm;width:42mm;font-size:8.8pt;text-align:center;flex:none;box-sizing:border-box}
+.tw .mp>.kids{display:flex;flex-direction:column;gap:3mm;margin:0 0 0 7mm;padding:0;position:relative}
+.tw .mp>.kids:before{content:"";position:absolute;left:-7mm;width:3.5mm;top:50%;border-top:1.2px solid #8aa2c4;border-left:0;right:auto}
+.tw .mp .kid{display:flex;flex-direction:row;align-items:center;position:relative;padding:0}
+.tw .mp .kid:before{content:"";position:absolute;left:-3.5mm;width:3.5mm;top:50%;height:0;border-top:1.2px solid #8aa2c4;border-left:0}
+.tw .mp .kid.y:after{content:"";position:absolute;left:-3.5mm;top:50%;bottom:-1.5mm;border-left:1.2px solid #8aa2c4}
+.tw .mp .kid.n:after{content:"";position:absolute;left:-3.5mm;top:-1.5mm;bottom:50%;border-left:1.2px solid #8aa2c4}
+.tw .mp .kid>em{position:absolute;left:-3.2mm;top:calc(50% - 3.6mm);transform:none;font-size:7.6pt}
+.tw .mp .kid>.mp{margin-left:1mm}
+.mp>.b b{display:block;color:var(--navy)}
+.cc{text-align:left;font-weight:500;margin-top:.5mm;font-size:8pt;color:#2d3850}
+.cc ul{margin:0;padding-left:3.6mm;list-style:disc}.cc .bd{display:inline-block;font-weight:800;font-size:7.4pt;padding:0 1.4mm;border-radius:2mm}
+.cc .and{background:#dff1ff;color:#0b5394}.cc .or{background:#fff1d6;color:#8a5a00}
+.mp>.b.lf small{display:block;font-weight:500;font-size:7.4pt;color:#41526e;max-width:40mm}
+.mp>.kids{gap:5mm}
+.top3{display:flex;gap:2mm;align-items:center;font-size:8.6pt;color:var(--mut);margin:0 0 1mm}
+.legend span{display:inline-block;padding:0 1.6mm;border-radius:2mm;margin-right:1.4mm;font-weight:700}
+@page{size:A4 portrait;margin:0}
+@media print{.sheet{width:210mm;height:296.5mm;padding:5.5mm 6.5mm 5mm;break-after:page;page-break-after:always;overflow:hidden}.sheet:last-of-type{break-after:auto;page-break-after:auto}.main{display:flex}.tw{border:0}.ft{position:static!important;bottom:auto!important;width:auto!important}}
+</style></head><body>
+<div class="bar"><a class="lk" href="empsupport_finder.html">지원제도 찾기</a><a class="lk" href="empsupport_info_graph.html">인포그래픽</a><a class="lk" href="empsupport_info.html">상세내용</a><button type="button" id="prt">인쇄 / PDF 저장</button></div>
+<section class="sheet" data-sheet><div class="main">
+<header class="ttl"><h1>전체 질문 지도 : 채용 계획</h1><div class="sub">청년·취약계층·장애인 채용<br>예·아니오 경로 전체</div><div class="chips"><span>질문 지도</span><span>주제 1 / 9</span></div><div class="qd">기준일 <b>2026.11.28</b></div></header>
+<div class="top3 legend"><span style="background:var(--mint);color:var(--mintd)">예</span><span style="background:var(--rose);color:var(--rosed)">아니오</span><span style="background:#dff1ff;color:#0b5394">AND 모두 충족</span><span style="background:#fff1d6;color:#8a5a00">OR 하나라도 해당</span>초록 상자 = 검토할 제도</div>
+<div class="tw"><div class="in"><div class="mp"><div class="b"><b>청년을 채용할 계획인가요?</b><div class="cc"><span class="bd or">하나라도 OR</span><ul><li>청년 연령 : 만 15~34세</li><li>군필자 : 복무 기간만큼 연장해 최대 만 39세</li></ul></div></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b"><b>채용 형태가 조건에 맞나요?</b><div class="cc"><span class="bd and">모두 충족 AND</span><ul><li>정규직으로 채용</li><li>주 28시간 이상 근무(소정근로시간)</li></ul></div></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b"><b>임금·감원 조건을 충족하나요?</b><div class="cc"><span class="bd and">모두 충족 AND</span><ul><li>월 평균임금 450만원 이하</li><li>채용 후 인위적 감원 계획 없음</li></ul></div></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b lf">2. 청년일자리도약장려금<br>12. 통합고용세액공제<br>13. 중소기업 취업자 소득세 감면<small>채용일부터 3개월 안에 고용24에서 신청하세요.</small></div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b lf">12. 통합고용세액공제<br>13. 중소기업 취업자 소득세 감면<small>임금·감원 요건을 맞추면 청년일자리도약장려금도 검토하세요.</small></div></div></div></div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b lf">12. 통합고용세액공제<br>13. 중소기업 취업자 소득세 감면<small>정규직·주 28시간 요건을 맞추면 청년일자리도약장려금도 검토하세요.</small></div></div></div></div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b"><b>채용 대상이 장애인인가요?</b></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b lf">8. 장애인 고용장려금<br>12. 통합고용세액공제<small>장애인 고용은 의무고용률 초과 여부에 따라 장려금이 달라집니다.</small></div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b"><b>취업취약계층 실업자를 채용하나요?</b><div class="cc"><span class="bd and">모두 충족 AND</span><ul><li>고용센터 등에 구직등록을 한 실업자를 피보험자로 채용</li><li><span class="bd or">하나라도 OR</span><ul><li>국민취업지원제도 등 취업지원프로그램 이수자</li><li>중증장애인으로 1개월 이상 실업 상태인 사람</li><li>섬 지역 거주 등 그 밖에 고시가 정한 취업취약계층</li></ul></li></ul></div></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b lf">4. 고용촉진장려금<br>12. 통합고용세액공제</div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b lf">12. 통합고용세액공제<small>상시근로자가 늘면 통합고용세액공제 기본공제를 검토하세요.</small></div></div></div></div></div></div></div></div></div></div></div></div></div>
+</div><footer class="ft"><div class="law" data-law="근거 : {{고용보험법|제19조}}·{{고용보험법|제21조}}, {{고시전체}}, {{조세특례제한법|제29조의8}}&lt;br&gt;※ 질문에 대한 답으로 후보 제도를 좁히는 안내용 도구이며 지원 확정을 뜻하지 않습니다. 모의계산은 단순 추정이며 실제 지급액은 심사·예산에 따라 달라집니다. 2026.11.28 기준."></div><div class="row"><span class="l" data-ct=""></span><span class="r">ⓒ<span class="yr">2026</span>. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></div></footer></section><section class="sheet" data-sheet><div class="main">
+<header class="ttl"><h1>전체 질문 지도 : 정규직 전환</h1><div class="sub">계약직 → 정규직<br>예·아니오 경로 전체</div><div class="chips"><span>질문 지도</span><span>주제 2 / 9</span></div><div class="qd">기준일 <b>2026.11.28</b></div></header>
+<div class="top3 legend"><span style="background:var(--mint);color:var(--mintd)">예</span><span style="background:var(--rose);color:var(--rosed)">아니오</span><span style="background:#dff1ff;color:#0b5394">AND 모두 충족</span><span style="background:#fff1d6;color:#8a5a00">OR 하나라도 해당</span>초록 상자 = 검토할 제도</div>
+<div class="tw"><div class="in"><div class="mp"><div class="b"><b>정규직 전환 대상이 있나요?</b><div class="cc"><span class="bd and">모두 충족 AND</span><ul><li>6개월 이상 근무한 비정규직 근로자</li><li>정규직으로 전환할 계획</li></ul></div></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b"><b>전환 후 조건을 지킬 수 있나요?</b><div class="cc"><span class="bd and">모두 충족 AND</span><ul><li>전환 후 1개월 이상 고용 유지</li><li>전환 후 인위적 감원 계획 없음</li></ul></div></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b lf">3. 정규직 전환 지원<br>14. 근로소득 증대세액공제<small>지원 인원은 피보험자 수의 30% 이내입니다.</small></div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b lf">14. 근로소득 증대세액공제<small>전환 후 단기간에 이직·감원이 생기면 지원이 제한될 수 있습니다.</small></div></div></div></div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b lf">14. 근로소득 증대세액공제<small>전환 계획이 없다면 임금 인상 시 근로소득 증대세액공제를 확인하세요.</small></div></div></div></div></div></div></div>
+</div><footer class="ft"><div class="law" data-law="근거 : {{고용보험법|제19조}}·{{고용보험법|제21조}}, {{고시전체}}, {{조세특례제한법|제29조의8}}&lt;br&gt;※ 질문에 대한 답으로 후보 제도를 좁히는 안내용 도구이며 지원 확정을 뜻하지 않습니다. 모의계산은 단순 추정이며 실제 지급액은 심사·예산에 따라 달라집니다. 2026.11.28 기준."></div><div class="row"><span class="l" data-ct=""></span><span class="r">ⓒ<span class="yr">2026</span>. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></div></footer></section><section class="sheet" data-sheet><div class="main">
+<header class="ttl"><h1>전체 질문 지도 : 경영 악화</h1><div class="sub">매출 감소·감원 고민<br>예·아니오 경로 전체</div><div class="chips"><span>질문 지도</span><span>주제 3 / 9</span></div><div class="qd">기준일 <b>2026.11.28</b></div></header>
+<div class="top3 legend"><span style="background:var(--mint);color:var(--mintd)">예</span><span style="background:var(--rose);color:var(--rosed)">아니오</span><span style="background:#dff1ff;color:#0b5394">AND 모두 충족</span><span style="background:#fff1d6;color:#8a5a00">OR 하나라도 해당</span>초록 상자 = 검토할 제도</div>
+<div class="tw"><div class="in"><div class="mp"><div class="b"><b>최근 매출이 줄었나요?</b><div class="cc"><span class="bd or">하나라도 OR</span><ul><li>기준 달 매출액이 직전 6개월 월평균보다 15% 이상 감소</li><li>3개월씩 비교한 월평균 매출이 계속 감소하는 추세</li><li>그 밖의 경영 악화 사유는 i 설명과 고용센터에서 확인</li></ul></div></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b"><b>해고 대신 근로시간 단축·휴업으로 고용을 유지할 계획인가요?</b></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b"><b>근로시간 단축과 임금 보전이 가능한가요?</b><div class="cc"><span class="bd and">모두 충족 AND</span><ul><li>월 소정근로시간을 20% 이상 단축</li><li>줄인 시간의 임금을 휴업수당 등으로 보전</li></ul></div></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b"><b>근로자와 채용 계획이 조건에 맞나요?</b><div class="cc"><span class="bd and">모두 충족 AND</span><ul><li>대상 근로자가 고용보험 가입 후 90일 경과</li><li>조치 기간 중 신규 채용 계획 없음</li></ul></div></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b"><b>협의와 계획서 제출이 가능한가요?</b><div class="cc"><span class="bd and">모두 충족 AND</span><ul><li>근로자대표와 협의</li><li>조치 시작 전 계획서 제출(유급은 전날까지, 무급은 30일 전까지)</li></ul></div></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b lf">1. 고용유지지원금<br>16. 고용유지 중소기업 세액공제<small>임금 총액을 줄이는 경우 고용유지 세액공제도 함께 검토하세요.</small></div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b lf">1. 고용유지지원금<small>계획서를 먼저 내지 않으면 지원받기 어렵습니다. 협의·증빙을 먼저 준비하세요.</small></div></div></div></div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b lf">1. 고용유지지원금<small>90일이 지나지 않은 근로자는 제외하고 신규 채용 계획을 조정한 뒤 신청하세요.</small></div></div></div></div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b lf no">해당 제도 없음<small>단축률 20%·임금 보전 요건을 맞추기 어려우면 무급휴직(30일 이상, 노동위원회 승인 등) 같은 다른 유형도 있으나 요건이 엄격합니다. 고용센터 상담을 권합니다.</small></div></div></div></div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b lf no">해당 제도 없음<small>인위적 감원(고용조정 이직)은 고용유지지원금 제외 사유입니다. 감원 전 고용센터 상담을 권합니다.</small></div></div></div></div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b"><b>임금 총액만 줄이는 계획인가요?</b><div class="cc"><span class="bd and">모두 충족 AND</span><ul><li>상시근로자 수 유지</li><li>시간당 임금 유지</li><li>임금 총액 감소 계획</li></ul></div></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b lf">16. 고용유지 중소기업 세액공제<small>노사 합의 증빙이 필요하고, 적용기한(2026.12.31)을 확인하세요.</small></div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b lf no">해당 제도 없음<small>현재 해당하는 고용유지 제도가 없습니다. 매출 감소가 이어지면 다시 확인하세요.</small></div></div></div></div></div></div></div></div></div></div>
+</div><footer class="ft"><div class="law" data-law="근거 : {{고용보험법|제19조}}·{{고용보험법|제21조}}, {{고시전체}}, {{조세특례제한법|제29조의8}}&lt;br&gt;※ 질문에 대한 답으로 후보 제도를 좁히는 안내용 도구이며 지원 확정을 뜻하지 않습니다. 모의계산은 단순 추정이며 실제 지급액은 심사·예산에 따라 달라집니다. 2026.11.28 기준."></div><div class="row"><span class="l" data-ct=""></span><span class="r">ⓒ<span class="yr">2026</span>. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></div></footer></section><section class="sheet" data-sheet><div class="main">
+<header class="ttl"><h1>전체 질문 지도 : 육아·출산</h1><div class="sub">휴직·대체인력·유연근무<br>예·아니오 경로 전체</div><div class="chips"><span>질문 지도</span><span>주제 4 / 9</span></div><div class="qd">기준일 <b>2026.11.28</b></div></header>
+<div class="top3 legend"><span style="background:var(--mint);color:var(--mintd)">예</span><span style="background:var(--rose);color:var(--rosed)">아니오</span><span style="background:#dff1ff;color:#0b5394">AND 모두 충족</span><span style="background:#fff1d6;color:#8a5a00">OR 하나라도 해당</span>초록 상자 = 검토할 제도</div>
+<div class="tw"><div class="in"><div class="mp"><div class="b"><b>육아 관련 휴직·단축 직원이 있나요?</b><div class="cc"><span class="bd or">하나라도 OR</span><ul><li>육아휴직 사용 중이거나 사용 예정인 직원</li><li>육아기 근로시간 단축 사용 중이거나 사용 예정인 직원</li></ul></div></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b"><b>대체인력을 쓰나요?</b><div class="cc"><span class="bd or">하나라도 OR</span><ul><li>대체인력을 이미 채용</li><li>대체인력 채용 예정</li></ul></div></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b"><b>증빙 서류를 갖출 수 있나요?</b><div class="cc"><span class="bd and">모두 충족 AND</span><ul><li>휴직 부여 확인서(휴직 시점 증빙)</li><li>대체인력 근로계약서(채용 시점 증빙)</li></ul></div></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b lf">5. 출산육아기 고용안정장려금<br>12. 통합고용세액공제<small>복귀자는 통합고용세액공제 추가공제(적용기한 2026.12.31)도 확인하세요.</small></div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b lf">12. 통합고용세액공제<small>증빙이 없으면 대체인력지원금을 받거나 유지하기 어렵습니다. 먼저 증빙을 준비하세요.</small></div></div></div></div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b"><b>유연근무를 도입할 수 있나요?</b><div class="cc"><span class="bd or">하나라도 OR</span><ul><li>시차출퇴근제 도입</li><li>소정근로시간 단축 등 그 밖의 유연근무 도입</li></ul></div></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b lf">6. 워라밸일자리장려금(유연근무)</div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b lf no">해당 제도 없음<small>현재 해당하는 일·가정양립 제도가 없습니다.</small></div></div></div></div></div></div></div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b"><b>유연근무를 도입할 수 있나요?</b><div class="cc"><span class="bd or">하나라도 OR</span><ul><li>시차출퇴근제 도입</li><li>소정근로시간 단축 등 그 밖의 유연근무 도입</li></ul></div></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b lf">6. 워라밸일자리장려금(유연근무)</div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b lf no">해당 제도 없음<small>현재 해당하는 일·가정양립 제도가 없습니다.</small></div></div></div></div></div></div></div></div></div></div>
+</div><footer class="ft"><div class="law" data-law="근거 : {{고용보험법|제19조}}·{{고용보험법|제21조}}, {{고시전체}}, {{조세특례제한법|제29조의8}}&lt;br&gt;※ 질문에 대한 답으로 후보 제도를 좁히는 안내용 도구이며 지원 확정을 뜻하지 않습니다. 모의계산은 단순 추정이며 실제 지급액은 심사·예산에 따라 달라집니다. 2026.11.28 기준."></div><div class="row"><span class="l" data-ct=""></span><span class="r">ⓒ<span class="yr">2026</span>. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></div></footer></section><section class="sheet" data-sheet><div class="main">
+<header class="ttl"><h1>전체 질문 지도 : 정년·고령</h1><div class="sub">정년 연장·재고용<br>예·아니오 경로 전체</div><div class="chips"><span>질문 지도</span><span>주제 5 / 9</span></div><div class="qd">기준일 <b>2026.11.28</b></div></header>
+<div class="top3 legend"><span style="background:var(--mint);color:var(--mintd)">예</span><span style="background:var(--rose);color:var(--rosed)">아니오</span><span style="background:#dff1ff;color:#0b5394">AND 모두 충족</span><span style="background:#fff1d6;color:#8a5a00">OR 하나라도 해당</span>초록 상자 = 검토할 제도</div>
+<div class="tw"><div class="in"><div class="mp"><div class="b"><b>정년 운영과 계속고용 도입 의향이 있나요?</b><div class="cc"><span class="bd and">모두 충족 AND</span><ul><li>정년을 1년 이상 운영 중</li><li><span class="bd or">하나라도 OR</span><ul><li>정년 연장</li><li>정년 폐지</li><li>정년퇴직자 재고용 제도 도입</li></ul></li></ul></div></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b"><b>정년에 도달하는 근로자가 제도 시행일부터 5년 이내에 있나요?</b></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b lf">7. 고령자 계속고용장려금<small>계속고용제도를 취업규칙에 반영해 지방노동청에 신고해야 합니다.</small></div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b lf no">해당 제도 없음<small>제도 시행일부터 5년 이내에 정년에 도달하는 근로자가 대상입니다.</small></div></div></div></div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b lf no">해당 제도 없음<small>정년 연장·재고용을 도입할 때 다시 확인하세요.</small></div></div></div></div></div></div></div>
+</div><footer class="ft"><div class="law" data-law="근거 : {{고용보험법|제19조}}·{{고용보험법|제21조}}, {{고시전체}}, {{조세특례제한법|제29조의8}}&lt;br&gt;※ 질문에 대한 답으로 후보 제도를 좁히는 안내용 도구이며 지원 확정을 뜻하지 않습니다. 모의계산은 단순 추정이며 실제 지급액은 심사·예산에 따라 달라집니다. 2026.11.28 기준."></div><div class="row"><span class="l" data-ct=""></span><span class="r">ⓒ<span class="yr">2026</span>. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></div></footer></section><section class="sheet" data-sheet><div class="main">
+<header class="ttl"><h1>전체 질문 지도 : 장애인·취약계층</h1><div class="sub">의무고용·채용 장려<br>예·아니오 경로 전체</div><div class="chips"><span>질문 지도</span><span>주제 6 / 9</span></div><div class="qd">기준일 <b>2026.11.28</b></div></header>
+<div class="top3 legend"><span style="background:var(--mint);color:var(--mintd)">예</span><span style="background:var(--rose);color:var(--rosed)">아니오</span><span style="background:#dff1ff;color:#0b5394">AND 모두 충족</span><span style="background:#fff1d6;color:#8a5a00">OR 하나라도 해당</span>초록 상자 = 검토할 제도</div>
+<div class="tw"><div class="in"><div class="mp"><div class="b"><b>의무고용률(민간 3.1%)을 넘겨 장애인을 고용하고 있나요?</b></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b lf">8. 장애인 고용장려금</div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b"><b>취업취약계층을 새로 채용할 계획인가요?</b></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b lf">4. 고용촉진장려금<br>12. 통합고용세액공제</div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b lf no">해당 제도 없음<small>현재 해당하는 제도가 없습니다.</small></div></div></div></div></div></div></div></div></div></div>
+</div><footer class="ft"><div class="law" data-law="근거 : {{고용보험법|제19조}}·{{고용보험법|제21조}}, {{고시전체}}, {{조세특례제한법|제29조의8}}&lt;br&gt;※ 질문에 대한 답으로 후보 제도를 좁히는 안내용 도구이며 지원 확정을 뜻하지 않습니다. 모의계산은 단순 추정이며 실제 지급액은 심사·예산에 따라 달라집니다. 2026.11.28 기준."></div><div class="row"><span class="l" data-ct=""></span><span class="r">ⓒ<span class="yr">2026</span>. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></div></footer></section><section class="sheet" data-sheet><div class="main">
+<header class="ttl"><h1>전체 질문 지도 : 보험료 부담</h1><div class="sub">사회보험료·고용보험<br>예·아니오 경로 전체</div><div class="chips"><span>질문 지도</span><span>주제 7 / 9</span></div><div class="qd">기준일 <b>2026.11.28</b></div></header>
+<div class="top3 legend"><span style="background:var(--mint);color:var(--mintd)">예</span><span style="background:var(--rose);color:var(--rosed)">아니오</span><span style="background:#dff1ff;color:#0b5394">AND 모두 충족</span><span style="background:#fff1d6;color:#8a5a00">OR 하나라도 해당</span>초록 상자 = 검토할 제도</div>
+<div class="tw"><div class="in"><div class="mp"><div class="b"><b>두루누리 요건에 맞는 근로자가 있나요?</b><div class="cc"><span class="bd and">모두 충족 AND</span><ul><li>월평균보수 270만원 미만 근로자</li><li>최근 1년 안에 사회보험 가입이력 없음</li><li>회사가 근로자 10명 미만(위 기본정보로 자동 판정)</li></ul></div></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b lf">9. 두루누리 사회보험료 지원<small>4대사회보험 정보연계센터에서 신청하세요.</small></div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b"><b>소상공인 사업주 본인의 보험 건인가요?</b><div class="cc"><span class="bd and">모두 충족 AND</span><ul><li>회사(사업장)가 소상공인(대표 개인이 아니라 회사 기준)</li><li>대표 본인이 자영업자 고용보험에 가입했거나 가입 예정</li></ul></div></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b lf">10. 소상공인 고용보험료 지원</div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b lf no">해당 제도 없음<small>현재 해당하는 보험료 지원이 없습니다.</small></div></div></div></div></div></div></div></div></div></div>
+</div><footer class="ft"><div class="law" data-law="근거 : {{고용보험법|제19조}}·{{고용보험법|제21조}}, {{고시전체}}, {{조세특례제한법|제29조의8}}&lt;br&gt;※ 질문에 대한 답으로 후보 제도를 좁히는 안내용 도구이며 지원 확정을 뜻하지 않습니다. 모의계산은 단순 추정이며 실제 지급액은 심사·예산에 따라 달라집니다. 2026.11.28 기준."></div><div class="row"><span class="l" data-ct=""></span><span class="r">ⓒ<span class="yr">2026</span>. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></div></footer></section><section class="sheet" data-sheet><div class="main">
+<header class="ttl"><h1>전체 질문 지도 : 교육훈련</h1><div class="sub">직무훈련·인력개발비<br>예·아니오 경로 전체</div><div class="chips"><span>질문 지도</span><span>주제 8 / 9</span></div><div class="qd">기준일 <b>2026.11.28</b></div></header>
+<div class="top3 legend"><span style="background:var(--mint);color:var(--mintd)">예</span><span style="background:var(--rose);color:var(--rosed)">아니오</span><span style="background:#dff1ff;color:#0b5394">AND 모두 충족</span><span style="background:#fff1d6;color:#8a5a00">OR 하나라도 해당</span>초록 상자 = 검토할 제도</div>
+<div class="tw"><div class="in"><div class="mp"><div class="b"><b>소속 근로자에게 직무훈련을 실시할 계획인가요?</b></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b lf">11. 사업주 직업능력개발훈련 지원<br>17. 연구·인력개발비 세액공제<small>훈련 전 절차와 지원 한도를 고용24에서 확인하세요.</small></div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b lf no">해당 제도 없음<small>훈련 계획이 생기면 다시 확인하세요.</small></div></div></div></div></div></div></div>
+</div><footer class="ft"><div class="law" data-law="근거 : {{고용보험법|제19조}}·{{고용보험법|제21조}}, {{고시전체}}, {{조세특례제한법|제29조의8}}&lt;br&gt;※ 질문에 대한 답으로 후보 제도를 좁히는 안내용 도구이며 지원 확정을 뜻하지 않습니다. 모의계산은 단순 추정이며 실제 지급액은 심사·예산에 따라 달라집니다. 2026.11.28 기준."></div><div class="row"><span class="l" data-ct=""></span><span class="r">ⓒ<span class="yr">2026</span>. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></div></footer></section><section class="sheet" data-sheet><div class="main">
+<header class="ttl"><h1>전체 질문 지도 : 세금 절감</h1><div class="sub">세액공제·성과급<br>예·아니오 경로 전체</div><div class="chips"><span>질문 지도</span><span>주제 9 / 9</span></div><div class="qd">기준일 <b>2026.11.28</b></div></header>
+<div class="top3 legend"><span style="background:var(--mint);color:var(--mintd)">예</span><span style="background:var(--rose);color:var(--rosed)">아니오</span><span style="background:#dff1ff;color:#0b5394">AND 모두 충족</span><span style="background:#fff1d6;color:#8a5a00">OR 하나라도 해당</span>초록 상자 = 검토할 제도</div>
+<div class="tw"><div class="in"><div class="mp"><div class="b"><b>올해 상시근로자(세법 기준) 수가 직전 연도보다 늘었나요?</b></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b"><b>사전 서면 약정에 따라 경영성과급을 지급하나요?</b></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b lf">12. 통합고용세액공제<br>14. 근로소득 증대세액공제<br>15. 성과공유 중소기업 경영성과급 세액공제</div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b lf">12. 통합고용세액공제<br>14. 근로소득 증대세액공제<small>평균임금 증가율이 직전 3년 평균보다 높을 때 근로소득 증대세액공제를 적용합니다.</small></div></div></div></div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b"><b>임금·성과급 관련 조건이 있나요?</b><div class="cc"><span class="bd or">하나라도 OR</span><ul><li>임금을 많이 올림</li><li>경영성과급을 지급</li></ul></div></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b lf">14. 근로소득 증대세액공제<br>15. 성과공유 중소기업 경영성과급 세액공제<small>상시근로자가 줄지 않아야 합니다.</small></div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b"><b>중소기업에 취업한 청년 근로자가 있나요?</b></div><div class="kids"><div class="kid y"><em>예</em><div class="mp"><div class="b lf">13. 중소기업 취업자 소득세 감면<small>근로자가 소득세 감면신청서를 제출하도록 안내하세요.</small></div></div></div><div class="kid n"><em>아니오</em><div class="mp"><div class="b lf no">해당 제도 없음<small>현재 해당하는 세제 혜택이 없습니다.</small></div></div></div></div></div></div></div></div></div></div></div></div></div>
+</div><footer class="ft"><div class="law" data-law="근거 : {{고용보험법|제19조}}·{{고용보험법|제21조}}, {{고시전체}}, {{조세특례제한법|제29조의8}}&lt;br&gt;※ 질문에 대한 답으로 후보 제도를 좁히는 안내용 도구이며 지원 확정을 뜻하지 않습니다. 모의계산은 단순 추정이며 실제 지급액은 심사·예산에 따라 달라집니다. 2026.11.28 기준."></div><div class="row"><span class="l" data-ct=""></span><span class="r">ⓒ<span class="yr">2026</span>. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></div></footer></section>
+<script>
+(function(){
+function fit(){document.querySelectorAll('.tw').forEach(function(w){var i=w.querySelector('.in');i.style.transform='none';
+  var aw=w.clientWidth,ah=w.clientHeight,iw=i.scrollWidth,ih=i.scrollHeight,z=Math.min(aw/iw,ah/ih,1.7);
+  i.style.transform='scale('+z+')';i.style.left=Math.max(0,(aw-iw*z)/2)+'px'})}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);else fit();
+window.addEventListener('resize',fit);window.addEventListener('beforeprint',fit);window.addEventListener('afterprint',fit);
+document.querySelectorAll('[data-law]').forEach(function(e){e.innerHTML=e.getAttribute('data-law').replace(/\{\{([^|}]+)(?:\|([^|}]+))?(?:\|([^}]+))?\}\}/g,function(m,n,a,sh){
+  if(n==='고시전체')return '<a href="https://www.law.go.kr/행정규칙/'+encodeURIComponent('고용유지지원금신청및지급에관한규정')+'" target="_blank" rel="noopener">고용노동부 고시 제2026-30호</a>';
+  return '<a href="https://www.law.go.kr/법령/'+encodeURIComponent(n)+(a?'/'+encodeURIComponent(a):'')+'" target="_blank" rel="noopener">'+(sh||n+(a?' '+a:''))+'</a>'})});
+document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().getFullYear()});
+try{fetch('empsupport_basis.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.asof)return;var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(j.asof);if(!m)return;document.querySelectorAll('.qd b').forEach(function(b){b.textContent=m[1]+'.'+m[2]+'.'+m[3]})}).catch(function(){})}catch(e){}
+document.getElementById('prt').addEventListener('click',function(){window.print()});
+})();
+</script><script src="../contacts.js"></script><script src="../copyright.js"></script><script src="../gc.js"></script><script src="../pagetitle.js" data-repo="yangji-madang/SLGFC"></script></body></html>
