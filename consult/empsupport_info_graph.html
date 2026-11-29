@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-ver="1795939647452"><head>
+<html lang="ko" data-ver="1795940228908"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>고용 정부지원 요약페이지 | 대표님 제공용</title>
@@ -283,7 +283,7 @@ var sit=[];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function plain(h){return String(h).replace(/<br>/g,' ')}
 function kyl(t){return '<ul class="rql">'+String(t).split(' · ').map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
-function fillR2(){var s=r1.value,g=GR.filter(function(x){return x[1]===s})[0],o='<option value="">시·군·구 전체</option>';
+function fillR2(){var s=r1.value,g=GR.filter(function(x){return x[1]===s})[0],o='<option value="">'+(g?esc(g[0])+' 전체 (시·군·구 전체)':'시·군·구 전체')+'</option>';
   if(g)g[2].slice().sort(kc).forEach(function(n){o+='<option value="'+esc(n)+'">'+esc(n)+'</option>'});
   r2.innerHTML=o;r2.disabled=!(g&&g[2].length)}
 function saveR(){try{localStorage.setItem('emp_rg1',r1.value);localStorage.setItem('emp_rg2',r2.value)}catch(e){}}
@@ -291,7 +291,7 @@ if(r1&&r2){
   var o1='<option value="">전체 지역</option>';GR.slice().sort(function(x,y){return kc(x[0],y[0])}).forEach(function(g){o1+='<option value="'+esc(g[1])+'">'+esc(g[0])+'</option>'});r1.innerHTML=o1;
   try{var a=localStorage.getItem('emp_rg1')||'',b=localStorage.getItem('emp_rg2')||'';r1.value=a;fillR2();r2.value=b}catch(e){fillR2()}
   r1.addEventListener('change',function(){fillR2();saveR();boot()});
-  r2.addEventListener('change',function(){saveR();boot()});
+  r2.addEventListener('change',function(){saveR();boot()});r2.addEventListener('input',function(){saveR();boot()});
 }
 if(sitc){sitc.innerHTML='<b class="sl">회사 상황</b>'+CL.map(function(c,i){return '<button type="button" class="sbtn" data-s="'+i+'">'+esc(plain(c))+'</button>'}).join('')}
 function toggleSit(i){var k=sit.indexOf(i);if(k<0)sit.push(i);else sit.splice(k,1);refit()}
@@ -315,7 +315,7 @@ function smrow(l){var d='';for(var i=0;i<CL.length;i++)d+='<td class="d" data-c=
 var SUDO=['서울','경기','인천'];
 function sfRender(){
   var ls=lsorted(),rg=rgSel(),rn=rg.s?(GR.filter(function(x){return x[1]===rg.s})[0]||[rg.s])[0]+(rg.g?' '+rg.g:''):'';
-  var sel=document.getElementById('lsel');if(sel)sel.textContent=rn?'선택 지역 : '+rn:'선택 지역 : 전체 (상단에서 지역을 고르면 해당 지역만 표시)';
+  var sel=document.getElementById('lsel');if(sel)sel.textContent=rn?'선택 지역 : '+rn+(rg.g?'':' 전체'):'선택 지역 : 전체 (상단에서 지역을 고르면 해당 지역만 표시)';
   var info=document.getElementById('rgi');
   if(info){
     if(!rg.s)info.innerHTML='';
@@ -361,7 +361,7 @@ function sfApply(){
   document.querySelectorAll('td.d[data-c]').forEach(function(d){d.classList.toggle('hl',sit.indexOf(+d.getAttribute('data-c'))>=0)});
   var ids=Object.keys(NC).filter(function(k){return /^s/.test(k)}),ls=lsorted().map(function(l){return l.id}),all=ids.concat(ls),n=all.filter(okId).length;
   var lc=document.getElementById('lcnt');if(lc)lc.textContent=ls.filter(okId).length;
-  if(sfc)sfc.textContent='전체 '+all.length+'개 제도 중 '+n+'개 표시'+(act?' (검색·상황 조건 적용)':'');
+  if(sfc)sfc.textContent='중앙정부 '+ids.filter(okId).length+'/'+ids.length+'개 · 지자체 '+ls.filter(okId).length+'/'+ls.length+'개 표시'+(act?' (검색·상황 조건 적용)':'');
   var em=document.getElementById('sfEmpty');if(em)em.hidden=!(act&&n===0);
 }
 function refit(){sfApply();fitSheets();fitView()}
