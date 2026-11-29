@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-ver="1795905873506"><head>
+<html lang="ko" data-ver="1795932120796"><head>
 <meta name="robots" content="noindex,nofollow" data-adm><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>고용 정부지원금 시뮬레이션 · 편집</title>
 <style>
 :root{--navy:#17294a;--blue:#2f5d9a;--sky:#eaf2fb;--gold:#b08435;--goldl:#f6edd6;--gold2:#e0a43a;--ink:#1d2433;--mut:#566074;--line:#d5dbe6;--soft:#f3f6fb;--mint:#e7f4ee;--mintd:#1f6f50;--rose:#fdeceb;--rosed:#a5372f}
@@ -175,8 +175,9 @@ body.editing .fmt{display:flex}
   <button type="button" data-adm id="bGh">⬆ GitHub 반영</button>
   <button type="button" data-adm id="bTk" class="sec">토큰 삭제</button>
   <button type="button" data-adm id="bRst" class="sec">원래대로</button>
-<a class="lk" href="empsupport_info_graph_admin.html">인포그래픽</a>
-  <a class="lk" href="empsupport_info_admin.html">상세내용</a>
+<a class="lk" href="empsupport_info_graph_admin.html">요약페이지 admin</a>
+  <a class="lk" href="empsupport_info_admin.html">상세 페이지 admin</a>
+  <a class="lk" href="empsupport_info_graph1_admin.html">인포그래픽 admin</a>
   <a class="lk" href="empsupport_finder.html">지원제도 찾기</a>
   
   <button type="button" id="prt">인쇄 / PDF 저장</button>
@@ -453,4 +454,29 @@ window.showPending=function(p){gst('법령 변경 확인 필요 '+p.length+'건 
 window.__emkAdm={cfgChanged:function(){saveLocal();},buildHtml:buildHtml,hosts:hosts};
 })();
 </script>
-<script src="../contacts.js"></script><script src="../copyright.js"></script><script src="../gc.js"></script><script src="../pagetitle.js" data-repo="yangji-madang/SLGFC"></script></body></html>
+<script src="../contacts.js"></script><script src="../copyright.js"></script><script src="../gc.js"></script><script src="../pagetitle.js" data-repo="yangji-madang/SLGFC"></script><script data-adm>
+(function(){
+var K=window.__emk;if(!K||!K.cfg)return;
+var F=[['cap','1일 상한액(원)',1],['maxDays','연 한도(일)',1],['minCut','유급 최소 단축률(%)',1],['minPay','휴업수당 지급률 기준(%)',1],
+['ratePri','우선지원대상기업 지원비율(%)',0.01],['rateBig','대규모기업 지원비율(%)',0.01],['rateBigHigh','대규모기업 고단축 지원비율(%)',0.01],['cutHigh','고단축 기준(%)',1],
+['areaPri','선제대응지역 우선지원(%)',0.01],['areaBig','선제대응지역 대규모(%)',0.01],['areaBigHigh','선제대응지역 대규모 고단축(%)',0.01],
+['unpaidRate','무급 평균임금 반영률(%)',1],['train','직업능력개발 월 지원(원)',1]];
+var D=[['cnt','대상 근로자 수(명)'],['wage','월 통상임금(원)'],['hours','월 소정근로시간'],['cut','단축률(%)'],['pay','지급률(%)'],['months','실시 기간(개월)'],['avg','월 평균임금(원)']];
+var d=document.createElement('details');d.setAttribute('data-adm','');d.id='cfgPanel';d.open=true;
+d.style.cssText='width:210mm;max-width:100%;margin:8px auto 0;background:#fff;border:1px solid #c3cde0;border-left:4px solid #b08435;border-radius:4px;padding:6px 10px;font-size:12px';
+var h='<summary style="cursor:pointer;font-weight:800;color:#17294a">계산 설정값 (조회 페이지의 계산에 바로 반영됩니다)</summary><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px 10px;margin-top:6px">';
+F.forEach(function(f){h+='<label style="display:flex;flex-direction:column;gap:2px;font-weight:700">'+f[1]+'<input data-k="'+f[0]+'" type="number" step="'+f[2]+'" value="'+K.cfg[f[0]]+'" style="padding:3px 5px;font:inherit;border:1px solid #c3cde0;border-radius:3px"></label>'});
+h+='</div><div style="font-weight:800;margin:8px 0 2px;color:#17294a">입력 기본값</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px 10px">';
+D.forEach(function(f){h+='<label style="display:flex;flex-direction:column;gap:2px;font-weight:700">'+f[1]+'<input data-d="'+f[0]+'" type="number" value="'+K.cfg.defaults[f[0]]+'" style="padding:3px 5px;font:inherit;border:1px solid #c3cde0;border-radius:3px"></label>'});
+h+='</div><div style="margin-top:6px;color:#566074">지원비율 2/3는 66.6667 로 입력하면 정확히 2/3로 계산됩니다. 화면 설명 문구의 숫자는 아래 본문에서 직접 고치세요.</div>';
+d.innerHTML=h;
+var tip=document.querySelector('.edtip');tip.parentNode.insertBefore(d,tip.nextSibling);
+d.addEventListener('change',function(e){
+  var t=e.target,k=t.getAttribute('data-k'),dk=t.getAttribute('data-d'),v=parseFloat(t.value);
+  if(isNaN(v))return;
+  if(k)K.cfg[k]=v;else if(dk)K.cfg.defaults[dk]=v;
+  K.boot();if(window.__emkAdm)window.__emkAdm.cfgChanged();
+});
+})();
+</script>
+</body></html>
