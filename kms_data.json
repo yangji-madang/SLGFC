@@ -96,6 +96,10 @@
        "pin": false
       },
       {
+       "br": true,
+       "pin": false
+      },
+      {
        "label": "내 회사에 맞는 고용지원제도 찾기",
        "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_finder.html",
        "tags": [
