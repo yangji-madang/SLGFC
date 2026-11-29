@@ -74,7 +74,7 @@
        "pin": false
       },
       {
-       "label": "고용지원제도 요약페이지",
+       "label": "고용지원제도 요약",
        "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_info_graph.html",
        "tags": [
         "고용",
@@ -85,7 +85,7 @@
        "pin": false
       },
       {
-       "label": "고용지원제도 상세 페이지",
+       "label": "고용지원제도 상세",
        "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_info.html",
        "tags": [
         "고용",
@@ -100,7 +100,7 @@
        "pin": false
       },
       {
-       "label": "내 회사에 맞는 고용지원제도 찾기",
+       "label": "내회사 고용지원제도 찾기",
        "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_finder.html",
        "tags": [
         "고용",
