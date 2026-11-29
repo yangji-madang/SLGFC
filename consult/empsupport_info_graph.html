@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-ver="1795938732273"><head>
+<html lang="ko" data-ver="1795938994718"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>고용 정부지원 요약페이지 | 대표님 제공용</title>
@@ -142,7 +142,7 @@ body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','맑은 고�
 .rql{list-style:none;margin:0;padding:0;text-align:left}.rql li{position:relative;padding-left:2.6mm;text-align:left}.rql li:before{content:'•';position:absolute;left:.3mm;color:var(--gold)}
 .pn{display:inline-block}.sg{display:inline-block}.mx td.tg,.mx td.sc,.mx td.rq,.c2 p,.dtb td{text-wrap:balance}
 .pdg{max-width:210mm;margin:2mm auto;padding:1.6mm 3mm;background:#fdecea;border:1px solid #efc0bb;color:#a12622;font-size:9pt;border-radius:2mm}@media print{.pdg{display:none}}
-.main.top{justify-content:flex-start;gap:3mm}
+.main,.main.top{justify-content:flex-start;gap:3mm}
 .ck{display:inline-block;margin-left:1mm;padding:0 1.2mm;border-radius:2mm;background:var(--rose);border:1px solid #efc0bb;color:var(--rosed);font-size:6.8pt;font-weight:800;font-style:normal;white-space:nowrap;vertical-align:1px}
 .lg{display:flex;gap:3mm;align-items:center;font-size:8pt;color:var(--mut);flex-wrap:wrap}
 .lg span.sw{display:inline-block;width:3mm;height:3mm;border-radius:.8mm;margin-right:1mm;vertical-align:-.5mm}
@@ -188,7 +188,7 @@ body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','맑은 고�
 .mx tr.lnone td{text-align:center;color:#566074;background:#f7f8fb;padding:2mm;font-weight:600}
 .mx.sm th{font-size:7.4pt;padding:.8mm .2mm;line-height:1.2}
 .mx.sm th[data-c]{cursor:pointer}.mx.sm th[data-c].on{background:var(--gold2);color:var(--navy)}
-.mx.sm td.d{text-align:center;color:var(--navy);font-weight:800;font-size:9pt;padding:.4mm 0}
+.mx.sm td{padding-top:3.4mm;padding-bottom:3.4mm}.mx.sm td.d{text-align:center;color:var(--navy);font-weight:800;font-size:9pt;padding:.4mm 0}
 .mx.sm td.d.hl{background:#fff3d6}
 .mx.sm td.nm{font-size:8.4pt}
 .rgi{font-size:8.6pt;line-height:1.4;color:#2d3850;background:var(--goldl);border:1px solid #ead9b0;border-radius:2mm;padding:1.2mm 2.4mm;margin-bottom:1.6mm}
@@ -387,7 +387,7 @@ function fitSheets(){
     var innerW=sh.clientWidth-pX,avail=sh.clientHeight-pY-ft.offsetHeight-parseFloat(getComputedStyle(ft).marginTop);
     var best=0.6;
     for(var z=MAXZ;z>=0.6;z-=0.01){main.style.zoom=z;main.style.width=(innerW/z)+'px';main.style.height='auto';if(main.offsetHeight*z<=avail+0.5){best=z;break}}
-    var mxp=0;main.querySelectorAll('*').forEach(function(e){if(e.closest('.ttl,.gh,.ft,h1,h2,h3,h4'))return;var t=false;for(var k=0;k<e.childNodes.length;k++){if(e.childNodes[k].nodeType===3&&e.childNodes[k].textContent.trim()){t=true;break}}if(!t)return;var f=parseFloat(getComputedStyle(e).fontSize);if(f>mxp)mxp=f});
+    var mxp=0;main.querySelectorAll('*').forEach(function(e){if(e.closest('.ttl,.gh,.dh,.ft,h1,h2,h3,h4'))return;var t=false;for(var k=0;k<e.childNodes.length;k++){if(e.childNodes[k].nodeType===3&&e.childNodes[k].textContent.trim()){t=true;break}}if(!t)return;var f=parseFloat(getComputedStyle(e).fontSize);if(f>mxp)mxp=f});
     if(mxp*best>REFPX)best=Math.max(0.5,Math.floor(REFPX/mxp*100)/100);
     main.style.zoom=best;main.style.width=(innerW/best)+'px';main.style.height=(avail/best)+'px';
   });
