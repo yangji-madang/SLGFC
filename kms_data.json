@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "title": "Mr. Yoon's PORTAL",
  "sections": [
   {
@@ -63,6 +63,17 @@
        "pin": false
       },
       {
+       "label": "고용지원제도 인포그래픽",
+       "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_info_graph1.html",
+       "tags": [
+        "고용",
+        "지원",
+        "제도",
+        "인포그래픽"
+       ],
+       "pin": false
+      },
+      {
        "label": "고용지원제도 요약페이지",
        "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_info_graph.html",
        "tags": [
@@ -81,17 +92,6 @@
         "지원",
         "제도",
         "상세"
-       ],
-       "pin": false
-      },
-      {
-       "label": "고용지원제도 인포그래픽",
-       "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_info_graph1.html",
-       "tags": [
-        "고용",
-        "지원",
-        "제도",
-        "인포그래픽"
        ],
        "pin": false
       },
