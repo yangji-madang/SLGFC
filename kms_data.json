@@ -107,6 +107,16 @@
        "pin": false
       },
       {
+       "label": "지원제도 찾기 FLOW",
+       "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_map.html",
+       "tags": [],
+       "pin": false
+      },
+      {
+       "br": true,
+       "pin": false
+      },
+      {
        "label": "고용유지 지원제도",
        "url": "https://yangji-madang.github.io/SLGFC/consult/empkeep_info_graph.html",
        "tags": [
@@ -114,10 +124,6 @@
         "지원",
         "제도"
        ],
-       "pin": false
-      },
-      {
-       "br": true,
        "pin": false
       },
       {
