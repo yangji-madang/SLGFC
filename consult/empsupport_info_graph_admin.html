@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-ver="1795938432395"><head>
+<html lang="ko" data-ver="1795938732273"><head>
 <meta name="robots" content="noindex,nofollow" data-adm>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -414,6 +414,7 @@ function sfClear(){
 }
 
 var MAXZ=1.3;
+var REFPX=11.33;/* 기준 : 한눈에 ② 카드 상세설명 = 8.5pt(11.33px). 본문·표 글자는 이보다 크지 않게 */
 function fitSheets(){
   document.querySelectorAll('[data-sheet]').forEach(function(sh){
     if(sh.classList.contains('sfh'))return;
@@ -423,6 +424,8 @@ function fitSheets(){
     var innerW=sh.clientWidth-pX,avail=sh.clientHeight-pY-ft.offsetHeight-parseFloat(getComputedStyle(ft).marginTop);
     var best=0.6;
     for(var z=MAXZ;z>=0.6;z-=0.01){main.style.zoom=z;main.style.width=(innerW/z)+'px';main.style.height='auto';if(main.offsetHeight*z<=avail+0.5){best=z;break}}
+    var mxp=0;main.querySelectorAll('*').forEach(function(e){if(e.closest('.ttl,.gh,.ft,h1,h2,h3,h4'))return;var t=false;for(var k=0;k<e.childNodes.length;k++){if(e.childNodes[k].nodeType===3&&e.childNodes[k].textContent.trim()){t=true;break}}if(!t)return;var f=parseFloat(getComputedStyle(e).fontSize);if(f>mxp)mxp=f});
+    if(mxp*best>REFPX)best=Math.max(0.5,Math.floor(REFPX/mxp*100)/100);
     main.style.zoom=best;main.style.width=(innerW/best)+'px';main.style.height=(avail/best)+'px';
   });
 }
