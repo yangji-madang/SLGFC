@@ -370,12 +370,12 @@ function setEdit(on){
   popEdit(on);
 }
 function saveLocal(extra){
-  roots().forEach(clean);
-  var o={ver:baseVer,from:verHtml,html:roots().map(function(r){return r.innerHTML}),ov:ov};
+  var o={ver:baseVer,from:verHtml,html:roots().map(function(r){var c=r.cloneNode(true);clean(c);return c.innerHTML}),ov:ov};
   if(K.cfg)o.cfg=K.cfg;
   if(extra)for(var k in extra)o[k]=extra[k];
   try{localStorage.setItem(LKEY,JSON.stringify(o))}catch(e){gst('이 브라우저에 임시 저장하지 못했습니다.',true)}
   if(K.boot)K.boot();
+  if(editing){roots().forEach(function(r){hosts(r).forEach(function(h){h.setAttribute('contenteditable',CE);h.setAttribute('data-ed','1')})});popEdit(true)}
 }
 $('bEdit').addEventListener('click',function(){if(!editing){setEdit(true)}else{setEdit(false);saveLocal();gst('이 브라우저에 임시 저장했습니다. GitHub에 반영하면 다른 기기에서도 보입니다.')}});
 /* 팝업 설명 : 편집 중에는 Alt+클릭으로 열어 수정 */
