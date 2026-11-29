@@ -44,6 +44,10 @@ footer{display:flex;justify-content:flex-end;padding:8px 4px 4px}
   .scroll{overflow:visible}
   tr{page-break-inside:avoid}
 }
+
+.ctl{margin-right:auto;text-align:left;min-width:0}
+.ctfoot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.ctfoot footer.copyright{margin-left:auto}
 </style>
 <style id="mobile-fill">/* 폰 화면: 좌우 여백 최소화(가변 폭) */@media (max-width:600px){.wrap{padding-left:6px !important;padding-right:6px !important;}header{padding-left:12px !important;padding-right:12px !important}}</style>
 </head>
@@ -77,7 +81,7 @@ footer{display:flex;justify-content:flex-end;padding:8px 4px 4px}
     <li>이 표는 매주 월요일 금융감독원 「금융상품한눈에」 공시로 자동 갱신됩니다(인증키 등록 후). 지금 바로 갱신하려면 「자동 갱신 실행」을 눌러 GitHub 화면에서 Run workflow를 두 번 누르고, 1~2분 뒤 「최신 금리 불러오기」를 누르세요.</li>
   </ul>
 </section>
-<footer><span class="copy" id="copy"></span></footer>
+<footer><span class="ctl" data-ct></span><span class="copy" id="copy"></span></footer>
 </div>
 <script>
 var rates = {
@@ -215,6 +219,7 @@ if (/^https?:/.test(location.protocol)){
   }).catch(function(){});
 }
 </script>
+<script src="contacts.js"></script>
 <script src="copyright.js"></script>
 <script src="gc.js"></script>
 </body>

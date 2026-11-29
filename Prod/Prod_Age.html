@@ -247,6 +247,8 @@
     margin-top:6px; font-size:10.5px; font-weight:800; color:var(--navy);
     text-align:right;
   }
+
+.foot-ct:empty{display:none}
 </style>
 </head>
 <body>
@@ -305,6 +307,7 @@
   </div>
 
   <div class="foot-note" id="footNote"></div>
+  <div class="foot-copyright foot-ct" data-ct style="text-align:left"></div>
   <div class="foot-copyright" id="footCopy"></div>
 </div>
 
@@ -687,6 +690,7 @@ fetch("prod_age_data.json?t=" + Date.now(), { cache:"no-store" })
   });
 })();
 </script>
+<script src="../contacts.js"></script>
 <script src="../gc.js"></script>
 <script src="../pagetitle.js" data-repo="yangji-madang/SLGFC"></script>
 </body>

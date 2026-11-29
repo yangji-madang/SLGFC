@@ -74,6 +74,10 @@ footer{display:flex;justify-content:flex-end;padding:8px 4px 4px}
 #rateTbl td.l{text-align:left}
 #rateTbl input[type=text]{min-width:60px}
 @media(max-width:640px){header h1{font-size:20px}}
+
+.ctl{margin-right:auto;text-align:left;min-width:0}
+.ctfoot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.ctfoot footer.copyright{margin-left:auto}
 </style>
 <style id="mobile-fill">/* 폰 화면: 좌우 여백 최소화(가변 폭) */@media (max-width:600px){.wrap{padding-left:6px !important;padding-right:6px !important;}header{padding-left:12px !important;padding-right:12px !important}}</style>
 </head>
@@ -122,7 +126,7 @@ footer{display:flex;justify-content:flex-end;padding:8px 4px 4px}
   </ul>
 </section>
 
-<footer><span class="copy">ⓒ2026. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></footer>
+<footer><span class="ctl" data-ct></span><span class="copy">ⓒ2026. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></footer>
 </div>
 
 <div class="modal" id="rateModal">
@@ -704,6 +708,7 @@ function initState(){
   });
 })();
 </script>
+<script src="contacts.js"></script>
 <script src="copyright.js"></script>
 <script src="gc.js"></script>
 </body>

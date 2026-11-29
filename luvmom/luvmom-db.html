@@ -267,6 +267,9 @@ td.wc{white-space:pre-line;word-break:break-all;line-height:1.35;padding-top:5px
   z-index:300;font-size:13.5px;display:none;max-width:90vw;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 #toast.on{display:block}
 @media (max-width:640px){.form{grid-template-columns:1fr}.bar input[type=search]{width:150px}.stat{margin-left:0}}
+
+.cpy{display:flex;align-items:flex-end;gap:10px}.cpy .cpr{margin-left:auto}.cpy .ctl{margin-right:auto;text-align:left}
+#printArea .pcp{display:flex;justify-content:space-between;gap:8px}
 </style>
 </head>
 <body>
@@ -291,7 +294,7 @@ td.wc{white-space:pre-line;word-break:break-all;line-height:1.35;padding-top:5px
 </div>
 
 <main class="grid-wrap" id="wrap"><table id="grid"></table></main>
-<footer class="cpy">ⓒ<span id="cyr">2026</span>. YOON HYUNCHUL, ALL RIGHTS RESERVED.</footer>
+<footer class="cpy"><span class="ctl" data-ct></span><span class="cpr">ⓒ<span id="cyr">2026</span>. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></footer>
 <script>document.getElementById("cyr").textContent=new Date().getFullYear();</script>
 
 <aside id="drawer"></aside>
@@ -1199,7 +1202,7 @@ function doPrint(cols, land, withNo){
       return '<td class="' + [((c.type === 'age' || c.type === 'insage' || c.type === 'dday') ? 'c' : ''), (t ? 'rs-' + t : ''), (isOverCell(c, r) ? 'ovd' : '')].filter(Boolean).join(' ') + '">' + esc(dispVal(c, v, r)) + '</td>';
     }).join('') + '</tr>';
   });
-  h += '</tbody></table><div class="pcp">ⓒ' + d.getFullYear() + '. YOON HYUNCHUL, ALL RIGHTS RESERVED.</div>';
+  h += '</tbody></table><div class="pcp"><span>' + esc((window.SLGCT && SLGCT.printMode() !== 'hide') ? SLGCT.text() : '') + '</span><span>ⓒ' + d.getFullYear() + '. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></div>';
   $('#printArea').innerHTML = h;
   $('#pgStyle').textContent = '@page{size:A4 ' + (land ? 'landscape' : 'portrait') + ';margin:10mm}';
   setTimeout(() => window.print(), 60);
@@ -2254,6 +2257,7 @@ syncInit();
   });
 })();
 </script>
+<script src="../contacts.js"></script>
 <script src="../copyright.js"></script>
 <script src="../gc.js"></script>
 </body>

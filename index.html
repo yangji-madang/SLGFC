@@ -327,6 +327,10 @@
     color:#9aa3ad;
     padding:10px 4px 4px;
   }
+
+.ctl{margin-right:auto;text-align:left;min-width:0}
+.ctfoot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.ctfoot footer.copyright{margin-left:auto}
 </style>
 <style id="mobile-fill">/* 폰 화면: 좌우 여백 최소화(가변 폭) */@media (max-width:600px){.wrap{padding-left:6px !important;padding-right:6px !important;}}</style>
 </head>
@@ -392,7 +396,7 @@
     </div>
   </div>
 
-  <footer class="copyright">ⓒ2026. YOON HYUNCHUL, ALL RIGHTS RESERVED.</footer>
+  <div class="ctfoot"><span class="ctl" data-ct style="font-size:10.5px;color:#9aa3ad;padding:10px 4px 4px"></span><footer class="copyright">ⓒ2026. YOON HYUNCHUL, ALL RIGHTS RESERVED.</footer></div>
 </div>
 
 <script>
@@ -744,6 +748,7 @@ render();
   });
 })();
 </script>
+<script src="contacts.js"></script>
 <script src="copyright.js"></script>
 <script src="gc.js"></script>
 </body>
