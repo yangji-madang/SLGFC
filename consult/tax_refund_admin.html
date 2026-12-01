@@ -122,7 +122,6 @@ body{font-family:'Malgun Gothic','맑은 고딕',system-ui,-apple-system,'Segoe 
 .cta h3{font-size:16pt;font-weight:800;text-align:center;margin-bottom:1.6mm}
 #ctct{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;width:fit-content;max-width:100%;margin:0 auto;background:#fff;border-radius:1.8mm;padding:.8mm 5mm}
 #ctct span{color:var(--ink);font-weight:800;font-size:12.5pt;white-space:nowrap;padding:0 4mm}
-#ctct span+span{border-left:1.2px solid #c9ced8}
 #ctct span em{font-style:normal;color:var(--org);margin-left:2mm}
 #ctct:empty{display:none}
 /* 바닥 */
@@ -334,8 +333,8 @@ function ctPills(t){
   t=String(t||'').trim();if(!t)return;
   var re=/([가-힣]{2,4}\s*팀장)\s*(01\d-\d{3,4}-\d{4})/g,m,n=0;
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-  while((m=re.exec(t))){var s=document.createElement('span');s.innerHTML=esc(m[1])+'<em>'+esc(m[2])+'</em>';box.appendChild(s);n++}
-  if(!n){var s2=document.createElement('span');s2.textContent=t;box.appendChild(s2)}
+  var h=[];while((m=re.exec(t))){h.push(esc(m[1])+'<em>'+esc(m[2])+'</em>');n++}
+  var s=document.createElement('span');if(n){s.innerHTML=h.join('&nbsp;&nbsp;&nbsp;&nbsp;')}else{s.textContent=t}box.appendChild(s)
 }
 document.addEventListener('slgct',function(e){ctPills(e.detail&&e.detail.text)});
 var MAXZ=1.3;
