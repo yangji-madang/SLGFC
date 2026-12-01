@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-12-01",
  "title": "Mr. Yoon's PORTAL",
  "sections": [
   {
@@ -18,6 +18,22 @@
         "정관"
        ],
        "pin": true
+      }
+     ]
+    },
+    {
+     "title": "경정청구",
+     "pin": false,
+     "links": [
+      {
+       "label": "경정청구 리플렛",
+       "url": "https://yangji-madang.github.io/SLGFC/consult/tax_refund.html",
+       "tags": [
+        "경정청구",
+        "세금",
+        "환급"
+       ],
+       "pin": false
       }
      ]
     },
