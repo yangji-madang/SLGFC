@@ -120,8 +120,9 @@ body{font-family:'Malgun Gothic','맑은 고딕',system-ui,-apple-system,'Segoe 
 .cta{display:grid;grid-template-columns:20mm 1fr;gap:4mm;align-items:center;background:var(--deep);border-radius:2.6mm;padding:2.2mm 5mm;color:#fff}
 .cta svg{width:19mm;height:19mm}
 .cta h3{font-size:16pt;font-weight:800;text-align:center;margin-bottom:1.6mm}
-#ctct{display:flex;justify-content:center;gap:5mm;flex-wrap:wrap}
-#ctct span{background:#fff;color:var(--ink);border-radius:1.8mm;padding:.8mm 4mm;font-weight:800;font-size:12.5pt;white-space:nowrap}
+#ctct{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;width:fit-content;max-width:100%;margin:0 auto;background:#fff;border-radius:1.8mm;padding:.8mm 5mm}
+#ctct span{color:var(--ink);font-weight:800;font-size:12.5pt;white-space:nowrap;padding:0 4mm}
+#ctct span+span{border-left:1.2px solid #c9ced8}
 #ctct span em{font-style:normal;color:var(--org);margin-left:2mm}
 #ctct:empty{display:none}
 /* 바닥 */
