@@ -402,6 +402,24 @@
      "pin": false,
      "links": [
       {
+       "label": "2027년 수수료",
+       "url": "https://naver.me/xJcF1p5M",
+       "tags": [
+        "수수료"
+       ],
+       "pin": true
+      },
+      {
+       "label": "2027년 GFC 등록기준",
+       "url": "https://naver.me/F5s6P4np",
+       "tags": [
+        "GFC",
+        "등록",
+        "기준"
+       ],
+       "pin": true
+      },
+      {
        "label": "STM MALL(FC물품)",
        "url": "https://www.stmmall.co.kr/mall/",
        "tags": [
@@ -425,16 +443,6 @@
         "은행",
         "적금",
         "예금"
-       ],
-       "pin": false
-      },
-      {
-       "label": "2027년 GFC 등록기준",
-       "url": "https://naver.me/F5s6P4np",
-       "tags": [
-        "GFC",
-        "등록",
-        "기준"
        ],
        "pin": false
       }
