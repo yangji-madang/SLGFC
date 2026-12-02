@@ -346,7 +346,7 @@ function flow(){var h='';
     h+='<div class="nd cur"><div class="q">'+termize(n.q)+'</div>'+(n.c?'<div class="cb">'+condBox(n.c)+'<div class="h">'+(n.c.op==='and'?'모두 해당하면 \'예\', 하나라도 아니면 \'아니오\'를 누르세요':'하나라도 해당하면 \'예\', 모두 아니면 \'아니오\'를 누르세요')+'</div></div>':'')+(n.h?'<div class="h">'+termize(n.h)+'</div>':'')+ibtn(n,st.node)+'</div>'+
       '<div class="yn"><button type="button" class="y" data-a="1">예</button><button type="button" class="n" data-a="0">아니오</button></div>'}
   else if(st.leaf){var r=st.leaf.r||[];
-    h+='<div class="res'+(r.length?'':' none')+'"><div class="nt2">'+(r.length?'이 주제에서 검토할 제도':'이 주제에서는 해당하는 제도가 없습니다')+(st.leaf.note?' — '+esc(st.leaf.note):'')+'</div></div>'}
+    h+='<div class="res'+(r.length?'':' none')+'"><div class="nt2">'+(r.length?'이 주제에서 검토할 제도':'이 주제에서는 해당하는 제도가 없습니다')+(st.leaf.note?' : '+esc(st.leaf.note):'')+'</div></div>'}
   return '<div class="flow">'+h+'</div>'}
 function allIds(){var o={};Object.keys(st.res).forEach(function(t){st.res[t].forEach(function(x){o[x]=1})});return Object.keys(o).sort(function(a,b){return SCH[a].n-SCH[b].n})}
 function card(id){var s=SCH[id],e=elig(id);
