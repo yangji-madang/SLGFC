@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-04",
  "title": "Mr. Yoon's PORTAL",
  "sections": [
   {
@@ -137,10 +137,6 @@
        "pin": false
       },
       {
-       "br": true,
-       "pin": false
-      },
-      {
        "label": "고용유지 지원제도",
        "url": "https://yangji-madang.github.io/SLGFC/consult/empkeep_info_graph.html",
        "tags": [
@@ -158,6 +154,16 @@
         "육아",
         "모성보호"
        ],
+       "pin": false
+      },
+      {
+       "br": true,
+       "pin": false
+      },
+      {
+       "label": "2027년 예산안 확정 비교",
+       "url": "https://yangji-madang.github.io/SLGFC/consult/budget2027_compare.html",
+       "tags": [],
        "pin": false
       }
      ]
