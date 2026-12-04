@@ -32,7 +32,7 @@ body{font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto San
 .card h2{font-size:15px;padding:7px 12px;color:#fff;background:var(--blue)}
 .card.b h2{background:var(--gold)}
 .card ul{list-style:none;padding:8px 12px}
-.card li{padding:4px 0 4px 16px;position:relative;border-bottom:1px dotted var(--line);font-size:13.5px}
+.card li{white-space:pre-line;padding:4px 0 4px 16px;position:relative;border-bottom:1px dotted var(--line);font-size:13.5px}
 .card li:last-child{border-bottom:0}
 .card li:before{content:"▸";position:absolute;left:0;color:var(--gold)}
 .card li a,.lk{color:var(--blue);cursor:pointer;text-decoration:underline}
@@ -280,6 +280,21 @@ b:[
  d:'고용지원제도 탭의 동일 항목을 참고하십시오.',src:['moel1']}
 ]
 };/*}D*/
+/*S{*/var SM={s1:[
+  '<b>소상공인 융자</b> 3조 3,620억→4조 5,500억원, 지역신보 재보증 출연 1,681억→3,429억원으로 확대 <a data-go="g">▸정부지원</a>',
+  '<b>청년일자리도약장려금</b> 9,810억원·16만명으로 확대(국회 +798억원), 졸업생 채용기업·건설·조선업 청년 우대 <a data-go="e">▸고용지원</a>',
+  '<b>두루누리</b> 대상 179.9만명으로 확대, 산재·건강보험료 지원 신설. 단, 정부안의 고용·연금 지원률 80%→60% 인하는 확정 여부 <b>확인 필요</b> <a data-go="e">▸고용지원</a>',
+  '<b>수출바우처</b> 1,502억→3,137억원(2배 이상), 단계별 맞춤 지원으로 개편 <a data-go="g">▸정부지원</a>',
+  '<b>신설</b> : 소상공인 건강돌봄(1,330억원), 청년창업안심보험료(300억원), 30인 미만 퇴직연금 조기도입 지원(60억원), 산재 선보장(436억원)',
+  '<b>세제</b> : 가업상속공제 개편·국내생산세액공제 신설은 재경위 의결 단계 보도(본회의·공포·시행일 확인 필요) <a data-go="g">▸정부지원</a>',
+  '<b>고용유지지원금·고용유지 세액공제</b> : 확정 보도에서 직접 변경 확인 안 됨 <a data-go="k">▸고용유지</a>'],s2:[
+  '<b>아동기본수당</b> 월 10만→20만원(우대지역 30만원), 0~1세 가정양육 시 월 30만원 추가 <a data-go="b">▸출산·육아</a>',
+  '<b>아이맞이지원금</b> 첫째 1,000만·둘째 1,200만·셋째 이상 1,500만원(우대지역 +500만원) <a data-go="b">▸출산·육아</a>',
+  '<b>소급 적용</b> : 2027.1.1 이후 출생아부터(정부안은 7.1 이후) <a data-go="b">▸출산·육아</a>',
+  '<b>통합</b> : 아동수당·부모급여·첫만남이용권 → 아동기본수당·아이맞이지원금',
+  '<b>육아휴직급여</b> 예산 3조 5,016억원(모성보호·육아지원 4조 2,710억원, +1,982억원)',
+  '<b>육아수당 신설</b> : 고용보험 미적용 자영업자·특고·프리랜서 6,100명에게 총 150만원',
+  '<b>배우자 유산·사산휴가급여 신설</b>, 남성 육아휴직 사업주 인센티브 10만→20만원']};/*}S*/
 var TABN={s:'요약',g:'정부지원',e:'고용지원',k:'고용유지',b:'출산·육아'};
 var cur='s';
 
@@ -343,22 +358,7 @@ function setTab(t){
  document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===t);});
 }
 function summary(){
- var s1=[
-  '<b>소상공인 융자</b> 3조 3,620억→4조 5,500억원, 지역신보 재보증 출연 1,681억→3,429억원으로 확대 <a data-go="g">▸정부지원</a>',
-  '<b>청년일자리도약장려금</b> 9,810억원·16만명으로 확대(국회 +798억원), 졸업생 채용기업·건설·조선업 청년 우대 <a data-go="e">▸고용지원</a>',
-  '<b>두루누리</b> 대상 179.9만명으로 확대, 산재·건강보험료 지원 신설. 단, 정부안의 고용·연금 지원률 80%→60% 인하는 확정 여부 <b>확인 필요</b> <a data-go="e">▸고용지원</a>',
-  '<b>수출바우처</b> 1,502억→3,137억원(2배 이상), 단계별 맞춤 지원으로 개편 <a data-go="g">▸정부지원</a>',
-  '<b>신설</b> : 소상공인 건강돌봄(1,330억원), 청년창업안심보험료(300억원), 30인 미만 퇴직연금 조기도입 지원(60억원), 산재 선보장(436억원)',
-  '<b>세제</b> : 가업상속공제 개편·국내생산세액공제 신설은 재경위 의결 단계 보도(본회의·공포·시행일 확인 필요) <a data-go="g">▸정부지원</a>',
-  '<b>고용유지지원금·고용유지 세액공제</b> : 확정 보도에서 직접 변경 확인 안 됨 <a data-go="k">▸고용유지</a>'];
- var s2=[
-  '<b>아동기본수당</b> 월 10만→20만원(우대지역 30만원), 0~1세 가정양육 시 월 30만원 추가 <a data-go="b">▸출산·육아</a>',
-  '<b>아이맞이지원금</b> 첫째 1,000만·둘째 1,200만·셋째 이상 1,500만원(우대지역 +500만원) <a data-go="b">▸출산·육아</a>',
-  '<b>소급 적용</b> : 2027.1.1 이후 출생아부터(정부안은 7.1 이후) <a data-go="b">▸출산·육아</a>',
-  '<b>통합</b> : 아동수당·부모급여·첫만남이용권 → 아동기본수당·아이맞이지원금',
-  '<b>육아휴직급여</b> 예산 3조 5,016억원(모성보호·육아지원 4조 2,710억원, +1,982억원)',
-  '<b>육아수당 신설</b> : 고용보험 미적용 자영업자·특고·프리랜서 6,100명에게 총 150만원',
-  '<b>배우자 유산·사산휴가급여 신설</b>, 남성 육아휴직 사업주 인센티브 10만→20만원'];
+ var s1=SM.s1,s2=SM.s2;
  document.getElementById('sm1').innerHTML=s1.map(function(x){return '<li>'+x+'</li>';}).join('');
  document.getElementById('sm2').innerHTML=s2.map(function(x){return '<li>'+x+'</li>';}).join('');
  var cnt={new:0,up:0,rev:0,down:0,chk:0},all=0;
@@ -414,8 +414,13 @@ var B=document.getElementById('bEd'),st=document.getElementById('edst');
 function say(m,bad){st.textContent=m;st.style.display='block';st.style.color=bad?'#a5372f':'#17294a';clearTimeout(say.t);say.t=setTimeout(function(){st.style.display='none'},6000);}
 B.onclick=function(){editing=!editing;document.body.classList.toggle('editing',editing);B.classList.toggle('on',editing);B.textContent=editing?'✔ 편집 종료':'✎ 편집 모드';
  if(!editing){document.querySelectorAll('[contenteditable]').forEach(function(e){e.blur();e.removeAttribute('contenteditable');});}
- else say('칸을 누르면 수정됩니다. Enter 또는 Shift+Enter 로 줄바꿈합니다.');};
+ else say('표 칸·요약 항목을 누르면 수정됩니다. Enter 또는 Shift+Enter 로 줄바꿈합니다.');};
 var FLD={'it':'t','bf':'b','af':'a'};
+document.addEventListener('click',function(e){
+ if(!editing)return;var li=e.target.closest('.card li');if(!li)return;
+ e.preventDefault();e.stopPropagation();
+ if(li.getAttribute('contenteditable')!=='true'){li.setAttribute('contenteditable','true');li.focus();}
+},true);
 document.addEventListener('click',function(e){
  if(!editing)return;
  var td=e.target.closest('tr.row td.it,tr.row td.bf,tr.row td.af');
@@ -432,7 +437,10 @@ function markPop(){
   d.setAttribute('contenteditable','true');d.setAttribute('data-k',k);});
 }
 document.addEventListener('focusout',function(e){
- var el=e.target;if(!el||el.getAttribute&&el.getAttribute('contenteditable')!=='true')return;
+ var el=e.target;
+ if(el&&el.tagName==='LI'&&el.getAttribute('contenteditable')==='true'){var ul=el.parentNode,k=ul.id==='sm1'?'s1':'s2',idx=Array.prototype.indexOf.call(ul.children,el),h=el.innerHTML.replace(/<br>\s*$/,'');
+  if(SM[k][idx]!==h){SM[k][idx]=h;dirty=true;}el.removeAttribute('contenteditable');return;}
+if(!el||el.getAttribute&&el.getAttribute('contenteditable')!=='true')return;
  if(el.tagName==='TD'){var tr=el.closest('tr.row'),f=FLD[el.className.split(' ')[0]];if(!tr||!f)return;
   var v=el.innerText.replace(/\n+$/,'');var g=tr.getAttribute('data-g'),i=+tr.getAttribute('data-i');
   if(D[g][i][f]!==v){D[g][i][f]=v;dirty=true;}el.removeAttribute('contenteditable');}
@@ -458,6 +466,8 @@ async function push(tk){
   var j=await r.json(),src=b64d(j.content),a=src.indexOf('/*D{*/'),z=src.indexOf('/*}D*/');
   if(a<0||z<0)throw new Error('데이터 구간을 찾지 못했습니다.');
   var out=src.slice(0,a)+'/*D{*/var D='+data+';'+src.slice(z);
+  var sa=out.indexOf('/*S{*/'),sz=out.indexOf('/*}S*/');if(sa<0||sz<0)throw new Error('요약 구간을 찾지 못했습니다.');
+  out=out.slice(0,sa)+'/*S{*/var SM='+JSON.stringify(SM,null,1).replace(/<\//g,'<\\/')+';'+out.slice(sz);
   var p=await fetch(base+files[n],{method:'PUT',headers:H,body:JSON.stringify({message:'예산 비교표 내용 수정 ('+files[n]+')',content:b64e(out),sha:j.sha,branch:'main'})});
   if(!p.ok)throw new Error('저장 실패 ('+p.status+')');
  }
