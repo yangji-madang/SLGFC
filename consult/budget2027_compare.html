@@ -79,6 +79,8 @@ table.t{width:100%;border-collapse:collapse;font-size:13.5px}
 .pop a{color:var(--blue)}
 .foot{display:flex;justify-content:space-between;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-top:12px;padding-top:6px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mut)}
 .foot .cp{margin-left:auto;text-align:right;color:var(--ink);font-size:12px;white-space:nowrap}
+.t td.it,.t td.bf,.t td.af,.pop td{white-space:pre-line}
+.pop .ins,.pop h4+div{white-space:pre-line}
 @media(max-width:700px){.t thead{display:none}.t,.t tbody{display:block}.t tr.row{display:block;margin:0 0 8px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
  .t td{display:block;border:0;padding:3px 10px;background:none!important}.t td.n{display:none}.t td.it{background:var(--soft)!important;padding:6px 10px;font-size:14.5px}
  .t td[data-l]:before{content:attr(data-l);display:inline-block;min-width:54px;font-size:11.5px;font-weight:700;color:var(--mut);margin-right:6px}
@@ -170,7 +172,7 @@ var SR={
  tax4:['2026년 세제개편안(삼일PwC, 2026.8.3)','https://www.pwc.com/kr/ko/insights/tax-news-flash/samilpwc_tax-news-flash_260803_kr.pdf']
 };
 function LAW(n){return [n,'https://www.law.go.kr/lsSc.do?menuId=1&subMenuId=15&query='+encodeURIComponent(n)];}
-var D={
+/*D{*/var D={
 g:[
 {k:'up',s:'conf',m:1,t:'중소벤처기업부 예산',b:'16조 5,233억원',a:'18조 2,869억원 (+1조 7,636억원, +10.7%)',
  d:'정부안(18조 724억원) 대비 2,145억원 증액되었습니다. 국회 심의에서 국가 메가프로젝트 참여 중소기업 지원과 소상공인 금융부담 경감 예산이 크게 늘었습니다.',
@@ -276,7 +278,7 @@ b:[
 {k:'up',s:'conf',t:'남성 육아휴직 사업주 인센티브',b:'10만원',a:'20만원',
  d:'고용지원제도 탭의 동일 항목을 참고하십시오.',src:['moel1']}
 ]
-};
+};/*}D*/
 var TABN={s:'요약',g:'정부지원',e:'고용지원',k:'고용유지',b:'출산·육아'};
 var cur='s';
 

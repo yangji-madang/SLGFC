@@ -80,6 +80,8 @@ table.t{width:100%;border-collapse:collapse;font-size:13.5px}
 .pop a{color:var(--blue)}
 .foot{display:flex;justify-content:space-between;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-top:12px;padding-top:6px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mut)}
 .foot .cp{margin-left:auto;text-align:right;color:var(--ink);font-size:12px;white-space:nowrap}
+.t td.it,.t td.bf,.t td.af,.pop td{white-space:pre-line}
+.pop .ins,.pop h4+div{white-space:pre-line}
 @media(max-width:700px){.t thead{display:none}.t,.t tbody{display:block}.t tr.row{display:block;margin:0 0 8px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
  .t td{display:block;border:0;padding:3px 10px;background:none!important}.t td.n{display:none}.t td.it{background:var(--soft)!important;padding:6px 10px;font-size:14.5px}
  .t td[data-l]:before{content:attr(data-l);display:inline-block;min-width:54px;font-size:11.5px;font-weight:700;color:var(--mut);margin-right:6px}
@@ -171,7 +173,7 @@ var SR={
  tax4:['2026년 세제개편안(삼일PwC, 2026.8.3)','https://www.pwc.com/kr/ko/insights/tax-news-flash/samilpwc_tax-news-flash_260803_kr.pdf']
 };
 function LAW(n){return [n,'https://www.law.go.kr/lsSc.do?menuId=1&subMenuId=15&query='+encodeURIComponent(n)];}
-var D={
+/*D{*/var D={
 g:[
 {k:'up',s:'conf',m:1,t:'중소벤처기업부 예산',b:'16조 5,233억원',a:'18조 2,869억원 (+1조 7,636억원, +10.7%)',
  d:'정부안(18조 724억원) 대비 2,145억원 증액되었습니다. 국회 심의에서 국가 메가프로젝트 참여 중소기업 지원과 소상공인 금융부담 경감 예산이 크게 늘었습니다.',
@@ -277,7 +279,7 @@ b:[
 {k:'up',s:'conf',t:'남성 육아휴직 사업주 인센티브',b:'10만원',a:'20만원',
  d:'고용지원제도 탭의 동일 항목을 참고하십시오.',src:['moel1']}
 ]
-};
+};/*}D*/
 var TABN={s:'요약',g:'정부지원',e:'고용지원',k:'고용유지',b:'출산·육아'};
 var cur='s';
 
@@ -393,6 +395,82 @@ document.getElementById('pr').addEventListener('click',function(){window.print()
 document.getElementById('yr').textContent=String(new Date().getFullYear());
 try{var fs=JSON.parse(localStorage.getItem('b27cmp_fmt')||'null');if(fs){if(fs.f)document.body.style.fontFamily=fs.f;if(fs.s)document.body.style.fontSize=fs.s+'px';}}catch(x){}
 build();summary();render();
+</script>
+<style>
+body.editing td.it,body.editing td.bf,body.editing td.af{outline:1px dashed #e0a43a;outline-offset:-1px;cursor:text}
+body.editing td[contenteditable="true"]{outline:2px solid #e0a43a;background:#fffbea!important}
+body.editing .pop [contenteditable="true"]{outline:2px solid #e0a43a;background:#fffbea;padding:4px}
+#edbar{position:fixed;top:6px;right:12px;z-index:99999;display:flex;gap:6px;align-items:center}
+#edbar button{font:inherit;font-size:13px;padding:6px 14px;border-radius:6px;border:1px solid #17294a;background:#fff;color:#17294a;cursor:pointer;font-weight:700}
+#edbar button.on,#edbar #bGh{background:#17294a;color:#fff}
+#edst{position:fixed;top:44px;right:12px;z-index:99999;max-width:92vw;background:#fff8e3;border:1px solid #e3cf9a;border-radius:6px;padding:5px 10px;font-size:12.5px;display:none}
+@media print{#edbar,#edst{display:none!important}}
+</style>
+<div id="edbar" class="noprint"><button type="button" id="bEd">✎ 편집 모드</button><button type="button" id="bGh">⬆ GitHub 반영</button></div><div id="edst" class="noprint"></div>
+<script>
+(function(){
+var editing=false,dirty=false,cg=null,ci=null,TK='pt_gh_token';
+var B=document.getElementById('bEd'),st=document.getElementById('edst');
+function say(m,bad){st.textContent=m;st.style.display='block';st.style.color=bad?'#a5372f':'#17294a';clearTimeout(say.t);say.t=setTimeout(function(){st.style.display='none'},6000);}
+B.onclick=function(){editing=!editing;document.body.classList.toggle('editing',editing);B.classList.toggle('on',editing);B.textContent=editing?'✔ 편집 종료':'✎ 편집 모드';
+ if(!editing){document.querySelectorAll('[contenteditable]').forEach(function(e){e.blur();e.removeAttribute('contenteditable');});}
+ else say('칸을 누르면 수정됩니다. Enter 또는 Shift+Enter 로 줄바꿈합니다.');};
+var FLD={'it':'t','bf':'b','af':'a'};
+document.addEventListener('click',function(e){
+ if(!editing)return;
+ var td=e.target.closest('tr.row td.it,tr.row td.bf,tr.row td.af');
+ if(td){e.stopPropagation();if(td.getAttribute('contenteditable')!=='true'){td.setAttribute('contenteditable','true');td.focus();}return;}
+ var r=e.target.closest('tr.row');
+ if(r&&e.target.closest('td.dt')){cg=r.getAttribute('data-g');ci=+r.getAttribute('data-i');setTimeout(markPop,0);}
+ else if(r){e.stopPropagation();}
+},true);
+function markPop(){
+ var pb=document.getElementById('pbd');if(!pb)return;
+ var h=pb.querySelectorAll('h4');
+ pb.querySelectorAll('h4+div').forEach(function(d){
+  var hd=d.previousElementSibling.textContent,k=hd==='상세내용'?'d':hd==='시사점·해설'?'i':null;if(!k)return;
+  d.setAttribute('contenteditable','true');d.setAttribute('data-k',k);});
+}
+document.addEventListener('focusout',function(e){
+ var el=e.target;if(!el||el.getAttribute&&el.getAttribute('contenteditable')!=='true')return;
+ if(el.tagName==='TD'){var tr=el.closest('tr.row'),f=FLD[el.className.split(' ')[0]];if(!tr||!f)return;
+  var v=el.innerText.replace(/\n+$/,'');var g=tr.getAttribute('data-g'),i=+tr.getAttribute('data-i');
+  if(D[g][i][f]!==v){D[g][i][f]=v;dirty=true;}el.removeAttribute('contenteditable');}
+ else if(el.getAttribute('data-k')&&cg){var k=el.getAttribute('data-k'),h=el.innerHTML.replace(/<br>\s*$/,'');
+  if(D[cg][ci][k]!==h){D[cg][ci][k]=h;dirty=true;}}
+});
+document.addEventListener('keydown',function(e){
+ var t=e.target;if(!editing||!t||t.getAttribute('contenteditable')!=='true')return;
+ if(e.key==='Enter'&&!e.ctrlKey&&!e.metaKey&&!e.isComposing){e.preventDefault();document.execCommand('insertLineBreak');}
+},true);
+window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue='';}});
+function b64e(s){var b=new TextEncoder().encode(s),r='';for(var i=0;i<b.length;i+=8192)r+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(r);}
+function b64d(s){var r=atob(s.replace(/\s/g,'')),b=new Uint8Array(r.length);for(var i=0;i<r.length;i++)b[i]=r.charCodeAt(i);return new TextDecoder().decode(b);}
+function ser(){var o={};Object.keys(D).forEach(function(g){o[g]=D[g].map(function(r){var c={};Object.keys(r).forEach(function(k){if(k!=='_i')c[k]=r[k];});return c;});});return JSON.stringify(o,null,1).replace(/<\//g,'<\\/');}
+async function push(tk){
+ var base='https://api.github.com/repos/yangji-madang/SLGFC/contents/consult/',H={'Authorization':'Bearer '+tk,'Accept':'application/vnd.github+json'},data=ser();
+ var files=['budget2027_compare.html','budget2027_compare_admin.html'];
+ for(var n=0;n<files.length;n++){
+  say('반영 중… ('+(n+1)+'/2)');
+  var r=await fetch(base+files[n]+'?ref=main',{headers:H,cache:'no-store'});
+  if(r.status===401||r.status===403){localStorage.removeItem(TK);throw new Error('토큰이 올바르지 않거나 권한이 없습니다. 다시 눌러 새 토큰을 입력하세요.');}
+  if(!r.ok)throw new Error('파일 조회 실패 ('+r.status+')');
+  var j=await r.json(),src=b64d(j.content),a=src.indexOf('/*D{*/'),z=src.indexOf('/*}D*/');
+  if(a<0||z<0)throw new Error('데이터 구간을 찾지 못했습니다.');
+  var out=src.slice(0,a)+'/*D{*/var D='+data+';'+src.slice(z);
+  var p=await fetch(base+files[n],{method:'PUT',headers:H,body:JSON.stringify({message:'예산 비교표 내용 수정 ('+files[n]+')',content:b64e(out),sha:j.sha,branch:'main'})});
+  if(!p.ok)throw new Error('저장 실패 ('+p.status+')');
+ }
+ dirty=false;say('반영 완료. 보기 페이지는 1~2분 후 새로고침하면 보입니다.');
+}
+document.getElementById('bGh').onclick=async function(){
+ if(editing)B.onclick();
+ var tk=localStorage.getItem(TK)||'';
+ if(!tk){tk=(prompt('GitHub 토큰을 입력하세요.\n(fine-grained 토큰, SLGFC 저장소 Contents 읽기·쓰기 권한. 이 브라우저에만 저장됩니다.)')||'').trim();if(!tk)return;
+  if(/[^\x21-\x7e]/.test(tk)){say('토큰에 사용할 수 없는 문자가 있습니다.',true);return;}localStorage.setItem(TK,tk);}
+ try{await push(tk);}catch(e){say(e.message||String(e),true);}
+};
+})();
 </script>
 <div id="fmtbar" class="noprint" style="position:fixed;right:10px;bottom:10px;z-index:60;background:#17294a;color:#fff;border-radius:8px;padding:8px 10px;font-size:13px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:96vw;box-shadow:0 2px 10px rgba(0,0,0,.35)">
 <b style="color:#f1bd4f">글꼴서식</b>
