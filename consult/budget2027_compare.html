@@ -59,7 +59,7 @@ table.t{width:100%;border-collapse:collapse;font-size:13.5px}
 .s-gov{background:var(--orgb);color:var(--org);border-color:#f0c58d}
 .s-cmt{background:var(--orgb);color:var(--org);border-color:#f0c58d}
 .s-chk{background:var(--redb);color:var(--red);border-color:#efb3ae}
-.star{color:var(--gold2);font-weight:800}
+.star,.t td.it.m:after{color:var(--gold2);font-weight:800}.t td.it.m:after{content:' ★'}
 .dt{color:var(--blue);font-size:12.5px;white-space:nowrap}
 .empty{padding:16px;text-align:center;color:var(--mut)}
 .mark{background:#fff0a8}
@@ -299,13 +299,15 @@ var cur='s';
 
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function hl(s,q){var e=esc(s);if(!q)return e;var r=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');return e.replace(r,'<span class="mark">$1</span>');}
-function txt(r){return [r.t,r.b,r.a,r.d,(r.i||'').replace(/<[^>]+>/g,'')].join(' ').toLowerCase();}
+function R(s,q){return /<[a-z\/]/i.test(s)?s:hl(s,q);}
+function PL(s){return String(s).replace(/<[^>]+>/g,'');}
+function txt(r){return [r.t,r.b,r.a,r.d,r.i||''].map(PL).join(' ').toLowerCase();}
 
 function rowHtml(r,gk,i,q,showG){
  var cells='<td class="n">'+(i+1)+'</td>'+(showG?'<td data-l="분류">'+GRP[gk]+'</td>':'')+
- '<td class="it">'+hl(r.t,q)+(r.m?' <span class="star" title="시사점·해설 포함">★</span>':'')+'</td>'+
+ '<td class="it'+(r.m?' m':'')+'">'+R(r.t,q)+'</td>'+
  '<td data-l="구분"><span class="pill k-'+r.k+'">'+KIND[r.k]+'</span> <span class="pill s-'+r.s+'">'+STAT[r.s]+'</span></td>'+
- '<td class="bf" data-l="변경 전">'+hl(r.b,q)+'</td><td class="af" data-l="변경 후">'+hl(r.a,q)+'</td>'+
+ '<td class="bf" data-l="변경 전">'+R(r.b,q)+'</td><td class="af" data-l="변경 후">'+R(r.a,q)+'</td>'+
  '<td class="dt">상세 ▸</td>';
  return '<tr class="row" data-g="'+gk+'" data-i="'+r._i+'" tabindex="0">'+cells+'</tr>';
 }
@@ -366,8 +368,8 @@ function summary(){
 }
 function openPop(g,i){
  var r=D[g][i];if(!r)return;
- document.getElementById('pt').textContent=r.t;
- var h='<table><tr><th>분류</th><td>'+GRP[g]+' · <span class="pill k-'+r.k+'">'+KIND[r.k]+'</span> <span class="pill s-'+r.s+'">'+STAT[r.s]+'</span></td></tr><tr><th>변경 전</th><td>'+esc(r.b)+'</td></tr><tr><th>변경 후</th><td><b>'+esc(r.a)+'</b></td></tr></table>';
+ document.getElementById('pt').textContent=PL(r.t);
+ var h='<table><tr><th>분류</th><td>'+GRP[g]+' · <span class="pill k-'+r.k+'">'+KIND[r.k]+'</span> <span class="pill s-'+r.s+'">'+STAT[r.s]+'</span></td></tr><tr><th>변경 전</th><td>'+R(r.b,'')+'</td></tr><tr><th>변경 후</th><td><b>'+R(r.a,'')+'</b></td></tr></table>';
  h+='<h4>상세내용</h4><div>'+r.d+'</div>';
  if(r.i)h+='<h4>시사점·해설</h4><div class="ins">'+r.i+'</div>';
  if(r.law&&r.law.length){h+='<h4>관련 법령 (국가법령정보센터 검색)</h4><ul>'+r.law.map(function(n){var l=LAW(n);return '<li><a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+'</a></li>';}).join('')+'</ul>';}
