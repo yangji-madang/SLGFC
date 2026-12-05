@@ -92,7 +92,7 @@ function obj(path,o,depth){
   });
   return h;
 }
-var SECS=[['meta','기본 정보'],['orgs','기관 (인포그래픽 1쪽)'],['budget','2027 예산 (인포그래픽 2쪽)'],['concepts','개념 정리'],['funds','자금 (요약 · 상세)'],['docs','필요서류'],['fields','찾기 질문'],['gloss','용어 설명'],['laws','근거 법령']];
+var SECS=[['meta','기본 정보'],['ig','인포그래픽 키워드 (인포그래픽 1~2쪽)'],['orgs','기관 (요약 탭 상단)'],['budget','2027 예산 (요약 탭 상단)'],['concepts','개념 정리'],['funds','자금 (요약 · 상세)'],['docs','필요서류'],['fields','찾기 질문'],['gloss','용어 설명'],['laws','근거 법령']];
 function list(){
   var h='';
   SECS.forEach(function(s){h+='<button class="'+(sec===s[0]&&idx<0?'on':'')+'" data-sec="'+s[0]+'">'+s[1]+'</button>';
