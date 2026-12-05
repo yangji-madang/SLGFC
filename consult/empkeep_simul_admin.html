@@ -86,7 +86,7 @@ table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:9.8pt;lin
   .pt>tfoot>tr>td{vertical-align:bottom;height:1px}
 }
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.res{grid-template-columns:1fr}.ttl{flex-wrap:wrap}}
-</style>
+.etabs{display:flex;gap:4px;width:210mm;max-width:100%;margin:8px auto 0;border-bottom:2px solid var(--navy,#1f3a6b);flex-wrap:wrap}.etabs a{font:inherit;font-size:12.5pt;font-weight:800;padding:6px 16px;border:1px solid #cdd8ea;border-bottom:0;background:#f3f6fb;color:var(--navy,#1f3a6b);border-radius:6px 6px 0 0;text-decoration:none;white-space:nowrap}.etabs a.on{background:var(--navy,#1f3a6b);color:#fff;border-color:var(--navy,#1f3a6b);cursor:default}@media print{.etabs{display:none!important}}</style>
 <style data-adm>
 .bar .sec{background:#fff;color:var(--navy)}
 #bGh{background:#b08435;border-color:#8a6620}
@@ -106,6 +106,7 @@ body.editing .fmt{display:flex}
 </style>
 </head>
 <body>
+<nav class="etabs" id="etabs"><a href="empkeep_info_graph_admin.html">인포그래픽</a><a href="empkeep_info_admin.html">상세내용</a><a class="on" aria-current="page" href="empkeep_simul_admin.html">지원금 시뮬레이션</a></nav>
 <div class="bar">
   <button type="button" data-adm id="bEdit" class="sec">글자 편집</button>
   <a id="lView" class="lk" data-adm target="_blank" rel="noopener" href="empkeep_simul.html">조회 페이지</a>
@@ -114,8 +115,8 @@ body.editing .fmt{display:flex}
   <button type="button" data-adm id="bGh">⬆ GitHub 반영</button>
   <button type="button" data-adm id="bTk" class="sec">토큰 삭제</button>
   <button type="button" data-adm id="bRst" class="sec">원래대로</button>
-<a class="lk" href="empkeep_info_graph_admin.html">인포그래픽</a>
-  <a class="lk" href="empkeep_info_admin.html">상세내용</a>
+
+  
   
   <button type="button" id="prt">인쇄 / PDF 저장</button>
 </div>
