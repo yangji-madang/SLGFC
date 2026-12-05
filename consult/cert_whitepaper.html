@@ -149,6 +149,7 @@ table.g td.mh,table.g th.mh{background:#ffe27a!important;color:#1d2433!important
 .igc .r.b span{background:var(--goldl);color:#7a5a10}
 .igc .ct{font-size:8.5pt;font-weight:800;color:var(--c);text-align:left}
 .igc .go{position:absolute;top:4px;right:5px;margin:0;font-size:8.5pt;padding:0 6px}
+.gl{border-bottom:1.5px dotted var(--gold);color:inherit;cursor:help}.gl:hover,.gl:focus{background:var(--goldl)}
 @page{size:A4 portrait;margin:8mm}
 @media print{
   html,body{background:#fff}
@@ -492,6 +493,7 @@ function fromHash(){
   tab(h,true);
 }
 document.addEventListener('click',function(e){
+  var gl=e.target.closest&&e.target.closest('.gl');if(gl){glPop(gl.getAttribute('data-gl'),e);return}
   var t=e.target.closest('[data-t]');if(t&&t.closest('#tabs')){tab(t.getAttribute('data-t'));return}
   var d=e.target.closest('[data-det]');if(d){goDet(d.getAttribute('data-det'));return}
   var j=e.target.closest('[data-jump]');if(j){var x=document.getElementById('d-'+j.getAttribute('data-jump'));if(x)x.scrollIntoView({behavior:'smooth',block:'start'});return}
@@ -520,10 +522,40 @@ function renderWatch(){
    +(items.length?'<table><thead><tr><th>대상</th><th>기준 버전</th><th>상태</th><th>점검 메모</th></tr></thead><tbody>'+items.map(function(x){return '<tr><td>'+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.name)+'</a>':esc(x.name))+'</td><td>'+esc(x.base||'')+'</td><td'+(x.status==='changed'?' class="chg"':'')+'>'+esc(SL[x.status]||x.status)+'</td><td>'+esc(x.note||'')+'</td></tr>'}).join('')+'</tbody></table>':'<div>점검 대상이 아직 등록되지 않았습니다.</div>')
    +'<div style="margin-top:2px;color:#6b4a00">※ 자동 점검은 공개 웹 검색으로 개정 여부를 확인하는 보조 수단입니다. 변경이 감지되면 해당 인증의 요건을 반드시 원문으로 재확인하십시오.</div>';
 }
+/* 용어설명 */
+var GLOS=[{"t": "연구전담요원", "d": "연구개발 업무만 전담하는 인력으로, 기업부설연구소 인정의 인력 요건에 쓰입니다.", "l": "기초연구진흥 및 기술개발지원에 관한 법률", "u": "https://www.law.go.kr/법령/기초연구진흥 및 기술개발지원에 관한 법률"}, {"t": "세액공제", "d": "계산된 세금에서 일정 금액을 직접 빼 주는 제도입니다. 소득에서 빼는 소득공제와 구별합니다.", "l": "조세특례제한법", "u": "https://www.law.go.kr/법령/조세특례제한법"}, {"t": "세액감면", "d": "납부할 세금의 일정 비율을 줄여 주는 제도입니다.", "l": "조세특례제한법", "u": "https://www.law.go.kr/법령/조세특례제한법"}, {"t": "수의계약", "d": "경쟁 입찰 없이 특정 상대방과 맺는 계약입니다. 인증 기업에는 가능한 금액 한도가 우대되는 경우가 있습니다.", "l": "국가를 당사자로 하는 계약에 관한 법률", "u": "https://www.law.go.kr/법령/국가를 당사자로 하는 계약에 관한 법률"}, {"t": "공공구매", "d": "공공기관이 중소기업 제품을 우선 구매하도록 한 제도입니다.", "l": "중소기업제품 구매촉진 및 판로지원에 관한 법률", "u": "https://www.law.go.kr/법령/중소기업제품 구매촉진 및 판로지원에 관한 법률"}, {"t": "정책자금", "d": "정부와 공공기관이 중소기업에 저금리로 빌려주는 자금입니다.", "l": "중소기업진흥에 관한 법률", "u": "https://www.law.go.kr/법령/중소기업진흥에 관한 법률"}, {"t": "병역특례", "d": "연구전담요원 등으로 근무하면 군 복무를 대체할 수 있는 제도입니다. 배정 인원과 요건은 병무청 공고로 확인합니다.", "l": "병역법", "u": "https://www.law.go.kr/법령/병역법"}, {"t": "업력", "d": "사업을 시작한 날부터 지금까지의 기간입니다. 인증마다 기산 기준이 다를 수 있습니다.", "l": "중소기업기본법", "u": "https://www.law.go.kr/법령/중소기업기본법"}, {"t": "중소기업확인서", "d": "중소기업기본법상 중소기업에 해당함을 공식 확인하는 서류입니다.", "l": "중소기업기본법", "u": "https://www.law.go.kr/법령/중소기업기본법"}, {"t": "벤처기업", "d": "기술성과 성장성이 높은 중소기업으로 확인받은 기업입니다.", "l": "벤처기업육성에 관한 특별조치법", "u": "https://www.law.go.kr/법령/벤처기업육성에 관한 특별조치법"}, {"t": "뿌리산업", "d": "주조, 금형, 용접 등 제조업 전반의 기반이 되는 공정 산업입니다.", "l": "뿌리산업 진흥과 첨단화에 관한 법률", "u": "https://www.law.go.kr/법령/뿌리산업 진흥과 첨단화에 관한 법률"}, {"t": "가족친화", "d": "일과 가정의 양립을 돕는 제도를 갖춘 기업·기관을 인증하는 제도입니다.", "l": "가족친화 사회환경의 조성 촉진에 관한 법률", "u": "https://www.law.go.kr/법령/가족친화 사회환경의 조성 촉진에 관한 법률"}, {"t": "사회적기업", "d": "취약계층 일자리 제공 등 사회적 목적을 영업활동으로 실현하는 기업입니다.", "l": "사회적기업 육성법", "u": "https://www.law.go.kr/법령/사회적기업 육성법"}, {"t": "장애인기업", "d": "장애인이 소유하고 경영하는 기업으로 확인받은 기업입니다.", "l": "장애인기업활동 촉진법", "u": "https://www.law.go.kr/법령/장애인기업활동 촉진법"}, {"t": "여성기업", "d": "여성이 소유하고 경영하는 기업으로 확인받은 기업입니다.", "l": "여성기업지원에 관한 법률", "u": "https://www.law.go.kr/법령/여성기업지원에 관한 법률"}, {"t": "최대출자자", "d": "법인에서 출자 지분이 가장 큰 주주(사원)입니다.", "l": "상법", "u": "https://www.law.go.kr/법령/상법"}];
+function glossify(root){
+  var terms=GLOS.slice().sort(function(a,b){return b.t.length-a.t.length}),re=new RegExp('('+terms.map(function(x){return x.t}).join('|')+')'),seen={};
+  var skip={BUTTON:1,A:1,INPUT:1,SELECT:1,TEXTAREA:1,SCRIPT:1,STYLE:1,MARK:1,H1:1,H2:1,H3:1,TH:1,SUMMARY:1};
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    for(var p=n.parentNode;p&&p!==root;p=p.parentNode){if(skip[p.tagName]||(p.classList&&(p.classList.contains('gl')||p.classList.contains('dpop'))))return NodeFilter.FILTER_REJECT}
+    return re.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}}),list=[],n;
+  while((n=w.nextNode()))list.push(n);
+  list.forEach(function(n){
+    var m=re.exec(n.nodeValue);if(!m)return;
+    var pane=n.parentNode.closest('.pane'),key=(pane?pane.id:'')+m[1];if(seen[key])return;seen[key]=1;
+    var s=n.splitText(m.index),e=s.splitText(m[1].length),sp=document.createElement('span');
+    sp.className='gl';sp.setAttribute('data-gl',m[1]);sp.tabIndex=0;sp.textContent=m[1];s.parentNode.replaceChild(sp,s);
+  });
+}
+function glPop(term,ev){
+  var g=GLOS.filter(function(x){return x.t===term})[0];if(!g)return;
+  var old=$('#dpop');if(old)old.remove();
+  var p=document.createElement('div');p.className='dpop';p.id='dpop';
+  p.innerHTML='<div class="ph" id="dph"><span>용어 : '+esc(g.t)+'</span><button type="button" id="dpx" aria-label="닫기">×</button></div><div class="pb"><p><b>설명</b> : '+esc(g.d)+'</p><p><b>관련법규</b> : <a href="'+esc(linkUrl(g.u))+'" target="_blank" rel="noopener">'+esc(g.l)+'</a></p><p style="color:#6b4a00;font-size:9.5pt">※ 이해를 돕는 일반 설명입니다. 세부 요건은 법령 원문과 주관기관 공고로 확인하십시오.</p></div>';
+  document.body.appendChild(p);
+  var x=Math.min(Math.max(8,(ev&&ev.clientX||200)-60),window.innerWidth-p.offsetWidth-8),y=Math.min((ev&&ev.clientY||200)+14,window.innerHeight-p.offsetHeight-8);
+  p.style.left=x+'px';p.style.top=Math.max(8,y)+'px';
+  $('#dpx').onclick=function(){p.remove()};
+  var h=$('#dph'),sx,sy,ox,oy,dr=false;
+  h.addEventListener('pointerdown',function(e){if(e.target.id==='dpx')return;dr=true;sx=e.clientX;sy=e.clientY;ox=p.offsetLeft;oy=p.offsetTop;h.setPointerCapture(e.pointerId)});
+  h.addEventListener('pointermove',function(e){if(dr){p.style.left=(ox+e.clientX-sx)+'px';p.style.top=(oy+e.clientY-sy)+'px'}});
+  h.addEventListener('pointerup',function(){dr=false});
+}
 function renderAll(){
   $('#h1').textContent=DATA.meta.title;$('#sub').textContent=DATA.meta.sub;$('#basis').textContent=DATA.meta.basis;
   $('#law').innerHTML='<b>근거</b> : 각 인증 상세 탭의 법령 링크(국가법령정보센터) 참조<br>'+esc(DATA.meta.notice);
-  renderInfo();renderSum();renderDet();renderDocs();renderFnd();renderWatch();
+  renderInfo();renderSum();renderDet();renderDocs();renderFnd();renderWatch();['#p-info','#p-sum','#p-det','#p-docs','#p-fnd'].forEach(function(s){glossify($(s))});
 }
 $('#yr').textContent=new Date().getFullYear();
 renderAll();fromHash();
@@ -533,7 +565,7 @@ try{
     if(j&&j.certs&&j.certs.length){DATA=j;renderAll();fromHash()}
   }).catch(function(){});
   fetch('cert_whitepaper_watch.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
-    if(j&&j.items){WATCH=j;renderWatch();renderDet()}
+    if(j&&j.items){WATCH=j;renderWatch();renderDet();glossify($('#p-det'))}
   }).catch(function(){});
 }catch(e){}
 })();
