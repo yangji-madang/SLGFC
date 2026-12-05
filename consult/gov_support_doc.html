@@ -472,8 +472,15 @@ table.dt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:
   });
   window.addEventListener('resize',function(){ render(); });
   render();
+  /* 탭 틀(gov_support.html) 삽입용 연결부 */
+  window.GSE={
+    getRegion:function(){return {sido:F.sido||'',sigun:F.sigun||'',nc:!!F.nc};},
+    setRegion:function(r){F.sido=r.sido||'';F.sigun=r.sigun||'';F.nc=!!r.nc;G.regionSync(F);render();},
+    print:function(){doPrint([TAB]);}
+  };
 })();
 </script>
+<script src="gov_support_embed.js?v=20261205a"></script>
 <script src="../contacts.js"></script>
 <script src="../gc.js"></script>
 <script src="../pagetitle.js" data-repo="yangji-madang/SLGFC"></script>

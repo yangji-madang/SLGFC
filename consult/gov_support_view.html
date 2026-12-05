@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>중소기업·소상공인 정부지원·세제지원 현황</title>
+<link rel="stylesheet" href="gov_support.css?v=20261205b">
+</head>
+<body data-vt="ov">
+<div id="top">
+  <h1 id="ttl">중소기업·소상공인 정부지원·세제지원</h1>
+  <span id="asof">기준일 : -</span>
+  <a class="lk" href="gov_support.html#my">내 회사 지원금?</a>
+  <a class="lk" href="gov_support.html#doc">필요서류</a>
+  <button type="button" class="lk" id="prtov">개요 인쇄</button>
+  <a class="lk" id="prt" href="gov_support_print.html" target="_blank" rel="noopener">인쇄용 보기</a>
+</div>
+<main>
+  <div id="rgwrap"></div>
+  <div class="vtabs" id="vtabs"><button type="button" class="vtab on" data-t="ov">개요 (도식)</button><button type="button" class="vtab" data-t="tb">현황표</button></div>
+  <div id="paneOv">
+    <section class="sec" id="mxsec">
+      <h2>개요 : 지원 종류 × 대상 기업 <span class="hint">제도명을 누르면 현황표에서 해당 제도를 바로 찾아 줍니다. 대상 기업 이름(ⓘ)을 누르면 정의가 팝업으로 나옵니다. 인쇄 시 한 페이지에 들어갑니다.</span></h2>
+      <div id="mxl"></div>
+      <div class="mxw" id="mxb"></div>
+    </section>
+    <section class="sec" id="tlsec">
+      <h2>주요 일정 <span class="hint">(보라·금색 = 예정·정부안, 국회 심의 등 확정 전)</span></h2>
+      <div class="tl" id="tl"></div>
+    </section>
+  </div>
+  <div id="paneTb">
+  <section class="sec" id="ov">
+    <h2>분류별 현황 <span class="hint">카드를 누르면 아래 표에 해당 항목만 표시됩니다(여러 개 선택 가능, 다시 누르면 해제).</span></h2>
+    <div class="ovtb"><button type="button" class="chip" data-sel="all">분류 전체 선택</button><button type="button" class="chip" data-sel="none">선택 해제</button></div>
+    <div class="ovg" id="ovg"></div>
+    <div class="ovrow" id="ovlv"></div>
+    <div class="ovrow" id="ovtg"></div>
+  </section>
+  <section class="sec">
+    <h2>조건 검색</h2>
+    <div id="flt"></div>
+  </section>
+  <p id="cnt"></p>
+  <div class="csum" id="csum"></div>
+  <p class="mhint">← 좌우로 밀면 PC와 같은 전체 표를 볼 수 있습니다. (두 손가락으로 확대·축소도 가능)</p>
+  <div class="tw"><table class="gt" data-fz="4"><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+  </div>
+  <section class="sec" style="margin-top:10px">
+    <p class="note" id="foot"></p>
+    <p class="disc" id="disc"></p>
+  </section>
+</main>
+<footer><div class="cp"><span class="ct" id="ctc"></span><span class="cr" id="cpy"></span></div></footer>
+<script src="gov_support_data.js"></script>
+<script src="gov_support_regions.js?v=20261103a"></script>
+<script src="gov_support_terms.js?v=20261103a"></script>
+<script src="gov_support_config.js"></script>
+<script src="gov_support_updates.js"></script>
+<script src="gov_support_common.js?v=20261103a"></script>
+<script>
+(function(){
+  var G=GS, F=G.F0(), $=function(i){return document.getElementById(i);}, esc=G.esc;
+  G.load(); G.setTop(); G.setFoot();
+  document.title=(G.cfg.title||'정부지원·세제지원')+(G.preview?' (미리보기)':'');
+  $('rgwrap').innerHTML=G.REGION_HTML();
+  var Q0=G.fromQS(location.search); F.sido=Q0.sido; F.sigun=Q0.sigun; F.nc=Q0.nc;
+  function SC(){return G.items.filter(function(i){return G.inRegion(i,F);});}
+  $('flt').innerHTML=G.FILTER_HTML;
+  $('freset').insertAdjacentHTML('beforebegin','<button type="button" class="btn" id="fgo">조회</button> ');
+  $('th').innerHTML=G.THEAD;
+  $('foot').textContent=G.cfg.foot||''; $('disc').textContent=G.cfg.disc||'';
+
+  /* 주요 일정 */
+  $('tl').innerHTML=(G.timeline||[]).map(function(t){
+    return '<div class="'+(t[2]==='p'?'p':'')+'"><b>'+esc(t[0])+'</b>'+esc(t[1])+'</div>';
+  }).join('');
+
+  /* 개요 도식 + 탭 */
+  function mxRender(){var L=SC();$('mxl').innerHTML=G.matrixLegend(L);$('mxb').innerHTML=G.matrix(L,{click:true});}
+  function vtab(t){document.body.dataset.vt=t;setTimeout(function(){G.freezeAll();},0);Array.prototype.forEach.call(document.querySelectorAll('.vtab'),function(b){b.classList.toggle('on',b.dataset.t===t);});}
+  $('vtabs').addEventListener('click',function(e){var b=e.target.closest('.vtab');if(!b)return;vtab(b.dataset.t);window.scrollTo({top:0});});
+  function goItem(id){
+    var it=G.items.filter(function(i){return i.id===id;})[0]; if(!it) return;
+    var d=G.F0(); Object.keys(d).forEach(function(k){if(k!=='sido'&&k!=='sigun'&&k!=='nc')F[k]=d[k];}); F.q=it.n; F.id=it.id;
+    G.syncUI(); vtab('tb'); render();
+    $('cnt').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  /* 개요(도식) 탭만 인쇄 */
+  $('prtov').addEventListener('click',function(){document.body.classList.add('pov');window.print();setTimeout(function(){document.body.classList.remove('pov');},1000);});
+  window.addEventListener('afterprint',function(){document.body.classList.remove('pov');});
+  $('mxb').addEventListener('click',function(e){var c=e.target.closest('[data-id]');if(c)goItem(c.dataset.id);});
+  $('mxb').addEventListener('keydown',function(e){if(e.key==='Enter'){var c=e.target.closest('[data-id]');if(c)goItem(c.dataset.id);}});
+  if(location.hash==='#tb')vtab('tb');
+  /* 탭 틀(gov_support.html) 삽입용 연결부 */
+  window.GSE={
+    vt:function(t){vtab(t);},
+    getRegion:function(){return {sido:F.sido||'',sigun:F.sigun||'',nc:!!F.nc};},
+    setRegion:function(r){F.sido=r.sido||'';F.sigun=r.sigun||'';F.nc=!!r.nc;G.regionSync(F);render();},
+    print:function(){ if(document.body.dataset.vt==='ov'){window.__gsn=(window.__gsn||0)+1;$('prtov').click();} else {window.open($('prt').href,'_blank');} }
+  };
+
+  /* 개요 카드: 분류별 */
+  function ovRender(){
+    var SCP=SC();
+    var base=SCP.filter(function(i){return G.match(i,Object.assign({},F,{cats:[]}));});
+    var h='<button type="button" class="ovc'+(F.cats.length?'':' on')+'" data-c=""><b>전체</b><span class="n">'+base.length+'<small> / '+SCP.length+'건</small></span><span class="s">모든 분류 보기</span></button>'+G.CAT.map(function(c){
+      var n=SCP.filter(function(i){return i.cat===c;}).length;
+      var m=base.filter(function(i){return i.cat===c;}).length;
+      var ex=SCP.filter(function(i){return i.cat===c;}).slice(0,3).map(function(i){return i.sn||i.n;}).join(' · ');
+      return '<button type="button" class="ovc'+(F.cats.indexOf(c)>=0?' on':'')+'" data-c="'+esc(c)+'"><b>'+esc(c)+'</b><span class="n">'+m+'<small> / '+n+'건</small></span><span class="s">'+esc(ex)+'</span></button>';
+    }).join('');
+    var nck=SCP.filter(function(i){return i.chk;}).length;
+    h+='<button type="button" class="ovc'+(F.chk?' on':'')+'" data-k="chk"><b>확인필요 항목</b><span class="n">'+nck+'<small> / '+SCP.length+'건</small></span><span class="s">단일·2차 출처, 정부안, 한도 미확인</span></button>';
+    $('ovg').innerHTML=h;
+    $('ovlv').innerHTML='<span class="lb">지급 주체</span><button type="button" class="chip all'+(F.lvs.length?'':' on')+'" data-g="lvs" data-v="">전체 '+SCP.length+'</button>'+G.LV.map(function(l){
+      var n=SCP.filter(function(i){return i.lv===l;}).length;
+      return '<button type="button" class="chip'+(F.lvs.indexOf(l)>=0?' on':'')+'" data-g="lvs" data-v="'+esc(l)+'">'+esc(l)+' '+n+'</button>';
+    }).join('');
+    $('ovtg').innerHTML='<span class="lb">대상 기업</span><button type="button" class="chip all'+(F.tgs.length?'':' on')+'" data-g="tgs" data-v="">전체 '+SCP.length+'</button>'+G.TG.map(function(t){
+      var n=SCP.filter(function(i){return G.tgx(i).indexOf(t)>=0;}).length;
+      return '<button type="button" class="chip'+(F.tgs.indexOf(t)>=0?' on':'')+'" data-g="tgs" data-v="'+esc(t)+'">'+esc(t)+' '+n+'</button>';
+    }).join('');
+  }
+  $('ov').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.sel==='all') F.cats=G.CAT.slice();
+    else if(b.dataset.sel==='none') F.cats=[];
+    else if(b.dataset.c!==undefined) G.toggleSel('cats',b.dataset.c);
+    else if(b.dataset.k==='chk') F.chk=!F.chk;
+    else if(b.dataset.g!==undefined) G.toggleSel(b.dataset.g,b.dataset.v);
+    G.syncUI(); render();
+    $('cnt').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+
+  function render(){
+    var list=G.filter(F), tb=$('tb');
+    tb.innerHTML='';
+    list.forEach(function(it){tb.appendChild(G.row(it));});
+    $('cnt').innerHTML='검색 결과 <b>'+list.length+'</b>건 / 전체 '+SC().length+'건';
+    if(!list.length) tb.innerHTML='<tr><td class="empty" colspan="9">조건에 맞는 항목이 없습니다. 필터를 줄여 보세요.</td></tr>';
+    var qs=G.toQS(F);
+    $('prt').href='gov_support_print.html'+(qs?'?'+qs:'')+(G.preview?(qs?'&':'?')+'preview=1':'');
+    ovRender(); mxRender();
+    $('fgo').textContent='조회 (결과 '+list.length+'건)';
+    $('csum').innerHTML=condSum();
+    G.freezeAll();
+  }
+  /* 선택된 검색조건 요약 : 표 위에 항상 표시 */
+  function condSum(){
+    var t=[], add=function(k,v){ if(v) t.push('<span class="ct"><i>'+esc(k)+'</i> '+esc(v)+'</span>'); };
+    if(F.sido) add('지역',G.regionName(F)+(F.sido&&F.nc?' (중앙정부·전국 제외)':''));
+    add('키워드',(F.q||'').trim()?(F.q.trim()+' ('+(F.qm==='and'?'AND':'OR')+')'):'');
+    add('분류',F.cats.join(', ')); add('지급 주체',F.lvs.join(', ')); add('대상 기업',F.tgs.join(', ')); add('제한조건',F.lts.join(', ')); add('지원 형태',F.pfs.join(', ')); add('출처 등급',F.rels.join(', '));
+    add('지급 주체 입력',(F.lv||'').trim()); add('대상 기업 입력',(F.tg||'').trim()); add('제한조건 입력',(F.lt||'').trim());
+    if(F.chk) add('옵션','확인필요 항목만'); if(F.hideEnd) add('옵션','마감·종료 가능 제외');
+    return '<b>선택한 조건</b> '+(t.length?t.join(' '):'<span class="none">없음 (전체 표시)</span>');
+  }
+  $('fgo').addEventListener('click',function(){
+    F.q=$('fq').value; F.lv=$('flv').value; F.tg=$('ftg').value; F.lt=$('flt2').value; F.chk=$('fchk').checked; F.hideEnd=$('fend').checked;
+    render(); $('cnt').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  $('fq').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); $('fgo').click(); } });
+  G.initFilterUI(F,render);
+  render();
+  G.termsInit();
+})();
+</script>
+<script id="popup-drag">
+/* popup-drag: 팝업(모달·dialog·플로팅 패널) 헤더 영역을 끌어 이동 (마우스·터치 공통) */
+(function () {
+  if (window.__popupDrag) return;
+  window.__popupDrag = 1;
+  var INTER = 'input,textarea,select,button,a,label,option,summary,[contenteditable],[role=button]';
+  var SKIP = /toast|copy|drawer|menu|tooltip|banner|navbar|fmtpanel|pd-skip/i;
+  var NAME = /pop|modal|dlg|dialog|panel|sheet|layer/i;
+  var moved = [], drag = null, lastDrag = 0, lastMove = 0;
+
+  var st = document.createElement('style');
+  st.textContent =
+    'html.pd-can *:not(input):not(textarea):not(select):not(button):not(a):not(label){cursor:move!important}' +
+    'html.pd-drag,html.pd-drag *{cursor:move!important;user-select:none!important;-webkit-user-select:none!important}';
+  (document.head || document.documentElement).appendChild(st);
+
+  function alpha(c) {
+    var m = /rgba?\(([^)]+)\)/.exec(c || '');
+    if (!m) return 0;
+    var p = m[1].split(',');
+    return p.length > 3 ? parseFloat(p[3]) : 1;
+  }
+  function nm(el) { return (el.id || '') + ' ' + (el.getAttribute('class') || ''); }
+
+  function findPanel(t) {
+    if (!t || !t.closest) return null;
+    var d = t.closest('dialog');
+    if (d) return d.open && !SKIP.test(nm(d)) ? d : null;
+    var prev = null, el = t, vw = innerWidth, vh = innerHeight;
+    while (el && el !== document.body && el !== document.documentElement) {
+      var cs = getComputedStyle(el);
+      if (cs.position === 'fixed') {
+        var r = el.getBoundingClientRect();
+        if (r.width >= vw * 0.9 && r.height >= vh * 0.9) {
+          if (!prev || SKIP.test(nm(el))) return null;
+          var ok = NAME.test(nm(el)) || el.getAttribute('role') === 'dialog' ||
+            el.getAttribute('aria-modal') === 'true' ||
+            (alpha(cs.backgroundColor) > 0 && alpha(cs.backgroundColor) < 1);
+          if (!ok) return null;
+          var pr = prev.getBoundingClientRect();
+          if (pr.width >= r.width * 0.98 && pr.height >= r.height * 0.98) return null;
+          return prev;
+        }
+        return NAME.test(nm(el)) && !SKIP.test(nm(el)) ? el : null;
+      }
+      prev = el;
+      el = el.parentElement;
+    }
+    return null;
+  }
+
+  function isHandle(p, cx, cy, t) {
+    if (t.closest(INTER)) return false;
+    var r = p.getBoundingClientRect(), y = cy - r.top;
+    if (cx < r.left || cx > r.right || y < 0 || y > r.height) return false;
+    if (y <= 64) return true;
+    return y <= 120 && !!t.closest('h1,h2,h3,h4,h5,header');
+  }
+
+  function tr(p) {
+    var m = /(-?[\d.]+)px\s+(-?[\d.]+)px/.exec(p.style.translate || '');
+    return m ? [parseFloat(m[1]), parseFloat(m[2])] : [0, 0];
+  }
+
+  function start(cx, cy, t) {
+    var p = findPanel(t);
+    if (!p || !isHandle(p, cx, cy, t)) return null;
+    var o = tr(p);
+    return { p: p, sx: cx, sy: cy, ox: o[0], oy: o[1], r: p.getBoundingClientRect(), moved: false };
+  }
+
+  function move(cx, cy) {
+    var d = drag, dx = cx - d.sx, dy = cy - d.sy;
+    if (!d.moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+    if (!d.moved) {
+      d.moved = true;
+      document.documentElement.classList.add('pd-drag');
+      if (moved.indexOf(d.p) < 0) moved.push(d.p);
+    }
+    dx = Math.max(40 - d.r.right, Math.min(innerWidth - 40 - d.r.left, dx));
+    dy = Math.max(-d.r.top, Math.min(innerHeight - 40 - d.r.top, dy));
+    d.p.style.translate = (d.ox + dx) + 'px ' + (d.oy + dy) + 'px';
+  }
+
+  function end() {
+    if (!drag) return;
+    if (drag.moved) lastDrag = Date.now();
+    drag = null;
+    document.documentElement.classList.remove('pd-drag');
+  }
+
+  window.addEventListener('mousedown', function (e) {
+    if (e.button !== 0) return;
+    var d = start(e.clientX, e.clientY, e.target);
+    if (d) { drag = d; e.preventDefault(); }
+  }, true);
+  window.addEventListener('mousemove', function (e) {
+    if (drag) { move(e.clientX, e.clientY); return; }
+    var n = Date.now();
+    if (n - lastMove < 80) return;
+    lastMove = n;
+    var p = findPanel(e.target);
+    document.documentElement.classList.toggle('pd-can', !!(p && isHandle(p, e.clientX, e.clientY, e.target)));
+  }, true);
+  window.addEventListener('mouseup', end, true);
+  window.addEventListener('click', function (e) {
+    if (lastDrag && Date.now() - lastDrag < 350) { lastDrag = 0; e.stopPropagation(); e.preventDefault(); }
+  }, true);
+
+  window.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) return;
+    var t = e.touches[0], d = start(t.clientX, t.clientY, e.target);
+    if (d) { drag = d; e.preventDefault(); }
+  }, { capture: true, passive: false });
+  window.addEventListener('touchmove', function (e) {
+    if (!drag) return;
+    e.preventDefault();
+    move(e.touches[0].clientX, e.touches[0].clientY);
+  }, { capture: true, passive: false });
+  window.addEventListener('touchend', end, true);
+  window.addEventListener('touchcancel', end, true);
+
+  /* 팝업이 닫히면 위치 초기화 */
+  new MutationObserver(function () {
+    if (!moved.length) return;
+    moved = moved.filter(function (p) {
+      if (p.getClientRects().length) return true;
+      p.style.translate = '';
+      return false;
+    });
+  }).observe(document.documentElement, {
+    attributes: true, subtree: true, childList: true,
+    attributeFilter: ['class', 'style', 'open', 'hidden']
+  });
+})();
+</script>
+<script src="gov_support_embed.js?v=20261205a"></script>
+<script src="../contacts.js"></script>
+<script src="../gc.js"></script>
+<script src="../pagetitle.js" data-repo="yangji-madang/SLGFC"></script>
+</body>
+</html>

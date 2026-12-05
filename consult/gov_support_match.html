@@ -158,7 +158,7 @@ table.mtb{border-collapse:separate;border-spacing:0;border-top:1px solid var(--l
   <span id="asof">기준일 : -</span>
   <a class="lk" href="gov_support.html">전체 제도 보기</a>
   <a class="lk" href="gov_support_print.html">전체 인쇄</a>
-  <a class="lk" href="gov_support_doc.html">필요서류</a>
+  <a class="lk" href="gov_support.html#doc">필요서류</a>
   <button type="button" class="lk" id="bPrint">내 회사 인쇄</button>
 </div>
 <div class="fixh"><span id="fht"></span><span class="pa" id="fha"></span></div>
@@ -732,8 +732,19 @@ table.mtb{border-collapse:separate;border-spacing:0;border-top:1px solid var(--l
   });});
   document.querySelectorAll('input[name=ps]').forEach(function(r){r.addEventListener('change',function(){document.body.dataset.ps=r.value;});});
   $('bPrint').addEventListener('click',function(){
-    var sel=document.querySelector('input[name=ps]:checked').value; save(); location.href='gov_support_match_print.html?ps='+sel;
+    var sel=document.querySelector('input[name=ps]:checked').value; save();
+    var u='gov_support_match_print.html?ps='+sel;
+    if(/[?&]embed=1/.test(location.search)) window.open(u,'_blank'); else location.href=u;
   });
+  /* 탭 틀(gov_support.html) 삽입용 연결부 */
+  window.GSE={
+    getRegion:function(){return {sido:$('p_sido').value,sigun:$('p_sigun').value,nc:false};},
+    setRegion:function(r){
+      var a=$('p_sido'); if(a.value!==(r.sido||'')){ a.value=r.sido||''; a.dispatchEvent(new Event('change',{bubbles:true})); }
+      var b=$('p_sigun'); if(r.sigun&&b.value!==r.sigun){ b.value=r.sigun; b.dispatchEvent(new Event('change',{bubbles:true})); }
+    },
+    print:function(){ $('bPrint').click(); }
+  };
   window.addEventListener('beforeprint',function(){document.body.dataset.ps=document.querySelector('input[name=ps]:checked').value;});
   $('bReset').addEventListener('click',function(){
     fill({v:{},f:{}});
@@ -888,6 +899,7 @@ table.mtb{border-collapse:separate;border-spacing:0;border-top:1px solid var(--l
   });
 })();
 </script>
+<script src="gov_support_embed.js?v=20261205a"></script>
 <script src="../contacts.js"></script>
 <script src="../gc.js"></script>
 <script src="../pagetitle.js" data-repo="yangji-madang/SLGFC"></script>
