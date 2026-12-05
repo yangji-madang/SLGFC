@@ -150,6 +150,15 @@ table.g td.mh,table.g th.mh{background:#ffe27a!important;color:#1d2433!important
 .igc .ct{font-size:8.5pt;font-weight:800;color:var(--c);text-align:left}
 .igc .go{position:absolute;top:4px;right:5px;margin:0;font-size:8.5pt;padding:0 6px}
 .gl{border-bottom:1.5px dotted var(--gold);color:inherit;cursor:help}.gl:hover,.gl:focus{background:var(--goldl)}
+@media print{
+  .hd,.grp,.sh,.lb{break-after:avoid;page-break-after:avoid}
+  .hd.pbk{break-before:page;page-break-before:always}
+  table.g tr,table.d tr,.cd,.dt,.igc,.rc,.pr div,.kyl div{break-inside:avoid;page-break-inside:avoid}
+  table.g thead,table.d thead{display:table-header-group}
+  .lg{break-before:avoid}
+  #p-sum table.g th,#p-sum table.g td{padding:1px 3px;font-size:8pt;line-height:1.2}
+  table.g td:first-child{white-space:nowrap}
+}
 @page{size:A4 portrait;margin:8mm}
 @media print{
   html,body{background:#fff}
@@ -281,7 +290,7 @@ function renderInfo(){
 /* 요약 */
 function renderSum(){
   var cs=sorted();
-  var h='<div class="hd">요약 비교표<small>머리글 행과 첫 열 고정 · 수록 순서</small></div><div class="tw"><table class="g"><thead><tr><th>인증</th><th>주관·확인기관</th>'+DIMS.map(function(d){return '<th>'+d[1]+'</th>'}).join('')+'<th>핵심 혜택</th></tr></thead><tbody>';
+  var h='<div class="hd pbk">요약 비교표<small>머리글 행과 첫 열 고정 · 수록 순서</small></div><div class="tw"><table class="g"><thead><tr><th>인증</th><th>주관·확인기관</th>'+DIMS.map(function(d){return '<th>'+d[1]+'</th>'}).join('')+'<th>핵심 혜택</th></tr></thead><tbody>';
   cs.forEach(function(c){
     h+='<tr><td>'+esc(c.name)+'</td><td>'+rich(c.org)+'</td>'+DIMS.map(function(d){var v=(c.m||{})[d[0]]||'-';var n=(v==='제한 없음'||v==='-');return '<td class="'+(n?'n':'y')+'">'+rich(v)+'</td>'}).join('')+'<td>'+(c.ben||[]).map(function(b){return esc(b.t)}).join(' · ')+'</td></tr>';
   });
