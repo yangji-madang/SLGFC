@@ -29,8 +29,8 @@ main{max-width:1500px;margin:0 auto;padding:12px 16px 8px}
 .chip{border:1px solid var(--bd);background:#fff;border-radius:14px;padding:3px 10px;font-size:12.5px;cursor:pointer;font-family:inherit;color:var(--tx)}
 .chip:hover{border-color:var(--navy2)}
 .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.tl{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
-.tl div{flex:0 0 auto;min-width:150px;max-width:210px;border-left:3px solid var(--navy2);background:var(--bg2);padding:4px 8px;font-size:12px;border-radius:0 6px 6px 0}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;padding-bottom:2px}
+.tl div{min-width:0;break-inside:avoid;border-left:3px solid var(--navy2);background:var(--bg2);padding:4px 8px;font-size:12px;border-radius:0 6px 6px 0}
 .tl div.p{border-left-color:var(--gold);background:#fffbeb}
 .tl b{display:block;color:var(--navy);font-size:12.5px}
 /* 필터 */
@@ -287,3 +287,7 @@ body[data-vt=tb] #paneOv{display:none}
 .csum .ct i{font-style:normal;color:var(--mut);font-weight:400}
 .csum .none{color:var(--mut)}
 @media print{.csum{font-size:9px;padding:2px 4px}}
+
+body[data-vt=tb] #prtov{display:none}
+@media print{body.pov #paneTb{display:none!important}body.pov #prtov{display:none!important}#prtov{display:none!important}.tl{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:4px}.tl div{font-size:9px;padding:2px 5px}.tl b{font-size:9.5px}}
+@media print{body.pov main{zoom:.9}body.pov .sec{margin-bottom:6px}}

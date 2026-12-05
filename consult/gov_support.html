@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>중소기업·소상공인 정부지원·세제지원 현황</title>
-<link rel="stylesheet" href="gov_support.css?v=20261127a">
+<link rel="stylesheet" href="gov_support.css?v=20261205a">
 </head>
 <body data-vt="ov">
 <div id="top">
@@ -12,6 +12,7 @@
   <span id="asof">기준일 : -</span>
   <a class="lk" href="gov_support_match.html">내 회사 지원금?</a>
   <a class="lk" href="gov_support_doc.html">필요서류</a>
+  <button type="button" class="lk" id="prtov">개요 인쇄</button>
   <a class="lk" id="prt" href="gov_support_print.html" target="_blank" rel="noopener">인쇄용 보기</a>
 </div>
 <main>
@@ -85,6 +86,9 @@
     G.syncUI(); vtab('tb'); render();
     $('cnt').scrollIntoView({behavior:'smooth',block:'start'});
   }
+  /* 개요(도식) 탭만 인쇄 */
+  $('prtov').addEventListener('click',function(){document.body.classList.add('pov');window.print();setTimeout(function(){document.body.classList.remove('pov');},1000);});
+  window.addEventListener('afterprint',function(){document.body.classList.remove('pov');});
   $('mxb').addEventListener('click',function(e){var c=e.target.closest('[data-id]');if(c)goItem(c.dataset.id);});
   $('mxb').addEventListener('keydown',function(e){if(e.key==='Enter'){var c=e.target.closest('[data-id]');if(c)goItem(c.dataset.id);}});
   if(location.hash==='#tb')vtab('tb');
