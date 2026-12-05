@@ -126,6 +126,7 @@ background:radial-gradient(80% 220% at 100% 0%,rgba(255,200,90,.35),transparent 
 .pop [contenteditable]{outline:1px dashed #e0a43a}
 @media print{.edtip{display:none!important}}
 /* 누진공제 표기 */.sc .bar2{display:flex;align-items:flex-start;justify-content:center;padding-top:1mm}.nj{color:#fff;font-size:9pt;font-weight:800;line-height:1.1;text-align:center;text-shadow:0 1px 1px rgba(0,0,0,.45);white-space:nowrap;background:rgba(40,16,8,.42);border-radius:1mm;padding:.3mm 1.2mm;align-self:flex-start}.stair{height:38mm}.njc{font-size:8pt;color:#7a6a5a;text-align:right;margin-top:.6mm}.sc:nth-child(1) .bar2{height:9.0mm}.sc:nth-child(2) .bar2{height:12.2mm}.sc:nth-child(3) .bar2{height:15.5mm}.sc:nth-child(4) .bar2{height:18.8mm}.sc:nth-child(5) .bar2{height:22.0mm}
+@media print{.oo{display:none!important}}
 </style>
 </head>
 <body class="">
@@ -175,7 +176,7 @@ background:radial-gradient(80% 220% at 100% 0%,rgba(255,200,90,.35),transparent 
 </header>
 
 <section>
-  <div class="gh">증여세는 이렇게 정해집니다<small>각 칸을 누르면 쉬운 설명이 열립니다</small></div>
+  <div class="gh">증여세는 이렇게 정해집니다<small class="oo">각 칸을 누르면 쉬운 설명이 열립니다</small></div>
   <div class="hero" style="grid-template-columns:1fr 7mm 1fr 7mm 1fr 7mm 1fr 7mm 1fr"><div class="hn" data-p="gf" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-gift"></use></svg></div><b>받은 재산</b><small>증여재산<br>현금·부동산·주식</small></div><span class="op">−</span><div class="hn" data-p="ded" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-scale"></use></svg></div><b>빼주는 금액</b><small>인수채무<br>증여재산공제</small></div><span class="op">=</span><div class="hn" data-p="tb" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-chart"></use></svg></div><b>남은 재산</b><small>과세표준<br>세금 매기는 금액</small></div><span class="op">×</span><div class="hn" data-p="rate" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-percent"></use></svg></div><b>세율</b><small>10~50%<br>5단계</small></div><span class="op">=</span><div class="hn hl" data-p="pay" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-bank"></use></svg></div><b>낼 세금</b><small>받은 사람이<br>3개월 내 신고</small></div></div>
   <div class="fm2">증여세 = (증여재산 <i>−</i> 인수채무 <i>+</i> 10년 내 합산증여 <i>−</i> 공제) <i>×</i> 세율 <i>−</i> 누진공제<span>※ 납세의무자는 받는 사람</span></div>
 </section>
@@ -205,7 +206,7 @@ background:radial-gradient(80% 220% at 100% 0%,rgba(255,200,90,.35),transparent 
 </section>
 
 <section>
-  <div class="gh">증여할 때 꼭 챙길 4가지<small>각 칸을 누르면 사례와 대응 방법이 열립니다</small></div>
+  <div class="gh">증여할 때 꼭 챙길 4가지<small class="oo">각 칸을 누르면 사례와 대응 방법이 열립니다</small></div>
   <div class="cards"><div class="gc" data-p="c1" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-gift"></use></svg></div><div><b>10년 합산이 핵심</b><p>같은 증여자(직계존속은 합쳐서) <u>10년 내 증여는 합산</u>해 세율·공제를 다시 계산. 쪼개 줘도 소용없음.</p></div></div><div class="gc" data-p="c2" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-scale"></use></svg></div><div><b>공제는 10년 한도</b><p>배우자 <u>6억</u>, 직계존비속 <u>5천만 원</u>(미성년 2천만 원). 혼인 또는 출산 합산 1억 추가(각&nbsp;발생일&nbsp;전후2년 내)<br>(부부 각 1.5억, 합산시 3억)</p></div></div><div class="gc" data-p="c6" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-wallet"></use></svg></div><div><b>자금출처 소명 대비</b><p>소득이 적은데 집·주식을 사면 <u>증여로 추정</u>. 취득자금 출처를 입증하지 못하면 과세.</p></div></div><div class="gc" data-p="c5" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-house"></use></svg></div><div><b>빚 낀 증여는 양도세</b><p>대출·보증금을 넘기면 <u>그 채무액은 양도</u>로 보아 증여자에게 양도세. 나머지에만 증여세.</p></div></div></div>
 </section>
 

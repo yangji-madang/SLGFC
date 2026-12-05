@@ -141,6 +141,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #e9a14a;outline-offset
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
 @media(max-width:700px){.pgrid{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.dchip{font-size:15px;padding:10px 2px}.thumb{height:118px}#map{height:280px}}
 @media print{.pgrid{grid-template-columns:repeat(2,1fr)}.pcard.on{box-shadow:none}.thumb{height:90px;-webkit-print-color-adjust:exact;print-color-adjust:exact}#map{height:240px}.modeb{display:none}.pbar i,.rrow .bar i,.chip.v{-webkit-print-color-adjust:exact;print-color-adjust:exact}.submit-row,.who-row .hint{display:none}}
+@media print{.oo{display:none!important}}
 </style>
 </head>
 <body>
@@ -169,7 +170,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #e9a14a;outline-offset
       <div class="dates" id="dates"></div>
     </div>
     <div class="card">
-      <h2>3. 희망 장소 <small>복수 선택 가능 · 카드를 누르면 선택됩니다</small></h2>
+      <h2>3. 희망 장소 <small class="oo">복수 선택 가능 · 카드를 누르면 선택됩니다</small></h2>
       <div class="pgrid" id="places"></div>
     </div>
     <div class="card">

@@ -48,6 +48,7 @@ footer{display:flex;justify-content:flex-end;padding:8px 4px 4px}
 .ctl{margin-right:auto;text-align:left;min-width:0}
 .ctfoot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
 .ctfoot footer.copyright{margin-left:auto}
+@media print{.oo{display:none!important}}
 </style>
 <style id="mobile-fill">/* 폰 화면: 좌우 여백 최소화(가변 폭) */@media (max-width:600px){.wrap{padding-left:6px !important;padding-right:6px !important;}header{padding-left:12px !important;padding-right:12px !important}}</style>
 </head>
@@ -78,7 +79,7 @@ footer{display:flex;justify-content:flex-end;padding:8px 4px 4px}
     <li>출처 : <span id="mSource"></span></li>
     <li>최고금리는 급여이체·카드 사용 등 우대조건을 모두 충족할 때의 금리이며, 상품별 가입대상·만기(대부분 1년)·월 납입한도가 있습니다.</li>
     <li>금리는 수시로 변동되므로 이 표는 기준일 시점의 값입니다. 가입 전 각 은행 공시로 확인해 주세요.</li>
-    <li>이 표는 매주 월요일 금융감독원 「금융상품한눈에」 공시로 자동 갱신됩니다(인증키 등록 후). 지금 바로 갱신하려면 「자동 갱신 실행」을 눌러 GitHub 화면에서 Run workflow를 두 번 누르고, 1~2분 뒤 「최신 금리 불러오기」를 누르세요.</li>
+    <li class="oo">이 표는 매주 월요일 금융감독원 「금융상품한눈에」 공시로 자동 갱신됩니다(인증키 등록 후). 지금 바로 갱신하려면 「자동 갱신 실행」을 눌러 GitHub 화면에서 Run workflow를 두 번 누르고, 1~2분 뒤 「최신 금리 불러오기」를 누르세요.</li>
   </ul>
 </section>
 <footer><span class="ctl" data-ct></span><span class="copy" id="copy"></span></footer>

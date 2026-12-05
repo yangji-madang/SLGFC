@@ -126,6 +126,7 @@ background:radial-gradient(80% 220% at 100% 0%,rgba(255,200,90,.35),transparent 
 .pop [contenteditable]{outline:1px dashed #e0a43a}
 @media print{.edtip{display:none!important}}
 /* 누진공제 표기 */.sc .bar2{display:flex;align-items:flex-start;justify-content:center;padding-top:1mm}.nj{color:#fff;font-size:9pt;font-weight:800;line-height:1.1;text-align:center;text-shadow:0 1px 1px rgba(0,0,0,.45);white-space:nowrap;background:rgba(40,16,8,.42);border-radius:1mm;padding:.3mm 1.2mm;align-self:flex-start}.stair{height:38mm}.njc{font-size:8pt;color:#7a6a5a;text-align:right;margin-top:.6mm}.sc:nth-child(1) .bar2{height:9.0mm}.sc:nth-child(2) .bar2{height:12.2mm}.sc:nth-child(3) .bar2{height:15.5mm}.sc:nth-child(4) .bar2{height:18.8mm}.sc:nth-child(5) .bar2{height:22.0mm}
+@media print{.oo{display:none!important}}
 </style>
 </head>
 <body class="">
@@ -175,7 +176,7 @@ background:radial-gradient(80% 220% at 100% 0%,rgba(255,200,90,.35),transparent 
 </header>
 
 <section>
-  <div class="gh">상속세는 이렇게 정해집니다<small>각 칸을 누르면 쉬운 설명이 열립니다</small></div>
+  <div class="gh">상속세는 이렇게 정해집니다<small class="oo">각 칸을 누르면 쉬운 설명이 열립니다</small></div>
   <div class="hero" style="grid-template-columns:1fr 7mm 1fr 7mm 1fr 7mm 1fr 7mm 1fr"><div class="hn" data-p="ass" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-house"></use></svg></div><b>물려받는 재산</b><small>상속재산<br>부동산·금융 등</small></div><span class="op">−</span><div class="hn" data-p="ded" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-scale"></use></svg></div><b>빼주는 금액</b><small>채무·장례비<br>상속공제</small></div><span class="op">=</span><div class="hn" data-p="tb" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-chart"></use></svg></div><b>남은 재산</b><small>과세표준<br>세금 매기는 금액</small></div><span class="op">×</span><div class="hn" data-p="rate" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-percent"></use></svg></div><b>세율</b><small>10~50%<br>5단계</small></div><span class="op">=</span><div class="hn hl" data-p="pay" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-bank"></use></svg></div><b>낼 세금</b><small>6개월 내<br>신고·납부</small></div></div>
   <div class="fm2">상속세 = (상속재산 <i>−</i> 채무·장례비 <i>+</i> 사전증여 <i>−</i> 상속공제) <i>×</i> 세율 <i>−</i> 누진공제<span>※ 유산 총액 기준 과세</span></div>
 </section>
@@ -205,7 +206,7 @@ background:radial-gradient(80% 220% at 100% 0%,rgba(255,200,90,.35),transparent 
 </section>
 
 <section>
-  <div class="gh">상속인이 꼭 챙길 4가지<small>각 칸을 누르면 사례와 대응 방법이 열립니다</small></div>
+  <div class="gh">상속인이 꼭 챙길 4가지<small class="oo">각 칸을 누르면 사례와 대응 방법이 열립니다</small></div>
   <div class="cards"><div class="gc" data-p="c10" tabindex="0" style="grid-column:1/-1"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-coin"></use></svg></div><div><b>납부는 6개월 이내 현금 일시납이 원칙</b><p>사망월 말일부터 <u>6개월</u>(해외 9개월) 이내 신고하며 <u>현금(금전)으로 한꺼번에 납부</u>하는 것이 원칙입니다. 분납·연부연납·물납은 예외이므로 납부재원을 미리 준비하세요.</p></div></div><div class="gc" data-p="c2" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-wallet"></use></svg></div><div><b>사망 전 재산 인출 주의</b><p>사망 전 <u>1년 2억 · 2년 5억 원</u> 이상 처분·인출 후 용도가 불분명하면 상속재산으로 추정합니다.</p></div></div><div class="gc" data-p="c3" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-gift"></use></svg></div><div><b>생전 증여도 합산</b><p>상속인은 <u>10년</u>, 그 외 사람은 <u>5년</u> 내 증여를 상속재산에 더합니다. 이미 낸 증여세는 공제.</p></div></div><div class="gc" data-p="c5" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-family"></use></svg></div><div><b>배우자공제는 분할이 관건</b><p>법정상속분 한도 <u>5억~30억 원</u>. 신고기한 내 분할 못 하면 이후 <u>9개월</u> 내 분할·신고해야 인정.</p></div></div><div class="gc" data-p="c8" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-cal"></use></svg></div><div><b>연부연납으로 10년 분할</b><p>세액 <u>2,000만 원 초과</u><br>담보 제공 시 허가일부터 <u>10년</u>(가업상속 20년) 분할. 가산금 부담.</p></div></div></div>
 </section>
 

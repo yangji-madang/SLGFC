@@ -126,6 +126,7 @@ background:radial-gradient(80% 220% at 100% 0%,rgba(255,200,90,.35),transparent 
 @media print{.edtip{display:none!important}}
 /* 누진공제 표기 */.sc .bar2{display:flex;align-items:flex-start;justify-content:center;padding-top:1mm}.nj{color:#fff;font-size:7.4pt;font-weight:800;line-height:1.1;text-align:center;text-shadow:0 1px 1px rgba(0,0,0,.45);white-space:nowrap;background:rgba(40,16,8,.42);border-radius:1mm;padding:.3mm 1.2mm;align-self:flex-start}.stair{height:38mm}.njc{font-size:8pt;color:#7a6a5a;text-align:right;margin-top:.6mm}.sc:nth-child(1) .bar2{height:9.0mm}.sc:nth-child(2) .bar2{height:10.9mm}.sc:nth-child(3) .bar2{height:12.7mm}.sc:nth-child(4) .bar2{height:14.6mm}.sc:nth-child(5) .bar2{height:16.4mm}.sc:nth-child(6) .bar2{height:18.3mm}.sc:nth-child(7) .bar2{height:20.1mm}.sc:nth-child(8) .bar2{height:22.0mm}
 /* 막대 하단 정렬 */.sc .rg{min-height:2.5em}
+@media print{.oo{display:none!important}}
 </style>
 </head>
 <body class="">
@@ -175,7 +176,7 @@ background:radial-gradient(80% 220% at 100% 0%,rgba(255,200,90,.35),transparent 
 </header>
 
 <section>
-  <div class="gh">종합소득세는 이렇게 정해집니다<small>각 칸을 누르면 쉬운 설명이 열립니다</small></div>
+  <div class="gh">종합소득세는 이렇게 정해집니다<small class="oo">각 칸을 누르면 쉬운 설명이 열립니다</small></div>
   <div class="hero" style="grid-template-columns:1fr 7mm 1fr 7mm 1fr 7mm 1fr 7mm 1fr"><div class="hn" data-p="ic" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-coin"></use></svg></div><b>번 돈</b><small>수입금액<br>사업·근로·이자 등</small></div><span class="op">−</span><div class="hn" data-p="pe" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-receipt"></use></svg></div><b>쓴 돈</b><small>필요경비·공제<br>빼주는 금액</small></div><span class="op">=</span><div class="hn" data-p="tb" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-chart"></use></svg></div><b>남은 소득</b><small>과세표준<br>세금 매기는 금액</small></div><span class="op">×</span><div class="hn" data-p="prog" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-percent"></use></svg></div><b>세율</b><small>6~45%<br>8단계</small></div><span class="op">=</span><div class="hn hl" data-p="pay" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-bank"></use></svg></div><b>낼 세금</b><small>소득세<br>+ 지방소득세 10%</small></div></div>
   <div class="fm2">소득세 = (번 돈 <i>−</i> 경비·소득공제) <i>×</i> 세율 <i>−</i> 누진공제 <i>−</i> 세액공제<span>※ 지방소득세 10% 별도</span></div>
 </section>
@@ -205,7 +206,7 @@ background:radial-gradient(80% 220% at 100% 0%,rgba(255,200,90,.35),transparent 
 </section>
 
 <section>
-  <div class="gh">사업자·프리랜서가 꼭 챙길 4가지<small>각 칸을 누르면 사례와 대응 방법이 열립니다</small></div>
+  <div class="gh">사업자·프리랜서가 꼭 챙길 4가지<small class="oo">각 칸을 누르면 사례와 대응 방법이 열립니다</small></div>
   <div class="cards"><div class="gc" data-p="c1" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-doc"></use></svg></div><div><b>장부 안 쓰면 가산세 20%</b><p>복식부기의무자가 장부를 안 쓰면<br><u>무기장가산세 20%</u>가 붙습니다.</p></div></div><div class="gc" data-p="c2" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-receipt"></use></svg></div><div><b>3만 원 초과는 적격증빙</b><p>세금계산서·카드·현금영수증 없이 3만 원 넘게 쓰면 <u>가산세 2%</u>(증명서류 수취 불성실).</p></div></div><div class="gc" data-p="c3" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-coin"></use></svg></div><div><b>금융소득 2,000만 원 초과</b><p>이자·배당 합계 <u>연 2,000만 원 초과분</u>은<br>다른 소득과 합산해 누진과세합니다.</p></div></div><div class="gc" data-p="c4" tabindex="0"><span class="i">i</span><div class="ib"><svg class="ic"><use href="#i-wallet"></use></svg></div><div><b>가사 지출은 경비 불가</b><p>대표개인 생활비 등 <u>가사관련 비용은 필요경비 제외</u>. 가족 급여도 실제 근무 증빙이 필요합니다.</p></div></div></div>
 </section>
 

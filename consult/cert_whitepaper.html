@@ -204,6 +204,7 @@ table.g td.mh,table.g th.mh{background:#ffe27a!important;color:#1d2433!important
   .fd{grid-template-columns:260px 1fr}
   .wt{break-inside:avoid}
 }
+@media print{.oo{display:none!important}}
 </style>
 </head>
 <body>
@@ -384,7 +385,7 @@ function renderDocs(){
   var cols=used.slice().sort(function(a,b){return DS.groups.map(function(g){return g.k}).indexOf(a.g)-DS.groups.map(function(g){return g.k}).indexOf(b.g)});
   if(terms.length&&$('#dqo')&&$('#dqo').checked&&Object.keys(hit).length)cols=cols.filter(function(d){return hit[d.id]});
   var runs=[];cols.forEach(function(d){var l=runs[runs.length-1];if(l&&l.g===d.g)l.n++;else runs.push({g:d.g,n:1})});
-  var h='<div class="hd">인증별 필요서류<small>● 필수 · ▲ 필요시(조건 해당 시) · ○ 기관 확인(제출 생략 가능) · 서류명을 누르면 발급처 안내</small></div>'
+  var h='<div class="hd">인증별 필요서류<small>● 필수 · ▲ 필요시(조건 해당 시) · ○ 기관 확인(제출 생략 가능)<span class="oo"> · 서류명을 누르면 발급처 안내</span></small></div>'
    +'<div class="srch"><input type="search" id="dqs" placeholder="검색 : 인증명 또는 서류명 (예 : 사업자등록증, 주주명부, 벤처)" value="'+esc(DQ)+'" autocomplete="off">'
    +'<select id="dsel" style="font:inherit;padding:5px"><option value="all">전체 인증</option>'+cs.map(function(c){return '<option value="'+esc(c.id)+'"'+(DF===c.id?' selected':'')+'>'+esc(c.name)+'</option>'}).join('')+'</select>'
    +'<label style="font-size:10pt;font-weight:700"><input type="checkbox" id="dqo"'+($('#dqo')&&$('#dqo').checked?' checked':'')+'> 검색된 서류 열만 보기</label><span>'+rows.length+'종</span></div>';
