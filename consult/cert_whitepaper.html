@@ -193,6 +193,7 @@ table.g td.mh,table.g th.mh{background:#ffe27a!important;color:#1d2433!important
 .mc em{font-style:normal;border-radius:8px;padding:0 6px;background:#e3e8f1;color:#33415c;font-weight:700}.mc em.c{color:#fff}
 @media print{.fmode{display:none}}
 @page{size:A4 portrait;margin:8mm 8mm 13mm}
+@media print{#p-docs .tw{overflow:visible!important;max-height:none!important;border:0}#p-docs table.g{width:100%;table-layout:auto}#p-docs table.g th,#p-docs table.g td{padding:1px 2px;font-size:7.5pt;line-height:1.15}#p-docs table.g th.vh{min-width:0;max-width:none;width:1%;writing-mode:vertical-rl;text-orientation:mixed;white-space:nowrap;font-size:7pt;line-height:1.1;padding:2px 1px;vertical-align:bottom;text-align:left}#p-docs .mk{font-size:9pt}}
 @media print{
   html,body{background:#fff}
   .wrap{box-shadow:none;margin:0;max-width:none;padding:0}
@@ -706,7 +707,7 @@ function setPgFt(){
   var ct=(document.querySelector('[data-ct]')||{}).textContent||'',yr=new Date().getFullYear();
   var q=function(t){return '"'+String(t).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,' ')+'"'};
   var st=document.getElementById('pgft');if(!st){st=document.createElement('style');st.id='pgft';document.head.appendChild(st)}
-  st.textContent='@page{@bottom-left{content:'+q(ct.trim())+';font:700 8pt sans-serif;color:#1f3a63;white-space:nowrap;vertical-align:middle;border-top:1px solid #17294a;padding-top:1mm;width:70%}@bottom-right{content:'+q('ⓒ'+yr+'. YOON HYUNCHUL, ALL RIGHTS RESERVED.')+';font:7.5pt sans-serif;color:#51606f;white-space:nowrap;vertical-align:middle;border-top:1px solid #17294a;padding-top:1mm;width:30%;text-align:right}}';
+  var ld=document.querySelector('#p-docs.on,#p-docs.act,#p-docs.active');st.textContent=(ld?'@page{size:A4 landscape;margin:8mm 8mm 13mm}':'')+'@page{@bottom-left{content:'+q(ct.trim())+';font:700 8pt sans-serif;color:#1f3a63;white-space:nowrap;vertical-align:middle;border-top:1px solid #17294a;padding-top:1mm;width:70%}@bottom-right{content:'+q('ⓒ'+yr+'. YOON HYUNCHUL, ALL RIGHTS RESERVED.')+';font:7.5pt sans-serif;color:#51606f;white-space:nowrap;vertical-align:middle;border-top:1px solid #17294a;padding-top:1mm;width:30%;text-align:right}}';
 }
 window.addEventListener('beforeprint',setPgFt);setPgFt();setInterval(setPgFt,3000);
 })();
