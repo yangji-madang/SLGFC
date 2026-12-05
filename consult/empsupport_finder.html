@@ -257,6 +257,7 @@ body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','맑은 고�
 <header class="ttl"><h1>우리 회사 지원제도 찾기</h1><div class="sub">예·아니오로 따라가며 받을 수 있는 제도를 좁혀 갑니다<br>밑줄 친 용어와 i 표시를 누르면 설명이 열립니다</div><div class="chips"><span>Yes / No 지도</span><span>인쇄 가능</span></div><div class="qd">기준일 <b>2026.11.28</b></div></header>
 <section><div class="gh">1. 우리 회사 기본정보<small>모르는 항목은 '모름'으로 두세요 · 후보 제도의 가능 여부를 자동으로 가려 줍니다</small></div>
 <div class="pf" id="pf"><div class="g9">
+<label><span>사업자 구분</span><select id="pf_biz"><option value="?">모름</option><option value="corp">법인사업자</option><option value="ind">개인사업자</option></select></label>
 <label><span><a class="tm" data-tk="상시근로자 수" tabindex="0">상시근로자 수</a>(명)</span><input type="number" min="0" id="pf_size" placeholder="예 12"></label>
 <label><span><a class="tm" data-tk="피보험자" tabindex="0">고용보험 피보험자</a> 수(명)</span><input type="number" min="0" id="pf_ins" placeholder="비우면 위와 같음"></label>
 <label><span><a class="tm" data-tk="우선지원대상기업" tabindex="0">우선지원대상기업</a></span><select id="pf_pri"><option value="?">모름</option><option value="y">해당</option><option value="n">해당 안 함</option></select></label>
@@ -286,7 +287,7 @@ function $(i){return document.getElementById(i)}
 var st={topic:null,node:null,path:[],res:{},leaf:null,conf:null,off:{}};
 function pv(i){var e=$('pf_'+i);return e?e.value:''}
 function pn(i){var v=parseFloat(pv(i));return isNaN(v)?null:v}
-function prof(){var size=pn('size'),ins=pn('ins');if(ins===null)ins=size;return{size:size,ins:ins,pri:pv('pri'),sme:pv('sme'),area:pv('area'),age:pv('age'),sales:pn('sales'),consume:pv('consume'),wage:pv('wage'),prem:pv('prem'),sbiz:pv('sbiz'),selfins:pv('selfins')}}
+function prof(){var biz=pv('biz'),size=pn('size'),ins=pn('ins');if(ins===null)ins=size;return{biz:biz,size:size,ins:ins,pri:pv('pri'),sme:pv('sme'),area:pv('area'),age:pv('age'),sales:pn('sales'),consume:pv('consume'),wage:pv('wage'),prem:pv('prem'),sbiz:pv('sbiz'),selfins:pv('selfins')}}
 /* 회사 조건에 따른 가능 여부 : ok 가능성 높음 / chk 조건 확인 필요 / no 현재 조건상 제외 */
 function elig(id){var p=prof(),r={s:'ok',w:[]};
   function no(m){r.s='no';r.w.push(m)}function chk(m){if(r.s==='ok')r.s='chk';r.w.push(m)}
@@ -309,8 +310,10 @@ function elig(id){var p=prof(),r={s:'ok',w:[]};
   if(id==='s6'&&p.size!==null&&p.size<20)chk('워라밸+4.5 프로젝트는 20인 이상 우선지원대상기업 대상입니다')
   if(id==='s7'&&p.pri==='n')chk('우선지원대상기업이 아니면 중견기업·사회적기업이어야 합니다');
   if(id==='s8'&&p.size!==null&&p.size<50)chk('의무고용 사업장(상시 50인 이상) 여부와 신규 개선장려금 대상 규모를 확인하세요');
-  if(id==='s9'&&p.ins!==null&&p.ins>=10)no('근로자 10인 미만 사업장만 대상입니다');if(id==='s9')r.w.push('법인은 법인 단위(지점 포함), 개인사업자는 사업자등록번호 단위로 10명 미만을 판단하고, 대표 본인은 지원에서 제외됩니다');
-  if(id==='s10'){if(p.sbiz==='n')no('회사(사업장)가 소상공인이 아니면 대상이 아닙니다');if(p.selfins==='n')chk('대표 본인이 자영업자 고용보험에 가입해야 지원됩니다')}
+  if(id==='s9'&&p.ins!==null&&p.ins>=10)no('근로자 10인 미만 사업장만 대상입니다');if(id==='s9')r.w.push(p.biz==='corp'?'법인사업자 : 법인 단위(지점 포함)로 10명 미만을 판단하며 법인 대표이사 본인은 지원에서 제외됩니다':p.biz==='ind'?'개인사업자 : 사업자등록번호 단위로 10명 미만을 판단하며 사업주 본인은 지원에서 제외됩니다':'법인은 법인 단위(지점 포함), 개인사업자는 사업자등록번호 단위로 10명 미만을 판단하고, 대표 본인은 지원에서 제외됩니다');
+  if(id==='s10'){if(p.sbiz==='n')no('회사(사업장)가 소상공인이 아니면 대상이 아닙니다');if(p.selfins==='n')chk('대표 본인이 자영업자 고용보험에 가입해야 지원됩니다');if(p.biz==='ind')r.w.push('개인사업자 : 사업주 본인이 가입합니다');if(p.biz==='corp')chk('법인 대표이사의 가입·지원 가능 여부는 근로복지공단에 확인하세요')}
+  if(['s12','s14','s15','s16','s17'].indexOf(id)>=0&&p.biz!=='?')r.w.push(p.biz==='corp'?'법인사업자 : 법인세에서 공제합니다':'개인사업자 : 사업소득 소득세에서 공제합니다(대표자는 상시근로자·최대주주 판단 시 별도 확인)');
+  if(id==='s2'&&p.biz!=='?')r.w.push(p.biz==='corp'?'법인사업자 : 대표이사의 배우자·직계존비속 청년은 지원 제외됩니다':'개인사업자 : 대표자의 배우자·직계존비속 청년은 지원 제외됩니다');
   if(id==='s12'&&p.area!=='?')r.w.push('수도권·지방 구분 금액은 시행령으로 확인하세요');
   if(id==='s12'&&p.pri==='?'&&false)r.w.push('');
   if(g<=4&&p.ins!==null&&p.ins<1&&id!=='s10')no('고용보험 가입 근로자가 있어야 합니다');
@@ -354,7 +357,7 @@ function card(id){var s=SCH[id],e=elig(id);
   return '<div class="bg1 '+e.s+'"><h4>'+(e.s==='no'?'':'<input type="checkbox" data-c="'+id+'" '+(st.off[id]?'':'checked')+'>')+'<span>'+s.n+'. '+esc(s.name)+(s.ck?' <i class="ck">확인 필요</i>':'')+'</span></h4><p><b>지원</b>'+esc(s.sup)+'</p><p><b>신청</b>'+esc(s.ap)+'</p>'+(e.w.length?'<p class="why">'+e.w.map(esc).join(' · ')+'</p>':'')+'</div>'}
 function psum(){var p=prof(),a=[];
   function L(t,v){if(v!==undefined&&v!==null&&v!==''&&v!=='?')a.push(t+' '+v)}
-  L('상시근로자',p.size===null?null:p.size+'명');L('피보험자',p.ins===null?null:p.ins+'명');
+  L('사업자 구분',{corp:'법인사업자',ind:'개인사업자'}[p.biz]);L('상시근로자',p.size===null?null:p.size+'명');L('피보험자',p.ins===null?null:p.ins+'명');
   L('우선지원대상기업',{y:'해당',n:'해당 안 함'}[p.pri]);L('중소기업',{y:'해당',n:'해당 안 함'}[p.sme]);L('소재지',{cap:'수도권',non:'비수도권'}[p.area]);
   L('업력',{y:'1년 미만',n:'1년 이상'}[p.age]);L('직전 매출',p.sales===null?null:p.sales+'억원');L('소비성서비스·향락업',{y:'해당',n:'아님'}[p.consume]);L('임금체불',{n:'없음',past:'과거 이력(현재 청산)',now:'현재 체불 중'}[p.wage]);L('보험료 체납',{n:'없음',past:'과거 이력(현재 완납)',plan:'분할납부 이행 중',now:'현재 체납 중'}[p.prem]);L('소상공인(회사)',{y:'해당',n:'아님'}[p.sbiz]);L('대표 자영업자 고용보험',{y:'가입',n:'미가입'}[p.selfins]);
   $('psum').innerHTML='<b>우리 회사 기본정보</b> : '+(a.length?a.join(' · '):'입력 없음')}
