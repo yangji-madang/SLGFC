@@ -734,7 +734,13 @@ table.mtb{border-collapse:separate;border-spacing:0;border-top:1px solid var(--l
   $('bPrint').addEventListener('click',function(){
     var sel=document.querySelector('input[name=ps]:checked').value; save();
     var u='gov_support_match_print.html?ps='+sel;
-    if(/[?&]embed=1/.test(location.search)){ document.body.dataset.ps=sel; window.print(); } else location.href=u;
+    if(/[?&]embed=1/.test(location.search)){
+      var o=document.getElementById('prfr'); if(o) o.remove();
+      var f=document.createElement('iframe'); f.id='prfr'; f.setAttribute('aria-hidden','true');
+      f.style.cssText='position:fixed;left:-9999px;top:0;width:1100px;height:800px;border:0';
+      f.onload=function(){setTimeout(function(){try{f.contentWindow.focus();f.contentWindow.print();}catch(e){window.open(u,'_blank');}},1200);};
+      f.src=u; document.body.appendChild(f);
+    } else location.href=u;
   });
   /* 탭 틀(gov_support.html) 삽입용 연결부 */
   window.GSE={
