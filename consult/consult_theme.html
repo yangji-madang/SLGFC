@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko" data-ver="1796432821553"><head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>삼성생명 기업 경영 컨설팅 테마</title>
+<style>
+:root{--navy:#14264d;--gold:#b08435;--gold2:#e0a43a;--teal:#1d6a73;--blue:#2a4b88;--brown:#8c6a2e;--red:#e1141c;--bl:#2236b8;--ink:#1d2433}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#e9edf3}
+body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans CJK KR',sans-serif;color:var(--ink);font-size:11pt;line-height:1.35;word-break:keep-all;overflow-wrap:normal;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar{display:flex;gap:6px;width:210mm;max-width:100%;margin:8px auto -4px;justify-content:flex-end;flex-wrap:wrap;align-items:center}
+.bar button,.bar a.lk{font:inherit;font-size:12px;padding:5px 12px;border:1px solid var(--navy);border-radius:4px;cursor:pointer;text-decoration:none;background:var(--navy);color:#fff}
+.bar button.sec,.bar a.lk{background:#fff;color:var(--navy)}
+.edtip{width:210mm;max-width:100%;margin:6px auto 0;font-size:11px;color:#566074;line-height:1.45;display:none}
+body.editing .edtip{display:block}
+.sheet{width:210mm;height:296.5mm;margin:10px auto;background:#fff;display:flex;flex-direction:column;box-shadow:0 2px 14px rgba(20,40,80,.18);overflow:hidden;position:relative;page-break-after:always;break-after:page}
+.sheet:last-of-type{page-break-after:auto;break-after:auto}
+/* ===== 1쪽 ===== */
+.hd{flex:none;position:relative;height:41mm;background:linear-gradient(105deg,#0f2147 0%,#1b3a73 62%,#264c8f 100%);color:#fff;padding:4mm 7mm 0;overflow:hidden}
+.cap{display:flex;align-items:center;gap:2.5mm;color:var(--gold2);font-size:8pt;font-weight:700;letter-spacing:.34em}
+.cap:before{content:"";width:9mm;height:.5mm;background:var(--gold2)}
+.hl{margin-top:2mm;font-size:13.5pt;font-weight:800;line-height:1.3}
+.hl .y{color:#ffe14d}
+.hsub{margin-top:1.8mm;border-left:.7mm solid var(--gold2);padding-left:2.6mm;font-size:9.5pt;font-weight:600;line-height:1.4;color:#e6ecf8}
+.lg{position:absolute;right:0;top:0;width:34mm;height:12.5mm;background:#fff;display:block}
+.lg img{display:block;width:100%;height:100%;object-fit:contain}
+.stair{position:absolute;right:7mm;bottom:0;display:flex;align-items:flex-end;gap:1.4mm}
+.stair div{width:17mm;color:#fff;text-align:center;padding-top:1mm;font-weight:800;font-size:10.5pt;line-height:1.1}
+.stair div small{display:block;font-size:7pt;color:#ffe14d;font-weight:800}
+.stair .a{height:11mm;background:var(--teal)}.stair .b{height:16mm;background:var(--blue)}.stair .c{height:21mm;background:var(--brown)}
+.stg{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:2.6mm;padding:3.5mm 5mm 0}
+.stage{flex:1 1 0;min-height:0;display:flex;gap:2mm}
+.sl{flex:none;width:17mm;color:#fff;background:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:7mm;clip-path:polygon(0 0,100% 0,100% calc(100% - 7mm),50% 100%,0 calc(100% - 7mm));font-weight:800;font-size:13pt;line-height:1.3}
+.sl small{font-size:7pt;color:#ffe14d;font-weight:800;margin-bottom:1mm}
+.cards{flex:1;min-width:0;display:flex;gap:2mm;padding:2mm;border-radius:2mm;background:var(--t)}
+.card{flex:1 1 0;min-width:0;background:#fff;border-radius:2mm;box-shadow:0 .4mm 1.4mm rgba(0,0,0,.22);display:flex;flex-direction:column;overflow:hidden;border:.25mm solid #cfd6e2}
+.ch{flex:none;color:#fff;background:var(--c);font-weight:800;font-size:14pt;padding:1.8mm 2.5mm;white-space:nowrap}
+.ch .n{color:#ffe14d;margin-right:1.6mm}
+.bd{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;padding:1.5mm 2.5mm 1.5mm 3.5mm;gap:1mm}
+.it{position:relative;padding-left:4.6mm;font-size:13pt;font-weight:700;line-height:1.3}
+.it:before{content:"";position:absolute;left:0;top:2.4mm;width:2.4mm;height:2.4mm;border-radius:50%;background:var(--c)}
+.it.r{color:var(--red)}.it.b{color:var(--bl)}.it.g{color:#7a5a1c}
+.it small{display:block;font-size:9.5pt;font-weight:700;line-height:1.25}
+.it .ln{display:block}
+.nb{flex:none;margin:3mm 5mm 0;background:var(--navy);color:#fff;border-radius:1.6mm;padding:2.2mm 3mm;text-align:center;font-weight:800;font-size:11pt}
+.nb .y{color:#ffe14d}
+.ft{flex:none;margin-top:3mm;height:10mm;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:4mm;padding:0 6mm;font-size:9.5pt;font-weight:700}
+.ft .cp{flex:none;font-size:7pt;font-weight:400;white-space:nowrap}
+/* ===== 2쪽 ===== */
+.p2h{flex:none;height:13mm;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding-left:7mm;font-size:16pt;font-weight:800}
+.p2h .lg{position:static;height:100%;width:34mm}
+.p2t{flex:none;text-align:center;margin-top:7mm;font-size:19pt;font-weight:800;color:#6b3fa0}
+.p2s{flex:none;text-align:center;margin-top:3mm;font-size:14pt;font-weight:800}
+.slot{position:relative;flex:1 1 0;min-height:0;margin:3mm 6mm 0;background:#fff}
+.slot.a{flex-grow:1.51}.slot.b{flex-grow:1}
+.slot img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.slot[data-fit=cover] img{object-fit:cover}
+.p2h2{flex:none;margin:6mm 7mm 0;font-size:16pt;font-weight:800;color:var(--navy)}
+.src{flex:none;margin:2mm 7mm 0;text-align:right;font-size:10pt;color:#444}
+/* ===== 이동 가능한 글틀 ===== */
+.tbox{position:absolute;z-index:20;background:#fff200;color:var(--red);font-weight:800;font-size:12pt;line-height:1.3;padding:.8mm 2mm;border-radius:.8mm;text-align:center}
+.tbox .tb-t{min-width:6mm}
+/* ===== 편집 화면 전용 ===== */
+body.editing [contenteditable]{outline:1px dashed rgba(224,164,58,.55);outline-offset:1px;cursor:text}
+body.editing [contenteditable]:focus{outline:2px solid #e0a43a;background:rgba(255,238,194,.4)}
+.tb-ui,.tb-g,.sl-ui{display:none}
+body.editing .tbox{outline:1.5px dashed #2f5d9a;outline-offset:1px}
+body.editing .tbox.sel{outline:2px solid #e0a43a}
+body.editing .tb-ui{display:flex;position:absolute;left:0;bottom:100%;margin-bottom:.8mm;gap:3px;align-items:center;white-space:nowrap;background:#17294a;color:#fff;border-radius:4px;padding:2px 4px;font:600 11px/1.2 system-ui,'Malgun Gothic',sans-serif;z-index:30}
+.tb-ui .tb-h{cursor:move;padding:2px 6px;background:#e0a43a;color:#17294a;border-radius:3px;touch-action:none;user-select:none}
+.tb-ui label{display:flex;align-items:center;gap:2px}
+.tb-ui input[type=color]{width:22px;height:18px;padding:0;border:1px solid #8aa0c4;background:#fff;cursor:pointer}
+.tb-ui button{font:inherit;border:1px solid #8aa0c4;border-radius:3px;background:#fff;color:#17294a;padding:1px 6px;cursor:pointer}
+.tb-ui button.tb-x{background:#ffe1de;color:#8a1f16;border-color:#d98a83}
+body.editing .tb-g{display:block;position:absolute;right:-2mm;top:50%;width:3mm;height:7mm;margin-top:-3.5mm;background:#2f5d9a;border-radius:1.5mm;cursor:ew-resize;touch-action:none}
+body.editing .slot{outline:1.5px dashed #2f5d9a}
+body.editing .sl-ui{display:flex;gap:4px;position:absolute;right:2mm;top:2mm;z-index:6}
+.sl-ui button{font:600 11px/1.2 system-ui,'Malgun Gothic',sans-serif;border:1px solid #17294a;border-radius:4px;background:#17294a;color:#fff;padding:5px 9px;cursor:pointer}
+.sl-ui button.sec{background:#fff;color:#17294a}
+@media print{
+html{background:#fff}
+.bar,.edtip,[data-adm],#abx,#abxF,#abxSel,#abxTip{display:none!important}
+.sheet{margin:0;box-shadow:none}
+.tbox{outline:none!important}
+@page{size:A4;margin:0}
+}
+</style>
+</head><body class="">
+<div class="bar">
+  
+  
+  
+  
+  
+  
+  
+  
+  <button type="button" id="prt" onclick="window.print()">인쇄 / PDF 저장</button>
+</div>
+
+<div id="doc">
+<section class="sheet" data-sheet="" id="s1">
+<div class="hd"><div class="cap">CEO TOTAL CONSULTING</div>
+<div class="hl">사업체 설립 ~ 성장 ~ 안정에 이르는<br><span class="y">기업 Life Cycle 全 과정</span>에서 대표님과 기업의 상황을 고려한<br><span class="y">최적 솔루션</span>을 제공해 드립니다.</div>
+<div class="hsub">세무, 노무, 산업안전, 법무, 특허, 각종 인증 등<br>기업 운영 全 분야의 전문가들이 밀착 지원합니다.</div>
+<div class="lg"><img src="consult_theme_img/logo_blue.png" alt="Samsung Financial Networks"></div>
+<div class="stair"><div class="a"><small>01</small>설립</div><div class="b"><small>02</small>성장</div><div class="c"><small>03</small>안정</div></div></div>
+<div class="stg"><div class="stage" style="--c:var(--teal);--t:#e1eeef"><div class="sl"><small>STAGE 1</small>설립</div><div class="cards"><div class="card"><div class="ch"><span class="n">01</span>법인설립 · 전환</div><div class="bd"><div class="it">개인사업자 법인전환</div><div class="it">신규 법인 설립</div><div class="it r">정관 정비<small style="color:var(--bl)">법인 운영의 핵심 근거</small></div></div></div><div class="card"><div class="ch"><span class="n">02</span>인사·노무·안전</div><div class="bd"><div class="it">근로계약/조건 정비</div><div class="it r">중대재해법 대응</div><div class="it b">임직원 Risk 대비<small style="color:#222">업무 내외적 재해 보장<br>(24 X 365 체계)</small></div></div></div><div class="card"><div class="ch"><span class="n">03</span>자 금</div><div class="bd"><div class="it">정책자금<span class="ln">중진공 · 소상공인</span><span class="ln">기보 · 신보 보증</span></div><div class="it">일반 금융권 대출</div></div></div></div></div><div class="stage" style="--c:var(--blue);--t:#e3e8f3"><div class="sl"><small>STAGE 2</small>성장</div><div class="cards"><div class="card"><div class="ch"><span class="n">04</span>지원금·세금환급</div><div class="bd"><div class="it r">경정청구(환급)</div><div class="it r">고용 · 교육지원금</div><div class="it">성과공유제</div><div class="it">통합고용세액공제</div></div></div><div class="card"><div class="ch"><span class="n">05</span>인증 · 스펙업</div><div class="bd"><div class="it">기업부설연구소</div><div class="it b">벤처·이노/메인비즈<br>여성기업 등</div><div class="it b">특허출원 · 상표권</div></div></div><div class="card"><div class="ch"><span class="n">06</span>재무 리스크</div><div class="bd"><div class="it r">가지급금 해결</div><div class="it">가수금 정리</div><div class="it">차명주식 환원</div><div class="it">세무조사 대응</div></div></div></div></div><div class="stage" style="--c:var(--brown);--t:#f1ead9"><div class="sl"><small>STAGE 3</small>안정<br>·<br>NEXT</div><div class="cards"><div class="card"><div class="ch"><span class="n">07</span>절세 · 이익환원</div><div class="bd"><div class="it r">법인세 절감</div><div class="it">배당 설계</div><div class="it">자사주 매입·소각</div><div class="it g">특정법인 설립</div></div></div><div class="card"><div class="ch"><span class="n">08</span>CEO 은퇴 플랜</div><div class="bd" style="padding-bottom:13mm"><div class="it r">임원 보수 설계<small style="color:#222">보수, 배당, 퇴직금</small></div><div class="it">M&amp;A 대응</div><div class="it">청산 대응</div></div></div><div class="card"><div class="ch"><span class="n">09</span>가업승계 · 상속</div><div class="bd"><div class="it">비상장주식 평가</div><div class="it b">가업승계(증여/상속)</div><div class="it r">유고 RISK 사전대응</div></div></div></div></div></div>
+<div class="nb">최근 법·제도 변화로 새로 점검이 필요한 테마 &nbsp;|&nbsp; <span class="y">매년 바뀌는 세법, 먼저 챙겨 드립니다.</span></div>
+<div class="ft"><span data-ct=""></span><span class="cp">ⓒ2026. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></div>
+<div class="tbox" style="left:87.2mm;top:256mm;width:54.5mm"><div class="tb-t">재원 마련 설계<br>(법규 준수 기본)</div></div>
+</section>
+<section class="sheet" data-sheet="" id="s2">
+<div class="p2h"><span>삼성생명 기업 경영 컨설팅</span><div class="lg"><img src="consult_theme_img/logo_gold.png" alt="Samsung Financial Networks"></div></div>
+<div class="p2t">넘볼 수 없는 경쟁력, 삼성생명 VVIP 컨설팅 역량!</div>
+<div class="p2s">국세청, 부동산투자, 자산운용 등 풍부한 현장경험의 전문가들이 함께 합니다.</div>
+<div class="slot a" data-fit="contain"><img src="consult_theme_img/p2_expert.png" data-orig="consult_theme_img/p2_expert.png" alt="전문가그룹"></div>
+<div class="p2h2">PB가 뽑은 최고의 ‘PB하우스’ 삼성생명 FP센터</div>
+<div class="slot b" data-fit="contain"><img src="consult_theme_img/p2_chart.png" data-orig="consult_theme_img/p2_chart.png" alt="PB가 뽑은 최고의 PB하우스 부문별 종합 점수"></div>
+<div class="src">(출처 : 한경MONEY 2026.03.26일 통권 제251호)</div>
+<div class="ft" style="margin-top:3mm"><span data-ct=""></span><span class="cp">ⓒ2026. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></div>
+</section>
+</div>
+
+
+<script src="../contacts.js"></script>
+<script src="../copyright.js"></script>
+<script src="../gc.js"></script>
+<script src="../pagetitle.js" data-repo="yangji-madang/SLGFC"></script>
+
+</body></html>
