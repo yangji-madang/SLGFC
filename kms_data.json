@@ -8,11 +8,11 @@
    "pin": false,
    "groups": [
     {
-     "title": "삼성생명 컨설팅 테마",
+     "title": "삼성생명 컨설팅 소개",
      "pin": false,
      "links": [
       {
-       "label": "컨설팅 테마 모음",
+       "label": "컨설팅 영역",
        "url": "https://yangji-madang.github.io/SLGFC/consult/consult_theme.html",
        "tags": [
         "컨설팅",
