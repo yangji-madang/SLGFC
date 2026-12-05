@@ -28,20 +28,20 @@
      "pin": false,
      "links": [
       {
-       "label": "정관 컨설팅",
-       "url": "https://yangji-madang.github.io/SLGFC/consult/aol.html",
-       "tags": [
-        "정관"
-       ],
-       "pin": true
-      },
-      {
        "label": "경정청구 리플렛",
        "url": "https://yangji-madang.github.io/SLGFC/consult/tax_refund.html",
        "tags": [
         "경정청구",
         "세금",
         "환급"
+       ],
+       "pin": false
+      },
+      {
+       "label": "정관 컨설팅",
+       "url": "https://yangji-madang.github.io/SLGFC/consult/aol.html",
+       "tags": [
+        "정관"
        ],
        "pin": false
       }
