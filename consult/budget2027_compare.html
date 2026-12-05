@@ -95,7 +95,8 @@ table.t{width:100%;border-collapse:collapse;font-size:13.5px}
  body{font-size:10.5pt}
  @page{size:A4;margin:10mm}
 }
-@media print{.oo{display:none!important}}
+@media print{.oo{display:none!important}body.pm-cur .pane{display:none!important}body.pm-cur .pane.on,body.pm-cur #p-r.on{display:block!important;page-break-before:auto!important}body.pm-all .pane:not(#p-r){display:block!important}body.pm-all #p-r{display:none!important}}
+.prw{position:relative;display:inline-block}#prm{position:absolute;right:0;top:100%;margin-top:3px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:30;min-width:190px}#prm[hidden]{display:none}#prm button{display:block;width:100%;text-align:left;background:#fff;color:#1c2740;border:0;border-bottom:1px solid var(--line);padding:8px 10px;font-size:13.5px;cursor:pointer;border-radius:0}#prm button:last-child{border-bottom:0}#prm button:hover{background:var(--soft)}#prm small{color:var(--mut);font-weight:400}
 .po{display:none}@media print{.po{display:inline}}
 </style>
 </head>
@@ -118,7 +119,7 @@ table.t{width:100%;border-collapse:collapse;font-size:13.5px}
   <label for="kw">검색어</label>
   <input id="kw" type="search" placeholder="예) 두루누리, 아이맞이, 세액공제" autocomplete="off">
   <button id="rs" class="g" type="button">초기화</button>
-  <button id="pr" type="button" class="noprint">인쇄</button>
+  <span class="prw noprint"><button id="pr" type="button" aria-haspopup="true">인쇄 ▾</button><div id="prm" hidden><button type="button" data-pm="cur">현재 탭 인쇄 <small id="prn"></small></button><button type="button" data-pm="all">전체 인쇄 <small>(요약·4개 탭)</small></button></div></span>
   <span class="cnt" id="cnt"></span>
 </div>
 
@@ -1013,7 +1014,13 @@ document.addEventListener('keydown',function(e){
 document.getElementById('cat').addEventListener('change',function(){cur='s';render();});
 document.getElementById('kw').addEventListener('input',render);
 document.getElementById('rs').addEventListener('click',function(){document.getElementById('kw').value='';document.getElementById('cat').value='all';cur='s';render();});
-document.getElementById('pr').addEventListener('click',function(){window.print();});
+(function(){var b=document.getElementById('pr'),m=document.getElementById('prm');
+ function nm(){return cur==='r'?'검색 결과':(TABN[cur]||'');}
+ b.addEventListener('click',function(e){e.stopPropagation();document.getElementById('prn').textContent='('+nm()+')';m.hidden=!m.hidden;});
+ document.addEventListener('click',function(e){if(!e.target.closest('.prw'))m.hidden=true;});
+ m.addEventListener('click',function(e){var t=e.target.closest('button[data-pm]');if(!t)return;m.hidden=true;
+  document.body.classList.add('pm-'+t.getAttribute('data-pm'));setTimeout(function(){window.print();},60);});
+ window.addEventListener('afterprint',function(){document.body.classList.remove('pm-cur','pm-all');});})();
 document.getElementById('yr').textContent=String(new Date().getFullYear());
 try{var fs=JSON.parse(localStorage.getItem('b27cmp_fmt')||'null');if(fs){if(fs.f)document.body.style.fontFamily=fs.f;if(fs.s)document.body.style.fontSize=fs.s+'px';}}catch(x){}
 build();summary();render();
