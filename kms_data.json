@@ -48,6 +48,25 @@
      ]
     },
     {
+     "title": "인증 제도",
+     "pin": false,
+     "links": [
+      {
+       "label": "인증제도 백서",
+       "url": "https://yangji-madang.github.io/SLGFC/consult/cert_whitepaper.html",
+       "tags": [
+        "인증",
+        "연구소",
+        "벤처",
+        "이노비즈",
+        "메인비즈",
+        "여성기업"
+       ],
+       "pin": false
+      }
+     ]
+    },
+    {
      "title": "정부지원제도",
      "pin": false,
      "links": [
@@ -174,25 +193,6 @@
        "label": "2027년 예산안 확정 비교",
        "url": "https://yangji-madang.github.io/SLGFC/consult/budget2027_compare.html",
        "tags": [],
-       "pin": false
-      }
-     ]
-    },
-    {
-     "title": "인증 제도",
-     "pin": false,
-     "links": [
-      {
-       "label": "인증제도 백서",
-       "url": "https://yangji-madang.github.io/SLGFC/consult/cert_whitepaper.html",
-       "tags": [
-        "인증",
-        "연구소",
-        "벤처",
-        "이노비즈",
-        "메인비즈",
-        "여성기업"
-       ],
        "pin": false
       }
      ]
