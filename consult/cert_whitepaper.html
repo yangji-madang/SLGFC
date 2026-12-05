@@ -261,15 +261,10 @@ function nFlag(c){var n=0;(c.req||[]).forEach(function(r){if(r.f)n++});(c.ben||[
 function linkUrl(u){try{return encodeURI(decodeURI(u))}catch(e){return u}}
 
 /* 인포그래픽 */
-function renderOverview(){
+function renderOverview(tbl){
   var cs=sorted(),fl=0;cs.forEach(function(c){fl+=nFlag(c)});
   var h='<div class="kpi"><div><b>'+cs.length+'종</b><span>수록 인증·확인 제도</span></div><div><b>'+CATS.filter(function(k){return cs.some(function(c){return c.cat===k})}).length+'개</b><span>분류</span></div><div><b>'+DIMS.length+'가지</b><span>요건 비교 항목</span></div><div><b>'+fl+'건</b><span>확인 필요 표시 항목</span></div></div>';
-  h+='<div class="hd">요건 한눈에 보기<small>노란색 칸 = 별도 요건이 있는 항목 · 회색 = 제한 없음</small></div>';
-  h+='<div class="tw"><table class="g"><thead><tr><th>인증</th>'+DIMS.map(function(d){return '<th>'+d[1]+'</th>'}).join('')+'<th>지원혜택</th></tr></thead><tbody>';
-  cs.forEach(function(c){
-    h+='<tr><td>'+esc(c.name)+rgb(c)+'</td>'+DIMS.map(function(d){var v=(c.m||{})[d[0]]||'-';var n=(v==='제한 없음'||v==='-');return '<td class="'+(n?'n':'y')+'">'+rich(v)+'</td>'}).join('')+'<td class="bn">'+(c.ben||[]).map(function(b){return esc(b.t)}).join(' · ')+'</td></tr>';
-  });
-  h+='</tbody></table></div><div class="lg">※ 세부 수치와 평가 기준은 상세 탭과 주관기관 최신 공고로 확인하십시오.</div>';
+  h+=tbl||'';
   h+='<div class="hd" style="margin-top:8px">인증별 핵심 카드</div>';
   CATS.forEach(function(k){
     var g=cs.filter(function(c){return c.cat===k});if(!g.length)return;
@@ -306,12 +301,12 @@ function renderInfo(){
 /* 요약 */
 function renderSum(){
   var cs=sorted();
-  var h='<div class="hd pbk">요약 비교표<small>머리글 행과 첫 열 고정 · 수록 순서</small></div><div class="tw"><table class="g"><thead><tr><th>인증</th><th>주관·확인기관</th>'+DIMS.map(function(d){return '<th>'+d[1]+'</th>'}).join('')+'<th>핵심 혜택</th></tr></thead><tbody>';
+  var h='<div class="hd">요약 비교표<small>머리글 행과 첫 열 고정 · 수록 순서</small></div><div class="tw"><table class="g"><thead><tr><th>인증</th><th>주관·확인기관</th>'+DIMS.map(function(d){return '<th>'+d[1]+'</th>'}).join('')+'<th>핵심 혜택</th></tr></thead><tbody>';
   cs.forEach(function(c){
     h+='<tr><td>'+esc(c.name)+rgb(c)+'</td><td>'+rich(c.org)+'</td>'+DIMS.map(function(d){var v=(c.m||{})[d[0]]||'-';var n=(v==='제한 없음'||v==='-');return '<td class="'+(n?'n':'y')+'">'+rich(v)+'</td>'}).join('')+'<td>'+(c.ben||[]).map(function(b){return esc(b.t)}).join(' · ')+'</td></tr>';
   });
   h+='</tbody></table></div><div class="lg">※ 노란색 칸은 별도 요건이 있는 항목입니다. 확인 필요 항목은 상세 탭에 표시했습니다.</div>';
-  $('#p-sum').innerHTML=renderOverview()+h;
+  $('#p-sum').innerHTML=renderOverview(h);
 }
 
 function hl(s,q){if(!q)return s;try{var re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');return s.replace(/(<[^>]+>)|([^<]+)/g,function(m,tag,txt){return tag?tag:txt.replace(re,'<mark>$1</mark>')})}catch(e){return s}}
