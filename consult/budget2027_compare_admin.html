@@ -914,6 +914,7 @@ function LAW(n){return [n,'https://www.law.go.kr/lsSc.do?menuId=1&subMenuId=15&q
  ]
 };/*}S*/
 var TABN={s:'요약',g:'정부지원',e:'고용지원',k:'고용유지',b:'출산·육아'};
+document.querySelectorAll('.pane').forEach(function(p){var k=p.id.replace('p-','');p.setAttribute('data-pt',k==='r'?'검색 결과':(TABN[k]||''));});
 var cur='s';
 
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -1035,6 +1036,7 @@ body.editing #fmt2{display:flex}#fmt2 select,#fmt2 button{font:inherit;font-size
 
 #edst{position:fixed;top:92px;right:12px;z-index:99999;max-width:92vw;background:#fff8e3;border:1px solid #e3cf9a;border-radius:6px;padding:5px 10px;font-size:12.5px;display:none}
 @media print{body.pm-cur .pane{display:none!important}body.pm-cur .pane.on,body.pm-cur #p-r.on{display:block!important;page-break-before:auto!important}body.pm-all .pane:not(#p-r){display:block!important}body.pm-all #p-r{display:none!important}}
+@media print{.t td.it,.t td.bf,.t td.af{min-width:0!important}.t th,.t td{overflow-wrap:anywhere}.pane[data-pt]:before{content:attr(data-pt);display:block;font-size:14pt;font-weight:800;color:var(--navy);border-bottom:2px solid var(--navy);padding:0 0 3px;margin:0 0 8px}}
 .prw{position:relative;display:inline-block}#prm{position:absolute;right:0;top:100%;margin-top:3px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:30;min-width:190px}#prm[hidden]{display:none}#prm button{display:block;width:100%;text-align:left;background:#fff;color:#1c2740;border:0;border-bottom:1px solid var(--line);padding:8px 10px;font-size:13.5px;cursor:pointer;border-radius:0}#prm button:last-child{border-bottom:0}#prm button:hover{background:var(--soft)}#prm small{color:var(--mut);font-weight:400}
 @media print{#edbar,#edst{display:none!important}}
 </style>
