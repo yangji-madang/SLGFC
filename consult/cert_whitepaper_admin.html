@@ -56,12 +56,16 @@ function ip(p,v){return '<input class="t" data-ip="'+p+'" value="'+esc(v)+'">'}
 function get(p){var o=D;p.split('.').forEach(function(k){o=o==null?o:o[k]});return o}
 function set(p,v){var a=p.split('.'),o=D;for(var i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=v}
 function list(){
-  $('#ls').innerHTML='<button data-s="meta" class="'+(cur==='meta'?'on':'')+'">표지 문구</button><button data-s="docs" class="'+(cur==='docs'?'on':'')+'">서류 목록(공통)</button>'+D.certs.map(function(c,i){return '<button data-s="'+i+'" class="'+(cur===i?'on':'')+'">'+esc(c.name)+'</button>'}).join('')+'<button class="ad" id="addc" style="width:100%;text-align:center">+ 인증 추가</button>';
+  $('#ls').innerHTML='<button data-s="meta" class="'+(cur==='meta'?'on':'')+'">표지 문구</button><button data-s="docs" class="'+(cur==='docs'?'on':'')+'">서류 목록(공통)</button><button data-s="ig" class="'+(cur==='ig'?'on':'')+'">인포그래픽</button>'+D.certs.map(function(c,i){return '<button data-s="'+i+'" class="'+(cur===i?'on':'')+'">'+esc(c.name)+'</button>'}).join('')+'<button class="ad" id="addc" style="width:100%;text-align:center">+ 인증 추가</button>';
 }
 function form(){
   var h='';
   if(cur==='meta'){
     h='<h3>표지 문구</h3><div class="g2"><label>제목</label>'+ip('meta.title',D.meta.title)+'<label>부제</label>'+ip('meta.sub',D.meta.sub)+'<label>기준일</label>'+ip('meta.basis',D.meta.basis)+'<label>안내 문구</label>'+rt('meta.notice',D.meta.notice)+'</div>';
+  } else if(cur==='ig'){
+    D.meta.ig=D.meta.ig||{};var M=D.meta.ig;
+    h='<h3>인포그래픽 : 머리글</h3><div style="font-size:12px;color:#566074">비워 두면 기본 문구를 씁니다. 강조할 단어는 &lt;em&gt;단어&lt;/em&gt; 형식으로 감싸면 금색으로 표시됩니다.</div><div class="g2"><label>숫자 아래 설명</label>'+ip('meta.ig.cnt',M.cnt||'')+'<label>큰 제목(강조는 &lt;em&gt;)</label>'+ip('meta.ig.head',M.head||'')+'<label>작은 제목</label>'+ip('meta.ig.sub',M.sub||'')+'<label>하단 안내</label>'+ip('meta.ig.note',M.note||'')+'</div>';
+    h+='<h3>인포그래픽 : 카드 목록 (순서는 인증 목록의 순서를 따릅니다)</h3><table><tr><th>인증</th><th>분류</th><th>지역</th><th style="width:60px">아이콘</th><th>핵심 키워드</th><th>대상</th><th>혜택</th><th>숨김</th></tr>'+D.certs.map(function(c,i){c.ig=c.ig||{ic:'',kw:'',tg:'',bn:''};var b='certs.'+i+'.ig.';return '<tr><td><b>'+esc(c.name)+'</b></td><td>'+esc(c.cat)+'</td><td>'+esc(c.reg||'')+'</td><td>'+ip(b+'ic',c.ig.ic)+'</td><td>'+ip(b+'kw',c.ig.kw)+'</td><td>'+ip(b+'tg',c.ig.tg)+'</td><td>'+ip(b+'bn',c.ig.bn)+'</td><td style="text-align:center"><input type="checkbox" data-cb="'+b+'hide"'+(c.ig.hide?' checked':'')+'></td></tr>'}).join('')+'</table>';
   } else if(cur==='docs'){
     var L=D.docs.list;
     h='<h3>서류 목록(공통) : 인증별 필요서류 탭의 서류 마스터</h3><div style="font-size:12px;color:#566074">삭제하면 모든 인증의 표시도 함께 지워집니다. 근거 등급 설명은 아래에서 수정합니다.</div><table><tr><th>분류</th><th>서류명</th><th>발급·확인처</th><th>주소</th><th>발급 방법</th><th>확인 내용</th><th></th></tr>'+L.map(function(r,i){var b='docs.list.'+i+'.';return '<tr><td><select class="t" data-ip="'+b+'g">'+D.docs.groups.map(function(g){return '<option value="'+g.k+'"'+(g.k===r.g?' selected':'')+'>'+esc(g.n)+'</option>'}).join('')+'</select></td><td>'+ip(b+'n',r.n)+'</td><td>'+ip(b+'by',r.by)+'</td><td>'+ip(b+'url',r.url)+'</td><td>'+rt(b+'how',r.how)+'</td><td>'+rt(b+'use',r.use)+'</td><td><button class="rm" data-deldoc="'+i+'">삭제</button></td></tr>'}).join('')+'</table><button class="ad" id="adddoc">+ 서류 추가</button>';
@@ -99,7 +103,7 @@ document.addEventListener('change',function(e){var t=e.target;
   if(t.dataset&&t.dataset.dmdoc){var m=D.certs[cur].dm,id=t.dataset.dmdoc;['R','O','A'].forEach(function(k){m[k]=m[k].filter(function(x){return x!==id})});if(t.value)m[t.value].push(id);return}if(t.dataset&&t.dataset.cb)set(t.dataset.cb,t.checked?1:0)});
 document.addEventListener('click',function(e){
   var t=e.target;
-  if(t.dataset.s!==undefined){cur=(t.dataset.s==='meta'||t.dataset.s==='docs')?t.dataset.s:parseInt(t.dataset.s);show();return}
+  if(t.dataset.s!==undefined){cur=(t.dataset.s==='meta'||t.dataset.s==='docs'||t.dataset.s==='ig')?t.dataset.s:parseInt(t.dataset.s);show();return}
   if(t.id==='addc'){D.certs.push({id:'new'+D.certs.length,name:'새 인증',cat:'기본 확인',org:'',one:'',valid:'',fee:'',where:'',law:[],m:{},req:[],ben:[],flags:[],rule:[],proc:[],key:[],ig:{ic:'📄',kw:'',tg:'',bn:''},dm:{R:[],O:[],A:[],ev:'C',note:'',src:[]}});cur=D.certs.length-1;show();return}
   if(t.id==='delc'){if(confirm('이 인증을 삭제하시겠습니까? 저장 전에는 되돌릴 수 있습니다(새로고침).')){D.certs.splice(cur,1);cur='meta';show()}return}
   if(t.dataset.deldoc!==undefined){var di=parseInt(t.dataset.deldoc),did=D.docs.list[di].id;if(confirm('이 서류를 삭제하시겠습니까? 모든 인증의 표시도 지워집니다.')){D.docs.list.splice(di,1);D.certs.forEach(function(c){if(c.dm)['R','O','A'].forEach(function(k){c.dm[k]=c.dm[k].filter(function(x){return x!==did})})});form()}return}
