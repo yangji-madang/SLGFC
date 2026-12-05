@@ -148,8 +148,9 @@ body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','맑은 고�
 .rh button,.addr{font:inherit;font-size:8pt;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:1.6mm;padding:.2mm 2mm;cursor:pointer}
 .rr{font-weight:800;color:var(--mintd);margin-right:1mm}
 @media print{.rh button,.addr{display:none}}
-.main{justify-content:flex-start!important}</style></head><body>
-<div class="bar"><a class="lk" href="empsupport_info_graph.html">요약페이지</a><a class="lk" href="empsupport_info.html">상세 페이지</a><a class="lk" href="empsupport_info_graph1.html">인포그래픽</a><a class="lk" href="empsupport_finder.html">지원제도 찾기</a><button type="button" id="prt">인쇄 / PDF 저장</button></div>
+.main{justify-content:flex-start!important}.etabs{display:flex;gap:4px;width:210mm;max-width:100%;margin:8px auto 0;border-bottom:2px solid var(--navy,#1f3a6b);flex-wrap:wrap}.etabs a{font:inherit;font-size:12.5pt;font-weight:800;padding:6px 16px;border:1px solid #cdd8ea;border-bottom:0;background:#f3f6fb;color:var(--navy,#1f3a6b);border-radius:6px 6px 0 0;text-decoration:none;white-space:nowrap}.etabs a.on{background:var(--navy,#1f3a6b);color:#fff;border-color:var(--navy,#1f3a6b);cursor:default}@media print{.etabs{display:none!important}}</style></head><body>
+<nav class="etabs" id="etabs"><a href="empsupport_info_graph1.html">인포그래픽</a><a href="empsupport_info_graph.html">요약</a><a href="empsupport_info.html">상세</a><a href="empsupport_finder.html">지원제도 찾기</a><a href="empsupport_map.html">전체질문지도보기</a><a class="on" aria-current="page" href="empsupport_simul.html">지원금 시뮬레이션</a></nav>
+<div class="bar"><button type="button" id="prt">인쇄 / PDF 저장</button></div>
 <section class="sheet" data-sheet><div class="main">
 <header class="ttl"><h1>고용 정부지원금 시뮬레이션</h1><div class="sub">우리 회사 상황을 넣으면 받을 수 있는 지원 규모를 대략 계산합니다<br>입력값은 파란 칸을 수정하세요</div><div class="chips"><span>모의계산</span><span>단위 : 만원</span></div><div class="qd">기준일 <b>2026.11.28</b></div></header>
 <section id="simw"></section>

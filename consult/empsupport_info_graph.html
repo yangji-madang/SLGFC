@@ -196,10 +196,11 @@ body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','맑은 고�
 .gh small#lsel{font-weight:700}
 .bar a.lk.cur{background:var(--navy)!important;color:#fff!important;cursor:default}@media print{.oo{display:none!important}}
 .po{display:none}@media print{.po{display:inline}}
-</style>
+.etabs{display:flex;gap:4px;width:210mm;max-width:100%;margin:8px auto 0;border-bottom:2px solid var(--navy,#1f3a6b);flex-wrap:wrap}.etabs a{font:inherit;font-size:12.5pt;font-weight:800;padding:6px 16px;border:1px solid #cdd8ea;border-bottom:0;background:#f3f6fb;color:var(--navy,#1f3a6b);border-radius:6px 6px 0 0;text-decoration:none;white-space:nowrap}.etabs a.on{background:var(--navy,#1f3a6b);color:#fff;border-color:var(--navy,#1f3a6b);cursor:default}@media print{.etabs{display:none!important}}</style>
 </head>
 <body>
-<div class="bar"><a class="lk" href="empsupport_info.html">상세 페이지</a><a class="lk cur" href="empsupport_info_graph.html" aria-current="page">요약페이지</a><a class="lk" href="empsupport_info_graph1.html">인포그래픽</a><a class="lk" href="empsupport_finder.html">지원제도 찾기</a><a class="lk" href="empsupport_simul.html">지원금 시뮬레이션</a><button type="button" id="prt">인쇄 / PDF 저장</button></div>
+<nav class="etabs" id="etabs"><a href="empsupport_info_graph1.html">인포그래픽</a><a class="on" aria-current="page" href="empsupport_info_graph.html">요약</a><a href="empsupport_info.html">상세</a><a href="empsupport_finder.html">지원제도 찾기</a><a href="empsupport_map.html">전체질문지도보기</a><a href="empsupport_simul.html">지원금 시뮬레이션</a></nav>
+<div class="bar"><button type="button" id="prt">인쇄 / PDF 저장</button></div>
 <div class="tb" id="tb" data-noprint>
 <label class="sr">검색 <input id="q" type="search" placeholder="제도명·대상·요건·지역 (예: 청년, 육아, 부산)" autocomplete="off" aria-label="제도 검색"></label>
 <label>지역 <select id="rg1" aria-label="시·도"></select><select id="rg2" aria-label="시·군·구" disabled></select></label>

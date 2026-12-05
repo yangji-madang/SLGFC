@@ -250,8 +250,9 @@ body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','맑은 고�
  #simw{break-inside:avoid}
  .sm input,.sm select{border:0;background:transparent;appearance:none;-webkit-appearance:none;padding:0}
  .nd.cur{display:none}.tm{text-decoration:none;color:inherit}}
-.bar a.lk.cur{background:var(--navy)!important;color:#fff!important;cursor:default}</style></head><body>
-<div class="bar"><a class="lk" href="empsupport_info.html">상세 페이지</a><a class="lk" href="empsupport_info_graph.html">요약페이지</a><a class="lk" href="empsupport_info_graph1.html">인포그래픽</a><a class="lk" href="empsupport_simul.html">지원금 시뮬레이션</a><button type="button" id="prt">인쇄 / PDF 저장</button></div>
+.bar a.lk.cur{background:var(--navy)!important;color:#fff!important;cursor:default}.etabs{display:flex;gap:4px;width:210mm;max-width:100%;margin:8px auto 0;border-bottom:2px solid var(--navy,#1f3a6b);flex-wrap:wrap}.etabs a{font:inherit;font-size:12.5pt;font-weight:800;padding:6px 16px;border:1px solid #cdd8ea;border-bottom:0;background:#f3f6fb;color:var(--navy,#1f3a6b);border-radius:6px 6px 0 0;text-decoration:none;white-space:nowrap}.etabs a.on{background:var(--navy,#1f3a6b);color:#fff;border-color:var(--navy,#1f3a6b);cursor:default}@media print{.etabs{display:none!important}}</style></head><body>
+<nav class="etabs" id="etabs"><a href="empsupport_info_graph1.html">인포그래픽</a><a href="empsupport_info_graph.html">요약</a><a href="empsupport_info.html">상세</a><a class="on" aria-current="page" href="empsupport_finder.html">지원제도 찾기</a><a href="empsupport_map.html">전체질문지도보기</a><a href="empsupport_simul.html">지원금 시뮬레이션</a></nav>
+<div class="bar"><button type="button" id="prt">인쇄 / PDF 저장</button></div>
 <section class="sheet"><div class="main">
 <header class="ttl"><h1>우리 회사 지원제도 찾기</h1><div class="sub">예·아니오로 따라가며 받을 수 있는 제도를 좁혀 갑니다<br>밑줄 친 용어와 i 표시를 누르면 설명이 열립니다</div><div class="chips"><span>Yes / No 지도</span><span>인쇄 가능</span></div><div class="qd">기준일 <b>2026.11.28</b></div></header>
 <section><div class="gh">1. 우리 회사 기본정보<small>모르는 항목은 '모름'으로 두세요 · 후보 제도의 가능 여부를 자동으로 가려 줍니다</small></div>
@@ -271,8 +272,8 @@ body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','맑은 고�
 </div></div><div class="psum" id="psum"></div></section>
 <section><div class="gh">2. 무엇부터 확인할까요?<small>주제를 고르면 그 주제의 첫 질문으로 시작합니다</small></div><div class="tp" id="tp"></div></section>
 <section><div class="gh">3. 질문 따라가기<small>답한 경로가 위에서 아래로 쌓입니다</small></div><div id="flow"></div>
-<div class="ctl"><button type="button" id="bBack">← 이전 질문</button><button type="button" id="bRst">처음부터</button><button type="button" id="bMap">질문 지도 보기</button><a class="lk2" href="empsupport_map.html" target="_blank" rel="noopener">전체 질문 지도 보기</a></div></section>
-<section class="vw"><div class="gh">질문 지도<a class="lk2" href="empsupport_map.html" target="_blank" rel="noopener">전체 질문 지도 보기</a><small>선택한 주제의 모든 경로 · 지나온 질문은 테두리로 표시</small></div><div class="mapw" id="map"></div></section>
+<div class="ctl"><button type="button" id="bBack">← 이전 질문</button><button type="button" id="bRst">처음부터</button><button type="button" id="bMap">질문 지도 보기</button></div></section>
+<section class="vw"><div class="gh">질문 지도<small>선택한 주제의 모든 경로 · 지나온 질문은 테두리로 표시</small></div><div class="mapw" id="map"></div></section>
 <section><div class="gh">4. 우리 회사 후보 제도 <small id="bagc"></small><small>확정할 제도를 체크하세요</small></div><div id="bag"></div></section>
 <section id="detw" class="hid"><div class="gh">5. 확정 제도 상세 안내<small>대상 · 요건 · 지원내용 · 필요서류</small></div><div id="det"></div></section>
 <section id="simw" class="hid"><div class="gh">6. 지원금·세제 혜택 시뮬레이션<small>파란 칸의 숫자를 바꿔 보세요</small></div><div id="sim"></div></section>
