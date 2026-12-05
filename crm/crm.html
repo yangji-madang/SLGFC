@@ -177,7 +177,7 @@ table.kv{border-collapse:collapse;width:100%;font-size:13px}table.kv th{width:84
   <span id="syncChip" class="chip off">잠금</span>
   <button class="btn" id="btnHelp">사용안내</button>
   <button class="btn" id="btnPrint">인쇄</button>
-  <button class="btn" id="btnLock">잠금</button>
+  <button class="btn" id="btnLock">나가기</button>
   <a class="btn" href="crm_admin.html" style="text-decoration:none">관리</a>
 </header>
 <div id="filter"></div>
@@ -408,7 +408,7 @@ const CS_STATUS = ['준비중', '제안중', '진행중', '진행완료'];
 const CT_STATUS = ['제안예정', '제안중', '계약완료', 'Drop'];
 const FIN_KEYS = [['asset', '자산'], ['equity', '자본'], ['debt', '부채'], ['sales', '매출'], ['op', '영업이익'], ['net', '당기순이익'], ['retained', '미처분이익잉여금'], ['gasu', '가수금'], ['gaji', '가지급금'], ['loan', '대출규모']];
 function newCustomer(kind) {
-  return { id: 'C' + uid(), kind: kind || '법인', name: '', ceo: '', phone: '', est: '', addrType: '사무실', addr: '', sido: '', industry: '', emp: '', keyman: '', grade: 'B', linkId: '', role: kind === '개인' ? '개인고객' : '대표 본인', birth: '', note: '',
+  return { id: 'C' + uid(), kind: kind || '법인', name: '', ceo: '', phone: '', est: '', addrType: '사무실', addr: '', sido: '', industry: '', emp: '', keyman: '', grade: 'B', linkId: '', role: kind === '개인' ? '개인고객' : '대표 본인', birth: '', gender: '', note: '',
     fin: {}, contracts: [], consults: [], todos: [], cAt: nowIso(), uAt: nowIso() };
 }
 function newContract() { return { id: 'T' + uid(), status: '제안예정', pType: '종신', pName: '', insured: '대표', premium: '', term: '', fee: '', dPlan: '', dProp: '', dContract: '', dDrop: '', memo: '' }; }
@@ -496,30 +496,17 @@ function passFilter(c) {
 const filtered = () => DB.customers.filter(passFilter);
 const gradeInfo = g => { const x = (CFG.grades || []).find(x => x.k === g); return x ? { id: x.k, desc: x.desc, color: x.color } : { id: g, desc: '', color: '#7a8499' }; };
 
-/* ───────── 암호화 저장 · GitHub 동기화 (AES-GCM + PBKDF2) ───────── */
+/* ───────── 저장 · GitHub 동기화 (평문 JSON) ───────── */
 const TE = new TextEncoder(), TD = new TextDecoder();
-const SYNC = { cfg: { repo: 'yangji-madang/SLGFC', branch: 'main', path: 'crm/crm-data.enc.json', tok: '', remember: false }, pass: '', salt: null, sha: '', state: 'off', dirty: false, timer: null, busy: false };
+const SYNC = { cfg: { repo: 'yangji-madang/SLGFC', branch: 'main', path: 'crm/crm-data.json', tok: '', remember: false }, on: false, sha: '', state: 'off', dirty: false, timer: null, busy: false };
 function b64e(buf) { const u = new Uint8Array(buf); let t = ''; for (let i = 0; i < u.length; i += 0x8000) t += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(t); }
 function b64d(str) { const t = atob(String(str).replace(/\s/g, '')), u = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) u[i] = t.charCodeAt(i); return u; }
 function loadSyncCfg() { try { const o = JSON.parse(localStorage.getItem(LS_SYNC) || 'null'); if (o) Object.assign(SYNC.cfg, o); } catch (e) {} }
 function saveSyncCfg() { const o = Object.assign({}, SYNC.cfg); if (!o.remember) o.tok = ''; try { localStorage.setItem(LS_SYNC, JSON.stringify(o)); } catch (e) {} }
-async function deriveKey(pass, salt, iter) {
-  if (!window.crypto || !crypto.subtle) throw new Error('이 환경에서는 암호화를 사용할 수 없습니다. https 주소(GitHub Pages)로 접속해 주세요.');
-  const km = await crypto.subtle.importKey('raw', TE.encode(pass), 'PBKDF2', false, ['deriveKey']);
-  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
-}
-const ITER = 250000;
-async function encryptDb() {
-  if (!SYNC.salt) SYNC.salt = crypto.getRandomValues(new Uint8Array(16));
-  const iv = crypto.getRandomValues(new Uint8Array(12)), key = await deriveKey(SYNC.pass, SYNC.salt, ITER);
-  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, TE.encode(JSON.stringify(DB)));
-  return { app: 'crm', v: 1, iter: ITER, salt: b64e(SYNC.salt), iv: b64e(iv), ct: b64e(ct), at: nowIso() };
-}
-async function decryptEnv(env, pass) {
-  if (!env || env.app !== 'crm' || !env.ct) throw new Error('고객관리 데이터 파일이 아닙니다.');
-  const salt = b64d(env.salt), key = await deriveKey(pass, salt, env.iter || ITER);
-  let buf; try { buf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(env.iv) }, key, b64d(env.ct)); } catch (e) { throw new Error('암호가 맞지 않거나 데이터가 손상되었습니다.'); }
-  return { data: JSON.parse(TD.decode(buf)), salt };
+async function encryptDb() { return { app: 'crm', v: 1, data: DB, at: nowIso() }; }
+async function decryptEnv(env) {
+  if (!env || env.app !== 'crm' || !env.data) throw new Error('고객관리 데이터 파일이 아닙니다.');
+  return { data: env.data };
 }
 const ghUrl = () => 'https://api.github.com/repos/' + SYNC.cfg.repo + '/contents/' + SYNC.cfg.path.split('/').map(encodeURIComponent).join('/');
 function ghHead(json) { const h = { Accept: 'application/vnd.github+json' }; if (SYNC.cfg.tok) h.Authorization = 'Bearer ' + SYNC.cfg.tok; if (json) h['Content-Type'] = 'application/json'; return h; }
@@ -542,13 +529,13 @@ async function ghPut(env, sha) {
 }
 function setChip(state, msg) {
   SYNC.state = state; const el = $('#syncChip'); if (!el) return;
-  const L = { off: '잠금', local: '이 기기에만 저장', saving: '저장 중…', ok: '동기화됨', err: '저장 오류', dirty: '저장 대기' };
+  const L = { off: '연결 전', local: '이 기기에만 저장', saving: '저장 중…', ok: '동기화됨', err: '저장 오류', dirty: '저장 대기' };
   el.className = 'chip ' + state; el.textContent = msg || L[state] || state; el.title = '클릭: 동기화 설정';
 }
 /* 변경 알림 → 2초 뒤 자동 저장 */
-function markDirty() { if (!SYNC.pass) return; SYNC.dirty = true; setChip('dirty'); clearTimeout(SYNC.timer); SYNC.timer = setTimeout(flushSave, 2000); }
+function markDirty() { if (!SYNC.on) return; SYNC.dirty = true; setChip('dirty'); clearTimeout(SYNC.timer); SYNC.timer = setTimeout(flushSave, 2000); }
 async function flushSave() {
-  if (!SYNC.pass || SYNC.busy) { if (SYNC.busy) { SYNC.timer = setTimeout(flushSave, 1500); } return; }
+  if (!SYNC.on || SYNC.busy) { if (SYNC.busy) { SYNC.timer = setTimeout(flushSave, 1500); } return; }
   SYNC.busy = true; setChip('saving');
   try {
     const env = await encryptDb();
@@ -564,7 +551,7 @@ async function flushSave() {
         const pick = await askChoice('<b>다른 기기에서 먼저 저장된 데이터가 있습니다.</b><br>어느 쪽을 사용할까요?', [
           { label: '내 화면 내용으로 덮어쓰기', val: 'mine', cls: 'danger' }, { label: '서버 데이터 불러오기', val: 'remote', cls: 'pri' }, { label: '나중에', val: 'later' }]);
         if (pick === 'mine') { SYNC.sha = await ghPut(env, remote.sha) || ''; setChip('ok'); toast('내 내용으로 저장했습니다.'); }
-        else if (pick === 'remote') { const d = await decryptEnv(remote.env, SYNC.pass); applyData(d.data); SYNC.sha = remote.sha; SYNC.salt = d.salt; localStorage.setItem(LS_DB, JSON.stringify(remote.env)); setChip('ok'); renderAll(); toast('서버 데이터를 불러왔습니다.'); }
+        else if (pick === 'remote') { const d = await decryptEnv(remote.env); applyData(d.data); SYNC.sha = remote.sha; localStorage.setItem(LS_DB, JSON.stringify(remote.env)); setChip('ok'); renderAll(); toast('서버 데이터를 불러왔습니다.'); }
         else { setChip('err', '충돌 — 미저장'); }
       }
     }
@@ -576,21 +563,18 @@ function applyData(d) {
   DB = { v: 1, finBase: d.finBase || null, customers: (d.customers || []).map(normalizeCustomer) };
 }
 /* 열기(잠금 해제) : 서버 → 로컬 순으로 찾고, 없으면 새 DB */
-async function unlock(pass, opt) {
-  SYNC.pass = pass; let env = null, remote = null, from = '';
+async function unlock() {
+  SYNC.on = true; let env = null, remote = null, from = '';
   if (SYNC.cfg.repo && SYNC.cfg.path) { try { remote = await ghGet(); } catch (e) { toast('서버 확인 실패 — 이 기기 데이터를 사용합니다. (' + e.message + ')', 4500); } }
   if (remote) { env = remote.env; SYNC.sha = remote.sha; from = 'remote'; }
   else { try { env = JSON.parse(localStorage.getItem(LS_DB) || 'null'); } catch (e) {} from = env ? 'local' : ''; }
   if (env) {
-    const d = await decryptEnv(env, pass); applyData(d.data); SYNC.salt = d.salt;
+    const d = await decryptEnv(env); applyData(d.data);
     if (from === 'remote') try { localStorage.setItem(LS_DB, JSON.stringify(env)); } catch (e) {}
-  } else {
-    if (!opt || !opt.create) { SYNC.pass = ''; return 'none'; }
-    DB = { v: 1, finBase: null, customers: [] };
-  }
+  } else { DB = { v: 1, finBase: null, customers: [] }; }
   setChip(SYNC.cfg.tok ? 'ok' : 'local'); return from || 'new';
 }
-function lockNow() { SYNC.pass = ''; DB = { v: 1, finBase: null, customers: [] }; setChip('off'); showLock(); }
+function lockNow() { SYNC.on = false; DB = { v: 1, finBase: null, customers: [] }; setChip('off'); showLock(); }
 
 /* ───────── 화면 전환 · 필터바 · 대시보드 ───────── */
 let VIEW = 'dash';
@@ -711,7 +695,7 @@ function cardHtml(c) {
   const done = contractSum(c, '계약완료'), prop = contractSum(c, '제안중'), plan = contractSum(c, '제안예정');
   const run = c.consults.filter(s => s.status === '진행중'), pre = c.consults.filter(s => s.status === '준비중' || s.status === '제안중'), fin = c.consults.filter(s => s.status === '진행완료');
   const chip = s => '<span class="cs cs-' + s.status + '" title="' + esc(s.status + (s.issue ? ' · 이슈: ' + s.issue : '')) + '">' + (s.issue && s.status !== '진행완료' ? '⚠ ' : '') + esc(s.cat2 || s.cat1 || '컨설팅') + '</span>';
-  let meta = [c.ceo && (c.kind === '개인' ? '' : '대표 ' + c.ceo), c.sido, c.industry, c.kind !== '개인' && c.est ? '업력 ' + bizAgeText(c.est) : '', c.kind === '개인' && c.birth ? '만 ' + manAge(c.birth) + '세' : ''].filter(Boolean).join(' · ');
+  let meta = [c.ceo && (c.kind === '개인' ? '' : '대표 ' + c.ceo), c.sido, c.industry, c.kind !== '개인' && c.est ? '업력 ' + bizAgeText(c.est) : '', c.kind === '개인' && (c.gender || c.birth) ? [c.gender, c.birth ? '만 ' + manAge(c.birth) + '세' : ''].filter(Boolean).join(' ') : ''].filter(Boolean).join(' · ');
   const link = c.linkId ? DB.customers.find(x => x.id === c.linkId) : null;
   const ppl = isGroup(c) ? linkedPeople(c) : [];
   return '<article class="card st-' + st + '" data-act="open" data-id="' + c.id + '" tabindex="0">' +
@@ -738,6 +722,9 @@ function colDefs() {
     { id: 'ceo', label: '대표자', g: 'base', t: 'text', w: 80, get: c => c.ceo, set: (c, v) => c.ceo = v },
     { id: 'phone', label: '휴대폰', g: 'base', t: 'text', w: 112, get: c => c.phone, set: (c, v) => c.phone = normPhone(v) },
     { id: 'est', label: '설립일', g: 'base', t: 'date', w: 98, get: c => c.est, set: (c, v) => c.est = normDate(v) },
+    { id: 'gender', label: '성별', g: 'base', t: 'sel', opt: ['', '남', '여'], w: 56, get: c => c.gender, set: (c, v) => c.gender = v },
+    { id: 'birth', label: '생년월일', g: 'base', t: 'date', w: 98, get: c => c.birth, set: (c, v) => c.birth = normDate(v) },
+    { id: 'mage', label: '나이(만)', g: 'base', t: 'ro', w: 64, cls: 'r', get: c => { const n = c.birth ? manAge(c.birth) : null; return n == null ? '' : n + '세'; } },
     { id: 'age', label: '업력', g: 'base', t: 'ro', w: 68, get: c => bizAgeText(c.est) },
     { id: 'addrType', label: '주소구분', g: 'base', t: 'sel', opt: ['사무실', '자택'], w: 74, get: c => c.addrType, set: (c, v) => c.addrType = v },
     { id: 'addr', label: '주소', g: 'base', t: 'text', w: 230, get: c => c.addr, set: (c, v) => { c.addr = v; c.sido = sidoOf(v) || c.sido; } },
@@ -862,7 +849,7 @@ function drawTab() {
     h = '<div class="fg">' +
       fld('구분', sel('kind', W.kind, KINDS)) + fld(isP ? '성명' : '회사명', inp('name', W.name)) + fld('고객등급', sel('grade', W.grade, (CFG.grades || []).map(g => [g.k, g.k + ' · ' + g.desc]))) +
       fld(isP ? '본인(성명과 동일 시 생략)' : '대표자명', inp('ceo', W.ceo)) + fld('휴대폰', inp('phone', W.phone, { ph: '010-0000-0000' })) +
-      (isP ? fld('생년월일', inp('birth', W.birth, { t: 'date' }) + '<em class="sub">' + (W.birth ? '만 ' + manAge(W.birth) + '세' : '') + '</em>') : fld('설립일', inp('est', W.est, { t: 'date' }) + '<em class="sub" id="ageTxt">' + (W.est ? '업력 ' + bizAgeText(W.est) : '') + '</em>')) +
+      (isP ? fld('성별', sel('gender', W.gender, [['', '선택'], '남', '여'])) + fld('생년월일', inp('birth', W.birth, { t: 'date' }) + '<em class="sub" id="ageTxt">' + (W.birth ? '만 ' + manAge(W.birth) + '세' : '') + '</em>') : fld('설립일', inp('est', W.est, { t: 'date' }) + '<em class="sub" id="ageTxt">' + (W.est ? '업력 ' + bizAgeText(W.est) : '') + '</em>')) +
       fld('주소 구분', sel('addrType', W.addrType, ['사무실', '자택'])) + fld('주소', inp('addr', W.addr), 'w2') + fld('시도 <small>(주소에서 자동)</small>', sel('sido', W.sido, [''].concat(SIDO_LIST))) +
       fld('업종', inp('industry', W.industry, { list: 'dlIndustry' })) + fld('종업원수', inp('emp', W.emp)) + fld('키맨', inp('keyman', W.keyman)) +
       fld('역할', sel('role', W.role, (CFG.roles || ['대표 본인', '개인고객', '임원', '가족']))) +
@@ -940,6 +927,7 @@ function onWInput(e) {
   const rerender = ['kind', 'cat1', 'status', 'pType', 'done'];
   if (key === 'addr') { const s = sidoOf(v); if (s && W.sido !== s) { W.sido = s; const ss = $('[data-p="sido"]', WOV); if (ss) ss.value = s; } }
   if (key === 'est') { const a = $('#ageTxt', WOV); if (a) a.textContent = v ? '업력 ' + bizAgeText(v) : ''; }
+  if (key === 'birth') { const a = $('#ageTxt', WOV); if (a) a.textContent = v ? '만 ' + manAge(v) + '세' : ''; }
   if (key === 'kind' && ev === 'change') { W.role = v === '개인' ? '개인고객' : (W.role === '개인고객' ? '대표 본인' : W.role); }
   if (ev === 'change' && box && key === 'status' && box.dataset.l === 'consults') { const s = tgt; if (v === '제안중' && !s.dProp) s.dProp = todayStr(); if (v === '진행중' && !s.dRun) s.dRun = todayStr(); if (v === '진행완료' && !s.dDone) s.dDone = todayStr(); }
   if (ev === 'change' && box && key === 'status' && box.dataset.l === 'contracts') { const t = tgt; if (v === '제안중' && !t.dProp) t.dProp = todayStr(); if (v === '계약완료' && !t.dContract) t.dContract = todayStr(); if (v === 'Drop' && !t.dDrop) t.dDrop = todayStr(); }
@@ -1026,7 +1014,7 @@ function openPageHelp() {
   openModal('<div class="hd"><h3>고객관리 사용 안내</h3><span class="sp"></span><button class="x" data-a="x">✕</button></div><div class="bd rich" style="padding:14px 18px;line-height:1.7">' +
     '<h4>화면 구성</h4><ul><li><b>대시보드</b> : 고객 수·등급·시도, 계약(상태×상품유형), 컨설팅 진행 현황, 임박 일정, 재무 신호를 한눈에 봅니다. 숫자·막대를 클릭하면 해당 고객만 걸러집니다.</li><li><b>고객카드</b> : 이슈는 빨간색, D-' + warnDays() + ' 이내(지난 일정 포함)는 주황색, 진행중은 파란색으로 구분합니다. 카드를 누르면 상세가 열립니다.</li><li><b>Master DB</b> : 표에서 바로 수정하고, 엑셀로 올리고 내려받습니다.</li></ul>' +
     '<h4>입력 요령</h4><ul><li>고객은 <b>법인 · 개인사업자(단체)</b>와 <b>개인(인별)</b>으로 구분합니다. 개인은 ‘소속 법인·사업장’을 연결하면 대표·임원 등을 한 회사 아래 묶어 볼 수 있습니다.</li><li>재무 단위는 <b>백만원</b>, 계약의 월보험료·수수료는 <b>원</b>입니다.</li><li>납기는 <b>납입기간</b>으로 해석합니다(예: 20년납).</li><li>컨설팅은 대분류 → 중분류로 고르며, [도움말]에서 요건·서류·근거 법령과 기존 페이지(정관·인증·정책자금 등) 링크를 볼 수 있습니다.</li></ul>' +
-    '<h4>저장과 보안</h4><ul><li>고객 정보는 <b>암호문으로만</b> 저장됩니다(AES-256-GCM). 암호를 잊으면 복구할 수 없으니 반드시 따로 보관하세요.</li><li>GitHub 토큰(Contents 읽기·쓰기)을 넣으면 자동 동기화되고, 넣지 않으면 이 브라우저에만 저장됩니다. 엑셀 내려받기는 정기적으로 백업용으로 사용하세요.</li></ul>' +
+    '<h4>저장과 보안</h4><ul><li>고객 DB는 <b>암호화하지 않고</b> JSON으로 저장됩니다. 공개 저장소에 두면 누구나 볼 수 있으므로 비공개 저장소를 권장합니다.</li><li>GitHub 토큰(Contents 읽기·쓰기)을 넣으면 자동 동기화되고, 넣지 않으면 이 브라우저에만 저장됩니다. 엑셀 내려받기는 정기적으로 백업용으로 사용하세요.</li></ul>' +
     '</div><div class="ft"><button class="btn pri" data-a="x">확인</button></div>', 'wide').addEventListener('click', e => { if (e.target.closest('[data-a]')) closeModal(e.currentTarget); });
 }
 
@@ -1037,7 +1025,7 @@ function loadXL() {
   return new Promise((res, rej) => { const s = document.createElement('script'); s.src = XL_URL; s.onload = res; s.onerror = () => rej(new Error('엑셀 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인하세요.')); document.head.appendChild(s); });
 }
 const XS = {
-  cust: ['고객ID', '구분', '회사명(성명)', '등급', '대표자', '휴대폰', '설립일', '주소구분', '주소', '시도', '업종', '종업원수', '키맨', '역할', '소속고객ID', '생년월일', '참고사항'],
+  cust: ['고객ID', '구분', '회사명(성명)', '등급', '대표자', '휴대폰', '설립일', '주소구분', '주소', '시도', '업종', '종업원수', '키맨', '역할', '소속고객ID', '생년월일', '성별', '참고사항'],
   fin: ['고객ID', '고객명', '연도', '자산', '자본', '부채', '매출', '영업이익', '당기순이익', '미처분이익잉여금', '가수금', '가지급금', '대출규모'],
   ct: ['계약ID', '고객ID', '고객명', '상태', '상품종류', '상품명', '피보험자', '월보험료', '납기', '수수료', '제안예정일', '제안일', '계약일', 'Drop일', '메모'],
   cs: ['컨설팅ID', '고객ID', '고객명', '대분류', '중분류', '진행상황', '이슈사항', '준비시작일', '제안일', '진행시작일', '완료일', '기한', '메모'],
@@ -1053,7 +1041,7 @@ function styleSheet(ws, cols, widths) {
 function buildRows(list) {
   const R = { cust: [], fin: [], ct: [], cs: [], td: [] };
   list.forEach(c => {
-    R.cust.push([c.id, c.kind, c.name, c.grade, c.ceo, c.phone, c.est, c.addrType, c.addr, c.sido, c.industry, num(c.emp) == null ? c.emp : num(c.emp), c.keyman, c.role, c.linkId, c.birth, c.note]);
+    R.cust.push([c.id, c.kind, c.name, c.grade, c.ceo, c.phone, c.est, c.addrType, c.addr, c.sido, c.industry, num(c.emp) == null ? c.emp : num(c.emp), c.keyman, c.role, c.linkId, c.birth, c.gender, c.note]);
     Object.keys(c.fin || {}).sort().forEach(y => { const f = c.fin[y]; if (FIN_KEYS.some(k => f[k[0]] !== '' && f[k[0]] != null)) R.fin.push([c.id, c.name, +y].concat(['asset', 'equity', 'debt', 'sales', 'op', 'net', 'retained', 'gasu', 'gaji', 'loan'].map(k => num(f[k])))); });
     c.contracts.forEach(t => R.ct.push([t.id, c.id, c.name, t.status, t.pType, t.pName, t.insured, num(t.premium), t.term, num(t.fee), t.dPlan, t.dProp, t.dContract, t.dDrop, t.memo]));
     c.consults.forEach(s => R.cs.push([s.id, c.id, c.name, s.cat1, s.cat2, s.status, s.issue, s.dPrep, s.dProp, s.dRun, s.dDone, s.dDue, s.memo]));
@@ -1061,12 +1049,12 @@ function buildRows(list) {
   });
   return R;
 }
-const WID = { cust: [20, 11, 22, 7, 11, 15, 12, 10, 38, 8, 22, 9, 12, 11, 20, 12, 40], fin: [20, 20, 8, 12, 12, 12, 12, 12, 12, 14, 11, 11, 11], ct: [20, 20, 20, 10, 10, 24, 10, 13, 11, 13, 12, 12, 12, 12, 30], cs: [20, 20, 20, 16, 24, 10, 36, 12, 12, 12, 12, 12, 30], td: [20, 20, 20, 8, 36, 12, 8, 7, 20] };
+const WID = { cust: [20, 11, 22, 7, 11, 15, 12, 10, 38, 8, 22, 9, 12, 11, 20, 12, 7, 40], fin: [20, 20, 8, 12, 12, 12, 12, 12, 12, 14, 11, 11, 11], ct: [20, 20, 20, 10, 10, 24, 10, 13, 11, 13, 12, 12, 12, 12, 30], cs: [20, 20, 20, 16, 24, 10, 36, 12, 12, 12, 12, 12, 30], td: [20, 20, 20, 8, 36, 12, 8, 7, 20] };
 async function xlBook(list, withSample) {
   await loadXL(); const wb = new ExcelJS.Workbook(); wb.creator = 'YOON HYUNCHUL'; wb.created = new Date();
   const R = buildRows(list);
   if (withSample) {
-    R.cust.push(['', '법인', '(예시) 삭제 후 입력', 'B', '홍길동', '010-1234-5678', '2015-03-02', '사무실', '서울특별시 강남구 테헤란로 1', '', 'C 제조업', 25, '대표', '대표 본인', '', '', '이 행은 업로드에서 제외됩니다.']);
+    R.cust.push(['', '법인', '(예시) 삭제 후 입력', 'B', '홍길동', '010-1234-5678', '2015-03-02', '사무실', '서울특별시 강남구 테헤란로 1', '', 'C 제조업', 25, '대표', '대표 본인', '', '', '', '이 행은 업로드에서 제외됩니다.']);
     R.fin.push(['', '(예시) 삭제 후 입력', new Date().getFullYear() - 1, 5000, 2000, '', 8000, 600, 400, 1200, 0, 300, 1500]);
     R.ct.push(['', '', '(예시) 삭제 후 입력', '제안예정', '종신', '상품명', '대표', 500000, '20년납', 0, todayStr(), '', '', '', '']);
     R.cs.push(['', '', '(예시) 삭제 후 입력', '정관·지배구조', '정관 현황 진단', '준비중', '', todayStr(), '', '', '', '', '']);
@@ -1109,7 +1097,7 @@ async function xlImport(file) {
       let c = o['고객ID'] && byId[o['고객ID']]; if (!c) { const m = (byName[nm] || []).filter(x => x.kind === kind); if (m.length === 1) c = m[0]; }
       if (!c) { c = newCustomer(kind); if (o['고객ID']) c.id = o['고객ID']; work.push(c); byId[c.id] = c; (byName[nm] = byName[nm] || []).push(c); st.add++; } else st.upd++;
       c.kind = kind; c.name = nm; if (o['등급']) c.grade = o['등급'].toUpperCase(); c.ceo = o['대표자'] || ''; c.phone = normPhone(o['휴대폰']); c.est = normDate(o['설립일']); c.addrType = o['주소구분'] === '자택' ? '자택' : '사무실'; c.addr = o['주소'] || ''; c.sido = o['시도'] || sidoOf(c.addr);
-      c.industry = o['업종'] || ''; c.emp = o['종업원수'] || ''; c.keyman = o['키맨'] || ''; c.role = o['역할'] || c.role; c.linkId = o['소속고객ID'] || ''; c.birth = normDate(o['생년월일']); c.note = o['참고사항'] || ''; c.uAt = nowIso();
+      c.industry = o['업종'] || ''; c.emp = o['종업원수'] || ''; c.keyman = o['키맨'] || ''; c.role = o['역할'] || c.role; c.linkId = o['소속고객ID'] || ''; c.birth = normDate(o['생년월일']); c.gender = /^(남|m)/i.test(o['성별'] || '') ? '남' : /^(여|f)/i.test(o['성별'] || '') ? '여' : ''; c.note = o['참고사항'] || ''; c.uAt = nowIso();
     });
     const find = o => { if (o['고객ID'] && byId[o['고객ID']]) return byId[o['고객ID']]; const m = byName[o['고객명']] || []; return m.length ? m[0] : null; };
     (S.fin || []).filter(o => !skip(o)).forEach(o => { const c = find(o); if (!c) { st.err.push('재무 ' + o.__n + '행: 고객을 찾을 수 없음'); return; } const y = parseInt(o['연도'], 10); if (!y) { st.err.push('재무 ' + o.__n + '행: 연도 없음'); return; } const f = c.fin[y] = c.fin[y] || {}; [['자산', 'asset'], ['자본', 'equity'], ['부채', 'debt'], ['매출', 'sales'], ['영업이익', 'op'], ['당기순이익', 'net'], ['미처분이익잉여금', 'retained'], ['가수금', 'gasu'], ['가지급금', 'gaji'], ['대출규모', 'loan']].forEach(p => { if (o[p[0]] !== undefined) f[p[1]] = o[p[0]] === '' ? '' : (num(o[p[0]]) == null ? '' : num(o[p[0]])); }); st.fin++; });
@@ -1136,7 +1124,7 @@ function printReport(c) {
   const finRows = FIN_KEYS.map(k => [k[1]].concat(yrs.map(y => esc(fmtN(k[0] === 'debt' && num(finOf(c, y).debt) == null ? ratios(finOf(c, y)).debt : finOf(c, y)[k[0]]))))).concat([['부채비율'].concat(yrs.map(y => { const r = ratios(finOf(c, y)); return r.debtRatio == null ? '' : r.debtRatio === Infinity ? '자본잠식' : fmtN(r.debtRatio, 1) + '%'; }))]);
   const sg = signalsOf(c);
   $('#report').innerHTML = '<h2>' + esc(custLabel(c)) + ' <small>' + esc(c.kind) + ' · 등급 ' + esc(c.grade) + ' · 작성일 ' + fmtDate(todayStr()) + '</small></h2>' +
-    '<table class="rt kvt"><tr>' + kv('대표자', c.ceo) + kv('휴대폰', c.phone) + kv(c.kind === '개인' ? '생년월일' : '설립일(업력)', c.kind === '개인' ? fmtDate(c.birth) : (c.est ? fmtDate(c.est) + ' (' + bizAgeText(c.est) + ')' : '')) + '</tr><tr>' + kv('주소(' + c.addrType + ')', c.addr) + kv('시도', c.sido) + kv('업종', c.industry) + '</tr><tr>' + kv('종업원수', c.emp) + kv('키맨', c.keyman) + kv('역할', c.role) + '</tr></table>' +
+    '<table class="rt kvt"><tr>' + kv('대표자', c.ceo) + kv('휴대폰', c.phone) + kv(c.kind === '개인' ? '생년월일' : '설립일(업력)', c.kind === '개인' ? fmtDate(c.birth) : (c.est ? fmtDate(c.est) + ' (' + bizAgeText(c.est) + ')' : '')) + '</tr><tr>' + kv('주소(' + c.addrType + ')', c.addr) + kv('시도', c.sido) + kv('업종', c.industry) + '</tr><tr>' + kv('종업원수', c.emp) + kv('키맨', c.keyman) + kv('역할', c.role) + '</tr>'+(c.kind === '개인' ? '<tr>' + kv('성별', c.gender) + kv('생년월일', c.birth ? fmtDate(c.birth) + ' (만 ' + manAge(c.birth) + '세)' : '') + '<th></th><td></td></tr>' : '')+'</table>' +
     '<h3>재무 현황 <small>(단위: 백만원)</small></h3>' + tb([''].concat(yrs.map(y => y + '년')), finRows) + (sg.length ? '<p class="sigp"><b>재무 신호</b> ' + sg.map(s => esc(s.t + (s.v ? ' ' + s.v : ''))).join(' · ') + '</p>' : '') +
     '<h3>계약 현황</h3>' + tb(['상태', '상품', '피보험자', '월보험료', '납기', '수수료', '제안예정', '제안', '계약', 'Drop'], c.contracts.map(t => [t.status, esc((t.pType ? t.pType + ' ' : '') + t.pName), esc(t.insured), esc(fmtN(t.premium, 0)), esc(t.term), esc(fmtN(t.fee, 0)), fmtDate(t.dPlan), fmtDate(t.dProp), fmtDate(t.dContract), fmtDate(t.dDrop)])) +
     '<h3>컨설팅 진행</h3>' + tb(['대분류', '중분류', '상황', '이슈사항', '준비', '제안', '진행', '완료', '기한'], c.consults.map(s => [esc(s.cat1), esc(s.cat2), s.status, esc(s.issue).replace(/\n/g, '<br>'), fmtDate(s.dPrep), fmtDate(s.dProp), fmtDate(s.dRun), fmtDate(s.dDone), fmtDate(s.dDue)])) +
@@ -1149,40 +1137,34 @@ function printReport(c) {
 function showLock(msg) {
   const el = $('#lock'); el.hidden = false; document.body.classList.add('locked');
   const s = SYNC.cfg, hasLocal = !!localStorage.getItem(LS_DB);
-  el.innerHTML = '<form class="lbox" id="lockForm" autocomplete="off"><h2>고객관리</h2><p class="lsub">고객 정보는 암호화되어 저장됩니다. 암호를 입력하세요.</p>' +
-    '<label class="f"><span>암호</span><input type="password" id="lkPass" autofocus autocomplete="current-password"></label>' +
-    '<label class="f" id="lkRow2" hidden><span>암호 확인 <small>(처음 시작할 때만)</small></span><input type="password" id="lkPass2"></label>' +
-    '<details' + (!s.tok && !hasLocal ? ' open' : '') + '><summary>GitHub 동기화 설정 (선택)</summary><div class="fg1">' +
-    '<label class="f"><span>토큰 <small>(Contents 읽기·쓰기)</small></span><input type="password" id="lkTok" value="' + esc(s.tok) + '" autocomplete="off"></label>' +
-    '<label class="chk"><input type="checkbox" id="lkRem"' + (s.remember ? ' checked' : '') + '> 이 브라우저에 토큰 기억</label>' +
-    '<label class="f"><span>저장소</span><input id="lkRepo" value="' + esc(s.repo) + '"></label><label class="f"><span>파일 경로</span><input id="lkPath" value="' + esc(s.path) + '"></label></div></details>' +
+  el.innerHTML = '<form class="lbox" id="lockForm" autocomplete="off"><h2>고객관리</h2><p class="lsub">GitHub에서 고객 DB를 불러옵니다. 토큰이 없으면 이 브라우저에 저장된 데이터를 사용합니다.</p>' +
+    '<div class="fg1"><label class="f"><span>GitHub 토큰 <small>(Contents 읽기·쓰기 · 저장·동기화용)</small></span><input type="password" id="lkTok" value="' + esc(s.tok) + '" autocomplete="off"></label>' +
+    '<label class="chk"><input type="checkbox" id="lkRem"' + (s.remember ? ' checked' : '') + '> 이 브라우저에 토큰 기억</label></div>' +
+    '<details' + (!s.tok && !hasLocal ? '' : '') + '><summary>저장소 설정</summary><div class="fg1"><label class="f"><span>저장소</span><input id="lkRepo" value="' + esc(s.repo) + '"></label><label class="f"><span>파일 경로</span><input id="lkPath" value="' + esc(s.path) + '"></label></div></details>' +
     '<div class="lmsg" id="lkMsg">' + esc(msg || '') + '</div><div class="lbtn"><button class="btn pri" type="submit">열기</button></div>' +
-    '<p class="lfoot">암호를 잊으면 데이터를 복구할 수 없습니다. 암호는 서버로 전송되지 않습니다.</p></form>';
+    '<p class="lfoot">※ 고객 DB는 암호화하지 않고 저장됩니다. 공개 저장소에 두면 누구나 볼 수 있으니 비공개 저장소를 권장합니다.</p></form>';
   $('#lockForm').addEventListener('submit', async e => {
-    e.preventDefault(); const pass = $('#lkPass').value, m = $('#lkMsg'); if (!pass) { m.textContent = '암호를 입력하세요.'; return; }
+    e.preventDefault(); const m = $('#lkMsg');
     SYNC.cfg.tok = $('#lkTok').value.trim(); SYNC.cfg.remember = $('#lkRem').checked; SYNC.cfg.repo = $('#lkRepo').value.trim() || SYNC.cfg.repo; SYNC.cfg.path = $('#lkPath').value.trim() || SYNC.cfg.path; saveSyncCfg();
-    m.textContent = '확인 중…'; const btn = $('#lockForm button[type=submit]'); btn.disabled = true;
+    m.textContent = '불러오는 중…'; const btn = $('#lockForm button[type=submit]'); btn.disabled = true;
     try {
-      const create = !$('#lkRow2').hidden; if (create && $('#lkPass2').value !== pass) { m.textContent = '암호 확인이 일치하지 않습니다.'; btn.disabled = false; return; }
-      const r = await unlock(pass, { create });
-      if (r === 'none') { $('#lkRow2').hidden = false; $('#lkPass2').focus(); m.textContent = '저장된 데이터가 없습니다. 이 암호로 새로 시작하려면 암호를 한 번 더 입력하고 [열기]를 누르세요.'; btn.disabled = false; return; }
-      el.hidden = true; document.body.classList.remove('locked'); el.innerHTML = ''; if (r === 'new') { markDirty(); } renderAll(); toast(r === 'new' ? '새 고객 DB를 시작했습니다.' : '열었습니다.');
-    } catch (err) { m.textContent = err.message; btn.disabled = false; SYNC.pass = ''; }
+      const r = await unlock(); el.hidden = true; document.body.classList.remove('locked'); el.innerHTML = '';
+      if (r === 'new') markDirty(); renderAll(); toast(r === 'new' ? '새 고객 DB를 시작했습니다.' : '불러왔습니다.');
+    } catch (err) { m.textContent = err.message; btn.disabled = false; SYNC.on = false; }
   });
 }
 function openSyncSettings() {
-  if (!SYNC.pass) return; const s = SYNC.cfg;
+  if (!SYNC.on) return; const s = SYNC.cfg;
   const ov = openModal('<div class="hd"><h3>동기화 · 보안 설정</h3><span class="sp"></span><button class="x" data-a="x">✕</button></div><div class="bd"><div class="fg1">' +
     '<label class="f"><span>GitHub 토큰 <small>(fine-grained · Contents 읽기·쓰기)</small></span><input type="password" id="sTok" value="' + esc(s.tok) + '"></label><label class="chk"><input type="checkbox" id="sRem"' + (s.remember ? ' checked' : '') + '> 이 브라우저에 토큰 기억</label>' +
     '<label class="f"><span>저장소</span><input id="sRepo" value="' + esc(s.repo) + '"></label><label class="f"><span>브랜치</span><input id="sBr" value="' + esc(s.branch) + '"></label><label class="f"><span>파일 경로</span><input id="sPath" value="' + esc(s.path) + '"></label></div>' +
     '<p class="mu" style="margin:8px 0 0">상태: ' + esc($('#syncChip').textContent) + ' · 토큰이 없으면 이 브라우저에만 저장됩니다.</p></div>' +
-    '<div class="ft"><button class="btn" data-a="pw">암호 변경</button><button class="btn" data-a="pull">서버에서 다시 불러오기</button><span class="sp"></span><button class="btn pri" data-a="ok">저장하고 지금 동기화</button></div>', 'narrow');
+    '<div class="ft"><button class="btn" data-a="pull">서버에서 다시 불러오기</button><span class="sp"></span><button class="btn pri" data-a="ok">저장하고 지금 동기화</button></div>', 'narrow');
   ov.addEventListener('click', async e => {
     const a = e.target.closest('[data-a]'); if (!a) return;
     if (a.dataset.a === 'x') return closeModal(ov);
     if (a.dataset.a === 'ok') { s.tok = $('#sTok').value.trim(); s.remember = $('#sRem').checked; s.repo = $('#sRepo').value.trim(); s.branch = $('#sBr').value.trim() || 'main'; s.path = $('#sPath').value.trim(); saveSyncCfg(); SYNC.sha = ''; closeModal(ov); try { const r = s.tok ? await ghGet() : null; if (r) SYNC.sha = r.sha; } catch (er) {} clearTimeout(SYNC.timer); flushSave(); }
-    if (a.dataset.a === 'pull') { if (SYNC.dirty && !(await askConfirm('저장되지 않은 변경이 사라집니다. 계속할까요?', '불러오기', true))) return; try { const r = await ghGet(); if (!r) return toast('서버에 데이터가 없습니다.'); const d = await decryptEnv(r.env, SYNC.pass); applyData(d.data); SYNC.sha = r.sha; SYNC.salt = d.salt; SYNC.dirty = false; localStorage.setItem(LS_DB, JSON.stringify(r.env)); setChip('ok'); closeModal(ov); renderAll(); toast('서버 데이터를 불러왔습니다.'); } catch (er) { toast(er.message, 5000); } }
-    if (a.dataset.a === 'pw') { const np = prompt('새 암호를 입력하세요. (잊으면 복구할 수 없습니다)'); if (!np) return; if (np !== prompt('새 암호를 한 번 더 입력하세요.')) return toast('암호가 일치하지 않아 변경하지 않았습니다.'); SYNC.pass = np; SYNC.salt = null; clearTimeout(SYNC.timer); closeModal(ov); await flushSave(); toast('암호를 변경하고 저장했습니다.'); }
+    if (a.dataset.a === 'pull') { if (SYNC.dirty && !(await askConfirm('저장되지 않은 변경이 사라집니다. 계속할까요?', '불러오기', true))) return; try { const r = await ghGet(); if (!r) return toast('서버에 데이터가 없습니다.'); const d = await decryptEnv(r.env); applyData(d.data); SYNC.sha = r.sha; SYNC.dirty = false; localStorage.setItem(LS_DB, JSON.stringify(r.env)); setChip('ok'); closeModal(ov); renderAll(); toast('서버 데이터를 불러왔습니다.'); } catch (er) { toast(er.message, 5000); } }
   });
 }
 document.addEventListener('click', e => {
@@ -1226,7 +1208,7 @@ document.addEventListener('keydown', e => {
 window.addEventListener('beforeunload', e => { if (SYNC.dirty || (WOV && wDirty())) { e.preventDefault(); e.returnValue = ''; } });
 window.addEventListener('beforeprint', () => { document.body.dataset.print = document.body.dataset.print || VIEW; });
 (async function init() {
-  loadSyncCfg(); await loadConfig(); loadWhitepapers().then(() => { if (SYNC.pass) renderAll(); });
+  loadSyncCfg(); await loadConfig(); loadWhitepapers().then(() => { if (SYNC.on) renderAll(); });
   setChip('off'); showLock();
 })();
 if (/[?&]debug/.test(location.search)) window.__crm = { get W() { return W; }, get DB() { return DB; }, get SYNC() { return SYNC; }, get CFG() { return CFG; } };
