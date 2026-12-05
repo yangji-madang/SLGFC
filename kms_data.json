@@ -82,10 +82,6 @@
        "pin": true
       },
       {
-       "br": true,
-       "pin": false
-      },
-      {
        "label": "고용지원제도 보기",
        "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_info_graph1.html",
        "tags": [
@@ -94,14 +90,6 @@
         "제도",
         "인포그래픽"
        ],
-       "pin": false
-      },
-      {
-       "br": true,
-       "pin": false
-      },
-      {
-       "br": true,
        "pin": false
       },
       {
