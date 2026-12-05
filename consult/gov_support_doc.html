@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>필요서류 : 제도별 필요서류·정보 매트릭스</title>
-<link rel="stylesheet" href="gov_support.css?v=20261111a">
+<link rel="stylesheet" href="gov_support.css?v=20261205c">
 <style>
 body{display:block;min-height:0}
 .fixh,.fixf{display:none}
@@ -144,7 +144,7 @@ table.dt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:
 <main>
   <div id="rgwrap"></div>
   <section class="sec" id="dsec">
-    <h2>검색·선택 <span class="hint">제도명·기관·서류명으로 찾거나 아래 버튼을 눌러 좁혀 보세요. 서류명을 검색하면 그 서류가 필요한 제도만 남고 해당 열이 노랗게 표시됩니다.</span></h2>
+    <h2>검색·선택 <span class="hint oo">제도명·기관·서류명으로 찾거나 아래 버튼을 눌러 좁혀 보세요. 서류명을 검색하면 그 서류가 필요한 제도만 남고 해당 열이 노랗게 표시됩니다.</span></h2>
     <div id="dq">
       <div class="qrow">
         <div><label for="dqs">통합 검색 (제도명·기관·서류명, 공백·쉼표 구분)<span class="ao" id="qmode"><button type="button" data-m="or" class="on">OR</button><button type="button" data-m="and">AND</button></span></label><input type="search" id="dqs" placeholder="예 : 사업자등록증, 청년, 세액공제, 신용보증" autocomplete="off"></div>
@@ -435,7 +435,7 @@ table.dt{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:
     var by=d.url&&G.safeUrl(d.url)?'<a href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">'+esc(d.by)+'</a>':esc(d.by);
     var h='<h3>'+esc(d.n)+'</h3><p class="dpd">'+esc(g.n)+' · 발급·확인처 : '+by+'</p><table class="dpt"><tbody><tr><th>발급 방법</th><td>'+esc(d.how)+'</td></tr><tr><th>확인 내용</th><td>'+esc(d.use)+'</td></tr>';
     ['R','O','A'].forEach(function(m){ if(lst[m].length) h+='<tr><th>'+MK[m]+' '+MN[m]+' ('+lst[m].length+')</th><td>'+lst[m].map(function(it){return '<a href="#" class="plk" data-p="'+esc(it.id)+'">'+esc(it.sn||it.n)+'</a>';}).join(' · ')+'</td></tr>'; });
-    h+='</tbody></table><p class="dpn">※ 제도 이름을 누르면 그 제도의 필요서류 전체를 볼 수 있습니다.</p>';
+    h+='</tbody></table><p class="dpn oo">※ 제도 이름을 누르면 그 제도의 필요서류 전체를 볼 수 있습니다.</p>';
     G.pop(h);
   }
   document.addEventListener('click',function(e){
