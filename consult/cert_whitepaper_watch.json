@@ -1,0 +1,157 @@
+{
+ "checked": "",
+ "items": [
+  {
+   "id": "lab",
+   "name": "기업부설연구소등의 연구개발 지원에 관한 법률 (2026.2.1. 시행)",
+   "url": "https://www.law.go.kr/법령/기업부설연구소등의연구개발지원에관한법률",
+   "base": "기업부설연구소등의 연구개발 지원에 관한 법률 (2026.2.1. 시행)",
+   "status": "baseline",
+   "note": "첫 점검 전 기준 등록"
+  },
+  {
+   "id": "lab",
+   "name": "조세특례제한법 제10조 (연구·인력개발비 세액공제)",
+   "url": "https://www.law.go.kr/법령/조세특례제한법/제10조",
+   "base": "기업부설연구소등의 연구개발 지원에 관한 법률 (2026.2.1. 시행)",
+   "status": "baseline",
+   "note": "첫 점검 전 기준 등록"
+  },
+  {
+   "id": "venture",
+   "name": "벤처기업육성에 관한 특별조치법 제2조의2",
+   "url": "https://www.law.go.kr/법령/벤처기업육성에관한특별조치법/제2조의2",
+   "base": "",
+   "status": "unknown",
+   "note": "기준 시행일 미기록 : 첫 점검에서 기록"
+  },
+  {
+   "id": "venture",
+   "name": "조세특례제한법 제6조 (창업중소기업 등 세액감면)",
+   "url": "https://www.law.go.kr/법령/조세특례제한법/제6조",
+   "base": "",
+   "status": "unknown",
+   "note": "기준 시행일 미기록 : 첫 점검에서 기록"
+  },
+  {
+   "id": "venture",
+   "name": "벤처기업확인요령 (중소벤처기업부 고시 제2026-68호)",
+   "url": "https://www.law.go.kr/행정규칙/벤처기업확인요령",
+   "base": "벤처기업확인요령 중소벤처기업부 고시 제2026-68호 (2026.8.20. 시행)",
+   "status": "baseline",
+   "note": "첫 점검 전 기준 등록"
+  },
+  {
+   "id": "innobiz",
+   "name": "중소기업 기술혁신 촉진법 제15조",
+   "url": "https://www.law.go.kr/법령/중소기업기술혁신촉진법/제15조",
+   "base": "",
+   "status": "unknown",
+   "note": "기준 시행일 미기록 : 첫 점검에서 기록"
+  },
+  {
+   "id": "mainbiz",
+   "name": "중소기업 기술혁신 촉진법 제15조의3 (경영혁신형 중소기업)",
+   "url": "https://www.law.go.kr/법령/중소기업기술혁신촉진법/제15조의3",
+   "base": "",
+   "status": "unknown",
+   "note": "기준 시행일 미기록 : 첫 점검에서 기록"
+  },
+  {
+   "id": "mainbiz",
+   "name": "경영혁신형 중소기업(Main-Biz) 제도 운영규정 (중소벤처기업부 고시 제2026-45호)",
+   "url": "https://www.law.go.kr/행정규칙/경영혁신형중소기업(Main-Biz)제도운영규정",
+   "base": "경영혁신형 중소기업 제도 운영규정 고시 제2026-45호 (2026.6.22. 개정)",
+   "status": "baseline",
+   "note": "첫 점검 전 기준 등록"
+  },
+  {
+   "id": "women",
+   "name": "여성기업지원에 관한 법률 제2조",
+   "url": "https://www.law.go.kr/법령/여성기업지원에관한법률/제2조",
+   "base": "",
+   "status": "unknown",
+   "note": "기준 시행일 미기록 : 첫 점검에서 기록"
+  },
+  {
+   "id": "women",
+   "name": "여성기업지원에 관한 법률 시행령 제2조",
+   "url": "https://www.law.go.kr/법령/여성기업지원에관한법률시행령/제2조",
+   "base": "",
+   "status": "unknown",
+   "note": "기준 시행일 미기록 : 첫 점검에서 기록"
+  },
+  {
+   "id": "root",
+   "name": "뿌리산업 진흥과 첨단화에 관한 법률 제2조",
+   "url": "https://www.law.go.kr/법령/뿌리산업진흥과첨단화에관한법률/제2조",
+   "base": "",
+   "status": "unknown",
+   "note": "기준 시행일 미기록 : 첫 점검에서 기록"
+  },
+  {
+   "id": "family",
+   "name": "가족친화 사회환경의 조성 촉진에 관한 법률 제15조",
+   "url": "https://www.law.go.kr/법령/가족친화사회환경의조성촉진에관한법률/제15조",
+   "base": "",
+   "status": "unknown",
+   "note": "기준 시행일 미기록 : 첫 점검에서 기록"
+  },
+  {
+   "id": "family",
+   "name": "가족친화기업 등 인증기준 (성평등가족부 고시 제2026-5호)",
+   "url": "https://www.law.go.kr/행정규칙/가족친화기업등인증기준",
+   "base": "가족친화기업 등 인증기준 성평등가족부 고시 제2026-5호 (2026.3.5.)",
+   "status": "baseline",
+   "note": "첫 점검 전 기준 등록"
+  },
+  {
+   "id": "social",
+   "name": "사회적기업 육성법 제7조",
+   "url": "https://www.law.go.kr/법령/사회적기업육성법/제7조",
+   "base": "",
+   "status": "unknown",
+   "note": "기준 시행일 미기록 : 첫 점검에서 기록"
+  },
+  {
+   "id": "social",
+   "name": "사회적기업 육성법 제8조 (인증 요건)",
+   "url": "https://www.law.go.kr/법령/사회적기업육성법/제8조",
+   "base": "",
+   "status": "unknown",
+   "note": "기준 시행일 미기록 : 첫 점검에서 기록"
+  },
+  {
+   "id": "youth",
+   "name": "청년고용촉진 특별법",
+   "url": "https://www.law.go.kr/법령/청년고용촉진특별법",
+   "base": "2026년도 청년일자리 강소기업 선정 공고 (고용노동부 제2025-501호 선정결과 2025.12.31.)",
+   "status": "unknown",
+   "note": "기준 시행일 미기록 : 첫 점검에서 기록"
+  },
+  {
+   "id": "disabled",
+   "name": "장애인기업활동 촉진법 제2조",
+   "url": "https://www.law.go.kr/법령/장애인기업활동촉진법/제2조",
+   "base": "",
+   "status": "unknown",
+   "note": "기준 시행일 미기록 : 첫 점검에서 기록"
+  },
+  {
+   "id": "sme",
+   "name": "중소기업기본법 제2조",
+   "url": "https://www.law.go.kr/법령/중소기업기본법/제2조",
+   "base": "",
+   "status": "unknown",
+   "note": "기준 시행일 미기록 : 첫 점검에서 기록"
+  },
+  {
+   "id": "sme",
+   "name": "중소기업기본법 시행령 제3조",
+   "url": "https://www.law.go.kr/법령/중소기업기본법시행령/제3조",
+   "base": "",
+   "status": "unknown",
+   "note": "기준 시행일 미기록 : 첫 점검에서 기록"
+  }
+ ]
+}
