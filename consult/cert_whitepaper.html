@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>정부 인증제도 백서 | 요건 한눈에 보기</title>
+<style>
+:root{--navy:#17294a;--navy2:#2a4470;--gold:#b08435;--goldl:#f5ecd7;--ink:#1d2433;--mut:#566074;--line:#d5dbe6;--soft:#f3f6fb;--red:#b4443c;--redl:#fbeeec;--grn:#2c7a5b;--grnl:#eaf5ef;--amb:#9a6a00;--ambl:#fff4d6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#e9edf3}
+body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',sans-serif;color:var(--ink);font-size:11pt;line-height:1.4;word-break:keep-all;overflow-wrap:normal;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{max-width:1180px;margin:8px auto;background:#fff;box-shadow:0 2px 14px rgba(20,40,80,.18);padding:8px 12px 8px;display:flex;flex-direction:column;gap:8px}
+/* 제목 */
+.ttl{display:flex;align-items:center;gap:12px;background:linear-gradient(110deg,#17294a,#2a4470);color:#fff;border-bottom:3px solid var(--gold);border-radius:6px;padding:6px 12px}
+.ttl h1{font-size:19pt;font-weight:800;white-space:nowrap;line-height:1.1}
+.ttl .sub{flex:1;font-size:10pt;font-weight:600;border-left:1px solid rgba(255,255,255,.55);padding-left:12px;line-height:1.3}
+.ttl .qd{font-size:9pt;white-space:nowrap;color:#ffe08a;font-weight:700}
+.ttl button{font:inherit;font-size:11pt;font-weight:700;padding:4px 14px;border:1px solid #ffe08a;background:var(--gold);color:#fff;border-radius:4px;cursor:pointer;white-space:nowrap}
+/* 탭 */
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);flex-wrap:wrap}
+.tabs button{font:inherit;font-size:12.5pt;font-weight:800;padding:6px 18px;border:1px solid var(--line);border-bottom:0;background:var(--soft);color:var(--navy2);border-radius:6px 6px 0 0;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pane{display:none}
+.pane.on{display:block}
+.hd{display:flex;align-items:center;gap:8px;font-size:14pt;font-weight:800;color:var(--navy);margin:2px 0 6px}
+.hd:before{content:"";width:6px;height:20px;border-radius:2px;background:linear-gradient(var(--gold),#e0b860)}
+.hd small{margin-left:auto;font-size:9.5pt;font-weight:600;color:var(--mut)}
+/* KPI */
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.kpi div{background:var(--goldl);border:1px solid #ead9b8;border-radius:8px;padding:6px 10px;text-align:center}
+.kpi b{display:block;font-size:20pt;color:var(--navy);line-height:1.1}
+.kpi span{font-size:10pt;font-weight:700;color:#7a5a2c}
+/* 요건 히트맵 */
+.tw{overflow:auto;max-height:calc(100vh - 250px);border:1px solid var(--line);border-radius:6px}
+table.g{border-collapse:separate;border-spacing:0;width:100%;font-size:10.5pt}
+table.g th,table.g td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top;background:#fff}
+table.g th{position:sticky;top:0;z-index:2;background:var(--navy);color:#fff;font-weight:800;white-space:nowrap}
+table.g td:first-child,table.g th:first-child{position:sticky;left:0;z-index:1;font-weight:800;color:var(--navy);background:#eef2f9}
+table.g th:first-child{z-index:3;background:var(--navy);color:#fff}
+table.g td.y{background:var(--goldl);font-weight:700;color:#5a4000}
+table.g td.n{color:#8a93a5;background:#fafbfd}
+table.g tr:hover td{filter:brightness(.97)}
+.lg{font-size:9.5pt;color:var(--mut);margin-top:4px}
+/* 카드 */
+.grp{margin:8px 0 4px;font-size:12.5pt;font-weight:800;color:var(--navy2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px}
+.cd{border:1px solid var(--line);border-top:5px solid var(--c,#17294a);border-radius:8px;padding:6px 9px 7px;background:#fff;break-inside:avoid}
+.cd h3{font-size:13.5pt;color:var(--c,#17294a);line-height:1.2}
+.cd p{font-size:10.5pt;color:var(--ink);margin:2px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.chip{display:inline-block;border-radius:8px!important;line-height:1.35;font-size:9.5pt;font-weight:700;padding:1px 8px;border-radius:10px;background:var(--soft);border:1px solid var(--line);color:var(--navy2)}
+.chip.k{background:var(--goldl);border-color:#ead9b8;color:#5a4000}
+.chip.b{background:var(--grnl);border-color:#bfe0cf;color:#1f5a41}
+.cd .lb{font-size:9.5pt;font-weight:800;color:var(--mut);margin-top:4px}
+.cd .go{margin-top:5px;font:inherit;font-size:9.5pt;font-weight:700;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:4px;padding:1px 9px;cursor:pointer}
+/* 상세 */
+.nav{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.nav button{font:inherit;font-size:10pt;font-weight:700;padding:2px 10px;border:1px solid var(--navy2);background:#fff;color:var(--navy2);border-radius:12px;cursor:pointer}
+.dt{border:1px solid var(--line);border-left:6px solid var(--c,#17294a);border-radius:8px;padding:6px 10px 8px;margin-bottom:8px;break-inside:avoid}
+.dt h2{font-size:14.5pt;color:var(--c,#17294a);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dt h2 small{font-size:10pt;font-weight:700;color:var(--mut)}
+.dt .mt{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px 14px;font-size:10.5pt;margin:3px 0 5px}
+.dt .mt b{color:var(--navy2)}
+.dt .lw{font-size:10pt;margin:2px 0 4px}
+.dt .lw a{color:#1b4f9c;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+table.d{width:100%;border-collapse:collapse;font-size:10.5pt}
+table.d th{background:var(--navy);color:#fff;text-align:left;padding:3px 7px;font-weight:800}
+table.d td{border:1px solid var(--line);padding:3px 7px;vertical-align:top}
+table.d td.k{width:24%;font-weight:800;background:#eef2f9;color:var(--navy)}
+.bd{display:inline-block;font-size:8.5pt;font-weight:800;padding:0 6px;border-radius:8px;margin-left:4px;vertical-align:1px}
+.bd.must{background:var(--redl);color:var(--red);border:1px solid #e8b8b3}
+.bd.opt{background:var(--soft);color:var(--mut);border:1px solid var(--line)}
+.bd.chk{background:var(--ambl);color:var(--amb);border:1px solid #ecd28a}
+.fl{margin-top:4px;background:var(--ambl);border:1px solid #ecd28a;border-radius:6px;padding:3px 8px;font-size:10pt;color:#6b4a00}
+/* 찾기 */
+.fd{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:10px;align-items:start}
+.fm{border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:var(--soft)}
+.fm h4{font-size:11.5pt;color:var(--navy);margin:2px 0 4px}
+.fm label{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10.5pt;font-weight:700;margin:3px 0}
+.fm select,.fm input[type=number]{font:inherit;font-size:10.5pt;padding:2px 5px;border:1px solid #9aa6bd;border-radius:4px;width:118px;background:#fff}
+.fm .hv{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:10.5pt;margin-top:2px}
+.fm .hv label{justify-content:flex-start;font-weight:600;margin:0}
+.fm button{font:inherit;font-size:10.5pt;font-weight:700;padding:3px 12px;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:4px;cursor:pointer;margin-top:5px}
+.rs{display:flex;flex-direction:column;gap:6px}
+.sm{background:var(--goldl);border:1px solid #ead9b8;border-radius:8px;padding:5px 10px;font-weight:700;font-size:11pt;color:#5a4000}
+.rc{border:1px solid var(--line);border-left:7px solid var(--sc,#999);border-radius:8px;padding:5px 10px 6px;break-inside:avoid}
+.rc.ok{--sc:var(--grn);background:#fbfefc}
+.rc.cd2{--sc:var(--amb)}
+.rc.no{--sc:#a9b0be;background:#fafafa}
+.rc.held{--sc:var(--navy2);background:#f4f7fc}
+.rc h3{font-size:13pt;color:var(--navy);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.st{font-size:9.5pt;font-weight:800;padding:1px 9px;border-radius:10px;color:#fff;background:var(--sc)}
+.rc ul{list-style:none;font-size:10.5pt;margin-top:2px}
+.rc li{padding-left:18px;position:relative}
+.rc li:before{position:absolute;left:0;font-weight:800}
+.rc li.o:before{content:"✓";color:var(--grn)}
+.rc li.x:before{content:"✗";color:var(--red)}
+.rc li.u:before{content:"△";color:var(--amb)}
+.rc .go{font:inherit;font-size:9.5pt;font-weight:700;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:4px;padding:1px 9px;cursor:pointer;margin-top:4px}
+.hint{border:1px dashed var(--navy2);border-radius:8px;padding:10px;color:var(--navy2);font-weight:700}
+/* 푸터 */
+.ft{border-top:2px solid var(--navy);padding-top:4px;font-size:9.5pt;color:var(--mut)}
+.ft .law{line-height:1.4}
+.ft .row{display:flex;justify-content:space-between;gap:10px;align-items:flex-end;margin-top:3px}
+.ft .l{font-weight:700;color:var(--navy2);font-size:10pt}
+.ft .r{font-size:8.5pt;white-space:nowrap}
+@media(max-width:760px){.two,.fd{grid-template-columns:1fr}.kpi{grid-template-columns:repeat(2,1fr)}.ttl{flex-wrap:wrap}.ttl .sub{border:0;padding:0}}
+@page{size:A4 portrait;margin:8mm}
+@media print{
+  html,body{background:#fff}
+  .wrap{box-shadow:none;margin:0;max-width:none;padding:0}
+  .tabs,.ttl button,.nav,.go,.fm button,.slgct-pr{display:none!important}
+  .tw{max-height:none;overflow:visible}
+  table.g th,table.g td:first-child{position:static}
+  body{font-size:9.5pt}
+  .pane:not(.on){display:none!important}
+  .fd{grid-template-columns:260px 1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <header class="ttl">
+    <h1 id="h1">정부 인증제도 백서</h1>
+    <div class="sub" id="sub"></div>
+    <span class="qd" id="basis"></span>
+    <span id="ctMount"></span>
+    <button type="button" id="prt">인쇄</button>
+  </header>
+  <nav class="tabs" id="tabs">
+    <button type="button" data-t="info" class="on">인포그래픽</button>
+    <button type="button" data-t="sum">요약</button>
+    <button type="button" data-t="det">상세</button>
+    <button type="button" data-t="fnd">내 회사에 맞는 인증찾기</button>
+  </nav>
+
+  <section class="pane on" id="p-info"></section>
+  <section class="pane" id="p-sum"></section>
+  <section class="pane" id="p-det"></section>
+  <section class="pane" id="p-fnd"></section>
+
+  <footer class="ft">
+    <div class="law" id="law"></div>
+    <div class="row"><span class="l" data-ct></span><span class="r">ⓒ<span id="yr">2026</span>. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+var DATA={"ver": "2026-12-05", "meta": {"title": "정부 인증제도 백서", "sub": "중소기업 대표님을 위한 인증 한눈에 보기 : 요건 · 지원내용 · 내 회사 인증찾기", "basis": "기준일 2026.12.05", "notice": "※ 본 자료는 공개된 법령·고시·공고를 바탕으로 정리한 설명용 자료입니다. '확인 필요' 표시 항목은 신청 전 주관기관 최신 공고로 반드시 재확인하십시오."}, "certs": [{"id": "family", "name": "가족친화인증", "cat": "고용·사회가치", "org": "여성가족부 (가족친화인증 심사 : 한국건강가정진흥원)", "one": "일과 가정의 양립 제도를 갖춘 기업·기관에 주는 인증", "valid": "3년", "fee": "확인 필요", "where": "가족친화인증 신청 누리집 (여성가족부 공고 참조)", "law": [{"t": "가족친화 사회환경의 조성 촉진에 관한 법률 제15조", "u": "https://www.law.go.kr/법령/가족친화사회환경의조성촉진에관한법률/제15조"}], "m": {"age": "제한 없음", "size": "제한 없음", "who": "제한 없음", "field": "제한 없음", "rnd": "-", "eval": "심사 통과", "valid": "3년"}, "req": [{"k": "대상", "v": "기업·공공기관 등 (규모 제한 없음)", "must": 1}, {"k": "심사", "v": "가족친화제도(근로시간 유연화, 출산·육아 지원 등) 운영 실태 심사를 통과", "must": 1}, {"k": "결격", "v": "근로기준법 등 노동관계 법령 위반 등 결격사유가 없을 것", "must": 1}], "ben": [{"t": "공공입찰 가점", "d": "조달 입찰 적격심사 등에서 가점 부여", "f": 1}, {"t": "금융 우대", "d": "금융기관 대출금리 우대 등", "f": 1}, {"t": "포상·홍보", "d": "정부 포상 우대, 인증마크 사용", "f": 0}], "flags": ["수수료·세부 가점 배점은 고시(2026-5) 및 기관별 우대 내용 재확인 필요"], "rule": [{"f": "family", "op": "yes", "t": "가족친화제도 운영 중", "hard": 0}, {"f": "dq", "op": "no", "t": "노동법령 위반 등 결격사유 없음", "hard": 1}]}, {"id": "lab", "name": "기업부설연구소", "cat": "업종·연구", "org": "한국산업기술진흥협회 (과학기술정보통신부 위탁)", "one": "연구전담요원과 연구시설을 갖춘 기업에 인정하는 연구개발조직", "valid": "인정 후 유지 (변경·폐지 신고)", "fee": "확인 필요", "where": "한국산업기술진흥협회 연구소 인정 시스템", "law": [{"t": "기업부설연구소등의 연구개발 지원에 관한 법률 (2026.2.1. 시행)", "u": "https://www.law.go.kr/법령/기업부설연구소등의연구개발지원에관한법률"}, {"t": "조세특례제한법 제10조 (연구·인력개발비 세액공제)", "u": "https://www.law.go.kr/법령/조세특례제한법/제10조"}], "m": {"age": "제한 없음", "size": "제한 없음", "who": "제한 없음", "field": "연구 분야", "rnd": "전담요원+시설", "eval": "인정 심사", "valid": "유지 신고"}, "req": [{"k": "연구전담요원", "v": "기업 유형(소기업·중기업·중견·대기업 등)별 최소 인원을 상시 확보 (신법 시행 이후 인원 기준 변경, 확인 필요)", "must": 1, "f": 1}, {"k": "연구시설", "v": "독립된 연구공간, 연구기자재 등 시설 기준 충족 (시행규칙 기준)", "must": 1}, {"k": "신청", "v": "연구개발 내용과 인력을 적은 신청서를 제출 (변경 시 30일 이내 변경신고)", "must": 1}], "ben": [{"t": "연구·인력개발비 세액공제", "d": "연구소 보유 기업의 연구개발비 세액공제 적용 (공제율은 조특법 최신 기준 확인)", "f": 1}, {"t": "연구전담요원 병역특례", "d": "전문연구요원 제도 등 인력 활용 지원", "f": 1}, {"t": "정부 지원사업 참여", "d": "정부 R&D 과제 신청 자격 및 기술이전·사업화 비용 보조 가능성", "f": 0}], "flags": ["연구전담요원 최소 인원은 신법(2026.2.1.) 시행령 원문으로 재확인 필요", "세액공제율(2026년 귀속)은 조특법 최신 개정 확인 필요"], "rule": [{"f": "rndStaff", "op": ">=", "v": 1, "t": "연구전담요원 1명 이상(기업 유형별 기준 확인 필요)", "hard": 0}, {"f": "rnd", "op": ">=", "v": 1, "t": "연구개발 활동 및 투자 실적", "hard": 0}]}, {"id": "mainbiz", "name": "메인비즈", "cat": "기술·경영혁신", "org": "중소벤처기업부 (평가 : 한국경영혁신중소기업협회)", "one": "경영혁신 역량이 우수한 중소기업에 주는 확인", "valid": "확인 필요 (통상 3년)", "fee": "확인 필요", "where": "메인비즈 확인 신청 시스템 (경영혁신형 중소기업 확인 고시)", "law": [{"t": "중소기업 기술혁신 촉진법 (경영혁신형 중소기업 선정 조항, 조문번호 확인 필요)", "u": "https://www.law.go.kr/법령/중소기업기술혁신촉진법"}], "m": {"age": "3년 이상", "size": "중소기업", "who": "제한 없음", "field": "제한 없음", "rnd": "-", "eval": "경영혁신 평가", "valid": "통상 3년"}, "req": [{"k": "기업규모", "v": "중소기업기본법상 중소기업", "must": 1}, {"k": "업력", "v": "창업 후 3년 이상 경과 (고시 기준)", "must": 1}, {"k": "평가", "v": "경영혁신 역량 평가에서 기준 점수 이상 (점수 기준은 고시 확인 필요)", "must": 1, "f": 1}, {"k": "결격", "v": "휴·폐업, 국세·지방세 체납, 금융 불량 등 결격사유가 없을 것", "must": 1}], "ben": [{"t": "정책자금 우대", "d": "중소기업 정책자금 융자 시 우대", "f": 1}, {"t": "보증·금융 우대", "d": "신용보증 보증료 감면, 금리 우대 등", "f": 1}, {"t": "정부 사업 가점", "d": "정부 지원사업·조달 평가 시 가점", "f": 1}], "flags": ["유효기간, 평가 기준 점수, 수수료, 법 조문 번호(제15조의2 또는 제15조의3)는 최신 고시로 재확인 필요"], "rule": [{"f": "smb", "op": "yes", "t": "중소기업에 해당", "hard": 1}, {"f": "age", "op": ">=", "v": 3, "t": "업력 3년 이상", "hard": 1}, {"f": "dq", "op": "no", "t": "휴폐업·체납 등 결격사유 없음", "hard": 1}]}, {"id": "venture", "name": "벤처기업", "cat": "기술·경영혁신", "org": "중소벤처기업부 (확인 : 벤처기업확인기관, 한국벤처캐피탈협회 등)", "one": "혁신성·성장성이 높은 중소기업에 대한 확인 (세제·상장 특례)", "valid": "2년 (확인 필요)", "fee": "확인 필요", "where": "벤처확인종합관리시스템 (벤처인)", "law": [{"t": "벤처기업육성에 관한 특별조치법 제2조의2", "u": "https://www.law.go.kr/법령/벤처기업육성에관한특별조치법/제2조의2"}, {"t": "조세특례제한법 제6조 (창업중소기업 등 세액감면)", "u": "https://www.law.go.kr/법령/조세특례제한법/제6조"}], "m": {"age": "제한 없음", "size": "중소기업", "who": "제한 없음", "field": "제외업종 있음", "rnd": "R&D 5%↑ 또는 투자유치", "eval": "유형별 확인", "valid": "2년"}, "req": [{"k": "기업규모", "v": "중소기업기본법상 중소기업이며 제외업종(주점업 등)이 아닐 것", "must": 1, "f": 1}, {"k": "벤처투자유형", "v": "벤처투자기관 등의 투자금액이 일정 규모 이상이고 자본금 대비 일정 비율 이상 (기준치 확인 필요)", "must": 0, "f": 1}, {"k": "연구개발유형", "v": "연구개발비 규모와 매출 대비 비율(통상 5% 이상) 기준 충족 및 사업성 평가 통과 (비율 기준 확인 필요)", "must": 0, "f": 1}, {"k": "혁신성장유형", "v": "기술 평가기관의 사업성·혁신성 평가에서 우수 판정", "must": 0}], "ben": [{"t": "창업 벤처 세액감면", "d": "창업벤처중소기업 법인세·소득세 감면 (감면율·기간은 조특법 제6조 확인)", "f": 1}, {"t": "지방세 감면", "d": "취득세·재산세 등 감면 (지방세특례제한법 확인)", "f": 1}, {"t": "코스닥 상장 특례·금융 우대", "d": "상장 요건 완화, 보증·융자 우대", "f": 1}], "flags": ["유효기간, 제외업종, 투자·R&D 기준치는 최신 법령으로 재확인 필요", "세액감면은 업종·창업 시기·지역 요건이 별도로 있으므로 개별 검토 필요"], "rule": [{"f": "smb", "op": "yes", "t": "중소기업에 해당", "hard": 1}, {"any": [{"f": "vc", "op": "yes", "t": "벤처투자 유치"}, {"f": "rnd", "op": ">=", "v": 5, "t": "매출 대비 연구개발비 5% 이상"}], "t": "벤처투자 유치 또는 연구개발비 비율 5% 이상(기준치 확인 필요)", "hard": 1}, {"f": "dq", "op": "no", "t": "결격사유 없음", "hard": 1}]}, {"id": "root", "name": "뿌리기업", "cat": "업종·연구", "org": "산업통상자원부 (확인 : 한국생산기술연구원 국가뿌리산업진흥센터)", "one": "주조·금형·용접 등 뿌리산업 업종을 영위하는 기업 확인", "valid": "확인 필요", "fee": "확인 필요", "where": "국가뿌리산업진흥센터 뿌리기업 확인서 신청", "law": [{"t": "뿌리산업 진흥과 첨단화에 관한 법률 제2조", "u": "https://www.law.go.kr/법령/뿌리산업진흥과첨단화에관한법률/제2조"}], "m": {"age": "제한 없음", "size": "제한 없음", "who": "제한 없음", "field": "뿌리 업종", "rnd": "-", "eval": "업종·매출비중", "valid": "확인 필요"}, "req": [{"k": "업종", "v": "주조·금형·소성가공·용접·표면처리·열처리 등 법령상 뿌리산업 공정을 영위", "must": 1}, {"k": "매출 비중", "v": "뿌리산업 관련 매출 비중이 일정 비율(50% 안팎) 이상 (기준 확인 필요)", "must": 1, "f": 1}, {"k": "제출", "v": "사업자등록증, 공정 증빙, 매출 증빙 등", "must": 1}], "ben": [{"t": "정부 지원사업 우대", "d": "뿌리기업 대상 공정개선, 자동화, 스마트공장 지원사업 신청 자격", "f": 1}, {"t": "외국인 근로자 고용 우대", "d": "뿌리 업종 고용허가 관련 우대 (확인 필요)", "f": 1}, {"t": "금융 우대", "d": "정책자금·보증 우대 가능성", "f": 1}], "flags": ["매출 비중 기준, 심사비, 유효기간, 외국인 고용 우대 내용은 최신 공고로 재확인 필요"], "rule": [{"f": "root", "op": "yes", "t": "뿌리산업 업종 영위", "hard": 1}, {"f": "rootShare", "op": ">=", "v": 50, "t": "뿌리산업 매출 비중 50% 안팎 이상(기준 확인 필요)", "hard": 0}]}, {"id": "social", "name": "사회적기업", "cat": "고용·사회가치", "org": "고용노동부 (인증 : 한국사회적기업진흥원)", "one": "취약계층 일자리·사회서비스 등 사회적 목적을 영업활동으로 실현하는 기업", "valid": "인증 유지 (예비 사회적기업 제도 별도)", "fee": "확인 필요", "where": "한국사회적기업진흥원 인증 신청", "law": [{"t": "사회적기업 육성법 제7조", "u": "https://www.law.go.kr/법령/사회적기업육성법/제7조"}], "m": {"age": "제한 없음", "size": "제한 없음", "who": "제한 없음", "field": "사회적 목적", "rnd": "-", "eval": "인증 심사", "valid": "유지"}, "req": [{"k": "조직 형태", "v": "민법상 법인·조합, 상법상 회사, 비영리단체 등 법정 조직 형태", "must": 1}, {"k": "유급 근로자", "v": "유급근로자를 고용하여 영업활동을 수행", "must": 1}, {"k": "사회적 목적", "v": "취약계층 일자리 제공·사회서비스 제공 등 사회적 목적 실현", "must": 1}, {"k": "영업 수입", "v": "영업활동 수입이 노무비 대비 일정 비율 이상 (기준 확인 필요)", "must": 1, "f": 1}, {"k": "이윤 사용", "v": "배분 가능한 이윤의 3분의 2 이상을 사회적 목적에 재투자 (상법상 회사)", "must": 1, "f": 1}], "ben": [{"t": "인건비 지원", "d": "인증 사회적기업 대상 인건비·사업개발비 지원 (확인 필요)", "f": 1}, {"t": "공공구매 우대", "d": "사회적기업 제품 우선구매 대상", "f": 1}, {"t": "세제 지원", "d": "법인세·소득세 감면 등 (확인 필요)", "f": 1}], "flags": ["유형별 비율, 영업수입 기준, 지원금 규모는 연도별 지침 확인 필요"], "rule": [{"f": "social", "op": "yes", "t": "사회적 목적 실현을 주된 사업으로 영위", "hard": 1}, {"f": "emp", "op": ">=", "v": 1, "t": "유급근로자 고용", "hard": 1}]}, {"id": "women", "name": "여성기업", "cat": "신분·소유", "org": "중소벤처기업부 (확인 : 한국여성경제인협회)", "one": "여성이 소유하고 경영하는 기업에 대한 확인 (공공구매 우대)", "valid": "3년", "fee": "확인 필요", "where": "한국여성경제인협회 여성기업확인 신청", "law": [{"t": "여성기업지원에 관한 법률 제2조", "u": "https://www.law.go.kr/법령/여성기업지원에관한법률/제2조"}, {"t": "여성기업지원에 관한 법률 시행령 제2조", "u": "https://www.law.go.kr/법령/여성기업지원에관한법률시행령/제2조"}], "m": {"age": "제한 없음", "size": "제한 없음", "who": "여성 대표(법인은 최대출자자도 여성)", "field": "제한 없음", "rnd": "-", "eval": "서류 확인", "valid": "3년"}, "req": [{"k": "개인사업자", "v": "대표자가 여성", "must": 1}, {"k": "법인사업자", "v": "대표자가 여성이고, 최대출자자가 여성일 것 (시행령 제2조)", "must": 1}, {"k": "제출", "v": "사업자등록증, 법인등기부등본, 주주명부 등", "must": 1}], "ben": [{"t": "공공기관 우선구매", "d": "공공기관의 여성기업 제품 구매 촉진 (비율 기준 확인 필요)", "f": 1}, {"t": "수의계약 한도 상향", "d": "소액 수의계약 시 여성기업 우대 (한도액은 국가계약법령 확인)", "f": 1}, {"t": "입찰 가점·보증 우대", "d": "입찰 적격심사 가점, 신용보증 우대 등", "f": 1}], "flags": ["수의계약 한도액과 공공구매 비율은 국가계약법령 및 중기부 고시 최신본 확인 필요"], "rule": [{"f": "fem", "op": "yes", "t": "대표자가 여성", "hard": 1}, {"f": "femmax", "op": "yes", "t": "법인의 경우 최대출자자가 여성", "hard": 1}]}, {"id": "innobiz", "name": "이노비즈", "cat": "기술·경영혁신", "org": "중소벤처기업부 (평가 : 한국이노비즈협회, 기술보증기금 등)", "one": "기술혁신 역량이 우수한 중소기업에 주는 확인", "valid": "3년", "fee": "확인 필요", "where": "이노비즈 확인 신청 시스템", "law": [{"t": "중소기업 기술혁신 촉진법 제15조", "u": "https://www.law.go.kr/법령/중소기업기술혁신촉진법/제15조"}], "m": {"age": "3년 이상", "size": "중소기업", "who": "제한 없음", "field": "제한 없음", "rnd": "기술혁신 평가", "eval": "기술혁신 평가", "valid": "3년"}, "req": [{"k": "기업규모", "v": "중소기업기본법상 중소기업", "must": 1}, {"k": "업력", "v": "창업 후 3년 이상 경과", "must": 1}, {"k": "평가", "v": "기술혁신 시스템 평가에서 기준 점수 이상 (점수 기준 확인 필요)", "must": 1, "f": 1}, {"k": "결격", "v": "휴·폐업, 국세·지방세 체납, 금융 불량 등 결격사유가 없을 것", "must": 1}], "ben": [{"t": "정책자금·보증 우대", "d": "기술보증기금 등 보증료 감면, 정책자금 우대", "f": 1}, {"t": "정부 R&D 가점", "d": "정부 R&D 과제 선정 시 가점", "f": 1}, {"t": "병역지정업체 가점 등", "d": "병역지정업체 선정 가점 등 (확인 필요)", "f": 1}], "flags": ["수수료·평가 기준 점수·세부 혜택은 최신 공고로 재확인 필요"], "rule": [{"f": "smb", "op": "yes", "t": "중소기업에 해당", "hard": 1}, {"f": "age", "op": ">=", "v": 3, "t": "업력 3년 이상", "hard": 1}, {"f": "dq", "op": "no", "t": "휴폐업·체납 등 결격사유 없음", "hard": 1}]}, {"id": "disabled", "name": "장애인기업", "cat": "신분·소유", "org": "중소벤처기업부 (확인 : 한국장애인기업종합지원센터)", "one": "장애인이 소유하고 경영하는 기업에 대한 확인 (공공구매 우대)", "valid": "확인 필요 (통상 3년)", "fee": "확인 필요", "where": "한국장애인기업종합지원센터 확인 신청", "law": [{"t": "장애인기업활동 촉진법 제2조", "u": "https://www.law.go.kr/법령/장애인기업활동촉진법/제2조"}], "m": {"age": "제한 없음", "size": "제한 없음", "who": "장애인 대표(법인은 소유 요건 확인 필요)", "field": "제한 없음", "rnd": "-", "eval": "서류 확인", "valid": "확인 필요"}, "req": [{"k": "개인사업자", "v": "대표자가 장애인복지법상 등록 장애인 (또는 국가유공자 등 법정 대상)", "must": 1, "f": 1}, {"k": "법인사업자", "v": "대표자가 장애인이며 장애인의 소유 비율 요건 충족 (비율 확인 필요)", "must": 1, "f": 1}, {"k": "제출", "v": "사업자등록증, 장애인등록증 사본, 법인 서류 등", "must": 1}], "ben": [{"t": "공공기관 우선구매", "d": "장애인기업 생산품 우선구매 목표 비율 적용", "f": 1}, {"t": "수의계약·입찰 우대", "d": "소액 수의계약 및 입찰 우대 (확인 필요)", "f": 1}, {"t": "자금·판로 지원", "d": "정책자금, 판로 개척 지원", "f": 1}], "flags": ["법인의 소유 요건, 유효기간, 우선구매 비율은 최신 법령 확인 필요"], "rule": [{"f": "dis", "op": "yes", "t": "대표자가 장애인", "hard": 1}]}, {"id": "sme", "name": "중소기업확인서", "cat": "기본 확인", "org": "중소벤처기업부 (중소기업현황정보시스템 SMS)", "one": "중소기업 해당 여부를 공식 확인하는 서류 (다른 인증의 출발점)", "valid": "해당 사업연도 기준 (매년 갱신)", "fee": "무료", "where": "중소기업현황정보시스템 (SMS)", "law": [{"t": "중소기업기본법 제2조", "u": "https://www.law.go.kr/법령/중소기업기본법/제2조"}, {"t": "중소기업기본법 시행령 제3조", "u": "https://www.law.go.kr/법령/중소기업기본법시행령/제3조"}], "m": {"age": "제한 없음", "size": "업종별 매출액 + 자산 + 독립성", "who": "제한 없음", "field": "제한 없음", "rnd": "-", "eval": "자동 산정", "valid": "매년"}, "req": [{"k": "매출액", "v": "업종별 평균매출액 등이 시행령 별표 기준 이하 (업종별 상이)", "must": 1, "f": 1}, {"k": "자산총액", "v": "자산총액 5천억원 미만", "must": 1, "f": 1}, {"k": "독립성", "v": "상호출자제한기업집단 소속이 아니고 대기업의 지배를 받지 않을 것", "must": 1}], "ben": [{"t": "각종 중소기업 지원 자격", "d": "정책자금, 조달, 세제 등 중소기업 대상 제도의 기본 증빙", "f": 0}, {"t": "다른 인증의 전제", "d": "이노비즈·메인비즈·벤처 등은 중소기업 해당이 전제", "f": 0}], "flags": ["업종별 매출액 기준 구간은 시행령 별표 최신본으로 확인 필요"], "rule": [{"f": "smb", "op": "yes", "t": "중소기업에 해당", "hard": 1}]}, {"id": "youth", "name": "청년일자리 강소기업", "cat": "고용·사회가치", "org": "고용노동부 (구 청년친화강소기업)", "one": "청년이 일하기 좋은 우수 중소·중견기업 선정", "valid": "확인 필요", "fee": "무료 (확인 필요)", "where": "고용노동부 공고 (워크넷 등)", "law": [{"t": "청년고용촉진 특별법", "u": "https://www.law.go.kr/법령/청년고용촉진특별법"}], "m": {"age": "확인 필요", "size": "중소·중견", "who": "제한 없음", "field": "제한 없음", "rnd": "-", "eval": "청년 고용·근로조건 심사", "valid": "확인 필요"}, "req": [{"k": "기업규모", "v": "중소·중견기업, 상시근로자 일정 수 이상 (기준 확인 필요)", "must": 1, "f": 1}, {"k": "청년 고용", "v": "청년 고용 실적 및 고용 안정성 지표 충족", "must": 1, "f": 1}, {"k": "근로조건", "v": "임금·근로시간·복지 등 근로조건 심사 통과", "must": 1, "f": 1}, {"k": "결격", "v": "임금체불, 산재 은폐 등 결격사유가 없을 것", "must": 1}], "ben": [{"t": "청년 채용 지원 우대", "d": "청년 채용 장려금 등 지원사업 우대 (확인 필요)", "f": 1}, {"t": "금융·홍보 혜택", "d": "대출 우대, 채용 홍보 지원 (확인 필요)", "f": 1}], "flags": ["명칭 변경(청년친화강소기업 에서 청년일자리 강소기업)과 요건·혜택은 해당 연도 공고로 전부 재확인 필요"], "rule": [{"f": "smb", "op": "yes", "t": "중소기업(또는 중견기업)에 해당", "hard": 0}, {"f": "emp", "op": ">=", "v": 5, "t": "상시근로자 5인 이상(기준 확인 필요)", "hard": 0}, {"f": "youth", "op": ">=", "v": 1, "t": "청년 상시근로자 보유", "hard": 1}, {"f": "dq", "op": "no", "t": "체불 등 결격사유 없음", "hard": 1}]}]};
+var COL={'신분·소유':'#17294a','기술·경영혁신':'#b08435','업종·연구':'#2c7a5b','고용·사회가치':'#6a4c93','기본 확인':'#566074'};
+var CATS=['기본 확인','신분·소유','기술·경영혁신','업종·연구','고용·사회가치'];
+var DIMS=[['age','업력'],['size','기업규모'],['who','대표자·소유'],['field','업종·분야'],['rnd','인력·R&D'],['eval','평가·심사'],['valid','유효기간']];
+var PRI={sme:0,women:1,disabled:1,venture:2,innobiz:2,mainbiz:2,lab:2,root:3,family:3,youth:3,social:3};
+var $=function(s,r){return (r||document).querySelector(s)};
+var ALLOW={B:1,I:1,U:1,STRONG:1,EM:1,BR:1,SPAN:1};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function rich(s){
+  s=String(s==null?'':s);
+  if(s.indexOf('<')<0)return esc(s);
+  var d=new DOMParser().parseFromString('<div>'+s+'</div>','text/html').body.firstChild;
+  function w(n){
+    var o='';
+    n.childNodes.forEach(function(c){
+      if(c.nodeType===3){o+=esc(c.nodeValue)}
+      else if(c.nodeType===1){
+        var inner=w(c);
+        if(ALLOW[c.tagName]){
+          if(c.tagName==='BR'){o+='<br>';return}
+          var st='';
+          if(c.tagName==='SPAN'){
+            var col=c.style.color,fs=c.style.fontSize;
+            if(col&&/^[#a-z0-9(),.\s%]+$/i.test(col))st+='color:'+col+';';
+            if(fs&&/^[0-9.]+(pt|px|em)$/.test(fs))st+='font-size:'+fs+';';
+          }
+          var t=c.tagName.toLowerCase();
+          o+='<'+t+(st?' style="'+st+'"':'')+'>'+inner+'</'+t+'>';
+        } else o+=inner;
+      }
+    });
+    return o;
+  }
+  return w(d);
+}
+function sorted(){return DATA.certs.slice().sort(function(a,b){return a.name.localeCompare(b.name,'ko')})}
+function nFlag(c){var n=0;(c.req||[]).forEach(function(r){if(r.f)n++});(c.ben||[]).forEach(function(r){if(r.f)n++});n+=(c.flags||[]).length?0:0;return n}
+function linkUrl(u){try{return encodeURI(decodeURI(u))}catch(e){return u}}
+
+/* 인포그래픽 */
+function renderInfo(){
+  var cs=sorted(),fl=0;cs.forEach(function(c){fl+=nFlag(c)});
+  var h='<div class="kpi"><div><b>'+cs.length+'종</b><span>수록 인증·확인 제도</span></div><div><b>'+CATS.filter(function(k){return cs.some(function(c){return c.cat===k})}).length+'개</b><span>분류</span></div><div><b>'+DIMS.length+'가지</b><span>요건 비교 항목</span></div><div><b>'+fl+'건</b><span>확인 필요 표시 항목</span></div></div>';
+  h+='<div class="hd">요건 한눈에 보기<small>노란색 칸 = 별도 요건이 있는 항목 · 회색 = 제한 없음</small></div>';
+  h+='<div class="tw"><table class="g"><thead><tr><th>인증 (가나다순)</th>'+DIMS.map(function(d){return '<th>'+d[1]+'</th>'}).join('')+'</tr></thead><tbody>';
+  cs.forEach(function(c){
+    h+='<tr><td>'+esc(c.name)+'</td>'+DIMS.map(function(d){var v=(c.m||{})[d[0]]||'-';var n=(v==='제한 없음'||v==='-');return '<td class="'+(n?'n':'y')+'">'+rich(v)+'</td>'}).join('')+'</tr>';
+  });
+  h+='</tbody></table></div><div class="lg">※ 세부 수치와 평가 기준은 상세 탭과 주관기관 최신 공고로 확인하십시오.</div>';
+  h+='<div class="hd" style="margin-top:8px">인증별 핵심 카드</div>';
+  CATS.forEach(function(k){
+    var g=cs.filter(function(c){return c.cat===k});if(!g.length)return;
+    h+='<div class="grp" style="color:'+COL[k]+'">'+esc(k)+'</div><div class="cards">';
+    g.forEach(function(c){
+      h+='<div class="cd" style="--c:'+COL[k]+'"><h3>'+esc(c.name)+'</h3><p>'+rich(c.one)+'</p>'
+       +'<div class="lb">핵심 요건</div><div class="chips">'+(c.req||[]).filter(function(r){return r.must}).slice(0,3).map(function(r){return '<span class="chip k">'+esc(r.k)+' : '+rich(r.v)+'</span>'}).join('')+'</div>'
+       +'<div class="lb">주요 혜택</div><div class="chips">'+(c.ben||[]).map(function(b){return '<span class="chip b">'+esc(b.t)+'</span>'}).join('')+'</div>'
+       +'<div class="chips"><span class="chip">유효기간 '+esc(c.valid)+'</span></div>'
+       +'<button type="button" class="go" data-det="'+esc(c.id)+'">상세 보기</button></div>';
+    });
+    h+='</div>';
+  });
+  $('#p-info').innerHTML=h;
+}
+
+/* 요약 */
+function renderSum(){
+  var cs=sorted();
+  var h='<div class="hd">요약 비교표<small>머리글 행과 첫 열 고정 · 가나다순</small></div><div class="tw"><table class="g"><thead><tr><th>인증</th><th>주관·확인기관</th>'+DIMS.map(function(d){return '<th>'+d[1]+'</th>'}).join('')+'<th>핵심 혜택</th></tr></thead><tbody>';
+  cs.forEach(function(c){
+    h+='<tr><td>'+esc(c.name)+'</td><td>'+rich(c.org)+'</td>'+DIMS.map(function(d){var v=(c.m||{})[d[0]]||'-';var n=(v==='제한 없음'||v==='-');return '<td class="'+(n?'n':'y')+'">'+rich(v)+'</td>'}).join('')+'<td>'+(c.ben||[]).map(function(b){return esc(b.t)}).join(' · ')+'</td></tr>';
+  });
+  h+='</tbody></table></div><div class="lg">※ 노란색 칸은 별도 요건이 있는 항목입니다. 확인 필요 항목은 상세 탭에 표시했습니다.</div>';
+  $('#p-sum').innerHTML=h;
+}
+
+/* 상세 */
+function renderDet(){
+  var cs=sorted();
+  var h='<div class="hd">인증별 상세<small>요건 · 지원내용 · 근거 법령</small></div><div class="nav">'+cs.map(function(c){return '<button type="button" data-jump="'+esc(c.id)+'">'+esc(c.name)+'</button>'}).join('')+'</div>';
+  cs.forEach(function(c){
+    h+='<article class="dt" id="d-'+esc(c.id)+'" style="--c:'+(COL[c.cat]||'#17294a')+'"><h2>'+esc(c.name)+'<small>'+esc(c.cat)+'</small></h2>'
+     +'<div class="mt"><div><b>주관·확인</b> : '+rich(c.org)+'</div><div><b>유효기간</b> : '+rich(c.valid)+'</div><div><b>수수료</b> : '+rich(c.fee)+'</div><div><b>신청처</b> : '+rich(c.where)+'</div></div>'
+     +'<div class="lw"><b>근거 법령</b> : '+(c.law||[]).map(function(l){return '<a href="'+esc(linkUrl(l.u))+'" target="_blank" rel="noopener">'+esc(l.t)+'</a>'}).join(' · ')+'</div>'
+     +'<div class="two"><div><table class="d"><thead><tr><th colspan="2">요건</th></tr></thead><tbody>'
+     +(c.req||[]).map(function(r){return '<tr><td class="k">'+esc(r.k)+(r.must?'<span class="bd must">필수</span>':'<span class="bd opt">택일·선택</span>')+(r.f?'<span class="bd chk">확인 필요</span>':'')+'</td><td>'+rich(r.v)+'</td></tr>'}).join('')
+     +'</tbody></table></div><div><table class="d"><thead><tr><th colspan="2">지원내용</th></tr></thead><tbody>'
+     +(c.ben||[]).map(function(b){return '<tr><td class="k">'+esc(b.t)+(b.f?'<span class="bd chk">확인 필요</span>':'')+'</td><td>'+rich(b.d)+'</td></tr>'}).join('')
+     +'</tbody></table></div></div>'
+     +((c.flags||[]).length?'<div class="fl"><b>확인 필요</b> : '+c.flags.map(rich).join(' / ')+'</div>':'')
+     +'</article>';
+  });
+  $('#p-det').innerHTML=h;
+}
+
+/* 인증찾기 */
+var FIELDS=[
+ ['biz','사업자 형태','sel',[['','선택'],['corp','법인'],['indiv','개인']]],
+ ['age','업력(창업 후 경과 연수)','num'],
+ ['smb','중소기업에 해당(중소기업확인서 기준)','yn'],
+ ['emp','상시근로자 수(명)','num'],
+ ['youth','청년(만 15~34세) 상시근로자 수(명)','num'],
+ ['fem','대표자가 여성','yn'],
+ ['femmax','법인의 최대출자자가 여성','yn'],
+ ['dis','대표자가 장애인','yn'],
+ ['rnd','매출 대비 연구개발비 비율(%)','num'],
+ ['rndStaff','연구전담요원 수(명)','num'],
+ ['vc','벤처투자기관 투자 유치','yn'],
+ ['root','뿌리산업 업종 영위(주조·금형·소성가공·용접·표면처리·열처리)','yn'],
+ ['rootShare','뿌리산업 매출 비중(%)','num'],
+ ['family','가족친화제도(유연근무·육아지원) 운영','yn'],
+ ['social','취약계층 고용·사회서비스 등 사회적 목적이 주된 사업','yn'],
+ ['dq','결격사유(국세·지방세 체납, 임금체불, 휴폐업 등)','yn']
+];
+function renderFnd(){
+  var h='<div class="hd">내 회사에 맞는 인증찾기<small>해당 항목만 입력해도 됩니다 · 모르면 비워 두세요(확인 필요로 표시)</small></div><div class="fd"><div class="fm" id="fm"><h4>① 우리 회사 현황</h4>';
+  FIELDS.forEach(function(f){
+    h+='<label><span>'+esc(f[1])+'</span>';
+    if(f[2]==='num')h+='<input type="number" min="0" step="any" data-f="'+f[0]+'">';
+    else if(f[2]==='yn')h+='<select data-f="'+f[0]+'"><option value="">모름</option><option value="yes">예</option><option value="no">아니오</option></select>';
+    else h+='<select data-f="'+f[0]+'">'+f[3].map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join('')+'</select>';
+    h+='</label>';
+  });
+  h+='<h4 style="margin-top:6px">② 이미 보유한 인증</h4><div class="hv">'+sorted().map(function(c){return '<label><input type="checkbox" data-h="'+esc(c.id)+'">'+esc(c.name)+'</label>'}).join('')+'</div>'
+   +'<button type="button" id="fgo">판정하기</button> <button type="button" id="frs" style="background:#fff;color:var(--navy)">초기화</button></div><div class="rs" id="rs"></div></div>';
+  $('#p-fnd').innerHTML=h;
+  var fm=$('#fm');
+  fm.addEventListener('input',judge);fm.addEventListener('change',judge);
+  $('#fgo').addEventListener('click',judge);
+  $('#frs').addEventListener('click',function(){fm.querySelectorAll('input[type=number]').forEach(function(i){i.value=''});fm.querySelectorAll('select').forEach(function(s){s.value=''});fm.querySelectorAll('input[type=checkbox]').forEach(function(i){i.checked=false});judge()});
+  judge();
+}
+function vals(){
+  var v={},held={},n=0;
+  document.querySelectorAll('#fm [data-f]').forEach(function(e){var k=e.getAttribute('data-f'),x=e.value;if(e.type==='number'){v[k]=x===''?null:parseFloat(x)}else v[k]=x;if(x!=='')n++});
+  document.querySelectorAll('#fm [data-h]').forEach(function(e){if(e.checked)held[e.getAttribute('data-h')]=1});
+  return {v:v,held:held,n:n};
+}
+/* 조건 평가 : 'o' 충족, 'x' 미충족, 'u' 확인 필요 */
+function evalCond(c,v){
+  if(c.any){var r=c.any.map(function(a){return evalCond(a,v)});if(r.indexOf('o')>=0)return 'o';if(r.indexOf('u')>=0)return 'u';return 'x'}
+  if(c.f==='femmax'&&v.biz==='indiv')return 'o';
+  var x=v[c.f];
+  if(x===null||x===undefined||x==='')return 'u';
+  if(c.op==='yes')return x==='yes'?'o':'x';
+  if(c.op==='no')return x==='no'?'o':'x';
+  if(c.op==='>=')return x>=c.v?'o':'x';
+  return 'u';
+}
+function judge(){
+  var s=vals(),rs=$('#rs');
+  if(!s.n&&!Object.keys(s.held).length){rs.innerHTML='<div class="hint">왼쪽에 우리 회사 현황을 입력하면 신청해 볼 만한 인증을 자동으로 판정합니다. 모르는 항목은 비워 두셔도 됩니다.</div>';return}
+  var out=[];
+  DATA.certs.forEach(function(c){
+    var res=(c.rule||[]).map(function(r){return {r:r,s:evalCond(r,s.v)}});
+    var st;
+    if(s.held[c.id])st='held';
+    else if(res.some(function(a){return a.s==='x'&&a.r.hard}))st='no';
+    else if(res.some(function(a){return a.s!=='o'}))st='cd';
+    else st='ok';
+    out.push({c:c,res:res,st:st});
+  });
+  var ord={ok:0,cd:1,no:2,held:3};
+  out.sort(function(a,b){return ord[a.st]-ord[b.st]||(PRI[a.c.id]||9)-(PRI[b.c.id]||9)||a.c.name.localeCompare(b.c.name,'ko')});
+  var cnt={ok:0,cd:0,no:0,held:0};out.forEach(function(o){cnt[o.st]++});
+  var h='<div class="sm">판정 결과 : 신청 가능 '+cnt.ok+'종 · 조건부(확인 필요) '+cnt.cd+'종 · 요건 미충족 '+cnt.no+'종 · 이미 보유 '+cnt.held+'종</div>';
+  var lab={ok:'신청 가능',cd:'조건부 · 확인 필요',no:'요건 미충족',held:'이미 보유'};
+  var cls={ok:'ok',cd:'cd2',no:'no',held:'held'};
+  out.forEach(function(o){
+    var c=o.c;
+    h+='<div class="rc '+cls[o.st]+'"><h3>'+esc(c.name)+'<span class="st">'+lab[o.st]+'</span><small style="font-size:9.5pt;color:var(--mut)">'+esc(c.cat)+' · 유효 '+rich(c.valid).replace(/<[^>]+>/g,'')+'</small></h3>';
+    if(o.st!=='held'){
+      h+='<ul>'+o.res.map(function(a){var t=a.r.t;return '<li class="'+(a.s==='o'?'o':a.s==='x'?'x':'u')+'">'+esc(t)+(a.s==='x'?(a.r.hard?' : 필수 요건 미충족':' : 기준 미달(보완 필요)'):a.s==='u'?' : 확인 필요':'')+'</li>'}).join('')+'</ul>';
+      if(o.st==='ok'||o.st==='cd')h+='<div class="chips">'+(c.ben||[]).map(function(b){return '<span class="chip b">'+esc(b.t)+'</span>'}).join('')+'</div>';
+    }
+    h+='<button type="button" class="go" data-det="'+esc(c.id)+'">상세 요건 보기</button></div>';
+  });
+  h+='<div class="lg">※ 입력값 기준의 1차 판정이며 실제 인증 여부는 주관기관 심사로 결정됩니다. 기준치에 확인 필요 표시가 있는 항목은 최신 공고로 재확인하십시오.</div>';
+  rs.innerHTML=h;
+}
+
+/* 탭·이벤트 */
+function tab(t){
+  document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===t)});
+  document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id==='p-'+t)});
+}
+function goDet(id){tab('det');setTimeout(function(){var e=document.getElementById('d-'+id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},30)}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-t]');if(t&&t.closest('#tabs')){tab(t.getAttribute('data-t'));return}
+  var d=e.target.closest('[data-det]');if(d){goDet(d.getAttribute('data-det'));return}
+  var j=e.target.closest('[data-jump]');if(j){var x=document.getElementById('d-'+j.getAttribute('data-jump'));if(x)x.scrollIntoView({behavior:'smooth',block:'start'})}
+});
+$('#prt').addEventListener('click',function(){window.print()});
+
+function renderAll(){
+  $('#h1').textContent=DATA.meta.title;$('#sub').textContent=DATA.meta.sub;$('#basis').textContent=DATA.meta.basis;
+  $('#law').innerHTML='<b>근거</b> : 각 인증 상세 탭의 법령 링크(국가법령정보센터) 참조<br>'+esc(DATA.meta.notice);
+  var keep=vals();
+  renderInfo();renderSum();renderDet();renderFnd();
+}
+$('#yr').textContent=new Date().getFullYear();
+renderAll();
+/* 관리페이지에서 저장한 최신 데이터가 있으면 덮어쓰기 */
+try{
+  fetch('cert_whitepaper.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(j&&j.certs&&j.certs.length){DATA=j;renderAll()}
+  }).catch(function(){});
+}catch(e){}
+})();
+</script>
+<script src="../contacts.js"></script>
+<script src="../copyright.js"></script>
+<script src="../gc.js"></script>
+<script src="../pagetitle.js" data-repo="yangji-madang/SLGFC"></script>
+</body></html>

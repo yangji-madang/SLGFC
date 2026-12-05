@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>정부 인증제도 백서 관리</title>
+<style>
+html{font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+body{margin:0;background:#eef2f6;word-break:keep-all;font-size:14px;color:#1d2433}
+.tb{position:sticky;top:0;z-index:10;background:#17294a;color:#fff;padding:6px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tb b{margin-right:auto}
+.tb button,.tb select,.tb input{font:inherit;font-size:13px;border-radius:4px;border:1px solid #6f8db0;padding:3px 7px}
+.tb button{background:#2a4470;color:#fff;cursor:pointer}.tb button.pri{background:#b08435;border-color:#b08435}
+.tb input[type=color]{padding:0;width:32px;height:26px}.tb input[type=password]{width:150px}
+#st{padding:4px 10px;font-size:13px;color:#17294a;background:#fff4d6}
+.mn{display:grid;grid-template-columns:210px 1fr;gap:8px;padding:8px;max-width:1300px;margin:0 auto}
+.ls{background:#fff;border:1px solid #d5dbe6;border-radius:6px;padding:6px;height:fit-content;position:sticky;top:48px}
+.ls button{display:block;width:100%;text-align:left;font:inherit;font-size:13px;padding:4px 8px;margin:2px 0;border:1px solid #d5dbe6;background:#f3f6fb;border-radius:4px;cursor:pointer}
+.ls button.on{background:#17294a;color:#fff}
+.ed{background:#fff;border:1px solid #d5dbe6;border-radius:6px;padding:8px 10px}
+.ed h3{margin:8px 0 4px;color:#17294a;font-size:15px;border-left:5px solid #b08435;padding-left:6px}
+.g2{display:grid;grid-template-columns:110px 1fr;gap:4px 8px;align-items:start}
+.g2>label{font-weight:700;padding-top:4px}
+input.t,select.t{font:inherit;width:100%;box-sizing:border-box;padding:3px 6px;border:1px solid #9aa6bd;border-radius:4px}
+.rt{min-height:22px;border:1px solid #9aa6bd;border-radius:4px;padding:3px 6px;background:#fffdf6}
+.rt:focus{outline:2px solid #b08435}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{border:1px solid #d5dbe6;padding:3px;vertical-align:top}th{background:#17294a;color:#fff}
+.rm{font:inherit;font-size:12px;cursor:pointer;border:1px solid #b4443c;color:#b4443c;background:#fff;border-radius:4px}
+.ad{font:inherit;font-size:12px;cursor:pointer;border:1px solid #17294a;color:#17294a;background:#fff;border-radius:4px;margin-top:3px;padding:2px 8px}
+textarea{width:100%;box-sizing:border-box;font:12px monospace;min-height:110px;border:1px solid #9aa6bd;border-radius:4px}
+.cp{text-align:right;font-size:11px;color:#51606f;padding:3px 10px}
+@media print{.tb,#st,.ls{display:none}.mn{display:block}}
+</style></head><body>
+<div class="tb"><b>정부 인증제도 백서 관리</b>
+<select id="ff"><option value="">글꼴</option><option>system-ui</option><option>Malgun Gothic</option><option>Apple SD Gothic Neo</option><option>serif</option><option>monospace</option></select>
+<select id="fs"><option value="">크기</option><option>11</option><option>12</option><option>13</option><option>14</option><option>16</option><option>18</option><option>22</option></select>
+<input type="color" id="fc" value="#17294a" title="글자색">
+<button id="bb"><b>B</b></button><button id="bu"><u>U</u></button><button id="bi"><i>I</i></button>
+<input type="password" id="tk" placeholder="GitHub 토큰">
+<button class="pri" id="sv">GitHub 저장</button><button id="dl">JSON 내려받기</button><button id="vw">조회 페이지</button><button id="prt">인쇄</button><span id="ctMount"></span></div>
+<div id="st">왼쪽에서 인증을 고르고 문구를 수정하십시오. 노란 칸(서식 가능)은 글꼴·크기·색·굵게·밑줄·기울임을 적용할 수 있습니다. 수정 후 「GitHub 저장」을 누르면 조회 페이지에 반영됩니다.</div>
+<div class="mn"><div class="ls" id="ls"></div><div class="ed" id="ed"></div></div>
+<div class="cp">ⓒ<span id="yr">2026</span>. YOON HYUNCHUL, ALL RIGHTS RESERVED.</div>
+<script src="../admtools.js"></script>
+<script src="../contacts.js"></script>
+<script src="../copyright.js"></script>
+<script src="../gc.js"></script>
+<script src="../pagetitle.js" data-repo="yangji-madang/SLGFC"></script>
+<script>
+(function(){
+var REPO='yangji-madang/SLGFC',PATH='consult/cert_whitepaper.json',TKEY='info_gh_token';
+var D=null,cur=0,st=document.getElementById('st'),$=function(s){return document.querySelector(s)};
+var CATS=['기본 확인','신분·소유','기술·경영혁신','업종·연구','고용·사회가치'];
+var DIMS=[['age','업력'],['size','기업규모'],['who','대표자·소유'],['field','업종·분야'],['rnd','인력·R&D'],['eval','평가·심사'],['valid','유효기간']];
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function rt(p,v){return '<div class="rt" contenteditable="true" data-rt="'+p+'">'+(v==null?'':v)+'</div>'}
+function ip(p,v){return '<input class="t" data-ip="'+p+'" value="'+esc(v)+'">'}
+function get(p){var o=D;p.split('.').forEach(function(k){o=o==null?o:o[k]});return o}
+function set(p,v){var a=p.split('.'),o=D;for(var i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=v}
+function list(){
+  $('#ls').innerHTML='<button data-s="meta" class="'+(cur==='meta'?'on':'')+'">표지 문구</button>'+D.certs.map(function(c,i){return '<button data-s="'+i+'" class="'+(cur===i?'on':'')+'">'+esc(c.name)+'</button>'}).join('')+'<button class="ad" id="addc" style="width:100%;text-align:center">+ 인증 추가</button>';
+}
+function form(){
+  var h='';
+  if(cur==='meta'){
+    h='<h3>표지 문구</h3><div class="g2"><label>제목</label>'+ip('meta.title',D.meta.title)+'<label>부제</label>'+ip('meta.sub',D.meta.sub)+'<label>기준일</label>'+ip('meta.basis',D.meta.basis)+'<label>안내 문구</label>'+rt('meta.notice',D.meta.notice)+'</div>';
+  } else {
+    var c=D.certs[cur],b='certs.'+cur+'.';
+    h='<h3>기본 정보</h3><div class="g2"><label>인증명</label>'+ip(b+'name',c.name)+'<label>식별자(영문)</label>'+ip(b+'id',c.id)
+     +'<label>분류</label><select class="t" data-ip="'+b+'cat">'+CATS.map(function(k){return '<option'+(k===c.cat?' selected':'')+'>'+k+'</option>'}).join('')+'</select>'
+     +'<label>주관·확인기관</label>'+rt(b+'org',c.org)+'<label>한 줄 설명</label>'+rt(b+'one',c.one)+'<label>유효기간</label>'+rt(b+'valid',c.valid)+'<label>수수료</label>'+rt(b+'fee',c.fee)+'<label>신청처</label>'+rt(b+'where',c.where)+'</div>';
+    h+='<h3>요건 비교표 칸 (인포그래픽·요약)</h3><div class="g2">'+DIMS.map(function(d){return '<label>'+d[1]+'</label>'+rt(b+'m.'+d[0],(c.m||{})[d[0]])}).join('')+'</div>';
+    h+='<h3>근거 법령(링크)</h3><table><tr><th>법령·조항명</th><th>국가법령정보센터 주소</th><th></th></tr>'+(c.law||[]).map(function(l,i){return '<tr><td>'+ip(b+'law.'+i+'.t',l.t)+'</td><td>'+ip(b+'law.'+i+'.u',l.u)+'</td><td><button class="rm" data-del="law.'+i+'">삭제</button></td></tr>'}).join('')+'</table><button class="ad" data-add="law">+ 법령 추가</button>';
+    h+='<h3>요건</h3><table><tr><th style="width:15%">항목</th><th>내용</th><th>필수</th><th>확인필요</th><th></th></tr>'+(c.req||[]).map(function(r,i){return '<tr><td>'+ip(b+'req.'+i+'.k',r.k)+'</td><td>'+rt(b+'req.'+i+'.v',r.v)+'</td><td><input type="checkbox" data-cb="'+b+'req.'+i+'.must"'+(r.must?' checked':'')+'></td><td><input type="checkbox" data-cb="'+b+'req.'+i+'.f"'+(r.f?' checked':'')+'></td><td><button class="rm" data-del="req.'+i+'">삭제</button></td></tr>'}).join('')+'</table><button class="ad" data-add="req">+ 요건 추가</button>';
+    h+='<h3>지원내용</h3><table><tr><th style="width:20%">지원</th><th>내용</th><th>확인필요</th><th></th></tr>'+(c.ben||[]).map(function(r,i){return '<tr><td>'+ip(b+'ben.'+i+'.t',r.t)+'</td><td>'+rt(b+'ben.'+i+'.d',r.d)+'</td><td><input type="checkbox" data-cb="'+b+'ben.'+i+'.f"'+(r.f?' checked':'')+'></td><td><button class="rm" data-del="ben.'+i+'">삭제</button></td></tr>'}).join('')+'</table><button class="ad" data-add="ben">+ 지원내용 추가</button>';
+    h+='<h3>확인 필요 메모</h3><table>'+(c.flags||[]).map(function(f,i){return '<tr><td>'+rt(b+'flags.'+i,f)+'</td><td style="width:50px"><button class="rm" data-del="flags.'+i+'">삭제</button></td></tr>'}).join('')+'</table><button class="ad" data-add="flags">+ 메모 추가</button>';
+    h+='<h3>인증찾기 판정 규칙(고급 : JSON)</h3><textarea data-rule="1">'+esc(JSON.stringify(c.rule||[],null,1))+'</textarea><div style="font-size:12px;color:#566074">항목 f : biz, age, smb, emp, youth, fem, femmax, dis, rnd, rndStaff, vc, root, rootShare, family, social, dq / op : yes, no, &gt;= / hard 1 = 필수(미충족 시 신청 불가)</div>';
+    h+='<p><button class="rm" id="delc">이 인증 삭제</button></p>';
+  }
+  $('#ed').innerHTML=h;
+}
+function show(){list();form()}
+document.addEventListener('input',function(e){
+  var t=e.target;
+  if(t.dataset&&t.dataset.rt)set(t.dataset.rt,t.innerHTML);
+  else if(t.dataset&&t.dataset.ip)set(t.dataset.ip,t.value);
+  else if(t.dataset&&t.dataset.rule){try{D.certs[cur].rule=JSON.parse(t.value);t.style.borderColor=''}catch(x){t.style.borderColor='#b4443c'}}
+});
+document.addEventListener('change',function(e){var t=e.target;if(t.dataset&&t.dataset.cb)set(t.dataset.cb,t.checked?1:0)});
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.dataset.s!==undefined){cur=t.dataset.s==='meta'?'meta':parseInt(t.dataset.s);show();return}
+  if(t.id==='addc'){D.certs.push({id:'new'+D.certs.length,name:'새 인증',cat:'기본 확인',org:'',one:'',valid:'',fee:'',where:'',law:[],m:{},req:[],ben:[],flags:[],rule:[]});cur=D.certs.length-1;show();return}
+  if(t.id==='delc'){if(confirm('이 인증을 삭제하시겠습니까? 저장 전에는 되돌릴 수 있습니다(새로고침).')){D.certs.splice(cur,1);cur='meta';show()}return}
+  if(t.dataset.del){var a=t.dataset.del.split('.'),arr=D.certs[cur][a[0]];arr.splice(parseInt(a[1]),1);form();return}
+  if(t.dataset.add){var k=t.dataset.add,c=D.certs[cur];c[k]=c[k]||[];c[k].push(k==='law'?{t:'',u:''}:k==='req'?{k:'',v:'',must:1}:k==='ben'?{t:'',d:'',f:0}:'');form()}
+});
+function ex(c,v){document.execCommand(c,false,v||null)}
+function sync(){var a=document.activeElement}
+['bb','bu','bi'].forEach(function(id,i){$('#'+id).addEventListener('mousedown',function(e){e.preventDefault()});$('#'+id).onclick=function(){ex(['bold','underline','italic'][i]);fire()}});
+function fire(){var s=window.getSelection();if(s.anchorNode){var n=s.anchorNode.nodeType===3?s.anchorNode.parentNode:s.anchorNode;var r=n.closest&&n.closest('[data-rt]');if(r)set(r.dataset.rt,r.innerHTML)}}
+$('#fc').addEventListener('input',function(){ex('foreColor',this.value);fire()});
+$('#ff').addEventListener('change',function(){if(this.value){ex('fontName',this.value);fire()}});
+$('#fs').addEventListener('change',function(){
+  if(!this.value)return;var px=this.value;ex('fontSize','7');
+  document.querySelectorAll('font[size="7"]').forEach(function(f){var sp=document.createElement('span');sp.style.fontSize=px+'px';sp.innerHTML=f.innerHTML;f.replaceWith(sp)});fire();
+});
+$('#vw').onclick=function(){window.open('cert_whitepaper.html','_blank')};
+$('#prt').onclick=function(){window.print()};
+$('#dl').onclick=function(){var b=new Blob([JSON.stringify(D,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='cert_whitepaper.json';a.click()};
+try{$('#tk').value=localStorage.getItem(TKEY)||''}catch(e){}
+$('#sv').onclick=async function(){
+  var t=$('#tk').value.trim();if(!t){st.textContent='GitHub 토큰을 입력하십시오.';return}
+  try{localStorage.setItem(TKEY,t)}catch(e){}
+  D.ver=new Date().toISOString().slice(0,10);
+  var api='https://api.github.com/repos/'+REPO+'/contents/'+PATH,h={Authorization:'Bearer '+t,Accept:'application/vnd.github+json'};
+  try{
+    st.textContent='저장 중...';var sha,g=await fetch(api,{headers:h});if(g.ok)sha=(await g.json()).sha;
+    var enc=btoa(unescape(encodeURIComponent(JSON.stringify(D,null,1))));
+    var r=await fetch(api,{method:'PUT',headers:h,body:JSON.stringify({message:'cert_whitepaper.json 수정',content:enc,sha:sha})});
+    st.textContent=r.ok?'저장되었습니다. 조회 페이지에 곧 반영됩니다(GitHub Pages 갱신에 1~2분 걸릴 수 있습니다).':'저장 실패 : '+r.status+' (토큰 권한을 확인하십시오)';
+  }catch(x){st.textContent='저장 실패 : '+x.message}
+};
+$('#yr').textContent=new Date().getFullYear();
+fetch('cert_whitepaper.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){D=j;cur='meta';show()}).catch(function(){st.textContent='데이터를 불러오지 못했습니다.'});
+})();
+</script>
+</body></html>
