@@ -27,6 +27,19 @@ td,th{border:1px solid #d5dbe6;padding:3px;vertical-align:top}th{background:#172
 .ad{font:inherit;font-size:12px;cursor:pointer;border:1px solid #17294a;color:#17294a;background:#fff;border-radius:4px;margin-top:3px;padding:2px 8px}
 textarea{width:100%;box-sizing:border-box;font:12px monospace;min-height:110px;border:1px solid #9aa6bd;border-radius:4px}
 .cp{text-align:right;font-size:11px;color:#51606f;padding:3px 10px}
+.igg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.igc{background:#fff;border:1px solid #d5dbe6;border-top:4px solid var(--c);border-radius:10px;padding:6px 9px 7px;text-align:center}
+.igc.off{opacity:.45}
+.igc .ct{font-size:11px;font-weight:800;color:var(--c);text-align:left}
+.igc .ico{width:64px;text-align:center;font-size:24px;border:1px dashed #9aa6bd;border-radius:6px;background:#fff}
+.igc h4{margin:2px 0;font-size:15px;color:#17294a}
+.igc .kw{display:inline-block;min-width:60px;background:var(--c);color:#fff;font-weight:800;font-size:12px;border-radius:10px;padding:0 10px;margin:2px 0 4px;border:0}
+.igc .r{display:flex;gap:4px;text-align:left;font-size:13px;line-height:1.35;margin-top:2px;align-items:flex-start}
+.igc .r>span{flex:none;background:#eef2f9;color:#17294a;font-weight:800;font-size:11px;border-radius:6px;padding:0 5px;white-space:nowrap}
+.igc .r.b>span{background:#f6ecd2;color:#7a5a10}
+.igc .r .rt.p{flex:1;min-width:0;border-color:#c9d1e0;background:#fff;word-break:keep-all;padding:1px 4px}
+.igc .hd{display:block;font-size:11px;color:#566074;text-align:left;margin-top:3px}
+@media(max-width:900px){.igg{grid-template-columns:1fr}}
 @media print{.tb,#st,.ls{display:none}.mn{display:block}}
 </style></head><body>
 <div class="tb"><b>정부 인증제도 백서 관리</b>
@@ -48,6 +61,7 @@ textarea{width:100%;box-sizing:border-box;font:12px monospace;min-height:110px;b
 (function(){
 var REPO='yangji-madang/SLGFC',PATH='consult/cert_whitepaper.json',TKEY='info_gh_token';
 var D=null,cur=0,st=document.getElementById('st'),$=function(s){return document.querySelector(s)};
+var COLS={'신분·소유':'#17294a','기술·경영혁신':'#b08435','업종·연구':'#2c7a5b','고용·사회가치':'#6a4c93','기본 확인':'#566074','지자체 인증':'#0e7490'};
 var CATS=['기본 확인','신분·소유','기술·경영혁신','업종·연구','고용·사회가치','지자체 인증'];
 var DIMS=[['age','업력'],['size','기업규모'],['who','대표자·소유'],['field','업종·분야'],['rnd','인력·R&D'],['eval','평가·심사'],['valid','유효기간']];
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -65,7 +79,7 @@ function form(){
   } else if(cur==='ig'){
     D.meta.ig=D.meta.ig||{};var M=D.meta.ig;
     h='<h3>인포그래픽 : 머리글</h3><div style="font-size:12px;color:#566074">비워 두면 기본 문구를 씁니다. 강조할 단어는 &lt;em&gt;단어&lt;/em&gt; 형식으로 감싸면 금색으로 표시됩니다.</div><div class="g2"><label>숫자 아래 설명</label>'+ip('meta.ig.cnt',M.cnt||'')+'<label>큰 제목(강조는 &lt;em&gt;)</label>'+ip('meta.ig.head',M.head||'')+'<label>작은 제목</label>'+ip('meta.ig.sub',M.sub||'')+'<label>하단 안내</label>'+ip('meta.ig.note',M.note||'')+'</div>';
-    h+='<h3>인포그래픽 : 카드 목록 (순서는 인증 목록의 순서를 따릅니다)</h3><table><tr><th>인증</th><th>분류</th><th>지역</th><th style="width:60px">아이콘</th><th>핵심 키워드</th><th>대상</th><th>혜택</th><th>숨김</th></tr>'+D.certs.map(function(c,i){c.ig=c.ig||{ic:'',kw:'',tg:'',bn:''};var b='certs.'+i+'.ig.';return '<tr><td><b>'+esc(c.name)+'</b></td><td>'+esc(c.cat)+'</td><td>'+esc(c.reg||'')+'</td><td>'+ip(b+'ic',c.ig.ic)+'</td><td>'+ip(b+'kw',c.ig.kw)+'</td><td>'+ip(b+'tg',c.ig.tg)+'</td><td>'+ip(b+'bn',c.ig.bn)+'</td><td style="text-align:center"><input type="checkbox" data-cb="'+b+'hide"'+(c.ig.hide?' checked':'')+'></td></tr>'}).join('')+'</table>';
+    h+='<h3>인포그래픽 : 카드형 편집</h3><div style="font-size:12px;color:#566074">카드 안의 글자를 직접 누르고 고칩니다. 위쪽 도구(글꼴, 크기, B, U, I, 색)는 선택한 글자에 적용되고, Enter 키는 줄바꿈입니다. 카드 순서는 인증 목록의 순서를 따릅니다.</div><div class="igg">'+D.certs.map(function(c,i){c.ig=c.ig||{ic:'',kw:'',tg:'',bn:''};var b='certs.'+i+'.ig.';return '<div class="igc'+(c.ig.hide?' off':'')+'" style="--c:'+(COLS[c.cat]||'#17294a')+'"><div class="ct">'+esc(c.cat)+(c.reg?' · 📍 '+esc(c.reg):'')+'</div><input class="ico" data-ip="'+b+'ic" value="'+esc(c.ig.ic)+'" title="아이콘(이모지)"><h4>'+esc(c.name)+'</h4><div class="kw rt" contenteditable="true" data-rt="'+b+'kw" data-card="1">'+(c.ig.kw||'')+'</div><div class="r"><span>대상</span><div class="rt p" contenteditable="true" data-rt="'+b+'tg" data-card="1">'+(c.ig.tg||'')+'</div></div><div class="r b"><span>혜택</span><div class="rt p" contenteditable="true" data-rt="'+b+'bn" data-card="1">'+(c.ig.bn||'')+'</div></div><label class="hd"><input type="checkbox" data-cb="'+b+'hide"'+(c.ig.hide?' checked':'')+'> 인포그래픽에서 숨김</label></div>'}).join('')+'</div>';
   } else if(cur==='docs'){
     var L=D.docs.list;
     h='<h3>서류 목록(공통) : 인증별 필요서류 탭의 서류 마스터</h3><div style="font-size:12px;color:#566074">삭제하면 모든 인증의 표시도 함께 지워집니다. 근거 등급 설명은 아래에서 수정합니다.</div><table><tr><th>분류</th><th>서류명</th><th>발급·확인처</th><th>주소</th><th>발급 방법</th><th>확인 내용</th><th></th></tr>'+L.map(function(r,i){var b='docs.list.'+i+'.';return '<tr><td><select class="t" data-ip="'+b+'g">'+D.docs.groups.map(function(g){return '<option value="'+g.k+'"'+(g.k===r.g?' selected':'')+'>'+esc(g.n)+'</option>'}).join('')+'</select></td><td>'+ip(b+'n',r.n)+'</td><td>'+ip(b+'by',r.by)+'</td><td>'+ip(b+'url',r.url)+'</td><td>'+rt(b+'how',r.how)+'</td><td>'+rt(b+'use',r.use)+'</td><td><button class="rm" data-deldoc="'+i+'">삭제</button></td></tr>'}).join('')+'</table><button class="ad" id="adddoc">+ 서류 추가</button>';
@@ -113,6 +127,7 @@ document.addEventListener('click',function(e){
   if(t.dataset.del){var a=t.dataset.del.split('.'),arr=D.certs[cur][a[0]];arr.splice(parseInt(a[1]),1);form();return}
   if(t.dataset.add){var k=t.dataset.add,c=D.certs[cur];c[k]=c[k]||[];c[k].push(k==='law'?{t:'',u:''}:k==='req'?{k:'',v:'',must:1}:k==='ben'?{t:'',d:'',f:0}:(k==='proc'||k==='key')?{t:'',d:''}:'');form()}
 });
+document.addEventListener('keydown',function(e){var t=e.target;if(t&&t.dataset&&t.dataset.card&&e.key==='Enter'){e.preventDefault();document.execCommand('insertLineBreak');set(t.dataset.rt,t.innerHTML)}});
 function ex(c,v){document.execCommand(c,false,v||null)}
 function sync(){var a=document.activeElement}
 ['bb','bu','bi'].forEach(function(id,i){$('#'+id).addEventListener('mousedown',function(e){e.preventDefault()});$('#'+id).onclick=function(){ex(['bold','underline','italic'][i]);fire()}});

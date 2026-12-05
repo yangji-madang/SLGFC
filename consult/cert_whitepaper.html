@@ -289,8 +289,8 @@ function renderInfo(){
   h+='<div class="igg">';
   cs.forEach(function(c){
     var k=c.cat,x=c.ig||{ic:'📄',kw:'',tg:'',bn:(c.ben||[]).map(function(b){return b.t}).join(' · ')};
-    h+='<div class="igc" style="--c:'+COL[k]+'"><div class="ct">'+esc(k)+(c.reg?' · 📍 '+esc(c.reg):'')+'</div><div class="ico">'+x.ic+'</div><h3>'+esc(c.name)+'</h3><div class="kw">'+esc(x.kw)+'</div>'
-     +'<div class="r"><span>대상</span><p>'+esc(x.tg)+'</p></div><div class="r b"><span>혜택</span><p>'+esc(x.bn)+'</p></div>'
+    h+='<div class="igc" style="--c:'+COL[k]+'"><div class="ct">'+esc(k)+(c.reg?' · 📍 '+esc(c.reg):'')+'</div><div class="ico">'+x.ic+'</div><h3>'+esc(c.name)+'</h3><div class="kw">'+rich(x.kw)+'</div>'
+     +'<div class="r"><span>대상</span><p>'+rich(x.tg)+'</p></div><div class="r b"><span>혜택</span><p>'+rich(x.bn)+'</p></div>'
      +'<button type="button" class="go" data-det="'+esc(c.id)+'">상세</button></div>';
   });
   h+='</div>';
