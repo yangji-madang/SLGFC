@@ -176,9 +176,7 @@ table.g td.mh,table.g th.mh{background:#ffe27a!important;color:#1d2433!important
   #p-info .igc .r span{font-size:7.5pt}
   #p-info .igc .ct{font-size:7.5pt}
   #p-info .igc .go{display:none}
-  .ft .row{flex-wrap:wrap;gap:1px 10px}
-  .ft .l{flex:1 0 100%;white-space:nowrap;font-size:8.5pt}
-  .ft .r{margin-left:auto;font-size:8pt}
+  .ft .row{display:none}
 }
 .fmode{display:flex;gap:6px;align-items:center;margin:0 0 6px}.fmode button{font:inherit;font-size:10.5pt;font-weight:700;padding:3px 12px;border:1px solid var(--navy2);background:#fff;color:var(--navy2);border-radius:14px;cursor:pointer}.fmode button.on{background:var(--navy);color:#fff}.fmode span{font-size:9.5pt;color:var(--mut)}
 .fmap{display:none}.fd.m .fmap{display:block}.fd.m .fm{display:none}
@@ -193,7 +191,7 @@ table.g td.mh,table.g th.mh{background:#ffe27a!important;color:#1d2433!important
 .mc{margin-top:3px;display:flex;flex-wrap:wrap;gap:3px;align-items:center;font-size:8.5pt}.mc span{color:var(--mut);font-weight:700}
 .mc em{font-style:normal;border-radius:8px;padding:0 6px;background:#e3e8f1;color:#33415c;font-weight:700}.mc em.c{color:#fff}
 @media print{.fmode{display:none}}
-@page{size:A4 portrait;margin:8mm}
+@page{size:A4 portrait;margin:8mm 8mm 13mm}
 @media print{
   html,body{background:#fff}
   .wrap{box-shadow:none;margin:0;max-width:none;padding:0}
@@ -700,6 +698,15 @@ try{
     if(j&&j.items){WATCH=j;renderWatch();renderDet();glossify($('#p-det'))}
   }).catch(function(){});
 }catch(e){}
+
+/* 인쇄 바닥글 : 모든 쪽 하단 같은 위치(쪽 여백 상자) */
+function setPgFt(){
+  var ct=(document.querySelector('[data-ct]')||{}).textContent||'',yr=new Date().getFullYear();
+  var q=function(t){return '"'+String(t).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,' ')+'"'};
+  var st=document.getElementById('pgft');if(!st){st=document.createElement('style');st.id='pgft';document.head.appendChild(st)}
+  st.textContent='@page{@bottom-left{content:'+q(ct.trim())+';font:700 8pt sans-serif;color:#1f3a63;white-space:nowrap;vertical-align:middle;border-top:1px solid #17294a;padding-top:1mm;width:70%}@bottom-right{content:'+q('ⓒ'+yr+'. YOON HYUNCHUL, ALL RIGHTS RESERVED.')+';font:7.5pt sans-serif;color:#51606f;white-space:nowrap;vertical-align:middle;border-top:1px solid #17294a;padding-top:1mm;width:30%;text-align:right}}';
+}
+window.addEventListener('beforeprint',setPgFt);setPgFt();setInterval(setPgFt,3000);
 })();
 </script>
 <script src="../contacts.js"></script>
