@@ -47,7 +47,7 @@ table.t{width:100%;border-collapse:collapse;font-size:13.5px}
 .t tr.row{cursor:pointer}.t tr.row:hover td{background:#fff6de}
 .t td.n{text-align:center;color:var(--mut);width:30px}
 .t td.it{font-weight:700;min-width:130px}
-.t td.dp{min-width:84px;font-size:12.5px;color:#2b3a55}.t td.bf{color:#4a5468;min-width:130px}
+.t td.bf{color:#4a5468;min-width:130px}
 .t td.af{font-weight:700;min-width:170px}
 .pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:700;white-space:nowrap;border:1px solid}
 .k-new{background:var(--grnb);color:var(--grn);border-color:#9cd3bb}
@@ -79,7 +79,7 @@ table.t{width:100%;border-collapse:collapse;font-size:13.5px}
 .pop a{color:var(--blue)}
 .foot{display:flex;justify-content:space-between;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-top:12px;padding-top:6px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mut)}
 .foot .cp{margin-left:auto;text-align:right;color:var(--ink);font-size:12px;white-space:nowrap}
-.t td.it,.t td.dp,.t td.bf,.t td.af,.pop td{white-space:pre-line}
+.t td.it,.t td.bf,.t td.af,.pop td{white-space:pre-line}
 .pop .ins,.pop h4+div{white-space:pre-line}
 @media(max-width:700px){.t thead{display:none}.t,.t tbody{display:block}.t tr.row{display:block;margin:0 0 8px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
  .t td{display:block;border:0;padding:3px 10px;background:none!important}.t td.n{display:none}.t td.it{background:var(--soft)!important;padding:6px 10px;font-size:14.5px}
@@ -834,14 +834,14 @@ function txt(r){return [r.t,r.b,r.a,r.d,r.i||''].map(PL).join(' ').toLowerCase()
 function rowHtml(r,gk,i,q,showG){
  var cells='<td class="n">'+(i+1)+'</td>'+(showG?'<td data-l="분류">'+GRP[gk]+'</td>':'')+
  '<td class="it'+(r.m?' m':'')+'">'+R(r.t,q)+'</td>'+
- '<td class="dp" data-l="소관부서">'+R(r.o||'',q)+'</td><td data-l="구분"><span class="pill k-'+r.k+'">'+KIND[r.k]+'</span> <span class="pill s-'+r.s+'">'+STAT[r.s]+'</span></td>'+
+ '<td data-l="구분"><span class="pill k-'+r.k+'">'+KIND[r.k]+'</span> <span class="pill s-'+r.s+'">'+STAT[r.s]+'</span></td>'+
  '<td class="bf" data-l="변경 전">'+R(r.b,q)+'</td><td class="af" data-l="변경 후">'+R(r.a,q)+'</td>'+
  '<td class="dt">상세 ▸</td>';
  return '<tr class="row" data-g="'+gk+'" data-i="'+r._i+'" tabindex="0">'+cells+'</tr>';
 }
 function tableHtml(list,q,showG){
  if(!list.length)return '<div class="empty">조건에 맞는 항목이 없습니다.</div>';
- var h='<div class="tw"><table class="t"><thead><tr><th>No</th>'+(showG?'<th>분류</th>':'')+'<th>항목</th><th>소관부서</th><th>구분·상태</th><th>변경 전 (2026)</th><th>변경 후 (2027)</th><th class="dt">상세</th></tr></thead><tbody>';
+ var h='<div class="tw"><table class="t"><thead><tr><th>No</th>'+(showG?'<th>분류</th>':'')+'<th>항목</th><th>구분·상태</th><th>변경 전 (2026)</th><th>변경 후 (2027)</th><th class="dt">상세</th></tr></thead><tbody>';
  list.forEach(function(x,i){h+=rowHtml(x.r,x.g,i,q,showG);});
  return h+'</tbody></table></div>';
 }
@@ -897,7 +897,7 @@ function summary(){
 function openPop(g,i){
  var r=D[g][i];if(!r)return;
  document.getElementById('pt').textContent=PL(r.t);
- var h='<table><tr><th>소관부서</th><td>'+PL(r.o||'-')+'</td></tr><tr><th>분류</th><td>'+GRP[g]+' · <span class="pill k-'+r.k+'">'+KIND[r.k]+'</span> <span class="pill s-'+r.s+'">'+STAT[r.s]+'</span></td></tr><tr><th>변경 전</th><td>'+R(r.b,'')+'</td></tr><tr><th>변경 후</th><td><b>'+R(r.a,'')+'</b></td></tr></table>';
+ var h='<table><tr><th>분류</th><td>'+GRP[g]+' · <span class="pill k-'+r.k+'">'+KIND[r.k]+'</span> <span class="pill s-'+r.s+'">'+STAT[r.s]+'</span></td></tr><tr><th>변경 전</th><td>'+R(r.b,'')+'</td></tr><tr><th>변경 후</th><td><b>'+R(r.a,'')+'</b></td></tr></table>';
  h+='<h4>상세내용</h4><div>'+r.d+'</div>';
  if(r.i)h+='<h4>시사점·해설</h4><div class="ins">'+r.i+'</div>';
  if(r.law&&r.law.length){h+='<h4>관련 법령 (국가법령정보센터 검색)</h4><ul>'+r.law.map(function(n){var l=LAW(n);return '<li><a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+'</a></li>';}).join('')+'</ul>';}
