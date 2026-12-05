@@ -82,33 +82,11 @@
        "pin": true
       },
       {
-       "label": "내 회사에 맞는 정부지원정책 찾기",
-       "url": "https://yangji-madang.github.io/SLGFC/consult/gov_support_match.html",
-       "tags": [
-        "정부",
-        "지원",
-        "정책",
-        "내회사"
-       ],
-       "pin": false
-      },
-      {
-       "label": "정부지원제도별 필요서류",
-       "url": "https://yangji-madang.github.io/SLGFC/consult/gov_support_doc.html",
-       "tags": [
-        "정부",
-        "지원",
-        "제도",
-        "서류"
-       ],
-       "pin": false
-      },
-      {
        "br": true,
        "pin": false
       },
       {
-       "label": "고용지원제도 인포그래픽",
+       "label": "고용지원제도 보기",
        "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_info_graph1.html",
        "tags": [
         "고용",
@@ -119,46 +97,7 @@
        "pin": false
       },
       {
-       "label": "고용지원제도 요약",
-       "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_info_graph.html",
-       "tags": [
-        "고용",
-        "지원",
-        "제도",
-        "요약"
-       ],
-       "pin": false
-      },
-      {
-       "label": "고용지원제도 상세",
-       "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_info.html",
-       "tags": [
-        "고용",
-        "지원",
-        "제도",
-        "상세"
-       ],
-       "pin": false
-      },
-      {
        "br": true,
-       "pin": false
-      },
-      {
-       "label": "내회사 고용지원제도 찾기",
-       "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_finder.html",
-       "tags": [
-        "고용",
-        "지원",
-        "제도",
-        "Yes/No"
-       ],
-       "pin": false
-      },
-      {
-       "label": "지원제도 찾기 FLOW",
-       "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_map.html",
-       "tags": [],
        "pin": false
       },
       {
