@@ -24,23 +24,17 @@
      ]
     },
     {
-     "title": "정관",
+     "title": "정관/경정청구",
      "pin": false,
      "links": [
       {
-       "label": "정관 컨설팅 개요",
+       "label": "정관 컨설팅",
        "url": "https://yangji-madang.github.io/SLGFC/consult/aol.html",
        "tags": [
         "정관"
        ],
        "pin": true
-      }
-     ]
-    },
-    {
-     "title": "경정청구",
-     "pin": false,
-     "links": [
+      },
       {
        "label": "경정청구 리플렛",
        "url": "https://yangji-madang.github.io/SLGFC/consult/tax_refund.html",
