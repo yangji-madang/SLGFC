@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "title": "Mr. Yoon's PORTAL",
  "sections": [
   {
@@ -7,6 +7,22 @@
    "sort": false,
    "pin": false,
    "groups": [
+    {
+     "title": "삼성생명 컨설팅 테마",
+     "pin": false,
+     "links": [
+      {
+       "label": "컨설팅 테마 모음",
+       "url": "https://yangji-madang.github.io/SLGFC/consult/consult_theme.html",
+       "tags": [
+        "컨설팅",
+        "테마",
+        "주제"
+       ],
+       "pin": false
+      }
+     ]
+    },
     {
      "title": "정관",
      "pin": false,
