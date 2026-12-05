@@ -97,7 +97,13 @@
     vt:function(t){vtab(t);},
     getRegion:function(){return {sido:F.sido||'',sigun:F.sigun||'',nc:!!F.nc};},
     setRegion:function(r){F.sido=r.sido||'';F.sigun=r.sigun||'';F.nc=!!r.nc;G.regionSync(F);render();},
-    print:function(){ if(document.body.dataset.vt==='ov'){window.__gsn=(window.__gsn||0)+1;$('prtov').click();} else {window.open($('prt').href,'_blank');} }
+    print:function(){ if(document.body.dataset.vt==='ov'){window.__gsn=(window.__gsn||0)+1;$('prtov').click();} else {
+      var o=document.getElementById('prfr'); if(o) o.remove();
+      var f=document.createElement('iframe'); f.id='prfr'; f.setAttribute('aria-hidden','true');
+      f.style.cssText='position:fixed;left:-9999px;top:0;width:1100px;height:800px;border:0';
+      f.onload=function(){setTimeout(function(){try{f.contentWindow.focus();f.contentWindow.print();}catch(e){window.open($('prt').href,'_blank');}},900);};
+      f.src=$('prt').href; document.body.appendChild(f);
+    } }
   };
 
   /* 개요 카드: 분류별 */
