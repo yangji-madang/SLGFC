@@ -152,6 +152,86 @@
    "base": "",
    "status": "unknown",
    "note": "기준 시행일 미기록 : 첫 점검에서 기록"
+  },
+  {
+   "id": "sobujang",
+   "name": "소재·부품·장비산업 경쟁력강화 및 공급망 안정화를 위한 특별조치법 제13조",
+   "url": "https://www.law.go.kr/법령/소재ㆍ부품ㆍ장비산업경쟁력강화및공급망안정화를위한특별조치법/제13조",
+   "base": "",
+   "status": "unknown",
+   "note": "으뜸기업 6기 선정계획 공고(산업통상부 공고 제2026-488호, 2026.7.8.) 기준 등록"
+  },
+  {
+   "id": "sobujang",
+   "name": "산업통상부 고시 제2026-030호 (핵심전략기술 및 경제안보품목 선정·확인 등에 관한 세부절차)",
+   "url": "https://www.motir.go.kr/attach/down/aa4abe331409819421ff269b271f06a6/bef37b0a3bcb050d11dd78d74e5ff4c3/778bdbf5db9ced7c8fd52756c00bf0cd",
+   "base": "",
+   "status": "unknown",
+   "note": "으뜸기업 6기 공고에서 인용한 고시 : 고시 원문 링크는 첫 점검에서 확인"
+  },
+  {
+   "id": "seoul",
+   "name": "서울형 강소기업 모집 공고 (서울시 일자리정책과)",
+   "url": "https://news.seoul.go.kr/economy/archives/572873",
+   "base": "",
+   "status": "unknown",
+   "note": "2027년 협약 모집(2026.5.26.~6.22.) 기준 등록"
+  },
+  {
+   "id": "gg_job",
+   "name": "경기도 공고 제2026-1681호 (일자리 우수기업 인증제 시행계획)",
+   "url": "https://apply.jobaba.net",
+   "base": "",
+   "status": "unknown",
+   "note": "2026.6.17. 공고 기준 등록"
+  },
+  {
+   "id": "gg_youth",
+   "name": "경기도 공고 제2026-1682호 (청년 일하기 좋은 기업 인증제 시행계획)",
+   "url": "https://apply.jobaba.net",
+   "base": "",
+   "status": "unknown",
+   "note": "2026.6.17. 공고 기준 등록"
+  },
+  {
+   "id": "ic_job",
+   "name": "인천광역시 일자리창출 우수기업 인증 공고",
+   "url": "https://www.data.go.kr/data/15105926/fileData.do",
+   "base": "",
+   "status": "unknown",
+   "note": "2026년 모집 공고 원문 미확인 : 첫 점검에서 확인"
+  },
+  {
+   "id": "ic_root",
+   "name": "인천광역시 일하기 좋은 뿌리기업 인증 공고",
+   "url": "https://www.sidae.com/article/2026082812145830209",
+   "base": "",
+   "status": "unknown",
+   "note": "2026년 모집 공고 원문 미확인 : 첫 점검에서 확인"
+  },
+  {
+   "id": "dg_emp",
+   "name": "대구광역시 공고 제2026-816호 (고용친화기업 신규선정)",
+   "url": "https://kbmaeil.com/article/20261020500521",
+   "base": "",
+   "status": "unknown",
+   "note": "공고 원문(goodjob.daegu.kr) 미확인 : 첫 점검에서 확인"
+  },
+  {
+   "id": "bs_cheong",
+   "name": "부산시 청끌기업 발굴·매칭 지원사업 공고",
+   "url": "https://www.busan.go.kr/nbtnewsBU/1717711",
+   "base": "",
+   "status": "unknown",
+   "note": "2026년 보도자료 기준 등록"
+  },
+  {
+   "id": "bs_youth",
+   "name": "부산시 청년고용우수기업 선정 공고",
+   "url": "https://www.busan.go.kr/mayor/news/1740278?curPage=7",
+   "base": "",
+   "status": "unknown",
+   "note": "2026.7.13. 보도자료 기준 등록"
   }
  ]
 }

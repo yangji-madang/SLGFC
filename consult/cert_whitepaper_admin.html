@@ -48,7 +48,7 @@ textarea{width:100%;box-sizing:border-box;font:12px monospace;min-height:110px;b
 (function(){
 var REPO='yangji-madang/SLGFC',PATH='consult/cert_whitepaper.json',TKEY='info_gh_token';
 var D=null,cur=0,st=document.getElementById('st'),$=function(s){return document.querySelector(s)};
-var CATS=['기본 확인','신분·소유','기술·경영혁신','업종·연구','고용·사회가치'];
+var CATS=['기본 확인','신분·소유','기술·경영혁신','업종·연구','고용·사회가치','지자체 인증'];
 var DIMS=[['age','업력'],['size','기업규모'],['who','대표자·소유'],['field','업종·분야'],['rnd','인력·R&D'],['eval','평가·심사'],['valid','유효기간']];
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function rt(p,v){return '<div class="rt" contenteditable="true" data-rt="'+p+'">'+(v==null?'':v)+'</div>'}
@@ -71,7 +71,7 @@ function form(){
     c.ig=c.ig||{ic:'',kw:'',tg:'',bn:''};c.dm=c.dm||{R:[],O:[],A:[],ev:'C',note:'',src:[]};c.proc=c.proc||[];c.key=c.key||[];
     h='<h3>기본 정보</h3><div class="g2"><label>인증명</label>'+ip(b+'name',c.name)+'<label>식별자(영문)</label>'+ip(b+'id',c.id)
      +'<label>분류</label><select class="t" data-ip="'+b+'cat">'+CATS.map(function(k){return '<option'+(k===c.cat?' selected':'')+'>'+k+'</option>'}).join('')+'</select>'
-     +'<label>주관·확인기관</label>'+rt(b+'org',c.org)+'<label>한 줄 설명</label>'+rt(b+'one',c.one)+'<label>유효기간</label>'+rt(b+'valid',c.valid)+'<label>수수료</label>'+rt(b+'fee',c.fee)+'<label>신청처</label>'+rt(b+'where',c.where)+'</div>';
+     +'<label>지자체(지역 한정 인증일 때 : 서울, 경기 등. 전국 인증은 비움)</label><input class="t" data-ip="'+b+'reg" value="'+esc(c.reg||'')+'">'+'<label>주관·확인기관</label>'+rt(b+'org',c.org)+'<label>한 줄 설명</label>'+rt(b+'one',c.one)+'<label>유효기간</label>'+rt(b+'valid',c.valid)+'<label>수수료</label>'+rt(b+'fee',c.fee)+'<label>신청처</label>'+rt(b+'where',c.where)+'</div>';
     h+='<h3>요건 비교표 칸 (인포그래픽·요약)</h3><div class="g2">'+DIMS.map(function(d){return '<label>'+d[1]+'</label>'+rt(b+'m.'+d[0],(c.m||{})[d[0]])}).join('')+'</div>';
     h+='<h3>근거 법령(링크)</h3><table><tr><th>법령·조항명</th><th>국가법령정보센터 주소</th><th></th></tr>'+(c.law||[]).map(function(l,i){return '<tr><td>'+ip(b+'law.'+i+'.t',l.t)+'</td><td>'+ip(b+'law.'+i+'.u',l.u)+'</td><td><button class="rm" data-del="law.'+i+'">삭제</button></td></tr>'}).join('')+'</table><button class="ad" data-add="law">+ 법령 추가</button>';
     h+='<h3>요건</h3><table><tr><th style="width:15%">항목</th><th>내용</th><th>필수</th><th>확인필요</th><th></th></tr>'+(c.req||[]).map(function(r,i){return '<tr><td>'+ip(b+'req.'+i+'.k',r.k)+'</td><td>'+rt(b+'req.'+i+'.v',r.v)+'</td><td><input type="checkbox" data-cb="'+b+'req.'+i+'.must"'+(r.must?' checked':'')+'></td><td><input type="checkbox" data-cb="'+b+'req.'+i+'.f"'+(r.f?' checked':'')+'></td><td><button class="rm" data-del="req.'+i+'">삭제</button></td></tr>'}).join('')+'</table><button class="ad" data-add="req">+ 요건 추가</button>';
@@ -83,7 +83,7 @@ function form(){
     h+='<h3>필요서류 매트릭스 (● 필수 / ▲ 필요시 / ○ 기관 확인)</h3><div class="g2"><label>근거 등급</label><select class="t" data-ip="'+b+'dm.ev">'+['A','B','C'].map(function(k){return '<option'+(k===c.dm.ev?' selected':'')+'>'+k+'</option>'}).join('')+'</select><label>메모</label>'+rt(b+'dm.note',c.dm.note)+'</div>';
     h+='<table style="margin-top:4px"><tr><th>서류</th><th style="width:150px">표시</th></tr>'+D.docs.list.map(function(d){var v=c.dm.R.indexOf(d.id)>=0?'R':c.dm.O.indexOf(d.id)>=0?'O':c.dm.A.indexOf(d.id)>=0?'A':'';return '<tr><td>'+esc(d.n)+'</td><td><select class="t" data-dmdoc="'+d.id+'"><option value="">표시 안 함</option><option value="R"'+(v==='R'?' selected':'')+'>● 필수</option><option value="A"'+(v==='A'?' selected':'')+'>▲ 필요시</option><option value="O"'+(v==='O'?' selected':'')+'>○ 기관 확인</option></select></td></tr>'}).join('')+'</table>';
     h+='<h3>필요서류 출처 (제목, 주소)</h3><table><tr><th>제목</th><th>주소</th><th></th></tr>'+c.dm.src.map(function(r,i){return '<tr><td>'+ip(b+'dm.src.'+i+'.0',r[0])+'</td><td>'+ip(b+'dm.src.'+i+'.1',r[1])+'</td><td><button class="rm" data-delsrc="'+i+'">삭제</button></td></tr>'}).join('')+'</table><button class="ad" data-addsrc="1">+ 출처 추가</button>';
-    h+='<h3>인증찾기 판정 규칙(고급 : JSON)</h3><textarea data-rule="1">'+esc(JSON.stringify(c.rule||[],null,1))+'</textarea><div style="font-size:12px;color:#566074">항목 f : biz, age, smb, emp, youth, fem, femmax, dis, rnd, rndStaff, vc, root, rootShare, family, social, dq / op : yes, no, &gt;= / hard 1 = 필수(미충족 시 신청 불가)</div>';
+    h+='<h3>인증찾기 판정 규칙(고급 : JSON)</h3><textarea data-rule="1">'+esc(JSON.stringify(c.rule||[],null,1))+'</textarea><div style="font-size:12px;color:#566074">항목 f : biz, age, smb, emp, youth, fem, femmax, dis, rnd, rndStaff, vc, root, rootShare, family, social, dq, region, pubcert, empgrow, welf, startpay, cheong, ctech, patent, inv3 / op : yes, no, &gt;=, eq(문자 일치, 예 : region eq 서울) / 묶음 : {any:[...], min:2} = 여러 조건 중 2개 이상 / hard 1 = 필수(미충족 시 신청 불가)</div>';
     h+='<p><button class="rm" id="delc">이 인증 삭제</button></p>';
   }
   $('#ed').innerHTML=h;
