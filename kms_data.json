@@ -24,7 +24,7 @@
      ]
     },
     {
-     "title": "정관/경정청구/인증",
+     "title": "핵심 컨설팅 테마",
      "pin": false,
      "links": [
       {
@@ -56,6 +56,12 @@
         "메인비즈",
         "여성기업"
        ],
+       "pin": false
+      },
+      {
+       "label": "정책자금",
+       "url": "https://yangji-madang.github.io/SLGFC/consult/policyfund_whitepaper.html",
+       "tags": [],
        "pin": false
       }
      ]
