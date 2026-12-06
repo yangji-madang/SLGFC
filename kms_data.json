@@ -213,19 +213,18 @@
        "pin": true
       },
       {
-       "label": "환급률 VS 적금비교",
-       "url": "https://yangji-madang.github.io/SLGFC/Refund_vs_Savings.html",
-       "tags": [],
-       "pin": true
-      },
-      {
        "label": "종신상품비교",
        "url": "https://yangji-madang.github.io/SLGFC/Prod/jongsin.html",
        "tags": [],
        "pin": true
       },
       {
-       "br": true,
+       "label": "종신 환급률 비교",
+       "url": "https://yangji-madang.github.io/SLGFC/Prod/refund.html",
+       "tags": [
+        "종신",
+        "환급률"
+       ],
        "pin": true
       },
       {
@@ -237,6 +236,10 @@
         "해약환급금",
         "고환급"
        ],
+       "pin": false
+      },
+      {
+       "br": true,
        "pin": false
       },
       {
@@ -274,6 +277,12 @@
         "진단",
         "비교"
        ],
+       "pin": false
+      },
+      {
+       "label": "환급률 VS 적금비교",
+       "url": "https://yangji-madang.github.io/SLGFC/Refund_vs_Savings.html",
+       "tags": [],
        "pin": false
       }
      ]
