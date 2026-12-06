@@ -219,7 +219,7 @@
        "pin": true
       },
       {
-       "label": "종신 환급률 비교",
+       "label": "종신 환급률 비교(미확정)",
        "url": "https://yangji-madang.github.io/SLGFC/Prod/refund.html",
        "tags": [
         "종신",
