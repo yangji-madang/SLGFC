@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "title": "Mr. Yoon's PORTAL",
  "sections": [
   {
@@ -24,7 +24,7 @@
      ]
     },
     {
-     "title": "정관/경정청구",
+     "title": "정관/경정청구/인증",
      "pin": false,
      "links": [
       {
@@ -38,21 +38,15 @@
        "pin": false
       },
       {
-       "label": "정관 컨설팅",
+       "label": "정관",
        "url": "https://yangji-madang.github.io/SLGFC/consult/aol.html",
        "tags": [
         "정관"
        ],
        "pin": false
-      }
-     ]
-    },
-    {
-     "title": "인증 제도",
-     "pin": false,
-     "links": [
+      },
       {
-       "label": "인증제도 백서",
+       "label": "인증제도",
        "url": "https://yangji-madang.github.io/SLGFC/consult/cert_whitepaper.html",
        "tags": [
         "인증",
