@@ -57,7 +57,7 @@ table.myth tr:nth-child(even) td.o{background:var(--redl)}table.myth tr:nth-chil
 .pf .l{margin-right:auto;color:var(--navy);font-weight:700;font-size:12px}.pf .l:empty{display:none}.pf .r{font-size:10px;color:var(--navy)}
 @media(max-width:640px){.g3,.g4,.g5{grid-template-columns:1fr 1fr}.g6{grid-template-columns:1fr}.ttl{flex-wrap:wrap}.tl{grid-template-columns:76px 1fr}}
 @media print{
- @page{size:A4 portrait;margin:8mm 9mm 13mm;@bottom-right{content:var(--cr);font-size:8pt;color:#17294a}}
+ @page{size:A4 portrait;margin:8mm 9mm 13mm;@bottom-left{content:var(--ct);font:700 7.4pt system-ui,'Malgun Gothic',sans-serif;color:#17294a;white-space:nowrap;vertical-align:top;padding-top:2mm;border-top:.4mm solid #b08435}@bottom-right{content:var(--cr);font:7.4pt system-ui,'Malgun Gothic',sans-serif;color:#17294a;white-space:nowrap;vertical-align:top;padding-top:2mm;border-top:.4mm solid #b08435}}
  html,body{background:#fff}.bar{display:none!important}
  body{font-size:10pt;line-height:1.45}
  .sheet{max-width:none;width:auto;margin:0;padding:0;box-shadow:none}
@@ -68,8 +68,8 @@ table.myth tr:nth-child(even) td.o{background:var(--redl)}table.myth tr:nth-chil
  .ttl h1{font-size:18pt}
   .layg,.case,.bl li,p.note,.lead,.mini tr,.tl,.stp{break-inside:avoid;page-break-inside:avoid}
  .lead,.tt{break-after:avoid;page-break-after:avoid}
- section.annex{break-before:page;page-break-before:always}
- .pf .r{display:none}
+ section.annex{break-before:auto;page-break-before:auto}
+ .pf{display:none!important}
  a{color:inherit}.fn a{color:var(--red)}
 }
 </style>
@@ -170,7 +170,7 @@ table.myth tr:nth-child(even) td.o{background:var(--redl)}table.myth tr:nth-chil
 </main>
 <script>
 (function(){
- var y=new Date().getFullYear();document.documentElement.style.setProperty('--cr','"ⓒ'+y+'. YOON HYUNCHUL, ALL RIGHTS RESERVED."');document.querySelectorAll('.yrs').forEach(function(e){e.textContent=y});
+ var y=new Date().getFullYear();document.documentElement.style.setProperty('--cr','"ⓒ'+y+'. YOON HYUNCHUL, ALL RIGHTS RESERVED."');function setCt(){var t='';try{t=(window.SLGCT&&SLGCT.text())||''}catch(e){}var h=false;try{h=localStorage.getItem('slgfc_ct_print')==='hide'}catch(e){}document.documentElement.style.setProperty('--ct',(t&&!h)?'"'+t.replace(/["\\]/g,'')+'"':'""')}setCt();document.addEventListener('slgct',setCt);window.addEventListener('beforeprint',setCt);document.querySelectorAll('.yrs').forEach(function(e){e.textContent=y});
  document.getElementById('pr').onclick=function(){window.print()};
  fetch('aol.json?'+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(j){
    if(!j)return;Object.keys(j).forEach(function(k){var e=document.querySelector('[data-edit="'+k+'"]');if(e)e.innerHTML=j[k]});if(window.glScan)window.glScan(document.body);
