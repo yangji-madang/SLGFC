@@ -68,11 +68,11 @@ var skip=/^(SCRIPT|STYLE|A|TH|H1|H2|H3|H4|H5|INPUT|TEXTAREA|BUTTON|SUP|SELECT)$/
 var TR=Object.keys(GL).sort(function(a,b){return b.length-a.length});
 var RE=new RegExp('('+TR.map(function(t){return t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|')+')','g');
 function scan(root){
- if(window.self!==window.top||/_admin/.test(location.pathname))return;
+ if((window.self!==window.top&&!/[?&]embed=1/.test(location.search))||/_admin/.test(location.pathname))return;
  var seen=new WeakMap();
  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);var nodes=[],n;
  while(n=w.nextNode()){
-  var p=n.parentNode;if(!p||skip.test(p.nodeName)||p.closest('a,.gl,th,.ttl,.mini,script,style,.bar,.pf,.ft .law,[data-nogl]'))continue;
+  var p=n.parentNode;if(!p||skip.test(p.nodeName)||p.closest('a,.gl,th,.ttl,.mini,script,style,svg,.bar,.pf,.ft .law,[data-nogl]'))continue;
   if(!RE.test(n.nodeValue)){RE.lastIndex=0;continue}RE.lastIndex=0;nodes.push(n)}
  nodes.forEach(function(n){
   var box=n.parentNode.closest('section,.pg,#pbody')||document.body;var s=seen.get(box);if(!s){s={};seen.set(box,s)}
@@ -86,7 +86,15 @@ function scan(root){
 var pop;
 function mk(){if(pop)return pop;pop=document.createElement('div');pop.id='glp';pop.hidden=true;
  pop.innerHTML='<div class="gh"><b></b><button type="button" aria-label="닫기">×</button></div><div class="gb"></div>';document.body.appendChild(pop);
- pop.querySelector('button').onclick=function(){pop.hidden=true};return pop}
+ pop.querySelector('button').onclick=function(){pop.hidden=true};
+ var h=pop.querySelector('.gh');h.style.cursor='move';var dx=0,dy=0,dg=false;
+ h.addEventListener('mousedown',function(e){if(e.target.closest('button'))return;dg=true;dx=e.clientX-pop.offsetLeft;dy=e.clientY-pop.offsetTop;e.preventDefault()});
+ document.addEventListener('mousemove',function(e){if(!dg)return;pop.style.left=Math.max(0,Math.min(e.clientX-dx,innerWidth-60))+'px';pop.style.top=Math.max(0,Math.min(e.clientY-dy,innerHeight-30))+'px'});
+ document.addEventListener('mouseup',function(){dg=false});
+ h.addEventListener('touchstart',function(e){var t=e.touches[0];dg=true;dx=t.clientX-pop.offsetLeft;dy=t.clientY-pop.offsetTop},{passive:true});
+ h.addEventListener('touchmove',function(e){if(!dg)return;var t=e.touches[0];pop.style.left=(t.clientX-dx)+'px';pop.style.top=(t.clientY-dy)+'px'},{passive:true});
+ h.addEventListener('touchend',function(){dg=false});
+ return pop}
 function show(title,body,link,x,y){mk();pop.querySelector('b').textContent=title;var gb=pop.querySelector('.gb');gb.textContent=body;
  if(link){var a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent='법령 원문 보기 (law.go.kr)';a.style.display='block';a.style.marginTop='6px';gb.appendChild(a)}
  pop.hidden=false;var w=pop.offsetWidth,h=pop.offsetHeight,W=innerWidth,H=innerHeight;
@@ -96,7 +104,7 @@ document.addEventListener('click',function(e){
  var g=e.target.closest&&e.target.closest('.gl');
  if(g){e.preventDefault();e.stopImmediatePropagation();var t=g.getAttribute('data-g');show(t,GL[t],null,e.clientX,e.clientY);return}
  var a=e.target.closest&&e.target.closest('a[href*="law.go.kr"]');
- if(a&&window.self===window.top){var k=key(a.getAttribute('href'));if(k){e.preventDefault();e.stopImmediatePropagation();show(k,LS[k]||'조문의 요지를 준비하지 못했습니다. 원문 링크로 확인하십시오.',a.href,e.clientX,e.clientY);return}}
+ if(a&&(window.self===window.top||/[?&]embed=1/.test(location.search))){var k=key(a.getAttribute('href'));if(k){e.preventDefault();e.stopImmediatePropagation();show(k,LS[k]||'조문의 요지를 준비하지 못했습니다. 원문 링크로 확인하십시오.',a.href,e.clientX,e.clientY);return}}
  if(pop&&!pop.hidden&&!e.target.closest('#glp'))pop.hidden=true;
 },true);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pop)pop.hidden=true;if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('gl'))e.target.click()});
