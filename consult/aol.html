@@ -19,13 +19,12 @@ iframe{width:100%;border:0;display:block;background:transparent;min-height:60vh}
 .cp{max-width:230mm;margin:4px auto 10px;text-align:right;font-size:8pt;color:#566074}
 </style></head><body>
 <div class="wrap">
-<header class="ttl"><h1>정관컨설팅 A to Z</h1><div class="sub">정관, 법규에 맞게 갖추고 있습니까<br>: 인포그래픽 · 요약 · 상세</div><button id="prt" type="button">인쇄</button></header>
+<header class="ttl"><h1>정관컨설팅 A to Z</h1><div class="sub">정관, 법규에 맞게 갖추고 있습니까<br>: 인포그래픽 · 요약 · 상세</div><span id="ctMount"></span><button id="prt" type="button">인쇄</button></header>
 <nav class="tabs" id="tabs"><button type="button" data-t="graph" class="on">인포그래픽</button><button type="button" data-t="sum">요약</button><button type="button" data-t="det">상세</button></nav>
 <section class="pane on" id="p-graph"><iframe id="f-graph" title="인포그래픽" data-src="aol_graph.html?embed=1"></iframe></section>
 <section class="pane" id="p-sum"><iframe id="f-sum" title="요약" data-src="aol_info.html?embed=1"></iframe></section>
 <section class="pane" id="p-det"><iframe id="f-det" title="상세" data-src="aol_doc.html?embed=1"></iframe></section>
 </div>
-<div class="cp">ⓒ<span class="yrs">2026</span>. YOON HYUNCHUL, ALL RIGHTS RESERVED.</div>
 <script>
 (function(){
  var H={graph:'graph',info:'graph',sum:'sum',summary:'sum',det:'det',doc:'det'},cur='graph';
@@ -42,5 +41,6 @@ iframe{width:100%;border:0;display:block;background:transparent;min-height:60vh}
  go(H[location.hash.slice(1)]||'graph',!H[location.hash.slice(1)]);
 })();
 </script>
+<script src="../contacts.js"></script>
 <script src="../pagetitle.js"></script>
 </body></html>
