@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-06",
+ "checked": "2026-12-08",
  "items": [
   {
    "id": "lab",
@@ -7,7 +7,7 @@
    "url": "https://www.law.go.kr/법령/기업부설연구소등의연구개발지원에관한법률",
    "base": "기업부설연구소등의 연구개발 지원에 관한 법률 (2026.2.1. 시행)",
    "status": "ok",
-   "note": "2026.2.1. 본격 시행 보도로 기준과 동일 확인 : https://www.mt.co.kr/tech/2026/02/01/2026013016040745385"
+   "note": "법률 제20727호 2026.2.1. 시행으로 기준과 동일, 이후 개정 근거는 발견하지 못함(저장본 기준) : https://www.law.go.kr/LSW/lsRvsRsnListP.do?lsId=015035&chrClsCd=010202&lsRvsGubun=all"
   },
   {
    "id": "lab",
@@ -15,23 +15,23 @@
    "url": "https://www.law.go.kr/법령/조세특례제한법/제10조",
    "base": "기업부설연구소등의 연구개발 지원에 관한 법률 (2026.2.1. 시행)",
    "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "note": "확인 불가 : 2026.12.2. 조특법 개정안 국회 통과 보도가 있으나 제10조 변경 여부 미확인, 기준 칸에 연구소법이 입력되어 있어 확인 필요 : https://newerakorea.com/news/2026/12/mofe-35649f0d6368325a"
   },
   {
    "id": "venture",
    "name": "벤처기업육성에 관한 특별조치법 제2조의2",
    "url": "https://www.law.go.kr/법령/벤처기업육성에관한특별조치법/제2조의2",
    "base": "",
-   "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "status": "baseline",
+   "note": "법률 제21681호(타법개정) 2026.11.27. 시행, 제2조의2 최근 개정 2025.1.31. : https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1025391255"
   },
   {
    "id": "venture",
    "name": "조세특례제한법 제6조 (창업중소기업 등 세액감면)",
    "url": "https://www.law.go.kr/법령/조세특례제한법/제6조",
    "base": "",
-   "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "status": "baseline",
+   "note": "법률 제21467호 2026.9.18. 시행본 확인, 제6조 관련 수정안이 재정경제 상임위를 통과(2027.1.1. 이후분 적용 위주)하여 공포 후 재확인 필요 : https://www.taxtimes.co.kr/news/article.html?no=278031"
   },
   {
    "id": "venture",
@@ -39,31 +39,31 @@
    "url": "https://www.law.go.kr/행정규칙/벤처기업확인요령",
    "base": "벤처기업확인요령 중소벤처기업부 고시 제2026-68호 (2026.8.20. 시행)",
    "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "note": "확인 불가 : 고시 제2026-68호의 현행 여부를 확인할 원문을 열지 못함 : https://www.law.go.kr/행정규칙/벤처기업확인요령"
   },
   {
    "id": "innobiz",
    "name": "중소기업 기술혁신 촉진법 제15조",
    "url": "https://www.law.go.kr/법령/중소기업기술혁신촉진법/제15조",
    "base": "",
-   "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "status": "baseline",
+   "note": "법률 제21289호 2026.7.1. 시행(저장본 기준), 제15조 조문별 개정일은 미확인 : https://www.law.go.kr/법령/중소기업기술혁신촉진법"
   },
   {
    "id": "mainbiz",
    "name": "중소기업 기술혁신 촉진법 제15조의3 (경영혁신형 중소기업)",
    "url": "https://www.law.go.kr/법령/중소기업기술혁신촉진법/제15조의3",
    "base": "",
-   "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "status": "baseline",
+   "note": "법률 제21289호 2026.7.1. 시행(저장본 기준), 제15조의3 조문별 개정일은 미확인 : https://www.law.go.kr/법령/중소기업기술혁신촉진법"
   },
   {
    "id": "mainbiz",
    "name": "경영혁신형 중소기업(Main-Biz) 제도 운영규정 (중소벤처기업부 고시 제2026-45호)",
    "url": "https://www.law.go.kr/행정규칙/경영혁신형중소기업(Main-Biz)제도운영규정",
    "base": "경영혁신형 중소기업 제도 운영규정 고시 제2026-45호 (2026.6.22. 개정)",
-   "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "status": "ok",
+   "note": "중소벤처기업부 고시 제2026-45호 2026.6.22. 시행으로 기준과 동일 : https://www.law.go.kr/LSW//admRulInfoP.do?admRulSeq=2100000280984&chrClsCd=010201"
   },
   {
    "id": "women",
@@ -71,31 +71,31 @@
    "url": "https://www.law.go.kr/법령/여성기업지원에관한법률/제2조",
    "base": "",
    "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "note": "확인 불가 : 법률 원문의 번호와 시행일을 확인하지 못함"
   },
   {
    "id": "women",
    "name": "여성기업지원에 관한 법률 시행령 제2조",
    "url": "https://www.law.go.kr/법령/여성기업지원에관한법률시행령/제2조",
    "base": "",
-   "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "status": "baseline",
+   "note": "대통령령 제34512호 2024.5.14. 시행, 이 개정에서 제2조는 변경 없음 : https://www.law.go.kr/LSW/lsRvsDocListP.do?lsId=004178&chrClsCd=010202&lsRvsGubun=all"
   },
   {
    "id": "root",
    "name": "뿌리산업 진흥과 첨단화에 관한 법률 제2조",
    "url": "https://www.law.go.kr/법령/뿌리산업진흥과첨단화에관한법률/제2조",
    "base": "",
-   "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "status": "baseline",
+   "note": "법률 제21065호(타법개정) 2025.10.1. 시행(저장본 기준), 시행령은 2026.12.1. 타법개정(대통령령 제36899호) : https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=276515"
   },
   {
    "id": "family",
    "name": "가족친화 사회환경의 조성 촉진에 관한 법률 제15조",
    "url": "https://www.law.go.kr/법령/가족친화사회환경의조성촉진에관한법률/제15조",
    "base": "",
-   "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "status": "baseline",
+   "note": "법률 제21270호 2026.7.1. 시행(저장본 기준), 제15조 본문은 미확인 : https://www.law.go.kr/LSW/lsInfoP.do?efYd=20260701&lsiSeq=281949&ancYd=20251230&ancNo=21270"
   },
   {
    "id": "family",
@@ -103,135 +103,135 @@
    "url": "https://www.law.go.kr/행정규칙/가족친화기업등인증기준",
    "base": "가족친화기업 등 인증기준 성평등가족부 고시 제2026-5호 (2026.3.5.)",
    "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "note": "확인 불가 : 2026년 인증기준 개편 보도(2026.3.31.)는 있으나 고시 번호와 이후 개정 여부를 확인하지 못함 : https://www.etoday.co.kr/news/view/2571098"
   },
   {
    "id": "social",
    "name": "사회적기업 육성법 제7조",
    "url": "https://www.law.go.kr/법령/사회적기업육성법/제7조",
    "base": "",
-   "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "status": "baseline",
+   "note": "법률 제21785호 2026.6.9. 시행 확인(제2조 연계 조회, 저장본), 제7조 본문은 미확인 : https://www.law.go.kr/LSW//lsLinkCommonInfo.do?lsJoLnkSeq=1015612345&chrClsCd=010202"
   },
   {
    "id": "social",
    "name": "사회적기업 육성법 제8조 (인증 요건)",
    "url": "https://www.law.go.kr/법령/사회적기업육성법/제8조",
    "base": "",
-   "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "status": "baseline",
+   "note": "법률 제21785호 2026.6.9. 시행 확인(제2조 연계 조회, 저장본), 제8조 본문은 미확인 : https://www.law.go.kr/LSW//lsLinkCommonInfo.do?lsJoLnkSeq=1015612345&chrClsCd=010202"
   },
   {
    "id": "youth",
    "name": "청년고용촉진 특별법",
    "url": "https://www.law.go.kr/법령/청년고용촉진특별법",
    "base": "2026년도 청년일자리 강소기업 선정 공고 (고용노동부 제2025-501호 선정결과 2025.12.31.)",
-   "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "status": "changed",
+   "note": "2027년 청년일자리 강소기업 선정 신청 공고(2026.9.4., 접수 9.30. 마감) 게시, 시행령 개정으로 청년 연령 15~34세(2026.9.18. 시행 보도) : https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20260900193 , https://www.mt.co.kr/economy/2026/09/08/2026090812531432032"
   },
   {
    "id": "disabled",
    "name": "장애인기업활동 촉진법 제2조",
    "url": "https://www.law.go.kr/법령/장애인기업활동촉진법/제2조",
    "base": "",
-   "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "status": "baseline",
+   "note": "법률 제21195호 2025.12.2. 공포, 2026.6.3. 시행 : https://www.law.go.kr/LSW/lsRvsRsnListP.do?lsId=010011&chrClsCd=010202&lsRvsGubun=all"
   },
   {
    "id": "sme",
    "name": "중소기업기본법 제2조",
    "url": "https://www.law.go.kr/법령/중소기업기본법/제2조",
    "base": "",
-   "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "status": "baseline",
+   "note": "조회본은 법률 제21290호 2026.7.1. 시행, 별도로 마을기업·자활기업·의료법인 포함 개정법이 2026.9. 공포 절차를 거쳐 공포 6개월 뒤 시행 예정 : https://www.eroun.net/news/articleView.html?idxno=97101"
   },
   {
    "id": "sme",
    "name": "중소기업기본법 시행령 제3조",
    "url": "https://www.law.go.kr/법령/중소기업기본법시행령/제3조",
    "base": "",
-   "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "status": "baseline",
+   "note": "대통령령 제35947호 2026.1.2. 시행, 법 개정에 따른 시행령 개정안 입법예고 중(의견 마감 2026.12.10.) : https://www.eroun.net/news/articleView.html?idxno=97101"
   },
   {
    "id": "sobujang",
    "name": "소재·부품·장비산업 경쟁력강화 및 공급망 안정화를 위한 특별조치법 제13조",
    "url": "https://www.law.go.kr/법령/소재ㆍ부품ㆍ장비산업경쟁력강화및공급망안정화를위한특별조치법/제13조",
    "base": "",
-   "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "status": "baseline",
+   "note": "법률 제21065호(타법개정) 2025.10.1. 시행(저장본 기준) : https://law.go.kr/LSW/lsRvsRsnListP.do?lsId=009190&chrClsCd=010202&lsRvsGubun=all"
   },
   {
    "id": "sobujang",
    "name": "산업통상부 고시 제2026-030호 (핵심전략기술 및 경제안보품목 선정·확인 등에 관한 세부절차)",
    "url": "https://www.motir.go.kr/attach/down/aa4abe331409819421ff269b271f06a6/bef37b0a3bcb050d11dd78d74e5ff4c3/778bdbf5db9ced7c8fd52756c00bf0cd",
    "base": "",
-   "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "status": "changed",
+   "note": "산업통상부 고시 제2026-141호 2026.11.20. 시행 보도 : 생산 추진 단계 품목도 확인 신청 가능(언론 1건 기준, 고시 원문 대조 필요) : https://sateconomy.co.kr/news/view/1065621591428833"
   },
   {
    "id": "seoul",
    "name": "서울형 강소기업 모집 공고 (서울시 일자리정책과)",
    "url": "https://news.seoul.go.kr/economy/archives/572873",
    "base": "",
-   "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "status": "baseline",
+   "note": "2027년 협약 서울형 강소기업 50곳 신규 모집(2026.5.26.~6.22.) : https://www.etoday.co.kr/news/view/2587422"
   },
   {
    "id": "gg_job",
    "name": "경기도 공고 제2026-1681호 (일자리 우수기업 인증제 시행계획)",
    "url": "https://apply.jobaba.net",
    "base": "",
-   "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "status": "baseline",
+   "note": "2026년 일자리 우수기업 50곳 선정 발표(2026.10.21.), 공고번호는 미확인 : https://www.g-enews.com/article/General-News/2026/10/2026102109135414988fbfc802b3_1"
   },
   {
    "id": "gg_youth",
    "name": "경기도 공고 제2026-1682호 (청년 일하기 좋은 기업 인증제 시행계획)",
    "url": "https://apply.jobaba.net",
    "base": "",
-   "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "status": "baseline",
+   "note": "2026년 청년 일하기 좋은 기업 20곳 선정 발표(2026.10.21.), 공고번호는 미확인 : https://www.g-enews.com/article/General-News/2026/10/2026102109135414988fbfc802b3_1"
   },
   {
    "id": "ic_job",
    "name": "인천광역시 일자리창출 우수기업 인증 공고",
    "url": "https://www.data.go.kr/data/15105926/fileData.do",
    "base": "",
-   "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "status": "baseline",
+   "note": "2026년 일자리창출 우수기업 20곳 인증(2026.8.28.) : https://www.metroseoul.co.kr/article/20260828500125"
   },
   {
    "id": "ic_root",
    "name": "인천광역시 일하기 좋은 뿌리기업 인증 공고",
    "url": "https://www.sidae.com/article/2026082812145830209",
    "base": "",
-   "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "status": "baseline",
+   "note": "2026년 일하기 좋은 뿌리기업 14곳 인증(2026.8.28.) : https://www.metroseoul.co.kr/article/20260828500125"
   },
   {
    "id": "dg_emp",
    "name": "대구광역시 공고 제2026-816호 (고용친화기업 신규선정)",
    "url": "https://kbmaeil.com/article/20261020500521",
    "base": "",
-   "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "status": "baseline",
+   "note": "2026년 고용친화기업 34곳(신규 3, 재인증 31) 인증서 수여(2026.10.20.), 공고번호는 미확인 : https://biz.heraldcorp.com/article/10909285"
   },
   {
    "id": "bs_cheong",
    "name": "부산시 청끌기업 발굴·매칭 지원사업 공고",
    "url": "https://www.busan.go.kr/nbtnewsBU/1717711",
    "base": "",
-   "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "status": "baseline",
+   "note": "2026년 청끌기업 신규 30곳 모집(2026.2.5. 보도) : https://www.newspim.com/news/view/20260205000059"
   },
   {
    "id": "bs_youth",
    "name": "부산시 청년고용우수기업 선정 공고",
    "url": "https://www.busan.go.kr/mayor/news/1740278?curPage=7",
    "base": "",
-   "status": "unknown",
-   "note": "확인 불가 : 검색에서 개정 또는 시행 근거 본문을 확인하지 못함(law.go.kr 직접 조회 불가), 추측하지 않음"
+   "status": "baseline",
+   "note": "2026년 청년고용우수기업 5곳 선정(2026.7.13.) : https://www.metroseoul.co.kr/article/20260713500452"
   }
  ]
 }
