@@ -17,7 +17,10 @@
   var isShare = /_share\.html$/i.test(file), isAdmin = /_admin\.html$/i.test(file);
   var FLAG = 'slg_adm';
   if (isShare) loader();
-  else if (isAdmin) { try { sessionStorage.setItem(FLAG, '1'); } catch (e) { } adminBtn(file.replace(/_admin\.html$/i, '_share.html') + '?print=1'); }
+  else if (isAdmin) { try { sessionStorage.setItem(FLAG, '1'); } catch (e) { }
+    /* 세금 개요 4종(조회 페이지가 [인포그래픽][상세] 탭 한 파일) : 관리 화면에 맞는 탭으로 공유용을 엽니다 */
+    var tx = /^((?:corp|inh|gift|inc)tax_info)(_graph)?_admin\.html$/i.exec(file);
+    adminBtn(tx ? tx[1] + '_share.html?print=1#' + (tx[2] ? 'graph' : 'detail') : file.replace(/_admin\.html$/i, '_share.html') + '?print=1'); }
   else if (window.top === window && /\.html$/i.test(file) && flagOn()) { /* 관리 페이지에서 이어 연 조회 페이지(탭 이동 등)에도 같은 버튼 */
     var sh = file.replace(/\.html$/i, '_share.html');
     fetch(sh, { method: 'HEAD', cache: 'no-cache' }).then(function (r) { if (r.ok) adminBtn(sh + '?print=1'); }).catch(function () { });
@@ -61,7 +64,7 @@
       document.addEventListener('click', function () { setTimeout(place, 60); }, true);
       setInterval(place, 800);
       /* 저장된 관리 페이지에는 버튼이 글자로만 남으므로, 열 때마다 클릭 동작을 다시 연결합니다 */
-      b.onclick = function () { var w = window.open(target, '_blank'); if (!w) location.href = target; };
+      b.onclick = function () { var t = target.indexOf('#') < 0 ? target + location.hash : target; var w = window.open(t, '_blank'); if (!w) location.href = t; };
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
   }

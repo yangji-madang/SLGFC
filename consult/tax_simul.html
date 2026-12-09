@@ -338,7 +338,7 @@ function renderCaseBar(){
   if(t.cases.length<6){
     h+=`<button type="button" class="cbtn" data-add="blank">＋ 새 계산 추가</button><button type="button" class="cbtn alt" data-add="copy">⧉ 현재 계산 복제</button>`;
   }
-  h+=`<a class="cbtn info" href="${INFO_PAGE[S.tab]}" target="_blank" rel="noopener" title="${MODS[S.tab].name} 개요 페이지를 새 창으로 엽니다">📘 ${MODS[S.tab].name} 개요 보기</a>`;
+  h+=`<a class="cbtn info" href="${INFO_PAGE[S.tab]}#detail" target="_blank" rel="noopener" title="${MODS[S.tab].name} 개요 페이지를 새 창으로 엽니다">📘 ${MODS[S.tab].name} 개요 보기</a>`;
   $('#caseBar').innerHTML=h;
 }
 function renderViewBar(){

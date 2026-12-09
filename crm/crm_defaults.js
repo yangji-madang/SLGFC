@@ -507,7 +507,7 @@ window.CRM_DEFAULTS={
       },
       {
        "t": "법인세 인포그래픽",
-       "u": "../consult/corptax_info_graph.html"
+       "u": "../consult/corptax_info.html#graph"
       },
       {
        "t": "세금 계산 시뮬레이터",
@@ -531,7 +531,7 @@ window.CRM_DEFAULTS={
       },
       {
        "t": "종합소득세 인포그래픽",
-       "u": "../consult/inctax_info_graph.html"
+       "u": "../consult/inctax_info.html#graph"
       },
       {
        "t": "세금 계산 시뮬레이터",
@@ -600,7 +600,7 @@ window.CRM_DEFAULTS={
       },
       {
        "t": "상속세 인포그래픽",
-       "u": "../consult/inhtax_info_graph.html"
+       "u": "../consult/inhtax_info.html#graph"
       },
       {
        "t": "세금 계산 시뮬레이터",
@@ -629,7 +629,7 @@ window.CRM_DEFAULTS={
       },
       {
        "t": "증여세 인포그래픽",
-       "u": "../consult/gifttax_info_graph.html"
+       "u": "../consult/gifttax_info.html#graph"
       },
       {
        "t": "세금 계산 시뮬레이터",

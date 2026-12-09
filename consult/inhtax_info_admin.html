@@ -132,7 +132,7 @@ background:radial-gradient(80% 220% at 100% 0%,rgba(255,200,90,.35),transparent 
 <body class="">
 <div class="bar">
   <button type="button" data-adm="" id="bEdit" class="sec">글자 편집</button>
-  <a id="lView" class="lk" data-adm="" target="_blank" rel="noopener" href="inhtax_info.html">조회 페이지</a>
+  <a id="lView" class="lk" data-adm="" target="_blank" rel="noopener" href="inhtax_info.html#detail">조회 페이지</a>
   <span id="gst" data-adm="" style="color: rgb(23, 41, 74);"></span>
   <button type="button" data-adm="" id="bDl" class="sec">수정본 내려받기</button>
   <button type="button" data-adm="" id="bGh">⬆ GitHub 반영</button>
@@ -518,12 +518,21 @@ document.getElementById('bDl').addEventListener('click',function(){
 });
 onOpen=setPopEdit;
 /* GitHub 반영 : 편집 페이지(_admin)와 조회 페이지를 함께 갱신. 토큰은 이 브라우저의 localStorage에만 저장 */
-var VN=FN.replace('_admin',''),GH={o:'yangji-madang',r:'SLGFC',b:'main',pa:'consult/'+FN,pv:'consult/'+VN},TKEY='info_gh_token',baseVer=sheetEl.getAttribute('data-ver');
-document.getElementById('lView').href=VN;
+var VN=FN.replace('_admin','').replace('_graph',''),PART=/_graph_admin\.html$/.test(FN)?'graph':'detail',GH={o:'yangji-madang',r:'SLGFC',b:'main',pa:'consult/'+FN,pv:'consult/'+VN},TKEY='info_gh_token',baseVer=sheetEl.getAttribute('data-ver');
+document.getElementById('lView').href=VN+'#'+PART;
 window.showPending=function(p){gst('법령 변경 확인 필요 '+p.length+'건 : '+p.join(' / '),true)};
 function gst(msg,bad){var e=document.getElementById('gst');e.textContent=msg;e.style.color=bad?'#b3261e':'#17294a'}
 function b64(s){var u=new TextEncoder().encode(s),bin='';for(var i=0;i<u.length;i+=0x8000)bin+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(bin)}
 function unb64(s){var bin=atob(s.replace(/\s/g,'')),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
+function spliceView(cur,part,html){
+  /* 조회 페이지는 [인포그래픽][상세] 탭이 한 파일에 들어 있으므로, 이 화면에 해당하는 탭 내용만 바꿔 끼웁니다 */
+  var re=new RegExp('(<script type="application/json" id="part-'+part+'">)[\\s\\S]*?(<'+'/script>)');
+  if(!cur||!re.test(cur))throw {msg:'조회 페이지가 탭 통합 형식이 아니어서 반영하지 못했습니다.'};
+  ['gc.js','pagetitle.js','share.js'].forEach(function(s){html=html.replace(new RegExp('<script src="\\.\\./'+s.replace('.','\\.')+'"[^>]*></'+'script>\\s*'),'')});
+  html=html.replace(/<a id="l(?:Graph|Detail)"[^>]*>[^<]*<\/a>\s*/,'');
+  var js=JSON.stringify(html).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
+  return cur.replace(re,function(m,a,b){return a+js+b});
+}
 function getTk(){try{return localStorage.getItem(TKEY)||''}catch(e){return ''}}
 async function ghPush(tk){
   var base='https://api.github.com/repos/'+GH.o+'/'+GH.r+'/contents/';
@@ -547,15 +556,15 @@ async function ghPush(tk){
       if(!confirm('GitHub에 이 화면보다 새로운 버전이 있습니다.\n(다른 기기에서 먼저 반영했거나, 반영 직후 1~2분 사이일 수 있습니다.)\n계속 반영하면 그 수정은 사라집니다. 계속할까요?')){gst('반영을 취소했습니다.');return}
     }
     var rvw=await fetch(base+GH.pv+'?ref='+GH.b,{headers:H,cache:'no-store'});chk(rvw);
-    var shaV=null;
-    if(rvw.ok){shaV=(await rvw.json()).sha}else if(rvw.status!==404){throw {msg:'조회 페이지 확인 실패 ('+rvw.status+')'}}
+    var shaV=null,curV='';
+    if(rvw.ok){var jv=await rvw.json();shaV=jv.sha;curV=unb64(jv.content)}else if(rvw.status!==404){throw {msg:'조회 페이지 확인 실패 ('+rvw.status+')'}}
     var nv=String(Date.now());
     gst('편집 페이지 반영 중…');
     await put(GH.pa,buildHtml(nv,'admin'),ja.sha);
     sheetEl.setAttribute('data-ver',nv);baseVer=nv;
     try{localStorage.removeItem(KEY)}catch(e){}
     gst('조회 페이지 반영 중…');
-    await put(GH.pv,buildHtml(nv,'view'),shaV);
+    await put(GH.pv,spliceView(curV,PART,buildHtml(nv,'view')),shaV);
     gst('반영 완료. 다른 기기는 1~2분 후 새로고침하면 보입니다.');
   }catch(e){
     if(e&&e.auth){try{localStorage.removeItem(TKEY)}catch(_){}gst('토큰이 올바르지 않거나 권한이 없습니다. 다시 눌러 새 토큰을 입력하세요.',true)}
