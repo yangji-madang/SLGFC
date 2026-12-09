@@ -19,6 +19,7 @@
 
   /* ============ ② 관리 페이지 : 공유용 버튼 ============ */
   function adminBtn() {
+    if (window.top !== window) { try { var o = document.getElementById('bShare'); if (o) o.remove(); } catch (e) { } return; } /* 탭 안에 끼워진 관리 화면은 바깥 화면의 버튼을 씁니다 */
     var target = file.replace(/_admin\.html$/i, '_share.html') + '?print=1';
     function mount() {
       if (!document.getElementById('slgShareCss')) {
@@ -32,10 +33,27 @@
       if (!b) {
         b = document.createElement('button'); b.type = 'button'; b.id = 'bShare'; b.setAttribute('data-adm', '');
         b.textContent = '공유용'; b.title = '공유용 인쇄 화면(워터마크 포함)을 엽니다. GitHub 에 반영된 조회 화면 기준입니다.';
-        var bar = null, cand = document.querySelectorAll('.bar,.tb,.tbw,.top,.admin-top,.hd,.savebar,#bar');
-        for (var i = 0; i < cand.length; i++) { var r = cand[i].getBoundingClientRect(); if (r.width > 0 && r.height > 0) { bar = cand[i]; break; } }
-        if (bar) bar.insertBefore(b, bar.firstChild); else { b.className = 'slg-float'; document.body.appendChild(b); }
+        document.body.appendChild(b);
       }
+      /* 탭으로 나뉜 관리 페이지: 지금 보이는 상단 막대로 버튼을 옮겨, 어느 탭에서나 보이게 합니다 */
+      function vis(e) { if (!e) return false; var r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.display !== 'none' && s.visibility !== 'hidden'; }
+      var busy = false;
+      function place() {
+        if (busy) return; busy = true;
+        try {
+          var p = b.parentNode;
+          if (p && p !== document.body && vis(p) && vis(b)) { busy = false; return; }
+          var bar = null, cand = document.querySelectorAll('.bar,.tb,.tbw,.top,.admin-top,.hd,.savebar,#bar');
+          for (var i = 0; i < cand.length; i++) { if (vis(cand[i])) { bar = cand[i]; break; } }
+          if (bar) { b.className = ''; if (b.parentNode !== bar || bar.firstChild !== b) bar.insertBefore(b, bar.firstChild); }
+          else { b.className = 'slg-float'; if (b.parentNode !== document.body) document.body.appendChild(b); }
+        } catch (e) { }
+        busy = false;
+      }
+      place();
+      try { new MutationObserver(place).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] }); } catch (e) { }
+      document.addEventListener('click', function () { setTimeout(place, 60); }, true);
+      setInterval(place, 800);
       /* 저장된 관리 페이지에는 버튼이 글자로만 남으므로, 열 때마다 클릭 동작을 다시 연결합니다 */
       b.onclick = function () { var w = window.open(target, '_blank'); if (!w) location.href = target; };
     }
