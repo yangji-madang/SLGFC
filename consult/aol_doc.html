@@ -59,7 +59,7 @@ table.myth tr:nth-child(even) td.o{background:var(--redl)}table.myth tr:nth-chil
 @media print{
  @page{size:A4 portrait;margin:8mm 9mm 13mm;@bottom-left{content:var(--ct);font:700 7.4pt system-ui,'Malgun Gothic',sans-serif;color:#17294a;white-space:nowrap;vertical-align:top;padding-top:2mm;border-top:.4mm solid #b08435}@bottom-right{content:var(--cr);font:7.4pt system-ui,'Malgun Gothic',sans-serif;color:#17294a;white-space:nowrap;vertical-align:top;padding-top:2mm;border-top:.4mm solid #b08435}}
  html,body{background:#fff}.bar{display:none!important}
- body{font-size:10pt;line-height:1.45}
+ body{font-size:10pt;line-height:1.36}  /* 인쇄 안전장치: 줄간격 1.45→1.36 (마지막 쪽이 꽉 차 있어 PC 글꼴 차이로 한 줄만 넘어가던 위험 제거, 글자 폭 +10% 조건까지 검증) */
  .sheet{max-width:none;width:auto;margin:0;padding:0;box-shadow:none}
  .tw{overflow:visible;max-height:none;border:0}.tw th,.tw td:first-child,.tw th:first-child{position:static}
  thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}

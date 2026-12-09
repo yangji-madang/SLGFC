@@ -243,10 +243,10 @@ body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','맑은 고�
 .grp.ok{background:var(--mint);color:var(--mintd)}.grp.chk{background:#fff3d6;color:#7a540f}.grp.no{background:var(--rose);color:var(--rosed)}
 .bg1.chk{border-left-color:var(--gold2)}.bg1.no{border-left-color:#c9a8a4;background:#fbf5f4}
 .bg1 .why{color:#7a540f;font-size:8pt}.bg1.no .why{color:var(--rosed)}
-@page{size:A4;margin:7mm 7mm 22mm}
+@page{size:A4;margin:7mm 7mm 13mm;@bottom-left{content:var(--ct);font:700 7.6pt system-ui,'Malgun Gothic',sans-serif;color:#17294a;white-space:nowrap;vertical-align:top;padding-top:1.6mm;border-top:.4mm solid #b08435}@bottom-right{content:var(--cr);font:7pt system-ui,'Malgun Gothic',sans-serif;color:#17294a;white-space:nowrap;vertical-align:top;padding-top:1.6mm;border-top:.4mm solid #b08435}}
 @media print{.rh button,.addr{display:none}.pf{display:none}.psum{display:block}html,body{background:#fff}.bar,.pop,.tp,.yn,.ctl,.mapw,.vw,.bg1 input,.ib2,.nolink{display:none!important}
  .sheet{width:auto;height:auto;margin:0;padding:0;box-shadow:none;break-after:auto}.main{display:block}.main>section{margin-bottom:2.4mm}
- .ft{position:fixed;left:0;right:0;bottom:-17mm;margin:0}
+ .ft{position:static;margin:0}.ft .row{display:none}  /* 담당자·copyright 줄은 쪽 하단(바닥글)에 고정: @page 하단 박스 사용. position:fixed+음수 bottom 은 1쪽 문서에서 빈 2쪽을 만들어 사용하지 않음 */
  #simw{break-inside:avoid}
  .sm input,.sm select{border:0;background:transparent;appearance:none;-webkit-appearance:none;padding:0}
  .nd.cur{display:none}.tm{text-decoration:none;color:inherit}}
@@ -468,5 +468,8 @@ $('prt').addEventListener('click',function(){window.print()});
 loadTree(function(){render()});
 })();
 </script>
-<script src="../contacts.js"></script><script src="../copyright.js"></script><script src="../gc.js"></script><script src="../pagetitle.js" data-repo="yangji-madang/SLGFC"></script><script src="../share.js"></script>
-</body></html>
+<script>/* 인쇄 바닥글(@page 하단 박스)에 담당자 줄·copyright 문구를 화면에 표시된 그대로 전달 */
+(function(){function q(c){var e=document.querySelector('.ft .row '+c);return e?e.textContent.replace(/\s+/g,' ').trim().replace(/["\\]/g,''):''}
+function set(){var r=document.documentElement.style;r.setProperty('--ct','"'+q('.l')+'"');r.setProperty('--cr','"'+q('.r')+'"')}
+set();window.addEventListener('beforeprint',set);document.addEventListener('slgct',set);setTimeout(set,1500)})();</script>
+<script src="../contacts.js"></script><script src="../copyright.js"></script><script src="../gc.js"></script><script src="../pagetitle.js" data-repo="yangji-madang/SLGFC"></script><script src="../share.js"></script></body></html>

@@ -203,6 +203,8 @@ table.g th.gh{text-align:center}table.g td.mh,table.g th.mh{background:#ffe27a!i
   .hd{font-size:11pt;margin:0 0 3px;break-after:avoid}.hd small{font-size:8pt}
   .hd.pbk{break-before:page}
   .pg2{break-before:page;margin-top:0}
+  /* 인쇄 안전장치: 쪽마다 꽉 차게 설계된 면(.ixp/.pg2)에 4% 여유를 둬, PC 글꼴·글자 폭 차이로 한 줄(또는 바닥글)이 다음 쪽으로 넘어가지 않게 함 */
+  .ixp,.pg2{zoom:.96}
   .igh{padding:3px 10px;margin-bottom:4px}.ig1 b{font-size:18pt}.ig2{font-size:12pt}.ig2 small{font-size:8pt}
   .og{gap:6px}.oc{padding:5px 8px 6px;border-top-width:5px}.oc h3{font-size:13pt}.oc h3 .ic{font-size:18pt}.or{font-size:10.4pt;margin-top:5px;line-height:1.4}.or>span{font-size:8.6pt}.chip{font-size:8.8pt}.oc .lw{font-size:8.6pt;margin-top:4px}
   .kpi b{font-size:15pt}.kpi span{font-size:9pt}.kpi small{font-size:8.2pt}

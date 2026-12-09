@@ -78,7 +78,10 @@ s.oldv{color:#b91c1c}
   .paper{min-width:0}
   .fixh,.fixf{display:none!important}
   .fixh .pa{font-size:10.5px}
-  #ovbox{padding-top:1.5mm;margin-bottom:0;padding-bottom:3mm;break-after:page;page-break-after:always}
+  /* 인쇄 안전장치: 개요는 반드시 A4 가로 1쪽 안에 들어가야 함. PC 글꼴·글자 폭이 달라져 줄이 늘어나도(실측 최대 약 4.5%) 다음 쪽으로 한 줄이 넘어가지 않도록
+     ① 안쪽을 4.5% 줄여 여유를 두고 ② 상자 높이를 본문 영역(210-13-10=187mm)보다 1mm 작게 고정(overflow 숨김) */
+  #ovbox{box-sizing:border-box;height:186mm;overflow:hidden;padding-top:1.5mm;margin-bottom:0;padding-bottom:0;break-after:page;page-break-after:always;break-inside:avoid}
+  #ovbox>*{zoom:.955}
   .ottl{font-size:11px;margin:0 0 3px}.ottl span{font-size:8.6px}
   .mx{font-size:8.4px}.mx thead th{font-size:9.4px;padding:2px 3px}.mx thead th .n{font-size:8px}
   .mx th,.mx td{padding:1px 4px}.mx tbody th.rh{font-size:9.4px}.mx .rh .n{font-size:8px}.mx .rh .lv b{font-size:7.4px}
