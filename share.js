@@ -3,7 +3,7 @@
       그 위에 copyright 워터마크(대각선 3줄·투명 그라데이션)를 덧씌웁니다. 조회 페이지가 GitHub 반영으로 바뀌면 공유용도 자동으로 같은 내용이 됩니다.
       · 화면 하단의 담당자정보·copyright 줄은 공유용에서는 숨깁니다(워터마크로 대체).
       · 주소 끝에 ?print=1 을 붙여 열면 열리자마자 인쇄 화면이 나옵니다.
-   ② 관리 페이지(○○_admin.html) : 상단 막대에 「공유용」 버튼을 달아, 누르면 ○○_share.html 을 새 창으로 열어 바로 인쇄 화면을 띄웁니다.
+   ② 관리 페이지(○○_admin.html) 및 관리 페이지에서 이어 연 조회 페이지 : 상단 막대에 「공유용」 버튼을 달아, 누르면 ○○_share.html 을 새 창으로 열어 바로 인쇄 화면을 띄웁니다.
    - 사용법(공유용 페이지) : <script src="../share.js" data-view="○○.html"></script>  (data-view 를 생략하면 파일명에서 _share 를 뺀 이름)
    - 사용법(관리 페이지)   : 페이지 끝에 <script src="../share.js"></script> 한 줄 (루트 폴더는 share.js)
    - 조회 페이지·그 밖의 페이지에서는 아무 일도 하지 않습니다.
@@ -15,12 +15,18 @@
   var cs = document.currentScript;
   var file = ''; try { file = decodeURIComponent(location.pathname).split('/').pop() || ''; } catch (e) { file = location.pathname.split('/').pop() || ''; }
   var isShare = /_share\.html$/i.test(file), isAdmin = /_admin\.html$/i.test(file);
-  if (isShare) loader(); else if (isAdmin) adminBtn();
+  var FLAG = 'slg_adm';
+  if (isShare) loader();
+  else if (isAdmin) { try { sessionStorage.setItem(FLAG, '1'); } catch (e) { } adminBtn(file.replace(/_admin\.html$/i, '_share.html') + '?print=1'); }
+  else if (window.top === window && /\.html$/i.test(file) && flagOn()) { /* 관리 페이지에서 이어 연 조회 페이지(탭 이동 등)에도 같은 버튼 */
+    var sh = file.replace(/\.html$/i, '_share.html');
+    fetch(sh, { method: 'HEAD', cache: 'no-cache' }).then(function (r) { if (r.ok) adminBtn(sh + '?print=1'); }).catch(function () { });
+  }
+  function flagOn() { try { return sessionStorage.getItem(FLAG) === '1'; } catch (e) { return false; } }
 
   /* ============ ② 관리 페이지 : 공유용 버튼 ============ */
-  function adminBtn() {
+  function adminBtn(target) {
     if (window.top !== window) { try { var o = document.getElementById('bShare'); if (o) o.remove(); } catch (e) { } return; } /* 탭 안에 끼워진 관리 화면은 바깥 화면의 버튼을 씁니다 */
-    var target = file.replace(/_admin\.html$/i, '_share.html') + '?print=1';
     function mount() {
       if (!document.getElementById('slgShareCss')) {
         var st = document.createElement('style'); st.id = 'slgShareCss'; st.setAttribute('data-adm', '');
