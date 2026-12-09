@@ -120,10 +120,10 @@ body{font-family:'Malgun Gothic','맑은 고딕',system-ui,-apple-system,'Segoe 
 .cta{display:grid;grid-template-columns:20mm 1fr;gap:4mm;align-items:center;background:var(--deep);border-radius:2.6mm;padding:2.2mm 5mm;color:#fff}
 .cta svg{width:19mm;height:19mm}
 .cta h3{font-size:16pt;font-weight:800;text-align:center;margin-bottom:1.6mm}
-#ctct{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;width:138mm;max-width:100%;margin:0 auto;background:#fff;border-radius:1.8mm;padding:.8mm 5mm}
-#ctct span{color:var(--ink);font-weight:800;font-size:12.5pt;white-space:nowrap;padding:0 4mm}
-#ctct span em{font-style:normal;color:var(--org);margin-left:2mm}
-#ctct:empty{display:none}
+#ctBox{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;width:138mm;max-width:100%;margin:0 auto;background:#fff;border-radius:1.8mm;padding:.8mm 5mm}
+#ctBox span{color:var(--ink);font-weight:800;font-size:12.5pt;white-space:nowrap;padding:0 4mm}
+#ctBox span em{font-style:normal;color:var(--org);margin-left:2mm}
+#ctBox:empty{display:none}
 /* 바닥 */
 .ft{margin-top:2.4mm;border-top:1.4px solid var(--gold);background:var(--soft);border-radius:0 0 1.5mm 1.5mm;padding:1.3mm 2.5mm 1.4mm;flex-shrink:0}
 .ft .row{display:flex;justify-content:space-between;align-items:center;font-size:8.6pt;gap:3mm}
@@ -306,7 +306,7 @@ body.editing .fmt{display:flex}
 
 <div class="cta"><svg viewBox="0 0 100 100" role="img" aria-label="컨설턴트"><use href="#i-cons"></use></svg><div>
 <h3>‘밑져야 본전’입니다. 확인만이라도 해 보세요!</h3>
-<div id="ctct"><span>윤현철 팀장<em>010-9510-1088</em>&nbsp;&nbsp;&nbsp;&nbsp;오선미 팀장<em>010-2448-7117</em></span></div>
+<div id="ctBox"><span>윤현철 팀장<em>010-9510-1088</em>&nbsp;&nbsp;&nbsp;&nbsp;오선미 팀장<em>010-2448-7117</em></span></div>
 </div></div>
 </div><footer class="ft"><div class="row"><span class="l" data-ct=""></span><span class="r">ⓒ<span class="yr">2026</span>. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></div></footer></section>
 
@@ -327,15 +327,6 @@ document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().ge
   document.querySelectorAll('.yr6 [data-y]').forEach(function(d){d.textContent=e0+parseInt(d.getAttribute('data-y'),10)});
   var dl=document.getElementById('yDl');if(dl)dl.textContent=e0+'년분 '+(e0+6)+'.3.31 마감';
 })();
-/* 하단 상담 연락처 : contacts.json 의 적용 담당자(contacts.js)에서 이름·전화번호를 읽어 표시 */
-function ctPills(t){
-  var box=document.getElementById('ctct');if(!box)return;box.innerHTML='';
-  t=String(t||'').trim();if(!t)return;
-  var re=/([가-힣]{2,4}\s*팀장)\s*(01\d-\d{3,4}-\d{4})/g,m,n=0;
-  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-  var h=[];while((m=re.exec(t))){h.push(esc(m[1])+'<em>'+esc(m[2])+'</em>');n++}
-  var s=document.createElement('span');if(n){s.innerHTML=h.join('&nbsp;&nbsp;&nbsp;&nbsp;')}else{s.textContent=t}box.appendChild(s)
-}
 var MAXZ=1.3;
 function fitSheets(){
   document.querySelectorAll('[data-sheet]').forEach(function(sh){
