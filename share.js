@@ -46,19 +46,20 @@
   function loader() {
     var viewName = (cs && cs.getAttribute('data-view')) || file.replace(/_share\.html$/i, '.html');
     var autoPrint = /[?&]print=1(&|$)/.test(location.search);
+    var D0 = 'hypot(100cqw,100cqh)';
     var CSS =
       '<style id="slg-wm-css">' +
       '#slg-wm{position:fixed;left:0;top:0;right:0;bottom:0;overflow:hidden;pointer-events:none;z-index:2147483000;container-type:size;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
-      '#slg-wm .l{position:absolute;display:block;white-space:nowrap;line-height:1;font-weight:800;letter-spacing:0;' +
+      '#slg-wm .l{position:absolute;display:block;white-space:nowrap;line-height:1;font-weight:400;letter-spacing:0;' +
       'font-family:Arial,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;' +
-      'font-size:calc(hypot(100cqw,100cqh)*.9/var(--slg-emw,27));transform-origin:0 0;' +
-      'color:rgba(23,41,74,.2);' +
-      'background:linear-gradient(90deg,rgba(23,41,74,.3),rgba(176,132,53,.24) 55%,rgba(23,41,74,.13));' +
+      'font-size:calc(' + D0 + '*.78/var(--slg-emw,27));transform-origin:0 0;' +
+      'color:rgba(23,41,74,.3);' +
+      'background:linear-gradient(90deg,rgba(23,41,74,.38),rgba(176,132,53,.3) 55%,rgba(23,41,74,.18));' +
       '-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;user-select:none}' +
-      /* 가장 긴 대각선 1줄(왼쪽 아래 → 오른쪽 위) + 그 위·아래 중간 위치 각 1줄. 위·아래 줄은 첫 글자(ⓒ2026.)부터 시작 */
-      '#slg-wm .l0{left:0;top:100cqh;transform:rotate(calc(atan2(100cqh,100cqw)*-1)) translate(calc(hypot(100cqw,100cqh)*.05),-50%)}' +
-      '#slg-wm .l1{left:0;top:50cqh;transform:rotate(calc(atan2(100cqh,100cqw)*-1)) translate(calc(hypot(100cqw,100cqh)*.03),-50%)}' +
-      '#slg-wm .l2{left:50cqw;top:100cqh;transform:rotate(calc(atan2(100cqh,100cqw)*-1)) translate(calc(hypot(100cqw,100cqh)*.03),-50%)}' +
+      /* 가장 긴 대각선 1줄(왼쪽 아래 → 오른쪽 위, 글자 전체가 보이도록 양끝 여유) + 그 위·아래 중간 위치 각 1줄(첫 글자 ⓒ2026. 부터 시작) */
+      '#slg-wm .l0{left:0;top:100cqh;transform:rotate(calc(atan2(100cqh,100cqw)*-1)) translate(calc(' + D0 + '*.11),-50%)}' +
+      '#slg-wm .l1{left:0;top:50cqh;transform:rotate(calc(atan2(100cqh,100cqw)*-1)) translate(calc(' + D0 + '*.03),-50%)}' +
+      '#slg-wm .l2{left:50cqw;top:100cqh;transform:rotate(calc(atan2(100cqh,100cqw)*-1)) translate(calc(' + D0 + '*.03),-50%)}' +
       '[data-ct],#ctc,#ctct,[data-slg-hide]{visibility:hidden!important}.slgct-pr,#ctPr{display:none!important}' +
       '</style>';
     var DIV = '<div id="slg-wm" aria-hidden="true"><span class="l l0">' + WM_TEXT + '</span><span class="l l1">' + WM_TEXT + '</span><span class="l l2">' + WM_TEXT + '</span></div>';
@@ -68,18 +69,18 @@
       document.body.innerHTML = '<p style="font:15px/1.6 system-ui,\'Malgun Gothic\',sans-serif;padding:24px;color:#a5372f">' + msg +
         ' <a href="' + viewName + '">조회 페이지로 이동</a></p>';
     }
-    function fit() { /* 문구 글자 너비를 재어 대각선 길이에 맞는 글자 크기 비율(--slg-emw)을 정합니다 */
+    function fit(doc) { /* 문구 글자 너비를 재어 대각선 길이에 맞는 글자 크기 비율(--slg-emw)을 정합니다 */
       try {
-        var l = document.querySelector('#slg-wm .l0'); if (!l) return;
-        var pr = document.getElementById('slg-wm'), keep = l.style.fontSize;
+        var l = doc.querySelector('#slg-wm .l0'); if (!l) return;
+        var pr = doc.getElementById('slg-wm'), keep = l.style.fontSize;
         l.style.fontSize = '100px'; l.style.transform = 'none';
         var w = l.getBoundingClientRect().width; l.style.fontSize = keep; l.style.transform = '';
         if (w > 0) pr.style.setProperty('--slg-emw', (w / 100).toFixed(3));
       } catch (e) { }
     }
-    function hideFooter() { /* 담당자정보·copyright 줄은 공유용에서 숨김(워터마크로 대체) */
+    function hideFooter(doc) { /* 담당자정보·copyright 줄은 공유용에서 숨김(워터마크로 대체) */
       try {
-        var all = document.body.getElementsByTagName('*');
+        var all = doc.body.getElementsByTagName('*');
         for (var i = 0; i < all.length; i++) {
           var e = all[i];
           if (/^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|SELECT)$/.test(e.tagName) || e.id === 'slg-wm' || (e.closest && e.closest('#slg-wm'))) continue;
@@ -89,13 +90,75 @@
         }
       } catch (x) { }
     }
+    function visFrames(doc) {
+      var a = [];
+      try {
+        Array.prototype.forEach.call(doc.querySelectorAll('iframe'), function (f) {
+          if (f.id === 'prfr') return;
+          var r = f.getBoundingClientRect(), s = doc.defaultView.getComputedStyle(f);
+          if (r.width > 200 && r.height > 100 && s.display !== 'none' && s.visibility !== 'hidden') a.push(f);
+        });
+      } catch (e) { }
+      return a;
+    }
+    function prune(doc) { /* 탭(iframe)이 화면을 채우는 페이지는 그 안쪽 화면의 워터마크만 쓰고 바깥 것은 끕니다(이중 방지) */
+      try { var w = doc.getElementById('slg-wm'); if (w) w.style.display = visFrames(doc).length ? 'none' : ''; } catch (e) { }
+    }
+    function prep(doc) {
+      try {
+        if (!doc || !doc.body || !doc.head) return;
+        if (!doc.getElementById('slg-wm')) {
+          if (!doc.getElementById('slg-wm-css')) doc.head.insertAdjacentHTML('beforeend', CSS);
+          doc.body.insertAdjacentHTML('beforeend', DIV);
+        }
+        fit(doc); hideFooter(doc); prune(doc);
+        var win = doc.defaultView;
+        if (win && !win.__slgPrep) {
+          win.__slgPrep = 1;
+          win.addEventListener('beforeprint', function () { fit(doc); hideFooter(doc); prune(doc); });
+          win.addEventListener('resize', function () { fit(doc); prune(doc); });
+          doc.addEventListener('click', function () { setTimeout(function () { prune(doc); }, 80); }, true);
+        }
+        watch(doc, 0);
+      } catch (e) { }
+    }
+    /* 탭·인쇄용으로 나중에 열리는 iframe(중첩 포함)에도 같은 워터마크를 넣습니다 */
+    function watch(doc, depth) {
+      if (depth > 3 || doc.__slgWatch) return; doc.__slgWatch = 1;
+      function hook(f) {
+        if (f.__slgHook) return; f.__slgHook = 1;
+        var go = function () {
+          try {
+            var d = f.contentDocument;
+            if (!d || !d.body || d.URL === 'about:blank') return;
+            prep(d); prune(doc);
+          } catch (e) { }
+        };
+        f.addEventListener('load', go); go();
+      }
+      Array.prototype.forEach.call(doc.querySelectorAll('iframe'), hook);
+      try {
+        new MutationObserver(function () { Array.prototype.forEach.call(doc.querySelectorAll('iframe'), hook); prune(doc); })
+          .observe(doc.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
+      } catch (e) { }
+    }
     function after() {
-      fit(); hideFooter();
-      window.addEventListener('beforeprint', function () { fit(); hideFooter(); });
-      window.addEventListener('resize', fit);
-      setTimeout(function () { fit(); hideFooter(); }, 1200);
+      prep(document);
+      setTimeout(function () { prep(document); prune(document); }, 1200);
       if (autoPrint) {
-        var go = function () { setTimeout(function () { fit(); hideFooter(); window.print(); }, 1500); };
+        var go = function () {
+          var t0 = Date.now();
+          (function wait() {
+            var fr = visFrames(document), ok = true;
+            fr.forEach(function (f) { try { if (f.contentDocument.readyState !== 'complete' || f.contentDocument.URL === 'about:blank') ok = false; } catch (e) { } });
+            if (!ok && Date.now() - t0 < 8000) return setTimeout(wait, 300);
+            setTimeout(function () {
+              prep(document);
+              var b = document.getElementById('prt');
+              if (fr.length && b) b.click(); else window.print(); /* 탭 페이지는 화면의 [인쇄] 버튼 경로(안쪽 화면 인쇄)를 그대로 씁니다 */
+            }, 1500);
+          })();
+        };
         try { (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go, go); } catch (e) { go(); }
       }
     }
