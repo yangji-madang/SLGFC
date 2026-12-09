@@ -13,6 +13,7 @@
   try { basePath = decodeURIComponent(new URL(base).pathname); path = decodeURIComponent(location.pathname); } catch (e) { return; }
   var key = path.indexOf(basePath) === 0 ? path.slice(basePath.length) : path.replace(/^\//, '');
   if (!key || /\/$/.test(key)) key += 'index.html';
+  key = key.replace(/_share\.html$/i, '.html'); /* 공유용(share.js)은 조회 페이지와 같은 제목을 씁니다 */
   var isAdmin = /_admin\.html$/i.test(key);
   var dv = cs.getAttribute('data-view') || '';
   var viewKey = key;

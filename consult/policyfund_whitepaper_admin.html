@@ -161,4 +161,5 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 fetch('policyfund_whitepaper.json?v='+Date.now(),{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){D=j;show()}).catch(function(){st('데이터를 불러오지 못했습니다.')});
 })();
 </script>
+<script src="../share.js"></script>
 </body></html>

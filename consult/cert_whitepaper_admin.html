@@ -158,4 +158,5 @@ $('#yr').textContent=new Date().getFullYear();
 fetch('cert_whitepaper.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){D=j;cur='meta';show()}).catch(function(){st.textContent='데이터를 불러오지 못했습니다.'});
 })();
 </script>
+<script src="../share.js"></script>
 </body></html>
