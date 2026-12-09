@@ -16,7 +16,15 @@ body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','Apple SD Go
 .pane{flex:1;min-height:0;display:none}
 .pane.on{display:block}
 iframe{width:100%;height:100%;border:0;display:block;background:#e9edf3}
-@media print{.bar{display:none}}
+/* PC(넓은 화면) : 탭 이름은 화면 왼쪽 끝에 세로로, 본문(A4 페이지)은 화면 가운데에 둡니다 */
+@media (min-width:1000px){
+.bar{justify-content:flex-end;align-items:center;padding:5px 12px}
+.act{padding-bottom:0}
+.tabs{position:fixed;left:0;top:56px;z-index:5;flex-direction:column;gap:6px;margin:0}
+.tabs button{border:1px solid #17294a;border-left:0;border-radius:0 8px 8px 0;padding:14px 16px;background:#fff;color:#17294a;box-shadow:0 1px 4px rgba(20,40,80,.2)}
+.tabs button.on{background:#17294a;color:#fff}
+}
+@media print{.bar,.tabs{display:none}}
 </style>
 </head>
 <body>
