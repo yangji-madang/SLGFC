@@ -13,7 +13,7 @@ window.CRM_DEFAULTS={
   {
    "k": "A",
    "desc": "우량 고객",
-   "color": "#17294a"
+   "color": "#113f3e"
   },
   {
    "k": "B",
@@ -23,7 +23,7 @@ window.CRM_DEFAULTS={
   {
    "k": "C",
    "desc": "잠재·관리 고객",
-   "color": "#7a8499"
+   "color": "#6a8a88"
   }
  ],
  "productTypes": [
@@ -119,8 +119,8 @@ window.CRM_DEFAULTS={
  "theme": {
   "font": "",
   "size": 14,
-  "color": "#1d2433",
-  "head": "#17294a",
+  "color": "#162726",
+  "head": "#113f3e",
   "accent": "#b08435",
   "headWeight": "800",
   "headUnder": false
@@ -129,7 +129,7 @@ window.CRM_DEFAULTS={
   {
    "id": "g_aol",
    "name": "정관·지배구조",
-   "color": "#17294a",
+   "color": "#113f3e",
    "auto": "",
    "snap": [],
    "intro": "정관이 상법상 필수사항과 실무 점검 항목을 갖추었는지 확인하고, 임원 보수·퇴직금·배당·주식 규정을 정비하는 컨설팅입니다.",
@@ -575,7 +575,7 @@ window.CRM_DEFAULTS={
   {
    "id": "g_inh",
    "name": "가업승계·상속·증여",
-   "color": "#4a5a78",
+   "color": "#3b605f",
    "auto": "",
    "snap": [],
    "intro": "상속세·증여세 예상과 재원 마련, 가업승계 준비를 점검합니다.",
@@ -808,7 +808,7 @@ window.CRM_DEFAULTS={
   {
    "id": "g_ins",
    "name": "보험·보장 설계",
-   "color": "#2a4470",
+   "color": "#194b49",
    "auto": "",
    "snap": [],
    "intro": "경영인 보장, 임원 퇴직금 재원 등 보험으로 해결할 과제를 설계합니다. 상품 비교 자료와 연결됩니다.",
@@ -901,7 +901,7 @@ window.CRM_DEFAULTS={
   {
    "id": "g_etc",
    "name": "기타",
-   "color": "#566074",
+   "color": "#4b6563",
    "auto": "",
    "snap": [],
    "intro": "위 분류에 없는 컨설팅은 대분류·중분류를 직접 입력해 관리할 수 있습니다.",

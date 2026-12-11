@@ -6,17 +6,17 @@
 <title>New플러스원 고환급특약 검색기</title>
 <style>
   :root{
-    --bg:#f4f6f9;
+    --bg:#f9f5f7;
     --panel:#ffffff;
-    --border:#dde2e8;
-    --text:#1c2530;
+    --border:#e9dfe5;
+    --text:#331e2a;--text-b:#3d242a;
     --sub:#5b6672;
-    --accent:#1849a9;
-    --accent-soft:#eaf1fc;
-    --head-bg:#1d3f7a;
+    --accent:#980f5d;--accent-b:#b5123b;
+    --accent-soft:#fcecf5;
+    --head-bg:#79174e;--head-bg-b:#901c39;
     --head-text:#ffffff;
-    --row-alt:#f7f9fc;
-    --row-hover:#eef3fb;
+    --row-alt:#fcf8fa;
+    --row-hover:#fbeff6;
     --highlight:#fff6c8;
   }
   *{box-sizing:border-box;}
@@ -58,7 +58,7 @@
     border-radius:10px;
     padding:12px 16px;
     margin-bottom:10px;
-    box-shadow:0 1px 2px rgba(20,30,50,0.04);
+    box-shadow:0 1px 2px rgba(72,26,52,0.04);
   }
   .filter-grid{
     display:flex;
@@ -125,7 +125,7 @@
   }
   .chip input{display:none;}
   .chip.active{
-    background:var(--accent);
+    background:linear-gradient(135deg,var(--accent),var(--accent-b,var(--accent)));
     border-color:var(--accent);
     color:#fff;
     font-weight:600;
@@ -147,7 +147,7 @@
     white-space:nowrap;
   }
   .select-all-btn:hover{
-    background:var(--accent);
+    background:linear-gradient(135deg,var(--accent),var(--accent-b,var(--accent)));
     color:#fff;
     border-style:solid;
   }
@@ -201,7 +201,7 @@
     border:1px solid var(--border);
     border-radius:10px;
     overflow:hidden;
-    box-shadow:0 1px 2px rgba(20,30,50,0.04);
+    box-shadow:0 1px 2px rgba(72,26,52,0.04);
   }
   @media (max-width:640px){
     .table-panel{ display:block; }
@@ -230,7 +230,7 @@
   thead th{
     position:sticky;
     top:0;
-    background:var(--head-bg);
+    background:linear-gradient(135deg,var(--head-bg),var(--head-bg-b,var(--head-bg)));
     color:var(--head-text);
     text-align:center;
     padding:9px 8px;
@@ -284,9 +284,9 @@
   .tag-뇌진단{background:#ffe14d;color:#3a2f00;}
   .tag-심장진단{background:#ff9f43;color:#3a1f00;}
   .tag-암진단{background:#7cc576;color:#173a12;}
-  .tag-순환계치료{background:#4fc3e8;color:#062a37;}
+  .tag-순환계치료{background:#4fc3e8;color:#680a3f;}
   .tag-암치료{background:#9b4fa8;color:#fff;}
-  .tag-기타{background:#e3e7ec;color:#5b6672;}
+  .tag-기타{background:#ede4e9;color:#5b6672;}
 
   .empty-row td{
     text-align:center;

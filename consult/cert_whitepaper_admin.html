@@ -3,49 +3,49 @@
 <title>정부 인증제도 백서 관리</title>
 <style>
 html{font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
-body{margin:0;background:#eef2f6;word-break:keep-all;font-size:14px;color:#1d2433}
-.tb{position:sticky;top:0;z-index:10;background:#17294a;color:#fff;padding:6px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+body{margin:0;background:#eaf4f0;word-break:keep-all;font-size:14px;color:#162721}
+.tb{position:sticky;top:0;z-index:10;background:linear-gradient(135deg,#0d3c23,#114a46);color:#fff;padding:6px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .tb b{margin-right:auto}
-.tb button,.tb select,.tb input{font:inherit;font-size:13px;border-radius:4px;border:1px solid #6f8db0;padding:3px 7px}
-.tb button{background:#2a4470;color:#fff;cursor:pointer}.tb button.pri{background:#b08435;border-color:#b08435}
+.tb button,.tb select,.tb input{font:inherit;font-size:13px;border-radius:4px;border:1px solid #53977d;padding:3px 7px}
+.tb button{background:linear-gradient(135deg,#15482d,#1a5854);color:#fff;cursor:pointer}.tb button.pri{background:#b08435;border-color:#b08435}
 .tb input[type=color]{padding:0;width:32px;height:26px}.tb input[type=password]{width:150px}
-#st{padding:4px 10px;font-size:13px;color:#17294a;background:#fff4d6}
+#st{padding:4px 10px;font-size:13px;color:#0e412d;background:#fff4d6}
 .mn{display:grid;grid-template-columns:210px 1fr;gap:8px;padding:8px;max-width:1300px;margin:0 auto}
-.ls{background:#fff;border:1px solid #d5dbe6;border-radius:6px;padding:6px;height:fit-content;position:sticky;top:48px}
-.ls button{display:block;width:100%;text-align:left;font:inherit;font-size:13px;padding:4px 8px;margin:2px 0;border:1px solid #d5dbe6;background:#f3f6fb;border-radius:4px;cursor:pointer}
-.ls button.on{background:#17294a;color:#fff}
-.ed{background:#fff;border:1px solid #d5dbe6;border-radius:6px;padding:8px 10px}
-.ed h3{margin:8px 0 4px;color:#17294a;font-size:15px;border-left:5px solid #b08435;padding-left:6px}
+.ls{background:#fff;border:1px solid #cae0d7;border-radius:6px;padding:6px;height:fit-content;position:sticky;top:48px}
+.ls button{display:block;width:100%;text-align:left;font:inherit;font-size:13px;padding:4px 8px;margin:2px 0;border:1px solid #cae0d7;background:#ecf9f4;border-radius:4px;cursor:pointer}
+.ls button.on{background:linear-gradient(135deg,#0d3c23,#114a46);color:#fff}
+.ed{background:#fff;border:1px solid #cae0d7;border-radius:6px;padding:8px 10px}
+.ed h3{margin:8px 0 4px;color:#0e412d;font-size:15px;border-left:5px solid #b08435;padding-left:6px}
 .g2{display:grid;grid-template-columns:110px 1fr;gap:4px 8px;align-items:start}
 .g2>label{font-weight:700;padding-top:4px}
-input.t,select.t{font:inherit;width:100%;box-sizing:border-box;padding:3px 6px;border:1px solid #9aa6bd;border-radius:4px}
-.rt{min-height:22px;border:1px solid #9aa6bd;border-radius:4px;padding:3px 6px;background:#fffdf6}
+input.t,select.t{font:inherit;width:100%;box-sizing:border-box;padding:3px 6px;border:1px solid #84af9e;border-radius:4px}
+.rt{min-height:22px;border:1px solid #84af9e;border-radius:4px;padding:3px 6px;background:#fffdf6}
 .rt:focus{outline:2px solid #b08435}
 table{border-collapse:collapse;width:100%;font-size:13px}
-td,th{border:1px solid #d5dbe6;padding:3px;vertical-align:top}th{background:#17294a;color:#fff}
+td,th{border:1px solid #cae0d7;padding:3px;vertical-align:top}th{background:linear-gradient(135deg,#0d3c23,#114a46);color:#fff}
 .rm{font:inherit;font-size:12px;cursor:pointer;border:1px solid #b4443c;color:#b4443c;background:#fff;border-radius:4px}
-.ad{font:inherit;font-size:12px;cursor:pointer;border:1px solid #17294a;color:#17294a;background:#fff;border-radius:4px;margin-top:3px;padding:2px 8px}
-textarea{width:100%;box-sizing:border-box;font:12px monospace;min-height:110px;border:1px solid #9aa6bd;border-radius:4px}
-.cp{text-align:right;font-size:11px;color:#51606f;padding:3px 10px}
+.ad{font:inherit;font-size:12px;cursor:pointer;border:1px solid #0e412d;color:#0e412d;background:#fff;border-radius:4px;margin-top:3px;padding:2px 8px}
+textarea{width:100%;box-sizing:border-box;font:12px monospace;min-height:110px;border:1px solid #84af9e;border-radius:4px}
+.cp{text-align:right;font-size:11px;color:#496459;padding:3px 10px}
 .igg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
-.igc{background:#fff;border:1px solid #d5dbe6;border-top:4px solid var(--c);border-radius:10px;padding:6px 9px 7px;text-align:center}
+.igc{background:#fff;border:1px solid #cae0d7;border-top:4px solid var(--c);border-radius:10px;padding:6px 9px 7px;text-align:center}
 .igc.off{opacity:.45}
 .igc .ct{font-size:11px;font-weight:800;color:var(--c);text-align:left}
-.igc .ico{width:64px;text-align:center;font-size:24px;border:1px dashed #9aa6bd;border-radius:6px;background:#fff}
-.igc h4{margin:2px 0;font-size:15px;color:#17294a}
-.igc .kw{display:inline-block;min-width:60px;background:var(--c);color:#fff;font-weight:800;font-size:12px;border-radius:10px;padding:0 10px;margin:2px 0 4px;border:0}
+.igc .ico{width:64px;text-align:center;font-size:24px;border:1px dashed #84af9e;border-radius:6px;background:#fff}
+.igc h4{margin:2px 0;font-size:15px;color:#0e412d}
+.igc .kw{display:inline-block;min-width:60px;background:linear-gradient(135deg,var(--c),var(--c-b,var(--c)));color:#fff;font-weight:800;font-size:12px;border-radius:10px;padding:0 10px;margin:2px 0 4px;border:0}
 .igc .r{display:flex;gap:4px;text-align:left;font-size:13px;line-height:1.35;margin-top:2px;align-items:flex-start}
-.igc .r>span{flex:none;background:#eef2f9;color:#17294a;font-weight:800;font-size:11px;border-radius:6px;padding:0 5px;white-space:nowrap}
+.igc .r>span{flex:none;background:#e5f6ef;color:#0e412d;font-weight:800;font-size:11px;border-radius:6px;padding:0 5px;white-space:nowrap}
 .igc .r.b>span{background:#f6ecd2;color:#7a5a10}
-.igc .r .rt.p{flex:1;min-width:0;border-color:#c9d1e0;background:#fff;word-break:keep-all;padding:1px 4px}
-.igc .hd{display:block;font-size:11px;color:#566074;text-align:left;margin-top:3px}
+.igc .r .rt.p{flex:1;min-width:0;border-color:#bad7cc;background:#fff;word-break:keep-all;padding:1px 4px}
+.igc .hd{display:block;font-size:11px;color:#4b655b;text-align:left;margin-top:3px}
 @media(max-width:900px){.igg{grid-template-columns:1fr}}
 @media print{.tb,#st,.ls{display:none}.mn{display:block}}
 </style></head><body>
 <div class="tb"><b>정부 인증제도 백서 관리</b>
 <select id="ff"><option value="">글꼴</option><option>system-ui</option><option>Malgun Gothic</option><option>Apple SD Gothic Neo</option><option>serif</option><option>monospace</option></select>
 <select id="fs"><option value="">크기</option><option>11</option><option>12</option><option>13</option><option>14</option><option>16</option><option>18</option><option>22</option></select>
-<input type="color" id="fc" value="#17294a" title="글자색">
+<input type="color" id="fc" value="#0e412d" title="글자색">
 <button id="bb"><b>B</b></button><button id="bu"><u>U</u></button><button id="bi"><i>I</i></button>
 <input type="password" id="tk" placeholder="GitHub 토큰">
 <button class="pri" id="sv">GitHub 저장</button><button id="dl">JSON 내려받기</button><button id="vw">조회 페이지</button><button id="prt">인쇄</button><span id="ctMount"></span></div>
@@ -61,7 +61,7 @@ textarea{width:100%;box-sizing:border-box;font:12px monospace;min-height:110px;b
 (function(){
 var REPO='yangji-madang/SLGFC',PATH='consult/cert_whitepaper.json',TKEY='info_gh_token';
 var D=null,cur=0,st=document.getElementById('st'),$=function(s){return document.querySelector(s)};
-var COLS={'신분·소유':'#17294a','기술·경영혁신':'#b08435','업종·연구':'#2c7a5b','고용·사회가치':'#6a4c93','기본 확인':'#566074','지자체 인증':'#0e7490'};
+var COLS={'신분·소유':'#0e412d','기술·경영혁신':'#b08435','업종·연구':'#2c7a5b','고용·사회가치':'#6a4c93','기본 확인':'#4b655b','지자체 인증':'#0e7490'};
 var CATS=['기본 확인','신분·소유','기술·경영혁신','업종·연구','고용·사회가치','지자체 인증','국제표준 인증'];
 var DIMS=[['age','업력'],['size','기업규모'],['who','대표자·소유'],['field','업종·분야'],['rnd','인력·R&D'],['eval','평가·심사'],['valid','유효기간']];
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -78,11 +78,11 @@ function form(){
     h='<h3>표지 문구</h3><div class="g2"><label>제목</label>'+ip('meta.title',D.meta.title)+'<label>부제</label>'+ip('meta.sub',D.meta.sub)+'<label>기준일</label>'+ip('meta.basis',D.meta.basis)+'<label>안내 문구</label>'+rt('meta.notice',D.meta.notice)+'</div>';
   } else if(cur==='ig'){
     D.meta.ig=D.meta.ig||{};var M=D.meta.ig;
-    h='<h3>인포그래픽 : 머리글</h3><div style="font-size:12px;color:#566074">비워 두면 기본 문구를 씁니다. 강조할 단어는 &lt;em&gt;단어&lt;/em&gt; 형식으로 감싸면 금색으로 표시됩니다.</div><div class="g2"><label>숫자 아래 설명</label>'+ip('meta.ig.cnt',M.cnt||'')+'<label>큰 제목(강조는 &lt;em&gt;)</label>'+ip('meta.ig.head',M.head||'')+'<label>작은 제목</label>'+ip('meta.ig.sub',M.sub||'')+'<label>하단 안내</label>'+ip('meta.ig.note',M.note||'')+'</div>';
-    h+='<h3>인포그래픽 : 카드형 편집</h3><div style="font-size:12px;color:#566074">카드 안의 글자를 직접 누르고 고칩니다. 위쪽 도구(글꼴, 크기, B, U, I, 색)는 선택한 글자에 적용되고, Enter 키는 줄바꿈입니다. 카드 순서는 인증 목록의 순서를 따릅니다.</div><div class="igg">'+D.certs.map(function(c,i){c.ig=c.ig||{ic:'',kw:'',tg:'',bn:''};var b='certs.'+i+'.ig.';return '<div class="igc'+(c.ig.hide?' off':'')+'" style="--c:'+(COLS[c.cat]||'#17294a')+'"><div class="ct">'+esc(c.cat)+(c.reg?' · 📍 '+esc(c.reg):'')+'</div><input class="ico" data-ip="'+b+'ic" value="'+esc(c.ig.ic)+'" title="아이콘(이모지)"><h4>'+esc(c.name)+'</h4><div class="kw rt" contenteditable="true" data-rt="'+b+'kw" data-card="1">'+(c.ig.kw||'')+'</div><div class="r"><span>대상</span><div class="rt p" contenteditable="true" data-rt="'+b+'tg" data-card="1">'+(c.ig.tg||'')+'</div></div><div class="r b"><span>혜택</span><div class="rt p" contenteditable="true" data-rt="'+b+'bn" data-card="1">'+(c.ig.bn||'')+'</div></div><label class="hd"><input type="checkbox" data-cb="'+b+'hide"'+(c.ig.hide?' checked':'')+'> 인포그래픽에서 숨김</label></div>'}).join('')+'</div>';
+    h='<h3>인포그래픽 : 머리글</h3><div style="font-size:12px;color:#4b655b">비워 두면 기본 문구를 씁니다. 강조할 단어는 &lt;em&gt;단어&lt;/em&gt; 형식으로 감싸면 금색으로 표시됩니다.</div><div class="g2"><label>숫자 아래 설명</label>'+ip('meta.ig.cnt',M.cnt||'')+'<label>큰 제목(강조는 &lt;em&gt;)</label>'+ip('meta.ig.head',M.head||'')+'<label>작은 제목</label>'+ip('meta.ig.sub',M.sub||'')+'<label>하단 안내</label>'+ip('meta.ig.note',M.note||'')+'</div>';
+    h+='<h3>인포그래픽 : 카드형 편집</h3><div style="font-size:12px;color:#4b655b">카드 안의 글자를 직접 누르고 고칩니다. 위쪽 도구(글꼴, 크기, B, U, I, 색)는 선택한 글자에 적용되고, Enter 키는 줄바꿈입니다. 카드 순서는 인증 목록의 순서를 따릅니다.</div><div class="igg">'+D.certs.map(function(c,i){c.ig=c.ig||{ic:'',kw:'',tg:'',bn:''};var b='certs.'+i+'.ig.';return '<div class="igc'+(c.ig.hide?' off':'')+'" style="--c:'+(COLS[c.cat]||'#0e412d')+'"><div class="ct">'+esc(c.cat)+(c.reg?' · 📍 '+esc(c.reg):'')+'</div><input class="ico" data-ip="'+b+'ic" value="'+esc(c.ig.ic)+'" title="아이콘(이모지)"><h4>'+esc(c.name)+'</h4><div class="kw rt" contenteditable="true" data-rt="'+b+'kw" data-card="1">'+(c.ig.kw||'')+'</div><div class="r"><span>대상</span><div class="rt p" contenteditable="true" data-rt="'+b+'tg" data-card="1">'+(c.ig.tg||'')+'</div></div><div class="r b"><span>혜택</span><div class="rt p" contenteditable="true" data-rt="'+b+'bn" data-card="1">'+(c.ig.bn||'')+'</div></div><label class="hd"><input type="checkbox" data-cb="'+b+'hide"'+(c.ig.hide?' checked':'')+'> 인포그래픽에서 숨김</label></div>'}).join('')+'</div>';
   } else if(cur==='docs'){
     var L=D.docs.list;
-    h='<h3>서류 목록(공통) : 인증별 필요서류 탭의 서류 마스터</h3><div style="font-size:12px;color:#566074">삭제하면 모든 인증의 표시도 함께 지워집니다. 근거 등급 설명은 아래에서 수정합니다.</div><table><tr><th>분류</th><th>서류명</th><th>발급·확인처</th><th>주소</th><th>발급 방법</th><th>확인 내용</th><th></th></tr>'+L.map(function(r,i){var b='docs.list.'+i+'.';return '<tr><td><select class="t" data-ip="'+b+'g">'+D.docs.groups.map(function(g){return '<option value="'+g.k+'"'+(g.k===r.g?' selected':'')+'>'+esc(g.n)+'</option>'}).join('')+'</select></td><td>'+ip(b+'n',r.n)+'</td><td>'+ip(b+'by',r.by)+'</td><td>'+ip(b+'url',r.url)+'</td><td>'+rt(b+'how',r.how)+'</td><td>'+rt(b+'use',r.use)+'</td><td><button class="rm" data-deldoc="'+i+'">삭제</button></td></tr>'}).join('')+'</table><button class="ad" id="adddoc">+ 서류 추가</button>';
+    h='<h3>서류 목록(공통) : 인증별 필요서류 탭의 서류 마스터</h3><div style="font-size:12px;color:#4b655b">삭제하면 모든 인증의 표시도 함께 지워집니다. 근거 등급 설명은 아래에서 수정합니다.</div><table><tr><th>분류</th><th>서류명</th><th>발급·확인처</th><th>주소</th><th>발급 방법</th><th>확인 내용</th><th></th></tr>'+L.map(function(r,i){var b='docs.list.'+i+'.';return '<tr><td><select class="t" data-ip="'+b+'g">'+D.docs.groups.map(function(g){return '<option value="'+g.k+'"'+(g.k===r.g?' selected':'')+'>'+esc(g.n)+'</option>'}).join('')+'</select></td><td>'+ip(b+'n',r.n)+'</td><td>'+ip(b+'by',r.by)+'</td><td>'+ip(b+'url',r.url)+'</td><td>'+rt(b+'how',r.how)+'</td><td>'+rt(b+'use',r.use)+'</td><td><button class="rm" data-deldoc="'+i+'">삭제</button></td></tr>'}).join('')+'</table><button class="ad" id="adddoc">+ 서류 추가</button>';
     h+='<h3>근거 등급 설명</h3><div class="g2">'+['A','B','C'].map(function(k){return '<label>등급 '+k+'</label>'+rt('docs.ev.'+k,D.docs.ev[k])}).join('')+'<label>기준일</label>'+ip('docs.asof',D.docs.asof)+'</div>';
   } else {
     var c=D.certs[cur],b='certs.'+cur+'.';
@@ -106,7 +106,7 @@ function form(){
     h+='<h3>필요서류 매트릭스 (● 필수 / ▲ 필요시 / ○ 기관 확인)</h3><div class="g2"><label>근거 등급</label><select class="t" data-ip="'+b+'dm.ev">'+['A','B','C'].map(function(k){return '<option'+(k===c.dm.ev?' selected':'')+'>'+k+'</option>'}).join('')+'</select><label>메모</label>'+rt(b+'dm.note',c.dm.note)+'</div>';
     h+='<table style="margin-top:4px"><tr><th>서류</th><th style="width:150px">표시</th></tr>'+D.docs.list.map(function(d){var v=c.dm.R.indexOf(d.id)>=0?'R':c.dm.O.indexOf(d.id)>=0?'O':c.dm.A.indexOf(d.id)>=0?'A':'';return '<tr><td>'+esc(d.n)+'</td><td><select class="t" data-dmdoc="'+d.id+'"><option value="">표시 안 함</option><option value="R"'+(v==='R'?' selected':'')+'>● 필수</option><option value="A"'+(v==='A'?' selected':'')+'>▲ 필요시</option><option value="O"'+(v==='O'?' selected':'')+'>○ 기관 확인</option></select></td></tr>'}).join('')+'</table>';
     h+='<h3>필요서류 출처 (제목, 주소)</h3><table><tr><th>제목</th><th>주소</th><th></th></tr>'+c.dm.src.map(function(r,i){return '<tr><td>'+ip(b+'dm.src.'+i+'.0',r[0])+'</td><td>'+ip(b+'dm.src.'+i+'.1',r[1])+'</td><td><button class="rm" data-delsrc="'+i+'">삭제</button></td></tr>'}).join('')+'</table><button class="ad" data-addsrc="1">+ 출처 추가</button>';
-    h+='<h3>인증찾기 판정 규칙(고급 : JSON)</h3><textarea data-rule="1">'+esc(JSON.stringify(c.rule||[],null,1))+'</textarea><div style="font-size:12px;color:#566074">항목 f : biz, age, smb, emp, youth, fem, femmax, dis, rnd, rndStaff, vc, root, rootShare, family, social, dq, region, pubcert, empgrow, welf, startpay, cheong, ctech, patent, inv3 / op : yes, no, &gt;=, eq(문자 일치, 예 : region eq 서울) / 묶음 : {any:[...], min:2} = 여러 조건 중 2개 이상 / hard 1 = 필수(미충족 시 신청 불가)</div>';
+    h+='<h3>인증찾기 판정 규칙(고급 : JSON)</h3><textarea data-rule="1">'+esc(JSON.stringify(c.rule||[],null,1))+'</textarea><div style="font-size:12px;color:#4b655b">항목 f : biz, age, smb, emp, youth, fem, femmax, dis, rnd, rndStaff, vc, root, rootShare, family, social, dq, region, pubcert, empgrow, welf, startpay, cheong, ctech, patent, inv3 / op : yes, no, &gt;=, eq(문자 일치, 예 : region eq 서울) / 묶음 : {any:[...], min:2} = 여러 조건 중 2개 이상 / hard 1 = 필수(미충족 시 신청 불가)</div>';
     h+='<p><button class="rm" id="delc">이 인증 삭제</button></p>';
   }
   $('#ed').innerHTML=h;

@@ -15,7 +15,7 @@
   },
   {
    "name": "종신정기",
-   "color": "#1F4E9C"
+   "color": "#165e0e"
   },
   {
    "name": "기타상품",
@@ -1122,7 +1122,7 @@
   },
   "change": {
    "align": "left",
-   "color": "#1F4E9C",
+   "color": "#165e0e",
    "size": 12,
    "weight": 700
   },
@@ -1146,7 +1146,7 @@
   },
   "copy": {
    "align": "left",
-   "color": "#16223F",
+   "color": "#153811",
    "size": 10.5,
    "weight": 800
   }

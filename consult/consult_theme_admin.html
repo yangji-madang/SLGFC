@@ -5,52 +5,52 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>삼성생명 기업 경영 컨설팅 테마 · 편집</title>
 <style>
-:root{--navy:#14264d;--gold:#b08435;--gold2:#e0a43a;--teal:#1d6a73;--blue:#2a4b88;--brown:#8c6a2e;--red:#e1141c;--bl:#2236b8;--ink:#1d2433}
+:root{--navy:#1a3e0b;--navy-b:#0c4a1f;--gold:#b08435;--gold2:#e0a43a;--teal:#1d6a73;--blue:#285713;--blue-b:#16662e;--brown:#8c6a2e;--red:#e1141c;--bl:#1f5308;--bl-b:#0a6124;--ink:#1b2716;--ink-b:#1b2f21}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:#e9edf3}
+html{background:#e6efe2}
 body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans CJK KR',sans-serif;color:var(--ink);font-size:11pt;line-height:1.35;word-break:keep-all;overflow-wrap:normal;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .bar{display:flex;gap:6px;width:210mm;max-width:100%;margin:8px auto -4px;justify-content:flex-end;flex-wrap:wrap;align-items:center}
-.bar button,.bar a.lk{font:inherit;font-size:12px;padding:5px 12px;border:1px solid var(--navy);border-radius:4px;cursor:pointer;text-decoration:none;background:var(--navy);color:#fff}
+.bar button,.bar a.lk{font:inherit;font-size:12px;padding:5px 12px;border:1px solid var(--navy);border-radius:4px;cursor:pointer;text-decoration:none;background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff}
 .bar button.sec,.bar a.lk{background:#fff;color:var(--navy)}
-.edtip{width:210mm;max-width:100%;margin:6px auto 0;font-size:11px;color:#566074;line-height:1.45;display:none}
+.edtip{width:210mm;max-width:100%;margin:6px auto 0;font-size:11px;color:#53654b;line-height:1.45;display:none}
 body.editing .edtip{display:block}
-.sheet{width:210mm;height:296.5mm;margin:10px auto;background:#fff;display:flex;flex-direction:column;box-shadow:0 2px 14px rgba(20,40,80,.18);overflow:hidden;position:relative;page-break-after:always;break-after:page}
+.sheet{width:210mm;height:296.5mm;margin:10px auto;background:#fff;display:flex;flex-direction:column;box-shadow:0 2px 14px rgba(27,65,10,.18);overflow:hidden;position:relative;page-break-after:always;break-after:page}
 .sheet:last-of-type{page-break-after:auto;break-after:auto}
 /* ===== 1쪽 ===== */
-.hd{flex:none;position:relative;height:41mm;background:linear-gradient(100deg,#0f2147 0%,#1b3a73 45%,#3a5389 62%,#aab4cd 82%,#f4f6fa 100%);color:#fff;padding:4mm 7mm 0;overflow:hidden}
+.hd{flex:none;position:relative;height:41mm;background:linear-gradient(100deg,#1e3106 0%,#20470a 45%,#2b6422 62%,#92bf96 82%,#f0f8f2 100%);color:#fff;padding:4mm 7mm 0;overflow:hidden}
 .cap{display:flex;align-items:center;gap:2.5mm;color:var(--gold2);font-size:8pt;font-weight:700;letter-spacing:.34em}
 .cap:before{content:"";width:9mm;height:.5mm;background:var(--gold2)}
 .hl{margin-top:2mm;font-size:13.5pt;font-weight:800;line-height:1.3}
 .hl .y{color:#ffe14d}
-.hsub{margin-top:1.8mm;border-left:.7mm solid var(--gold2);padding-left:2.6mm;font-size:9.5pt;font-weight:600;line-height:1.4;color:#e6ecf8}
+.hsub{margin-top:1.8mm;border-left:.7mm solid var(--gold2);padding-left:2.6mm;font-size:9.5pt;font-weight:600;line-height:1.4;color:#dcf2d2}
 .lg{position:absolute;right:7mm;top:4mm;width:34mm;height:12.5mm;background:#fff;display:block}
 .lg img{display:block;width:100%;height:100%;object-fit:contain}
 .stair{position:absolute;right:7mm;bottom:0;display:flex;align-items:flex-end;gap:1.4mm}
 .stair div{width:17mm;color:#fff;text-align:center;padding-top:1mm;font-weight:800;font-size:10.5pt;line-height:1.1}
 .stair div small{display:block;font-size:7pt;color:#ffe14d;font-weight:800}
-.stair .a{height:11mm;background:var(--teal)}.stair .b{height:16mm;background:var(--blue)}.stair .c{height:21mm;background:var(--brown)}
+.stair .a{height:11mm;background:var(--teal)}.stair .b{height:16mm;background:linear-gradient(135deg,var(--blue),var(--blue-b,var(--blue)))}.stair .c{height:21mm;background:var(--brown)}
 .stg{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:2.6mm;padding:3.5mm 5mm 0}
 .stage{flex:1 1 0;min-height:0;display:flex;gap:2mm}
-.sl{flex:none;width:17mm;color:#fff;background:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:7mm;clip-path:polygon(0 0,100% 0,100% calc(100% - 7mm),50% 100%,0 calc(100% - 7mm));font-weight:800;font-size:13pt;line-height:1.3}
+.sl{flex:none;width:17mm;color:#fff;background:linear-gradient(135deg,var(--c),var(--c-b,var(--c)));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:7mm;clip-path:polygon(0 0,100% 0,100% calc(100% - 7mm),50% 100%,0 calc(100% - 7mm));font-weight:800;font-size:13pt;line-height:1.3}
 .sl small{font-size:7pt;color:#ffe14d;font-weight:800;margin-bottom:1mm}
 .cards{flex:1;min-width:0;display:flex;gap:2mm;padding:2mm;border-radius:2mm;background:var(--t)}
-.card{flex:1 1 0;min-width:0;background:#fff;border-radius:2mm;box-shadow:0 .4mm 1.4mm rgba(0,0,0,.22);display:flex;flex-direction:column;overflow:hidden;border:.25mm solid #cfd6e2}
-.ch{flex:none;color:#fff;background:var(--c);font-weight:800;font-size:14pt;padding:1.8mm 2.5mm;white-space:nowrap}
+.card{flex:1 1 0;min-width:0;background:#fff;border-radius:2mm;box-shadow:0 .4mm 1.4mm rgba(0,0,0,.22);display:flex;flex-direction:column;overflow:hidden;border:.25mm solid #cadac3}
+.ch{flex:none;color:#fff;background:linear-gradient(135deg,var(--c),var(--c-b,var(--c)));font-weight:800;font-size:14pt;padding:1.8mm 2.5mm;white-space:nowrap}
 .ch .n{color:#ffe14d;margin-right:1.6mm}
 .bd{flex:1;min-height:0;display:grid;grid-template-rows:repeat(var(--r,3),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);align-items:start;padding:1.5mm 2.5mm 1.5mm 3.5mm}
 .bd .it{margin-top:2.2mm}
 .it{position:relative;padding-left:4.6mm;font-size:13pt;font-weight:700;line-height:1.3}
-.it:before{content:"";position:absolute;left:0;top:2.4mm;width:2.4mm;height:2.4mm;border-radius:50%;background:var(--c)}
+.it:before{content:"";position:absolute;left:0;top:2.4mm;width:2.4mm;height:2.4mm;border-radius:50%;background:linear-gradient(135deg,var(--c),var(--c-b,var(--c)))}
 .it.r{color:var(--red)}.it.b{color:var(--bl)}.it.g{color:#7a5a1c}
 .it small{display:block;font-size:9.5pt;font-weight:700;line-height:1.25}
 .it .ln{display:block}
-.nb{flex:none;margin:3mm 5mm 0;background:var(--navy);color:#fff;border-radius:1.6mm;padding:2.2mm 3mm;text-align:center;font-weight:800;font-size:11pt}
+.nb{flex:none;margin:3mm 5mm 0;background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff;border-radius:1.6mm;padding:2.2mm 3mm;text-align:center;font-weight:800;font-size:11pt}
 .nb .y{color:#ffe14d}
-.ft{flex:none;margin-top:3mm;height:10mm;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:3mm;padding:0 5mm;font-size:9.5pt;font-weight:700}
+.ft{flex:none;margin-top:3mm;height:10mm;background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff;display:flex;align-items:center;justify-content:space-between;gap:3mm;padding:0 5mm;font-size:9.5pt;font-weight:700}
 .ft .cp{flex:none;font-size:7pt;font-weight:400;white-space:nowrap}
 .ft [data-ct]{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden}
 /* ===== 2쪽 ===== */
-.p2h{flex:none;height:16mm;background:linear-gradient(100deg,#0f2147 0%,#1b3a73 45%,#3a5389 62%,#aab4cd 82%,#f4f6fa 100%);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 7mm;font-size:16pt;font-weight:800}
+.p2h{flex:none;height:16mm;background:linear-gradient(100deg,#1e3106 0%,#20470a 45%,#2b6422 62%,#92bf96 82%,#f0f8f2 100%);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 7mm;font-size:16pt;font-weight:800}
 .p2h .lg{position:static;height:10.5mm;width:31mm;background:transparent}
 .p2t{flex:none;text-align:center;margin-top:7mm;font-size:19pt;font-weight:800;color:#6b3fa0}
 .p2s{flex:none;text-align:center;margin-top:3mm;font-size:14pt;font-weight:800}
@@ -67,19 +67,19 @@ body.editing .edtip{display:block}
 body.editing [contenteditable]{outline:1px dashed rgba(224,164,58,.55);outline-offset:1px;cursor:text}
 body.editing [contenteditable]:focus{outline:2px solid #e0a43a;background:rgba(255,238,194,.4)}
 .tb-ui,.tb-g,.sl-ui{display:none}
-body.editing .tbox{outline:1.5px dashed #2f5d9a;outline-offset:1px}
+body.editing .tbox{outline:1.5px dashed #306917;outline-offset:1px}
 body.editing .tbox.sel{outline:2px solid #e0a43a}
-body.editing .tb-ui{display:flex;position:absolute;left:0;bottom:100%;margin-bottom:.8mm;gap:3px;align-items:center;white-space:nowrap;background:#17294a;color:#fff;border-radius:4px;padding:2px 4px;font:600 11px/1.2 system-ui,'Malgun Gothic',sans-serif;z-index:30}
-.tb-ui .tb-h{cursor:move;padding:2px 6px;background:#e0a43a;color:#17294a;border-radius:3px;touch-action:none;user-select:none}
+body.editing .tb-ui{display:flex;position:absolute;left:0;bottom:100%;margin-bottom:.8mm;gap:3px;align-items:center;white-space:nowrap;background:linear-gradient(135deg,#263a0d,#114d23);color:#fff;border-radius:4px;padding:2px 4px;font:600 11px/1.2 system-ui,'Malgun Gothic',sans-serif;z-index:30}
+.tb-ui .tb-h{cursor:move;padding:2px 6px;background:#e0a43a;color:#1e410e;border-radius:3px;touch-action:none;user-select:none}
 .tb-ui label{display:flex;align-items:center;gap:2px}
-.tb-ui input[type=color]{width:22px;height:18px;padding:0;border:1px solid #8aa0c4;background:#fff;cursor:pointer}
-.tb-ui button{font:inherit;border:1px solid #8aa0c4;border-radius:3px;background:#fff;color:#17294a;padding:1px 6px;cursor:pointer}
+.tb-ui input[type=color]{width:22px;height:18px;padding:0;border:1px solid #75ad5d;background:#fff;cursor:pointer}
+.tb-ui button{font:inherit;border:1px solid #75ad5d;border-radius:3px;background:#fff;color:#1e410e;padding:1px 6px;cursor:pointer}
 .tb-ui button.tb-x{background:#ffe1de;color:#8a1f16;border-color:#d98a83}
-body.editing .tb-g{display:block;position:absolute;right:-2mm;top:50%;width:3mm;height:7mm;margin-top:-3.5mm;background:#2f5d9a;border-radius:1.5mm;cursor:ew-resize;touch-action:none}
-body.editing .slot{outline:1.5px dashed #2f5d9a}
+body.editing .tb-g{display:block;position:absolute;right:-2mm;top:50%;width:3mm;height:7mm;margin-top:-3.5mm;background:linear-gradient(135deg,#3e5e14,#1b7a37);border-radius:1.5mm;cursor:ew-resize;touch-action:none}
+body.editing .slot{outline:1.5px dashed #306917}
 body.editing .sl-ui{display:flex;gap:4px;position:absolute;right:2mm;top:2mm;z-index:6}
-.sl-ui button{font:600 11px/1.2 system-ui,'Malgun Gothic',sans-serif;border:1px solid #17294a;border-radius:4px;background:#17294a;color:#fff;padding:5px 9px;cursor:pointer}
-.sl-ui button.sec{background:#fff;color:#17294a}
+.sl-ui button{font:600 11px/1.2 system-ui,'Malgun Gothic',sans-serif;border:1px solid #1e410e;border-radius:4px;background:linear-gradient(135deg,#263a0d,#114d23);color:#fff;padding:5px 9px;cursor:pointer}
+.sl-ui button.sec{background:#fff;color:#1e410e}
 @media print{
 html{background:#fff}
 .bar,.edtip,[data-adm],#abx,#abxF,#abxSel,#abxTip{display:none!important}
@@ -90,7 +90,7 @@ html{background:#fff}
 </style>
 </head><body class="">
 <div class="bar">
-  <span id="gst" data-adm="" style="font-size:12px;color:#17294a"></span>
+  <span id="gst" data-adm="" style="font-size:12px;color:#1e410e"></span>
   <button type="button" data-adm="" id="bEdit" class="sec">글자 편집</button>
   <button type="button" data-adm="" id="bBox" class="sec">＋ 이동 글틀 추가(자유 이동)</button>
   <a id="lView" class="lk" data-adm="" target="_blank" rel="noopener" href="consult_theme.html">조회 페이지</a>
@@ -108,7 +108,7 @@ html{background:#fff}
 <div class="hsub">절세, 상속/증여, 세무, 노무, 인증 등&nbsp;기업 운영 全 분야의 전문가들이 밀착 지원합니다.</div>
 <div class="lg" style="background:transparent"><img src="consult_theme_img/logo_blue.png" alt="Samsung Financial Networks"></div>
 <div class="stair"><div class="a"><small>01</small>설립</div><div class="b"><small>02</small>성장</div><div class="c"><small>03</small>안정</div></div></div>
-<div class="stg"><div class="stage" style="--c:var(--teal);--t:#e1eeef"><div class="sl"><small></small><span style="font-size: 10pt;"><span style="font-size: 10pt;"><small>STAGE 1</small></span></span>설립</div><div class="cards"><div class="card"><div class="ch"><span class="n">01</span>법인설립 · 전환</div><div class="bd"><div class="it">개인사업자 법인전환</div><div class="it">신규 법인 설립</div><div class="it r">정관 정비<small style="color:var(--bl)">법인 운영의 핵심 근거</small></div></div></div><div class="card"><div class="ch"><span class="n">02</span>인사·노무·안전</div><div class="bd"><div class="it">근로계약/조건 정비</div><div class="it r">중대재해법 대응</div><div class="it b">임직원 Risk 대비<small style="color:#222">단체보험 : 업무/일상 재해보장<br>(24 X 365 체계)</small></div></div></div><div class="card"><div class="ch"><span class="n">03</span>자 금</div><div class="bd"><div class="it">정책자금<span class="ln"></span><span style="font-size: 10pt;"><span class="ln">중진공 · 소상공인</span><span class="ln">기보 · 신보 보증</span></span><span class="ln"></span></div><div class="it">일반 금융권 대출<div><span style="font-size: 9pt;"><span style="font-size: 9pt;"><span style="font-size: 10pt;">대환대출</span></span></span></div></div></div></div></div></div><div class="stage" style="--c:var(--blue);--t:#e3e8f3"><div class="sl"><small>STAGE 2</small>성장</div><div class="cards"><div class="card"><div class="ch"><span class="n">04</span>지원금·세금환급</div><div class="bd"><div class="it r">경정청구(환급)</div><div class="it r">고용 · 교육지원금</div><div class="it">성과공유제</div><div class="it">통합고용세액공제</div></div></div><div class="card"><div class="ch"><span class="n">05</span>인증 · 스펙업</div><div class="bd"><div class="it">기업부설연구소</div><div class="it b">벤처·이노/메인비즈<br>여성기업 등</div><div class="it b">특허출원 · 상표권</div></div></div><div class="card"><div class="ch"><span class="n">06</span>재무 리스크</div><div class="bd"><div class="it r">가지급금 해결</div><div class="it">가수금 정리</div><div class="it">차명주식 환원</div><div class="it">세무조사 대응</div></div></div></div></div><div class="stage" style="--c:var(--brown);--t:#f1ead9"><div class="sl"><small>STAGE 3</small>안정<br>·<br>NEXT</div><div class="cards"><div class="card"><div class="ch"><span class="n">07</span>절세 · 이익환원</div><div class="bd" style="padding-bottom:13mm"><div class="it r">법인세 절감</div><div class="it">배당 설계</div><div class="it">자사주 매입·소각</div></div></div><div class="card"><div class="ch"><span class="n">08</span>CEO 은퇴 플랜</div><div class="bd" style="padding-bottom:13mm"><div class="it r">임원 보수 설계<small style="color:#222">보수, 배당, 퇴직금</small></div><div class="it">M&amp;A 대응</div><div class="it">청산 대응</div></div></div><div class="card"><div class="ch"><span class="n">09</span>가업승계 · 상속</div><div class="bd"><div class="it">비상장주식 평가</div><div class="it b">가업승계(증여/상속)</div><div class="it r">유고 RISK 사전대응</div></div></div></div></div></div>
+<div class="stg"><div class="stage" style="--c:var(--teal);--t:#e1eeef"><div class="sl"><small></small><span style="font-size: 10pt;"><span style="font-size: 10pt;"><small>STAGE 1</small></span></span>설립</div><div class="cards"><div class="card"><div class="ch"><span class="n">01</span>법인설립 · 전환</div><div class="bd"><div class="it">개인사업자 법인전환</div><div class="it">신규 법인 설립</div><div class="it r">정관 정비<small style="color:var(--bl)">법인 운영의 핵심 근거</small></div></div></div><div class="card"><div class="ch"><span class="n">02</span>인사·노무·안전</div><div class="bd"><div class="it">근로계약/조건 정비</div><div class="it r">중대재해법 대응</div><div class="it b">임직원 Risk 대비<small style="color:#222">단체보험 : 업무/일상 재해보장<br>(24 X 365 체계)</small></div></div></div><div class="card"><div class="ch"><span class="n">03</span>자 금</div><div class="bd"><div class="it">정책자금<span class="ln"></span><span style="font-size: 10pt;"><span class="ln">중진공 · 소상공인</span><span class="ln">기보 · 신보 보증</span></span><span class="ln"></span></div><div class="it">일반 금융권 대출<div><span style="font-size: 9pt;"><span style="font-size: 9pt;"><span style="font-size: 10pt;">대환대출</span></span></span></div></div></div></div></div></div><div class="stage" style="--c:var(--blue);--t:#dcedd5"><div class="sl"><small>STAGE 2</small>성장</div><div class="cards"><div class="card"><div class="ch"><span class="n">04</span>지원금·세금환급</div><div class="bd"><div class="it r">경정청구(환급)</div><div class="it r">고용 · 교육지원금</div><div class="it">성과공유제</div><div class="it">통합고용세액공제</div></div></div><div class="card"><div class="ch"><span class="n">05</span>인증 · 스펙업</div><div class="bd"><div class="it">기업부설연구소</div><div class="it b">벤처·이노/메인비즈<br>여성기업 등</div><div class="it b">특허출원 · 상표권</div></div></div><div class="card"><div class="ch"><span class="n">06</span>재무 리스크</div><div class="bd"><div class="it r">가지급금 해결</div><div class="it">가수금 정리</div><div class="it">차명주식 환원</div><div class="it">세무조사 대응</div></div></div></div></div><div class="stage" style="--c:var(--brown);--t:#f1ead9"><div class="sl"><small>STAGE 3</small>안정<br>·<br>NEXT</div><div class="cards"><div class="card"><div class="ch"><span class="n">07</span>절세 · 이익환원</div><div class="bd" style="padding-bottom:13mm"><div class="it r">법인세 절감</div><div class="it">배당 설계</div><div class="it">자사주 매입·소각</div></div></div><div class="card"><div class="ch"><span class="n">08</span>CEO 은퇴 플랜</div><div class="bd" style="padding-bottom:13mm"><div class="it r">임원 보수 설계<small style="color:#222">보수, 배당, 퇴직금</small></div><div class="it">M&amp;A 대응</div><div class="it">청산 대응</div></div></div><div class="card"><div class="ch"><span class="n">09</span>가업승계 · 상속</div><div class="bd"><div class="it">비상장주식 평가</div><div class="it b">가업승계(증여/상속)</div><div class="it r">유고 RISK 사전대응</div></div></div></div></div></div>
 <div class="nb">최근 법·제도 변화로 새로 점검이 필요한 테마 &nbsp;|&nbsp; <span class="y">매년 바뀌는 세법, 먼저 챙겨 드립니다.</span></div>
 <div class="ft" style="color: rgb(255, 255, 255);"><span data-ct="" style="text-shadow: rgba(0, 0, 0, 0.35) 0px 0px 1px; font-size: 9.5pt;"></span><span class="cp">ⓒ2026. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></div>
 
@@ -134,7 +134,7 @@ var TKEY='info_gh_token',LKEY='cth_edit:'+FN,PXMM=96/25.4;
 var D=document,root=D.documentElement,editing=false,selBox=null;
 var verHtml=root.getAttribute('data-ver')||'0',baseVer=verHtml;
 function $(i){return D.getElementById(i)}
-function gst(m,warn){var e=$('gst');if(!e)return;e.textContent=m;e.style.color=warn?'#a5372f':'#17294a'}
+function gst(m,warn){var e=$('gst');if(!e)return;e.textContent=m;e.style.color=warn?'#a5372f':'#1e410e'}
 function sheets(){return [].slice.call(D.querySelectorAll('[data-sheet]'))}
 var CE='true';
 
@@ -440,7 +440,7 @@ window.__emkAdm={cfgChanged:function(){saveLocal()},buildHtml:buildHtml};
 <script>
 /* 하단 담당자 정보 : 바탕색에 맞춰 글자색 자동 대비(진한 바탕=흰색, 밝은 바탕=남색) */
 (function(){function lum(c){var m=/rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c);if(!m)return 0;return(0.299*m[1]+0.587*m[2]+0.114*m[3])/255}
-function fix(){[].forEach.call(document.querySelectorAll('.ft'),function(f){var d=lum(getComputedStyle(f).backgroundColor)<0.6;f.style.color=d?'#fff':'#14264d';var t=f.querySelector('[data-ct]');if(t)t.style.textShadow=d?'0 0 1px rgba(0,0,0,.35)':'none'})}
+function fix(){[].forEach.call(document.querySelectorAll('.ft'),function(f){var d=lum(getComputedStyle(f).backgroundColor)<0.6;f.style.color=d?'#fff':'#1a3e0b';var t=f.querySelector('[data-ct]');if(t)t.style.textShadow=d?'0 0 1px rgba(0,0,0,.35)':'none'})}
 function fit(){[].forEach.call(document.querySelectorAll('.ft [data-ct]'),function(t){var z=9.5;t.style.fontSize=z+'pt';while(t.scrollWidth>t.clientWidth+1&&z>6){z-=0.25;t.style.fontSize=z+'pt'}})}
 fix();fit();document.addEventListener('slgct',function(){fix();fit()});window.addEventListener('load',fit);window.addEventListener('beforeprint',fit);window.addEventListener('load',fix);window.addEventListener('beforeprint',fix)})();
 </script>

@@ -3,41 +3,41 @@
 <title>정부 정책자금 백서 관리</title>
 <style>
 html{font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
-body{margin:0;background:#eef2f6;word-break:keep-all;font-size:14px;color:#1d2433}
-.tb{position:sticky;top:0;z-index:10;background:#17294a;color:#fff;padding:6px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+body{margin:0;background:#f5f0f7;word-break:keep-all;font-size:14px;color:#2e1e35}
+.tb{position:sticky;top:0;z-index:10;background:linear-gradient(135deg,#471e70,#731f62);color:#fff;padding:6px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .tb b{margin-right:auto}
-.tb button,.tb select,.tb input{font:inherit;font-size:13px;border-radius:4px;border:1px solid #6f8db0;padding:3px 7px}
-.tb button{background:#2a4470;color:#fff;cursor:pointer}.tb button.pri{background:#b08435;border-color:#b08435}
+.tb button,.tb select,.tb input{font:inherit;font-size:13px;border-radius:4px;border:1px solid #a57bb7;padding:3px 7px}
+.tb button{background:linear-gradient(135deg,#53297c,#832c72);color:#fff;cursor:pointer}.tb button.pri{background:#b08435;border-color:#b08435}
 .tb input[type=color]{padding:0;width:32px;height:26px}.tb input[type=password]{width:150px}
-#st{padding:4px 10px;font-size:13px;color:#17294a;background:#fff4d6}
+#st{padding:4px 10px;font-size:13px;color:#571e6f;background:#fff4d6}
 .mn{display:grid;grid-template-columns:230px 1fr;gap:8px;padding:8px;max-width:1400px;margin:0 auto}
-.ls{background:#fff;border:1px solid #d5dbe6;border-radius:6px;padding:6px;height:fit-content;position:sticky;top:48px;max-height:calc(100vh - 60px);overflow:auto}
-.ls h5{margin:6px 0 2px;color:#17294a;font-size:12px}
-.ls button{display:block;width:100%;text-align:left;font:inherit;font-size:13px;padding:3px 8px;margin:2px 0;border:1px solid #d5dbe6;background:#f3f6fb;border-radius:4px;cursor:pointer}
-.ls button.on{background:#17294a;color:#fff}
-.ed{background:#fff;border:1px solid #d5dbe6;border-radius:6px;padding:8px 10px;min-width:0}
-.ed h3{margin:8px 0 4px;color:#17294a;font-size:15px;border-left:5px solid #b08435;padding-left:6px}
+.ls{background:#fff;border:1px solid #e2d7e7;border-radius:6px;padding:6px;height:fit-content;position:sticky;top:48px;max-height:calc(100vh - 60px);overflow:auto}
+.ls h5{margin:6px 0 2px;color:#571e6f;font-size:12px}
+.ls button{display:block;width:100%;text-align:left;font:inherit;font-size:13px;padding:3px 8px;margin:2px 0;border:1px solid #e2d7e7;background:#f9f4fb;border-radius:4px;cursor:pointer}
+.ls button.on{background:linear-gradient(135deg,#471e70,#731f62);color:#fff}
+.ed{background:#fff;border:1px solid #e2d7e7;border-radius:6px;padding:8px 10px;min-width:0}
+.ed h3{margin:8px 0 4px;color:#571e6f;font-size:15px;border-left:5px solid #b08435;padding-left:6px}
 .f{display:grid;grid-template-columns:120px 1fr;gap:4px 8px;align-items:start;margin:3px 0}
-.f>label{font-weight:700;padding-top:4px;color:#2a4470;font-size:13px;overflow-wrap:anywhere}
-input.t{font:inherit;width:100%;box-sizing:border-box;padding:3px 6px;border:1px solid #9aa6bd;border-radius:4px}
-.rt{min-height:22px;border:1px solid #9aa6bd;border-radius:4px;padding:3px 6px;background:#fffdf6;line-height:1.4}
+.f>label{font-weight:700;padding-top:4px;color:#64297c;font-size:13px;overflow-wrap:anywhere}
+input.t{font:inherit;width:100%;box-sizing:border-box;padding:3px 6px;border:1px solid #b59dbf;border-radius:4px}
+.rt{min-height:22px;border:1px solid #b59dbf;border-radius:4px;padding:3px 6px;background:#fffdf6;line-height:1.4}
 .rt:focus{outline:2px solid #b08435}
-.it{border:1px solid #d5dbe6;border-left:5px solid #b08435;border-radius:6px;padding:4px 8px;margin:5px 0;background:#fbfcfe}
-.it>.ih{display:flex;gap:6px;align-items:center;font-weight:800;color:#17294a;margin-bottom:3px}
+.it{border:1px solid #e2d7e7;border-left:5px solid #b08435;border-radius:6px;padding:4px 8px;margin:5px 0;background:#fdfbfe}
+.it>.ih{display:flex;gap:6px;align-items:center;font-weight:800;color:#571e6f;margin-bottom:3px}
 .it>.ih span{flex:1}
 .sa{display:flex;gap:4px;align-items:flex-start;margin:2px 0}.sa .rt{flex:1}
 .rm,.mv{font:inherit;font-size:12px;cursor:pointer;border:1px solid #b4443c;color:#b4443c;background:#fff;border-radius:4px;padding:0 6px}
-.mv{border-color:#17294a;color:#17294a}
-.ad{font:inherit;font-size:12px;cursor:pointer;border:1px solid #17294a;color:#17294a;background:#fff;border-radius:4px;margin-top:3px;padding:2px 8px}
-details.adv{margin:4px 0;border:1px dashed #9aa6bd;border-radius:6px;padding:2px 8px}details.adv summary{cursor:pointer;font-weight:700;color:#566074}
-.cp{text-align:right;font-size:11px;color:#51606f;padding:3px 10px}
+.mv{border-color:#571e6f;color:#571e6f}
+.ad{font:inherit;font-size:12px;cursor:pointer;border:1px solid #571e6f;color:#571e6f;background:#fff;border-radius:4px;margin-top:3px;padding:2px 8px}
+details.adv{margin:4px 0;border:1px dashed #b59dbf;border-radius:6px;padding:2px 8px}details.adv summary{cursor:pointer;font-weight:700;color:#6e5877}
+.cp{text-align:right;font-size:11px;color:#6d5676;padding:3px 10px}
 @media(max-width:900px){.mn{grid-template-columns:1fr}.f{grid-template-columns:1fr}.ls{position:static;max-height:none}}
 @media print{.tb,#st,.ls{display:none}.mn{display:block}}
 </style></head><body>
 <div class="tb"><b>정부 정책자금 백서 관리</b>
 <select id="ff"><option value="">글꼴</option><option>system-ui</option><option>Malgun Gothic</option><option>Apple SD Gothic Neo</option><option>serif</option><option>monospace</option></select>
 <select id="fs"><option value="">크기</option><option>9</option><option>10</option><option>11</option><option>12</option><option>14</option><option>16</option><option>20</option></select>
-<input type="color" id="fc" value="#17294a" title="글자색">
+<input type="color" id="fc" value="#571e6f" title="글자색">
 <button id="bb"><b>B</b></button><button id="bu"><u>U</u></button><button id="bi"><i>I</i></button>
 <input type="password" id="tk" placeholder="GitHub 토큰">
 <button class="pri" id="sv">GitHub 저장</button><button id="dl">JSON 내려받기</button><button id="vw">조회 페이지</button><button id="prt">인쇄</button><span id="ctMount"></span></div>

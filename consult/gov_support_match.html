@@ -8,7 +8,7 @@
 <style>
 body{display:block;min-height:0}
 main{padding-bottom:70px}
-:root{--ln:#8493a8}
+:root{--ln:#759b72}
 /* 입력 폼 */
 .pgrp{border:1px solid var(--bd);border-radius:8px;padding:6px 10px 8px;margin:0 0 8px;background:#fff}
 .pgrp h3{margin:0 0 5px;font-size:13.5px;color:var(--navy)}
@@ -28,7 +28,7 @@ main{padding-bottom:70px}
 .sb.ok b{color:var(--grn)}.sb.mb b{color:#b45309}.sb.no b{color:var(--mut)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 8px}
 .tab{border:1px solid var(--navy);background:#fff;color:var(--navy);font-family:inherit;font-size:14px;font-weight:700;padding:7px 16px;border-radius:8px 8px 0 0;cursor:pointer}
-.tab.on{background:var(--navy);color:#fff}
+.tab.on{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff}
 .prp{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--bd);background:#fff;border-radius:8px;padding:4px 10px;font-size:13px}
 .prp label{display:flex;align-items:center;gap:4px;cursor:pointer}
 body[data-tab=view] #secMe,body[data-tab=view] #secEx{display:none}
@@ -37,46 +37,46 @@ body[data-tab=me] #secView{display:none}
 .tw2{overflow:auto;max-height:calc(100vh - 150px);border:1px solid var(--bd);border-radius:8px;background:#fff}
 table.mtb{border-collapse:separate;border-spacing:0;border-top:1px solid var(--ln);border-left:1px solid var(--ln);width:100%;table-layout:fixed;font-size:12.5px;line-height:1.4;min-width:1100px}
 .mtb th,.mtb td{border:0;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:4px 5px;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
-.mtb th{background:var(--navy);color:#fff;text-align:center;vertical-align:middle;position:sticky;top:0;z-index:2}
-.mtb tbody tr:nth-child(even) td{background:#f8fafc}
+.mtb th{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff;text-align:center;vertical-align:middle;position:sticky;top:0;z-index:2}
+.mtb tbody tr:nth-child(even) td{background:#f6fbf6}
 .mtb .nm{font-weight:800;color:var(--navy);font-size:13px}
-.mtb .sm{font-size:11px;color:#475569}
+.mtb .sm{font-size:11px;color:#3f5b3d}
 .mtb .ln{display:block}
 .mtb .bl{padding-left:8px;text-indent:-8px}
 .bd{display:inline-block;border-radius:3px;padding:0 6px;font-size:11px;font-weight:800;line-height:1.5;color:#fff;margin:0 2px 2px 0}
-.b-ok{background:#166534}.b-mb{background:#b45309}.b-no{background:#64748b}.b-ck{background:#b91c1c}
-.b-lv0{background:#1d4ed8}.b-lv1{background:#15803d}.b-lv2{background:#6d28d9}
-.b-rel0{background:#166534}.b-rel1{background:#b45309}.b-rel2{background:#64748b}
+.b-ok{background:#166534}.b-mb{background:#b45309}.b-no{background:#5b7b58}.b-ck{background:#b91c1c}
+.b-lv0{background:linear-gradient(135deg,#943713,#cf1b42)}.b-lv1{background:#15803d}.b-lv2{background:#6d28d9}
+.b-rel0{background:#166534}.b-rel1{background:#b45309}.b-rel2{background:#5b7b58}
 .cl{display:block;font-size:11.5px}
-.cl.p{color:#166534}.cl.f{color:#b91c1c}.cl.u{color:#b45309}.cl.i{color:#475569}
+.cl.p{color:#166534}.cl.f{color:#b91c1c}.cl.u{color:#b45309}.cl.i{color:#3f5b3d}
 .amt{display:block;margin-bottom:2px}
 .amt b{color:var(--navy)}
 .kd{display:inline-block;font-size:10px;border-radius:3px;padding:0 4px;margin-right:3px;border:1px solid}
 .kd.tax{color:#9a3412;border-color:#fdba74;background:#fff7ed}
 .kd.cash{color:#166534;border-color:#86efac;background:#f0fdf4}
-.kd.loan{color:#1e40af;border-color:#93c5fd;background:#eff6ff}
+.kd.loan{color:#13570e;border-color:#23df16;background:#dbffd8}
 .kd.cost{color:#b91c1c;border-color:#fca5a5;background:#fef2f2}
-.kd.once{color:#6d28d9;border-color:#c4b5fd;background:#f5f3ff}
-.kd.info{color:#475569;border-color:#cbd5e1;background:#f8fafc}
+.kd.once{color:#6d28d9;border-color:#14dd06;background:#d7ffd4}
+.kd.info{color:#3f5b3d;border-color:#c2dbc0;background:#f6fbf6}
 .sr{padding-left:14px;margin:2px 0 0;font-size:11px}
-.sr a{color:#1d4ed8}
+.sr a{color:#146b0e}
 /* 내 회사 예시 */
 .cmp{width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 8px;font-size:12.5px}
 .cmp th,.cmp td{border:1px solid var(--ln);padding:3px 6px}
-.cmp th{background:#eef3f9;color:var(--navy);width:11%;text-align:left;white-space:normal;word-break:keep-all}
+.cmp th{background:#e8f6e7;color:var(--navy);width:11%;text-align:left;white-space:normal;word-break:keep-all}
 .cmp th.e,.cmp td.e{background:#fff;border-color:transparent}
 .cmp td[colspan="9"]{text-align:left}
 .cmp td{text-align:center;width:9%;word-break:keep-all;overflow-wrap:anywhere}
 .h3t{margin:10px 0 4px;font-size:14px;color:var(--navy);font-weight:800}
 .mtb .tot td{background:#fffbeb!important;font-weight:700;border-top:2px solid var(--navy)}
-.mtb .tgy td,.mtb .tgy td.sm,.mtb .tgy td.a{background:#facc15!important;color:#0b2a6f!important;font-weight:800}
-.mtb .tot2 td,.mtb .tot2 td .sm,.mtb .tot2 td.sm{background:#f1f5f9!important;font-weight:800}
+.mtb .tgy td,.mtb .tgy td.sm,.mtb .tgy td.a{background:#facc15!important;color:#0c4a07!important;font-weight:800}
+.mtb .tot2 td,.mtb .tot2 td .sm,.mtb .tot2 td.sm{background:#eef7ed!important;font-weight:800}
 .mtb .tlb{font-weight:800;color:var(--navy)}
 .mtb td.a{text-align:right;word-break:keep-all;padding-right:8px}
 .mtb td.c{text-align:center}
 .hnt{font-size:11.5px;margin-top:2px;line-height:1.35}
 .lbr{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.lbr label{margin:0}
-.subh{grid-column:1/-1;margin-top:4px;padding:2px 8px;background:#eef3f9;border-left:4px solid var(--navy);border-radius:3px;font-size:12.5px;color:var(--navy)}
+.subh{grid-column:1/-1;margin-top:4px;padding:2px 8px;background:#e8f6e7;border-left:4px solid var(--navy);border-radius:3px;font-size:12.5px;color:var(--navy)}
 .subh .tbtn{margin-left:6px}
 .flrow{grid-column:1/-1}.flrow .chip{font-size:12px}
 .rsc{grid-column:1/-1;border:1px solid var(--bd);border-radius:8px;padding:6px 10px;font-size:12.5px;line-height:1.5;background:#fff}
@@ -89,13 +89,13 @@ table.mtb{border-collapse:separate;border-spacing:0;border-top:1px solid var(--l
 .calc{text-align:right;padding-right:10px!important}
 .gnote{font-size:11.5px;font-weight:700;color:#b45309;margin-left:8px}
 .pf.lnk select,.pf.lnk .calc{background:#fef3c7!important;border:1px solid #f59e0b!important;font-weight:800;color:#78350f}
-.calc{flex:1;min-width:0;border:1px solid var(--bd);background:#f1f5f9;border-radius:6px;padding:5px 8px;font-weight:800;color:var(--navy);font-size:13px}
-.tbtn{border:0;background:none;color:#1d4ed8;text-decoration:underline;padding:0;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:inherit}
-.tbtn:hover{color:#1e3a8a}
+.calc{flex:1;min-width:0;border:1px solid var(--bd);background:#eef7ed;border-radius:6px;padding:5px 8px;font-weight:800;color:var(--navy);font-size:13px}
+.tbtn{border:0;background:none;color:#146b0e;text-decoration:underline;padding:0;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:inherit}
+.tbtn:hover{color:#144a10}
 .hnt.okk{color:#166534}.hnt.bad{color:#b91c1c;font-weight:700}
-.hnt button{border:1px solid var(--bd);background:#f8fafc;border-radius:12px;padding:0 8px;margin:2px 3px 0 0;font-size:11.5px;cursor:pointer;font-family:inherit}
+.hnt button{border:1px solid var(--bd);background:#f6fbf6;border-radius:12px;padding:0 8px;margin:2px 3px 0 0;font-size:11.5px;cursor:pointer;font-family:inherit}
 .pf.wide{grid-column:span 2}
-.warn{font-size:12px;color:#334155;margin:8px 0 0;padding-left:16px}
+.warn{font-size:12px;color:#2c462a;margin:8px 0 0;padding-left:16px}
 .warn li{margin:1px 0}
 .h2b{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .h2b .h2r{display:flex;gap:6px;flex-wrap:wrap}
@@ -129,7 +129,7 @@ table.mtb{border-collapse:separate;border-spacing:0;border-top:1px solid var(--l
   body[data-ps=me] #secView{display:none!important}
   body[data-ps=both] #secView{break-before:page;page-break-before:always}
   .fixh{display:flex;position:fixed;left:0;right:0;top:0;height:5.4mm;justify-content:space-between;align-items:flex-end;font-size:14px;font-weight:800;color:var(--navy);border-bottom:2px solid var(--navy);background:#fff;padding-bottom:1px}
-  .fixh .pa{font-size:10.5px;font-weight:700;color:#334155}
+  .fixh .pa{font-size:10.5px;font-weight:700;color:#2c462a}
   .fixf{display:block;position:fixed;left:0;right:0;bottom:0;height:7mm;font-size:9.5px;background:#fff;border-top:2px solid var(--navy);padding-top:2px}
   .fixf .cpf{display:flex;justify-content:space-between;align-items:center;gap:12px;height:100%}
   .fixf .ct{font-weight:700}.fixf .cr{font-weight:900;color:var(--navy)}
@@ -148,7 +148,7 @@ table.mtb{border-collapse:separate;border-spacing:0;border-top:1px solid var(--l
   h2 .hint{display:none}
   .warn{font-size:8.2px;margin-top:4px}
   .note,.disc{font-size:8px}
-  a{color:#1d4ed8;text-decoration:none}
+  a{color:#146b0e;text-decoration:none}
 }
 </style>
 </head>
@@ -495,8 +495,8 @@ table.mtb{border-collapse:separate;border-spacing:0;border-top:1px solid var(--l
     });});
     var fl=FLAGS.filter(function(x){return flags[x[0]];}).map(function(x){return x[1];});
     var any=fl.length>0; Object.keys(map).forEach(function(k){if(map[k][1]) any=true;});
-    if(!any) return '<tr><td style="padding:6px;color:#475569">회사 정보를 입력하면 이곳에 요약됩니다.</td></tr>';
-    var out='<caption style="text-align:left;font-weight:800;color:#14365d;padding:0 0 3px">내 회사 정보 (입력값)</caption>';
+    if(!any) return '<tr><td style="padding:6px;color:#3f5b3d">회사 정보를 입력하면 이곳에 요약됩니다.</td></tr>';
+    var out='<caption style="text-align:left;font-weight:800;color:#13490f;padding:0 0 3px">내 회사 정보 (입력값)</caption>';
     CLAY.forEach(function(row){
       out+='<tr>';
       for(var j=0;j<5;j++){var m=row[j]&&map[row[j]];
@@ -573,7 +573,7 @@ table.mtb{border-collapse:separate;border-spacing:0;border-top:1px solid var(--l
       var it=r.it;
       s+='<tr><td class="c" data-l="제도No">'+NO[it.id]+'</td><td class="c" data-l="판정">'+badge(r.st)+'</td><td data-l="지원 정책명"><div class="nm">'+esc(it.n)+'</div><div class="sm">'+esc(it.ag)+'</div></td><td data-l="지원금액">'+amtLines(r)+'</td><td data-l="비고(판정 항목)">'+noteHTML(r)+'</td></tr>';
     });
-    if(!list.length) s+='<tr><td colspan="5" style="text-align:center;padding:14px;color:#475569">표시할 제도가 없습니다. 위 ‘표시’ 버튼에서 항목을 선택하거나 회사 정보를 입력하세요.</td></tr>';
+    if(!list.length) s+='<tr><td colspan="5" style="text-align:center;padding:14px;color:#3f5b3d">표시할 제도가 없습니다. 위 ‘표시’ 버튼에서 항목을 선택하거나 회사 정보를 입력하세요.</td></tr>';
     s+='<tr class="tot"><td class="c tlb" colspan="3">총액 (1) 적합 제도 합계 (연)</td><td class="tlb">'+esc(rng(T.ta[0],T.ta[1]))+'</td><td class="sm">세금 절감 '+esc(rng(T.a.tax[0],T.a.tax[1]))+' + 지원금·이자 '+esc(rng(T.a.cash[0],T.a.cash[1]))+'</td></tr>'+
        '<tr class="tot2"><td class="c tlb" colspan="3">총액 (2) 적합 + 확인필요 포함 (연)</td><td class="tlb">'+esc(rng(T.tb[0],T.tb[1]))+'</td><td class="sm">입력 보완·공고 확인 후 확정되는 금액 포함</td></tr>'+
        '<tr class="tot2"><td class="c" colspan="3">참고 (합계 제외) : 일회성 절세 · 융자 한도</td><td>일회성 절세 '+esc(T.b.once[1]?rng(T.a.once[0],T.a.once[1])+' (확인필요 포함 '+rng(T.b.once[0],T.b.once[1])+')':'-')+'<br>융자·보증 한도(제도별 최대) '+esc(T.b.loan?won(T.b.loan):'-')+'</td><td class="sm">한도·일회성 금액은 연간 합계에 합산하지 않음'+(T.b.cost[1]?' · 세 부담 증가(법인세율 환원) '+esc(rng(T.b.cost[0],T.b.cost[1]))+' 별도':'')+'</td></tr>';
@@ -592,7 +592,7 @@ table.mtb{border-collapse:separate;border-spacing:0;border-top:1px solid var(--l
       tr.innerHTML=c.map(function(x,i){return '<td'+(i<2?' class="c"':'')+' data-l="'+lb[i]+'">'+x+'</td>';}).join('');
       tb.appendChild(tr);
     });
-    if(!list.length) tb.innerHTML='<tr><td colspan="8" style="text-align:center;padding:14px;color:#475569">표시할 제도가 없습니다.</td></tr>';
+    if(!list.length) tb.innerHTML='<tr><td colspan="8" style="text-align:center;padding:14px;color:#3f5b3d">표시할 제도가 없습니다.</td></tr>';
   }
 
 
@@ -622,7 +622,7 @@ table.mtb{border-collapse:separate;border-spacing:0;border-top:1px solid var(--l
       var sa=(K==='loan')?(a.loan?won(a.loan):'-'):rng(a[K][0],a[K][1]), sb=(K==='loan')?(b.loan?won(b.loan):'-'):rng(b[K][0],b[K][1]);
       out+='<tr class="tot2"><td class="c" colspan="6">'+KN[K]+' 소계'+(K==='loan'?' (제도별 최대)':'')+'</td><td class="a"><b>'+esc(sa)+'</b></td><td class="sm">확인필요 포함 시 '+esc(sb)+'</td></tr>';
     });
-    if(!any) out='<tr><td colspan="8" style="padding:10px;color:#475569">계산할 수 있는 예시가 없습니다. 회사 정보(규모·업종·소재지·근로자 수·투자·대출 금액 등)를 입력해 주세요.</td></tr>';
+    if(!any) out='<tr><td colspan="8" style="padding:10px;color:#3f5b3d">계산할 수 있는 예시가 없습니다. 회사 정보(규모·업종·소재지·근로자 수·투자·대출 금액 등)를 입력해 주세요.</td></tr>';
     return out;
   }
 

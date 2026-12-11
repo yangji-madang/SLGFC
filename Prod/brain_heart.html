@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>뇌·심장 진단비 특약 보장범위 비교</title>
 <style>
-:root{--navy:#1F2A44;--gold:#B8860B;--brain:#2F5DA8;--heart:#C0392B;--line:#C9D0DC;--bg:#F3F5F9;--ink:#2B3550}
+:root{--navy:#522963;--navy-b:#6b2c5f;--gold:#B8860B;--brain:#902cb9;--brain-b:#bd2ca0;--heart:#C0392B;--line:#d8cbdd;--bg:#f8f4f9;--ink:#462b51;--ink-b:#5a3052}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;color:var(--ink);background:#E9ECF2;line-height:1.45;font-size:15px}
+body{font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;color:var(--ink);background:#f0eaf3;line-height:1.45;font-size:15px}
 .toolbar{max-width:860px;margin:10px auto 0;display:flex;justify-content:flex-end;gap:8px;padding:0 8px}
 .toolbar button{font-family:inherit;font-size:14px;padding:6px 14px;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:6px;cursor:pointer;font-weight:700}
-.toolbar button:hover{background:var(--navy);color:#fff}
+.toolbar button:hover{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff}
 .page{max-width:860px;margin:8px auto 16px;background:#fff;padding:16px 20px 12px;box-shadow:0 1px 6px rgba(0,0,0,.15)}
-.title{background:var(--navy);color:#fff;border-radius:8px;padding:9px 16px}
+.title{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff;border-radius:8px;padding:9px 16px}
 .title h1{margin:0;font-size:22px;line-height:1.3}
 .title h1 em{font-style:normal;color:#F2C94C}
-.title p{margin:2px 0 0;font-size:13px;color:#D5DCEB}
+.title p{margin:2px 0 0;font-size:13px;color:#e6d7ec}
 .sec{margin-top:14px}
 .sec h2{margin:0 0 6px;font-size:17px;color:var(--navy);display:flex;align-items:center;gap:8px}
 .sec h2 .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;color:#fff;font-size:14px;flex:none}
@@ -29,34 +29,34 @@ body{font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;color:var(
 .nest .lab{padding:2px 4px 6px}
 .nest .l2{margin:0 0 0;padding:6px 8px 8px}
 .nest .l3{margin-top:6px;padding:7px 8px}
-.brain .nest{background:#DCE7F7;border-color:#7C9BCB}
-.brain .l2{background:#A9C2E8;border-color:#7C9BCB}
-.brain .l3{background:#2F5DA8;border-color:#7C9BCB;color:#fff}
+.brain .nest{background:#f1e0f8;border-color:#bc84d3}
+.brain .l2{background:#dcb1ee;border-color:#bc84d3}
+.brain .l3{background:linear-gradient(135deg,#762dc0,#bd2ca0);border-color:#bc84d3;color:#fff}
 .heart .nest{background:#FBE3E1;border-color:#D58A84}
 .heart .l2{background:#F2A9A3;border-color:#D58A84}
 .heart .l3{background:#C0392B;border-color:#D58A84;color:#fff}
 table{border-collapse:collapse;width:100%;font-size:13.5px}
-th{background:var(--navy);color:#fff;padding:4px 3px;font-size:13px;line-height:1.2}
+th{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff;padding:4px 3px;font-size:13px;line-height:1.2}
 td{border:1px solid var(--line);padding:3px 6px;height:28px}
 th{border:1px solid var(--line)}
 td.c{text-align:center;width:56px}
 td.cd{text-align:center;width:66px;white-space:nowrap}
-tbody tr:nth-child(even){background:#F3F5F9}
+tbody tr:nth-child(even){background:#f8f4f9}
 tbody tr.hl{background:#FFF3C4;font-weight:700}
 .o{font-weight:700;font-size:15px}
 .brain .o{color:var(--brain)}
 .heart .o{color:var(--heart)}
 .p{color:#C77700;font-weight:700;font-size:15px}
-.n{color:#9AA3B2}
+.n{color:#ad9db4}
 .note{margin:5px 0 0;font-size:13px}
 .points{margin-top:12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13.5px}
 .points b.t{color:var(--navy)}
 .points p{margin:2px 0}
 .src{margin:6px 0 0;font-size:12.5px}
 .src a{color:var(--navy)}
-.pgft{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:8px;padding-top:3px;border-top:1px solid #cfd7e0}
-.pgft .ct{font-size:12px;color:#34424f}
-.pgft .cp{font-size:11.5px;margin-left:auto;text-align:right;white-space:nowrap;color:#34424f}
+.pgft{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:8px;padding-top:3px;border-top:1px solid #ded2e2}
+.pgft .ct{font-size:12px;color:#4e3956}
+.pgft .cp{font-size:11.5px;margin-left:auto;text-align:right;white-space:nowrap;color:#4e3956}
 @media(max-width:720px){.grid{grid-template-columns:1fr}.title h1{font-size:18px}}
 @media print{
 @page{size:A4 portrait;margin:8mm}
@@ -81,7 +81,7 @@ tr,.nest,.points{break-inside:avoid}
   </div>
 
   <section class="sec brain">
-    <h2><span class="no" style="background:var(--brain)">1</span>뇌질환 : 뇌출혈·뇌경색(특정 진단) vs 뇌혈관질환(전체)</h2>
+    <h2><span class="no" style="background:linear-gradient(135deg,var(--brain),var(--brain-b,var(--brain)))">1</span>뇌질환 : 뇌출혈·뇌경색(특정 진단) vs 뇌혈관질환(전체)</h2>
     <div class="grid">
       <div class="nest" style="min-height:330px">
         <div class="lab"><b>뇌혈관질환 진단비</b><span class="r">I60~I69 (가장 넓음)</span><span class="x">+ I64 · I67 · I68 · I69</span></div>

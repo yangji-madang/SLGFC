@@ -6,18 +6,18 @@
 <title>각종특약 비교</title>
 <style>
 
-:root{--navy:#1F2A44;--gold:#B8860B;--brain:#2F5DA8;--heart:#C0392B;--line:#C9D0DC;--bg:#F3F5F9;--ink:#2B3550}
+:root{--navy:#1a4139;--navy-b:#214a50;--gold:#B8860B;--brain:#196a5a;--brain-b:#1f7785;--heart:#C0392B;--line:#bdd4d0;--bg:#eef7f5;--ink:#1f3b35;--ink-b:#264348}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;color:var(--ink);background:#E9ECF2;line-height:1.45;font-size:15px}
+body{font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;color:var(--ink);background:#e3eeec;line-height:1.45;font-size:15px}
 .toolbar{max-width:860px;margin:10px auto 0;display:flex;justify-content:flex-end;gap:8px;padding:0 8px}
 .toolbar button{font-family:inherit;font-size:14px;padding:6px 14px;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:6px;cursor:pointer;font-weight:700}
-.toolbar button:hover{background:var(--navy);color:#fff}
+.toolbar button:hover{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff}
 .page{max-width:860px;margin:8px auto 16px;background:#fff;padding:16px 20px 12px;box-shadow:0 1px 6px rgba(0,0,0,.15)}
-.title{background:var(--navy);color:#fff;border-radius:8px;padding:9px 16px}
+.title{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff;border-radius:8px;padding:9px 16px}
 .title h1{margin:0;font-size:22px;line-height:1.3}
 .title h1 em{font-style:normal;color:#F2C94C}
-.title p{margin:2px 0 0;font-size:13px;color:#D5DCEB}
+.title p{margin:2px 0 0;font-size:13px;color:#c3e2dc}
 .sec{margin-top:14px}
 .sec h2{margin:0 0 6px;font-size:17px;color:var(--navy);display:flex;align-items:center;gap:8px}
 .sec h2 .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;color:#fff;font-size:14px;flex:none}
@@ -30,34 +30,34 @@ body{font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;color:var(
 .nest .lab{padding:2px 4px 6px}
 .nest .l2{margin:0 0 0;padding:6px 8px 8px}
 .nest .l3{margin-top:6px;padding:7px 8px}
-.brain .nest{background:#DCE7F7;border-color:#7C9BCB}
-.brain .l2{background:#A9C2E8;border-color:#7C9BCB}
-.brain .l3{background:#2F5DA8;border-color:#7C9BCB;color:#fff}
+.brain .nest{background:#bef0e6;border-color:#3daa95}
+.brain .l2{background:#46d6ba;border-color:#3daa95}
+.brain .l3{background:linear-gradient(135deg,#17634a,#1f7785);border-color:#3daa95;color:#fff}
 .heart .nest{background:#FBE3E1;border-color:#D58A84}
 .heart .l2{background:#F2A9A3;border-color:#D58A84}
 .heart .l3{background:#C0392B;border-color:#D58A84;color:#fff}
 table{border-collapse:collapse;width:100%;font-size:13.5px}
-th{background:var(--navy);color:#fff;padding:4px 3px;font-size:13px;line-height:1.2}
+th{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff;padding:4px 3px;font-size:13px;line-height:1.2}
 td{border:1px solid var(--line);padding:3px 6px;height:28px}
 th{border:1px solid var(--line)}
 td.c{text-align:center;width:56px}
 td.cd{text-align:center;width:66px;white-space:nowrap}
-tbody tr:nth-child(even){background:#F3F5F9}
+tbody tr:nth-child(even){background:#eef7f5}
 tbody tr.hl{background:#FFF3C4;font-weight:700}
 .o{font-weight:700;font-size:15px}
 .brain .o{color:var(--brain)}
 .heart .o{color:var(--heart)}
 .p{color:#C77700;font-weight:700;font-size:15px}
-.n{color:#9AA3B2}
+.n{color:#8da8a3}
 .note{margin:5px 0 0;font-size:13px}
 .points{margin-top:12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13.5px}
 .points b.t{color:var(--navy)}
 .points p{margin:2px 0}
 .src{margin:6px 0 0;font-size:12.5px}
 .src a{color:var(--navy)}
-.pgft{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:8px;padding-top:3px;border-top:1px solid #cfd7e0}
-.pgft .ct{font-size:12px;color:#34424f}
-.pgft .cp{font-size:11.5px;margin-left:auto;text-align:right;white-space:nowrap;color:#34424f}
+.pgft{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:8px;padding-top:3px;border-top:1px solid #c6dad6}
+.pgft .ct{font-size:12px;color:#2d4540}
+.pgft .cp{font-size:11.5px;margin-left:auto;text-align:right;white-space:nowrap;color:#2d4540}
 @media(max-width:720px){.grid{grid-template-columns:1fr}.title h1{font-size:18px}}
 @media print{
   #p4 #tb4 td,#p4 #tb4 th{font-size:10pt!important;padding:3px 5px!important}#p4 .hb{margin:1px 0!important}
@@ -78,11 +78,11 @@ tr,.nest,.points{break-inside:avoid}
 html{scroll-behavior:auto}
 body,.page,table{word-break:keep-all;overflow-wrap:break-word}
 .tabs{max-width:860px;margin:8px auto 0;display:flex;flex-wrap:wrap;gap:3px;padding:0 8px}
-.tabs button{font-family:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--navy);border-bottom:none;background:#DDE3EE;color:var(--navy);border-radius:7px 7px 0 0;cursor:pointer;font-weight:700}
-.tabs button.on{background:var(--navy);color:#fff}
+.tabs button{font-family:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--navy);border-bottom:none;background:#d0e8e3;color:var(--navy);border-radius:7px 7px 0 0;cursor:pointer;font-weight:700}
+.tabs button.on{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff}
 .toolbar{margin-top:6px}
 .pane{display:none}.pane.on{display:block}
-.tm{color:#1d4fa3;border-bottom:1px dotted #1d4fa3;cursor:help;text-decoration:none;font-weight:700}
+.tm{color:#0c5d4e;border-bottom:1px dotted #0c5d4e;cursor:help;text-decoration:none;font-weight:700}
 .tm:hover{background:#FFF3C4}
 .ri{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--gold);color:#fff;font-size:12px;font-weight:700;cursor:pointer;margin-left:6px;vertical-align:middle}
 .srch{display:flex;gap:6px;align-items:center;margin:8px 0 2px;font-size:13px}
@@ -90,7 +90,7 @@ body,.page,table{word-break:keep-all;overflow-wrap:break-word}
 .srch .cnt{color:#555;white-space:nowrap}
 .tl{display:grid;grid-template-columns:96px 1fr;gap:0;font-size:13.5px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .tl div{padding:4px 8px;border-bottom:1px solid var(--line)}
-.tl .y{background:var(--navy);color:#fff;font-weight:700;text-align:center}
+.tl .y{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff;font-weight:700;text-align:center}
 .tl .y.g{background:var(--gold)}
 .bar{display:flex;height:22px;border-radius:5px;overflow:hidden;font-size:12px;color:#fff;font-weight:700;margin:4px 0}
 .bar span{display:flex;align-items:center;justify-content:center}
@@ -103,12 +103,12 @@ td.r{text-align:right;white-space:nowrap}
 .chart{border:1px solid var(--line);border-radius:6px;padding:5px 8px;margin-top:6px}
 .chart h3{margin:0 0 3px;font-size:13.5px;color:var(--navy)}
 .hb{display:grid;grid-template-columns:128px 1fr;gap:6px;align-items:center;font-size:12.5px;margin:2px 0}
-.hb .t{background:#EEF1F7;border-radius:3px;height:17px;position:relative}
+.hb .t{background:#e7f4f1;border-radius:3px;height:17px;position:relative}
 .hb .t i{display:block;height:100%;border-radius:3px;min-width:2px}
 .hb .t b{position:absolute;left:5px;top:0;line-height:17px;font-size:12px;color:#111;text-shadow:0 0 3px #fff,0 0 3px #fff}
 .chart small{display:block;font-size:11.5px;color:#555;margin-top:2px}
 #pop{position:fixed;z-index:50;width:340px;max-width:92vw;background:#fff;border:2px solid var(--navy);border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.3);display:none;font-size:13.5px}
-#pop .ph{background:var(--navy);color:#fff;padding:5px 10px;cursor:move;display:flex;justify-content:space-between;align-items:center;border-radius:5px 5px 0 0;font-weight:700;user-select:none}
+#pop .ph{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff;padding:5px 10px;cursor:move;display:flex;justify-content:space-between;align-items:center;border-radius:5px 5px 0 0;font-weight:700;user-select:none}
 #pop .ph button{background:none;border:none;color:#fff;font-size:18px;cursor:pointer;line-height:1}
 #pop .pb{padding:8px 10px}
 #pop .pb p{margin:0 0 5px}
@@ -148,7 +148,7 @@ table.sx td,table.sx th{font-size:12px;padding:2px 6px}
   </div>
 <div class="pane" id="p1">
 <section class="sec brain">
-    <h2><span class="no" style="background:var(--brain)">1</span>뇌질환 : 뇌출혈·뇌경색(특정 진단) vs 뇌혈관질환(전체)</h2>
+    <h2><span class="no" style="background:linear-gradient(135deg,var(--brain),var(--brain-b,var(--brain)))">1</span>뇌질환 : 뇌출혈·뇌경색(특정 진단) vs 뇌혈관질환(전체)</h2>
     <div class="grid">
       <div class="nest" style="min-height:330px">
         <div class="lab"><b>뇌혈관질환 진단비</b><span class="r">I60~I69 (가장 넓음)</span><span class="x">+ I64 · I67 · I68 · I69</span></div>
@@ -193,7 +193,7 @@ table.sx td,table.sx th{font-size:12px;padding:2px 6px}
 </div>
 <div class="pane" id="p2">
 <section class="sec">
- <h2><span class="no" style="background:var(--navy)">1</span>암 치료의 변천 : 수술 → 약물 → 방사선 → 입자선<span class="ri" data-t="ref_cancer">i</span></h2>
+ <h2><span class="no" style="background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)))">1</span>암 치료의 변천 : 수술 → 약물 → 방사선 → 입자선<span class="ri" data-t="ref_cancer">i</span></h2>
  <div class="tl">
   <div class="y">19세기 말~</div><div><b>수술(외과적 절제)</b> : 암 치료의 출발점. 이후 <a class="tm" data-t="radio">방사선치료</a>가 병행 발전 <a class="tm" data-t="gen">(일반 의학사)</a></div>
   <div class="y">1940년대~</div><div><b>세포독성 항암화학요법</b> : 정상세포 일부도 손상 → 구토·탈모 등 부작용 <a class="tm" data-t="gen">(일반 의학사)</a></div>
@@ -228,7 +228,7 @@ table.sx td,table.sx th{font-size:12px;padding:2px 6px}
  <div class="chart"><h3>해외 치료성적 : 일본 QST(구 NIRS), 5년 기준(%) <span class="ri" data-t="ref_cure">i</span></h3><div id="hb2"></div><small>※ QST 치료 환자 중 전립선 31.5%·골연부 9.5%·두경부 9.5%(~2024.3). 국내 완치율 통계는 없음(2023년 개시). 환자 선별·병기·추적기간이 달라 암종 간 단순 비교 불가.</small></div>
 </section>
 <section class="sec">
- <h2><span class="no" style="background:var(--brain)">3</span>국내 암 환자 5년 <span class="tm" data-t="surv">상대생존율</span> (참고)</h2>
+ <h2><span class="no" style="background:linear-gradient(135deg,var(--brain),var(--brain-b,var(--brain)))">3</span>국내 암 환자 5년 <span class="tm" data-t="surv">상대생존율</span> (참고)</h2>
  <p class="note" style="margin:0">2018~2022년 진단 72.9%(국가암등록통계) · 2019~2023년 진단 73.7%(최신판 보도) ※ 판에 따라 수치가 달라 병기, 인용 시 발표 연도 확인</p>
 </section>
 <div class="tlist"><b>용어</b> : <a class="tm" data-t="radio">방사선치료</a> · <a class="tm" data-t="proton">양성자</a> · <a class="tm" data-t="carbon">중입자</a> · <a class="tm" data-t="target">표적항암제</a> · <a class="tm" data-t="immune">면역항암제</a> · <a class="tm" data-t="surv">상대생존율</a></div>
@@ -236,8 +236,8 @@ table.sx td,table.sx th{font-size:12px;padding:2px 6px}
 
 <div class="pane" id="p3">
 <section class="sec">
- <h2><span class="no" style="background:var(--navy)">1</span>2025년 연령구조 (인구주택총조사 · 11.1 기준)<span class="ri" data-t="ref_pop">i</span></h2>
- <div class="bar"><span style="width:10.1%;background:#6D8BC2">10.1</span><span style="width:69.2%;background:var(--navy)">15~64세 69.2%</span><span style="width:20.7%;background:var(--heart)">65+ 20.7</span></div>
+ <h2><span class="no" style="background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)))">1</span>2025년 연령구조 (인구주택총조사 · 11.1 기준)<span class="ri" data-t="ref_pop">i</span></h2>
+ <div class="bar"><span style="width:10.1%;background:linear-gradient(135deg,#368f72,#3e96a4)">10.1</span><span style="width:69.2%;background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)))">15~64세 69.2%</span><span style="width:20.7%;background:var(--heart)">65+ 20.7</span></div>
  <table>
   <thead><tr><th class="l">구분</th><th>인구</th><th>비중</th><th>전년 대비</th></tr></thead>
   <tbody>
@@ -281,7 +281,7 @@ table.sx td,table.sx th{font-size:12px;padding:2px 6px}
 <div class="pane" id="p4">
 <div class="srch"><label for="q4"><b>검색</b></label><input id="q4" type="search" placeholder="연령(예: 50대) 또는 사망원인(예: 암, 자해, 폐렴)"><span class="cnt" id="c4"></span></div>
 <section class="sec">
- <h2><span class="no" style="background:var(--navy)">1</span>연령별 사망원인 1~5위 (2024년 사망원인통계, 인구 10만 명당)<span class="ri" data-t="ref_death">i</span></h2>
+ <h2><span class="no" style="background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)))">1</span>연령별 사망원인 1~5위 (2024년 사망원인통계, 인구 10만 명당)<span class="ri" data-t="ref_death">i</span></h2>
  <table id="tb4"></table>
  <div class="cols" style="grid-template-columns:1.05fr 1fr"><div><div class="chart"><h3>악성신생물(암) 사망률 (10만 명당)</h3><div id="hb4a"></div></div>
   <div class="chart"><h3>고의적 자해(자살) 사망률 (10만 명당)</h3><div id="hb4b"></div></div></div><div class="chart"><h3>남녀별 10대 사망원인 (전 연령, 2024, 10만 명당)</h3><table class="sx"><thead><tr><th>순위</th><th class="l">남자</th><th>사망률</th><th class="l">여자</th><th>사망률</th></tr></thead><tbody><tr><td>1</td><td class="l">악성신생물(암)</td><td>215.1</td><td class="l">악성신생물(암)</td><td>133.7</td></tr><tr><td>2</td><td class="l">심장 질환</td><td>66.2</td><td class="l">심장 질환</td><td>65.3</td></tr><tr><td>3</td><td class="l">폐렴</td><td>61.5</td><td class="l">폐렴</td><td>56.5</td></tr><tr><td>4</td><td class="l">뇌혈관 질환</td><td>48.1</td><td class="l">뇌혈관 질환</td><td>48.3</td></tr><tr><td>5</td><td class="l">고의적 자해(자살)</td><td>41.8</td><td class="l">알츠하이머병</td><td>32.8</td></tr><tr><td>6</td><td class="l">당뇨병</td><td>23.2</td><td class="l">고혈압성 질환</td><td>20.5</td></tr><tr><td>7</td><td class="l">간 질환</td><td>21.8</td><td class="l">당뇨병</td><td>20.2</td></tr><tr><td>8</td><td class="l">만성 하기도 질환</td><td>16.6</td><td class="l">패혈증</td><td>18.1</td></tr><tr><td>9</td><td class="l">알츠하이머병</td><td>15.0</td><td class="l">고의적 자해(자살)</td><td>16.6</td></tr><tr><td>10</td><td class="l">패혈증</td><td>12.1</td><td class="l">간 질환</td><td>8.8</td></tr></tbody></table></div></div>
@@ -294,7 +294,7 @@ table.sx td,table.sx th{font-size:12px;padding:2px 6px}
 <div class="pane" id="p5">
 <div class="srch"><label for="q5"><b>검색</b></label><input id="q5" type="search" placeholder="등급(예: 3등급), 용어(예: 인지지원, 유병률)"><span class="cnt" id="c5"></span></div>
 <section class="sec">
- <h2><span class="no" style="background:var(--navy)">1</span>장기요양 등급 기준과 2025년 인정자<span class="ri" data-t="ref_ltc">i</span></h2>
+ <h2><span class="no" style="background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)))">1</span>장기요양 등급 기준과 2025년 인정자<span class="ri" data-t="ref_ltc">i</span></h2>
  <table id="tb5"></table>
  <p class="note">근거 : <a href="https://www.law.go.kr/법령/노인장기요양보험법시행령" target="_blank" rel="noopener">노인장기요양보험법 시행령 제7조</a> · 전체 인정자 1,235,045명(2024년 1,165,030명)</p>
 </section>
@@ -309,7 +309,7 @@ table.sx td,table.sx th{font-size:12px;padding:2px 6px}
 
 <div class="pane" id="p6">
 <section class="sec">
- <h2><span class="no" style="background:var(--navy)">1</span>2025년 주요 35개 수술 (건강보험 통계연보)<span class="ri" data-t="ref_surg">i</span></h2>
+ <h2><span class="no" style="background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)))">1</span>2025년 주요 35개 수술 (건강보험 통계연보)<span class="ri" data-t="ref_surg">i</span></h2>
  <div class="cols">
   <table>
    <thead><tr><th class="l">구분</th><th>수치</th></tr></thead>
@@ -352,7 +352,7 @@ table.sx td,table.sx th{font-size:12px;padding:2px 6px}
 
 <div class="pane" id="p7">
 <section class="sec">
- <h2><span class="no" style="background:var(--navy)">1</span>가구주 연령대별 평균소득 (2025 가계금융복지조사)<span class="ri" data-t="ref_inc">i</span></h2>
+ <h2><span class="no" style="background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)))">1</span>가구주 연령대별 평균소득 (2025 가계금융복지조사)<span class="ri" data-t="ref_inc">i</span></h2>
  <table>
   <thead><tr><th class="l">가구주 연령</th><th>평균소득(연)</th><th>전년 대비 증가율</th></tr></thead>
   <tbody>
@@ -392,7 +392,7 @@ table.sx td,table.sx th{font-size:12px;padding:2px 6px}
 
 <div class="pane" id="p8">
 <section class="sec">
- <h2><span class="no" style="background:var(--navy)">1</span>보험영업 참고 : 보장 필요성 근거 수치<span class="ri" data-t="ref_biz">i</span></h2>
+ <h2><span class="no" style="background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)))">1</span>보험영업 참고 : 보장 필요성 근거 수치<span class="ri" data-t="ref_biz">i</span></h2>
  <table>
   <thead><tr><th class="l">영역</th><th class="l">핵심 수치</th><th class="l">연계 특약</th></tr></thead>
   <tbody>
@@ -427,11 +427,11 @@ table.sx td,table.sx th{font-size:12px;padding:2px 6px}
 
 <div class="pane" id="p9">
 <section class="sec">
- <h2><span class="no" style="background:var(--navy)">1</span>뇌졸중·심근경색 발생과 치명률 (2022, 질병관리청)<span class="ri" data-t="ref_brain">i</span></h2>
+ <h2><span class="no" style="background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)))">1</span>뇌졸중·심근경색 발생과 치명률 (2022, 질병관리청)<span class="ri" data-t="ref_brain">i</span></h2>
  <div class="cols"><div class="chart"><h3>발생 건수(건)</h3><div id="hb9a"></div><small>2013→2022 : 뇌졸중 +11.0%, 심근경색 +41.1%</small></div><div class="chart"><h3>치명률(%)</h3><div id="hb9b"></div><small>골든타임 내 응급실 도착률(2024) 뇌졸중 43.8%, 심근경색 36.7%</small></div></div>
 </section>
 <section class="sec">
- <h2><span class="no" style="background:var(--brain)">2</span>코드군 환자 비중 <a class="tm" data-t="ref_lec">(강의자료)</a></h2>
+ <h2><span class="no" style="background:linear-gradient(135deg,var(--brain),var(--brain-b,var(--brain)))">2</span>코드군 환자 비중 <a class="tm" data-t="ref_lec">(강의자료)</a></h2>
  <div class="cols"><div class="chart"><h3>뇌혈관질환 환자 코드별 비중(%)</h3><div id="hb9c"></div><small>보건의료빅데이터(2018 심사) 누적 기준은 뇌출혈 9.7%·뇌졸중 68.5%로 산정 방식에 따라 상이</small></div><div class="chart"><h3>허혈성심장질환 내 비중(%)</h3><div id="hb9d"></div><small>심사 2018년, 입원·외래 전체 기준. 나머지는 I24·I25 등</small></div></div>
 </section>
 <section class="sec">
@@ -560,7 +560,7 @@ build('tb2',['코드','질병명','급성<br>심근','허혈<br>심장','확대<
 
 
 function hb(id,rows,max,color){var el=document.getElementById(id);if(!el)return;el.innerHTML=rows.map(function(r){return '<div class="hb"><span>'+r[0]+'</span><span class="t"><i style="width:'+(r[1]/max*100).toFixed(1)+'%;background:'+(r[3]||color)+'"></i><b>'+r[2]+'</b></span></div>'}).join('')}
-var N='#1F2A44',R='#C0392B',BL='#2F5DA8',GD='#B8860B';
+var N='#1a4139',R='#C0392B',BL='#196a5a',GD='#B8860B';
 hb('hb2',[['전립선 5년 생존',95.8,'95.8',BL],['전립선 고위험 생존',95,'95',BL],['천골척삭종 국소제어',88,'88',GD],['후복막육종 국소제어',72,'72.0',GD],['골·연부 국소제어',68,'68',GD],['골·연부 생존',65,'65',BL],['췌장(절제) 생존',52,'52 (n=21)',R],['후복막육종 생존',49.4,'49.4',BL]],100,N);
 hb('hb3a',[['생산연령 2015',73.4,'73.4'],['생산연령 2025',69.2,'69.2'],['고령 2024',19.5,'19.5',R],['고령 2025',20.7,'20.7',R]],80,N);
 hb('hb3b',[['2020',132.5,'132.5'],['2025',205.2,'205.2']],220,R);

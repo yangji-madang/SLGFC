@@ -6,59 +6,59 @@
 <title>중소기업·소상공인 정부지원·세제지원 현황 (인쇄용)</title>
 <link rel="stylesheet" href="gov_support.css?v=20261103a">
 <style>
-body{display:block;min-height:0;background:#e5e7eb}
+body{display:block;min-height:0;background:#e2e9e2}
 .noprint{max-width:1500px;margin:0 auto;padding:10px 16px 0}
 #top{position:static}
 .sheet{max-width:1500px;margin:0 auto 12px;background:#fff;padding:10px 12px;overflow-x:auto}
 .paper{min-width:1180px}
-:root{--ln:#8493a8}
+:root{--ln:#759b72}
 .scrh,.fixh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:800;color:var(--navy);border-bottom:2px solid var(--navy);padding-bottom:2px}
 .scrh{font-size:17px;margin-bottom:5px}
-.scrh .pa,.fixh .pa{font-size:12.5px;font-weight:700;color:#334155;white-space:nowrap}
+.scrh .pa,.fixh .pa{font-size:12.5px;font-weight:700;color:#2c462a;white-space:nowrap}
 .fixh{display:none}
 /* 전체개요 (표) */
 .ovt{border-collapse:collapse;width:100%;margin-bottom:5px;font-size:11.5px;table-layout:fixed}
 .ovt th,.ovt td{border:1px solid var(--ln);padding:2px 5px;vertical-align:middle}
-.ovt th{background:var(--navy);color:#fff;font-weight:700;text-align:center}
+.ovt th{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff;font-weight:700;text-align:center}
 .ovt td.k{font-weight:800;color:var(--navy);text-align:center}
 .ovt td.n{text-align:center;font-weight:700}
-.ovt tr:nth-child(odd) td{background:#f1f5f9}
-.sumline{font-size:11px;margin:0 0 4px;color:#1e293b}
+.ovt tr:nth-child(odd) td{background:#eef7ed}
+.sumline{font-size:11px;margin:0 0 4px;color:#192d17}
 .sumline b{color:var(--navy)}
 .tlp{display:flex;flex-wrap:wrap;gap:3px 4px;margin:0 0 6px;font-size:10.5px}
-.tlp span{border:1px solid var(--navy);border-radius:3px;padding:0 5px;background:#eff6ff;color:#0f172a}
+.tlp span{border:1px solid var(--navy);border-radius:3px;padding:0 5px;background:#dbffd8;color:#0f270e}
 .tlp span.p{border:1px dashed #9d174d;background:#fdf2f8}
 .tlp b{color:var(--navy)}
 /* 개요 도식 */
 .ottl{font-size:13px;font-weight:800;color:var(--navy);margin:2px 0 4px}
-.ottl span{font-size:11px;font-weight:600;color:#334155;margin-left:8px}
+.ottl span{font-size:11px;font-weight:600;color:#2c462a;margin-left:8px}
 .mx th.cn{width:11%}
 /* 본표 */
 table.ptb{border-collapse:collapse;width:100%;table-layout:fixed;font-size:10.5px;line-height:1.38}
 .ptb th,.ptb td{border:1px solid var(--ln);padding:3px 4px;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
-.ptb th{background:var(--navy);color:#fff;font-weight:700;text-align:center;vertical-align:middle;padding:4px 3px}
-.ptb tbody tr:nth-child(even) td{background:#f8fafc}
-.ptb td.c1{text-align:center;background:#f1f5f9!important}
+.ptb th{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff;font-weight:700;text-align:center;vertical-align:middle;padding:4px 3px}
+.ptb tbody tr:nth-child(even) td{background:#f6fbf6}
+.ptb td.c1{text-align:center;background:#eef7ed!important}
 .ptb .nm{font-weight:800;color:var(--navy);font-size:11px}
-.ptb .sm{font-size:9.3px;color:#475569}
+.ptb .sm{font-size:9.3px;color:#3f5b3d}
 .ptb .ln{display:block}
 .ptb .bl{padding-left:8px;text-indent:-8px}
-.ptb .lb{font-weight:800;color:#1e293b}
+.ptb .lb{font-weight:800;color:#192d17}
 .bd{display:inline-block;border-radius:3px;padding:0 5px;font-size:9.5px;font-weight:800;line-height:1.45;color:#fff;margin:0 2px 2px 0}
-.b-lv0{background:#1d4ed8}.b-lv1{background:#15803d}.b-lv2{background:#6d28d9}
-.b-ok{background:#166534}.b-nw{background:#b45309}.b-rf{background:#64748b}.b-ck{background:#b91c1c}.b-end{background:#4b5563}
+.b-lv0{background:linear-gradient(135deg,#943713,#cf1b42)}.b-lv1{background:#15803d}.b-lv2{background:#6d28d9}
+.b-ok{background:#166534}.b-nw{background:#b45309}.b-rf{background:#5b7b58}.b-ck{background:#b91c1c}.b-end{background:#455944}
 .b-ch{background:#c2410c}.b-fu{background:#9d174d}
 .chb{border:1px solid #fdba74;background:#fff7ed;padding:1px 3px;margin-bottom:3px}
 .fub{border:1px dashed #be185d;background:#fdf2f8;padding:1px 3px}
 .ckr{color:#b91c1c;font-size:9.3px;margin:1px 0}
 .sr{padding-left:12px;margin:2px 0 0;font-size:9.3px}
 .sr li{margin:0}
-.sr a{color:#1d4ed8;text-decoration:underline}
+.sr a{color:#146b0e;text-decoration:underline}
 s.oldv{color:#b91c1c}
-.ptb td.emp{text-align:center;color:#64748b}
+.ptb td.emp{text-align:center;color:#5b7b58}
 .ptb .spc td,.ptb .spc th{border:0!important;background:#fff!important;padding:0!important;height:0}
 .ptb tfoot td{border:0!important;background:#fff!important;padding:0;height:0}
-.notes{margin-top:6px;font-size:10px;color:#334155}
+.notes{margin-top:6px;font-size:10px;color:#2c462a}
 .notes p{margin:0 0 2px;white-space:pre-line}
 .fixf{display:none;background:#fff;border-top:2px solid var(--navy);padding-top:2px;font-size:11px}
 .fixf .cpf{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -66,11 +66,11 @@ s.oldv{color:#b91c1c}
 .fixf .cr{font-weight:900;color:var(--navy)}
 @media print{
   @page{size:A4 landscape;margin:13mm 8mm 10mm 8mm;
-    @top-left{width:72%;font-weight:800;font-size:14px;color:#14365d;text-align:left;vertical-align:bottom;border-bottom:1px solid #14365d;padding-bottom:1mm;background:#fff}
-    @top-right{width:28%;font-weight:700;font-size:10.5px;color:#334155;text-align:right;vertical-align:bottom;border-bottom:1px solid #14365d;padding-bottom:1mm;background:#fff}
-    @bottom-left{width:42%;font-weight:700;font-size:9.5px;color:#111;text-align:left;vertical-align:top;border-top:1px solid #14365d;padding-top:1.2mm;background:#fff}
-    @bottom-center{width:16%;content:"- " counter(page) " -";font-weight:700;font-size:9.5px;color:#111;text-align:center;vertical-align:top;border-top:1px solid #14365d;padding-top:1.2mm;background:#fff}
-    @bottom-right{width:42%;font-weight:900;font-size:9.5px;color:#14365d;text-align:right;vertical-align:top;border-top:1px solid #14365d;padding-top:1.2mm;background:#fff}}
+    @top-left{width:72%;font-weight:800;font-size:14px;color:#13490f;text-align:left;vertical-align:bottom;border-bottom:1px solid #13490f;padding-bottom:1mm;background:#fff}
+    @top-right{width:28%;font-weight:700;font-size:10.5px;color:#2c462a;text-align:right;vertical-align:bottom;border-bottom:1px solid #13490f;padding-bottom:1mm;background:#fff}
+    @bottom-left{width:42%;font-weight:700;font-size:9.5px;color:#111;text-align:left;vertical-align:top;border-top:1px solid #13490f;padding-top:1.2mm;background:#fff}
+    @bottom-center{width:16%;content:"- " counter(page) " -";font-weight:700;font-size:9.5px;color:#111;text-align:center;vertical-align:top;border-top:1px solid #13490f;padding-top:1.2mm;background:#fff}
+    @bottom-right{width:42%;font-weight:900;font-size:9.5px;color:#13490f;text-align:right;vertical-align:top;border-top:1px solid #13490f;padding-top:1.2mm;background:#fff}}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff;font-size:8.4px}
   .noprint,#top,.scrh{display:none!important}
@@ -102,7 +102,7 @@ s.oldv{color:#b91c1c}
   .ptb tfoot td{height:2mm!important}
   .ptb tbody tr{break-inside:avoid;page-break-inside:avoid}
   .notes{font-size:8px;break-inside:avoid}
-  a{color:#1d4ed8}
+  a{color:#146b0e}
 }
 </style>
 </head>

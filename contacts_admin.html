@@ -6,47 +6,47 @@
 <title>담당자 공통 관리 | SLGFC</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#eef1f6;color:#1d2433;font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-size:15px;line-height:1.5}
+body{margin:0;background:#eaf3e9;color:#182817;font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-size:15px;line-height:1.5}
 .bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;padding:10px 16px}
-.bar button,.bar a{font:inherit;font-size:13px;padding:6px 14px;border:1px solid #17294a;border-radius:4px;background:#17294a;color:#fff;cursor:pointer;text-decoration:none}
-.bar .sec{background:#fff;color:#17294a}
-.sheet{max-width:860px;margin:0 auto 18px;background:#fff;border:1px solid #cfd6e4;border-radius:6px;padding:18px 22px 12px}
-h1{margin:0 0 4px;font-size:21px;color:#17294a}
-.sub{margin:0 0 14px;color:#4a5670;font-size:13.5px}
+.bar button,.bar a{font:inherit;font-size:13px;padding:6px 14px;border:1px solid #164212;border-radius:4px;background:linear-gradient(135deg,#103d14,#304914);color:#fff;cursor:pointer;text-decoration:none}
+.bar .sec{background:#fff;color:#164212}
+.sheet{max-width:860px;margin:0 auto 18px;background:#fff;border:1px solid #c4dcc1;border-radius:6px;padding:18px 22px 12px}
+h1{margin:0 0 4px;font-size:21px;color:#164212}
+.sub{margin:0 0 14px;color:#415d3d;font-size:13.5px}
 .row{display:flex;gap:6px;align-items:center;margin:0 0 7px}
-.row input{flex:1;min-width:0;font:inherit;padding:8px 10px;border:1px solid #94a3b8;border-radius:4px}
-.row button{font:inherit;font-size:13px;width:34px;height:34px;border:1px solid #94a3b8;border-radius:4px;background:#fff;cursor:pointer}
+.row input{flex:1;min-width:0;font:inherit;padding:8px 10px;border:1px solid #86ac81;border-radius:4px}
+.row button{font:inherit;font-size:13px;width:34px;height:34px;border:1px solid #86ac81;border-radius:4px;background:#fff;cursor:pointer}
 .row button.del{color:#b4231a;border-color:#e3a39e}
-.row .n{width:22px;text-align:right;color:#6b7690;font-size:13px}
+.row .n{width:22px;text-align:right;color:#617d5d;font-size:13px}
 .cur{margin:0 0 14px;padding:12px 14px;border:2px solid #1b6b3a;border-radius:6px;background:#eefaf2}
-.cur.none{border-color:#8896ad;background:#f3f5f9}
-.cur small{display:block;color:#4a5670;font-size:12.5px;margin-bottom:2px}
+.cur.none{border-color:#789f74;background:#f0f7ef}
+.cur small{display:block;color:#415d3d;font-size:12.5px;margin-bottom:2px}
 .cur b{display:block;font-size:17px;color:#1b6b3a;line-height:1.4}
-.cur.none b{color:#4a5670}
+.cur.none b{color:#415d3d}
 .cur em{font-style:normal;font-size:12.5px;color:#a35a00;margin-left:6px}
-.pick{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:13px;color:#4a5670;cursor:pointer;min-width:74px}
+.pick{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:13px;color:#415d3d;cursor:pointer;min-width:74px}
 .pick input{width:17px;height:17px;accent-color:#1b6b3a;cursor:pointer}
 .row.on input[type=text]{border:2px solid #1b6b3a;background:#f3fbf6}
 .row.on .pick{color:#1b6b3a;font-weight:700}
-.row.none{margin-top:2px;padding-top:6px;border-top:1px dashed #b8c2d4}
-.row.none.on .lbl{color:#4a5670;font-weight:700}
-.row .lbl{flex:1;padding:0 4px;color:#6b7690}
-.add{font:inherit;font-size:14px;padding:7px 14px;border:1px dashed #17294a;border-radius:4px;background:#f6f8fc;color:#17294a;cursor:pointer;margin-top:4px}
-.prev{margin:16px 0 4px;padding:10px 12px;border:1px solid #d7deea;border-radius:4px;background:#f8fafc;font-size:13.5px}
-.prev b{display:block;color:#4a5670;font-size:12.5px;margin-bottom:3px}
+.row.none{margin-top:2px;padding-top:6px;border-top:1px dashed #abcaa7}
+.row.none.on .lbl{color:#415d3d;font-weight:700}
+.row .lbl{flex:1;padding:0 4px;color:#617d5d}
+.add{font:inherit;font-size:14px;padding:7px 14px;border:1px dashed #164212;border-radius:4px;background:#f2faf1;color:#164212;cursor:pointer;margin-top:4px}
+.prev{margin:16px 0 4px;padding:10px 12px;border:1px solid #cde4cb;border-radius:4px;background:#f6fbf6;font-size:13.5px}
+.prev b{display:block;color:#415d3d;font-size:12.5px;margin-bottom:3px}
 .prev div{padding:2px 0}
 .st{margin:10px 0 0;font-size:13.5px;min-height:1.4em}
 .st.err{color:#b4231a}.st.ok{color:#1b6b3a}
 .how{margin:14px 0 0;padding:10px 12px;background:#fff8e6;border-left:4px solid #e0a43a;font-size:13px;color:#4a3b14}
 .how li{margin:2px 0}
-.cpe{margin:16px 0 0;padding:10px 12px;border:1px solid #d7deea;border-radius:4px;background:#f8fafc;font-size:13.5px}
-.cpe b{display:block;color:#4a5670;font-size:12.5px;margin-bottom:5px}
+.cpe{margin:16px 0 0;padding:10px 12px;border:1px solid #cde4cb;border-radius:4px;background:#f6fbf6;font-size:13.5px}
+.cpe b{display:block;color:#415d3d;font-size:12.5px;margin-bottom:5px}
 .cpe .r2{display:flex;gap:6px;align-items:center}
-.cpe input{flex:1;min-width:0;font:inherit;padding:8px 10px;border:1px solid #94a3b8;border-radius:4px}
-.cpe button{font:inherit;font-size:13px;padding:7px 12px;border:1px solid #17294a;border-radius:4px;background:#fff;color:#17294a;cursor:pointer;white-space:nowrap}
-.cpe .h{margin-top:5px;color:#6b7690;font-size:12.5px}
-.cpe .pr{margin-top:6px;padding:6px 8px;background:#fff;border:1px dashed #94a3b8;border-radius:4px;text-align:right;font-size:12.5px;color:#4a5670}
-.cp{max-width:860px;margin:0 auto 16px;text-align:right;font-size:12.5px;color:#4a5670;padding:0 6px}
+.cpe input{flex:1;min-width:0;font:inherit;padding:8px 10px;border:1px solid #86ac81;border-radius:4px}
+.cpe button{font:inherit;font-size:13px;padding:7px 12px;border:1px solid #164212;border-radius:4px;background:#fff;color:#164212;cursor:pointer;white-space:nowrap}
+.cpe .h{margin-top:5px;color:#617d5d;font-size:12.5px}
+.cpe .pr{margin-top:6px;padding:6px 8px;background:#fff;border:1px dashed #86ac81;border-radius:4px;text-align:right;font-size:12.5px;color:#415d3d}
+.cp{max-width:860px;margin:0 auto 16px;text-align:right;font-size:12.5px;color:#415d3d;padding:0 6px}
 @media print{body{background:#fff}.bar,.add,.row button,.st,.cpe{display:none}.sheet{border:none;max-width:none;padding:0}.row input{border:1px solid #888}}
 /*GH-POS*/
 @media screen{html body{padding-top:40px!important}#bGh{position:fixed!important;top:6px!important;right:12px!important;left:auto!important;bottom:auto!important;z-index:99999!important;margin:0!important;font-size:13px!important;padding:6px 14px!important;border-radius:4px!important;background:#b8860b!important;border:1px solid #8a6508!important;color:#fff!important;font-weight:700!important;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.3)}}
@@ -116,7 +116,7 @@ function draw(){
 function pv(){
   var cur=null;rows.forEach(function(r){if(r.id===act&&r.t.trim())cur=r});
   if(!cur&&act){act='';}
-  $('pv').innerHTML=cur?'<div>'+esc(cur.t.trim())+'</div>':'<div style="color:#6b7690">(표시하지 않음 : 하단 왼쪽이 비어 있습니다)</div>';
+  $('pv').innerHTML=cur?'<div>'+esc(cur.t.trim())+'</div>':'<div style="color:#617d5d">(표시하지 않음 : 하단 왼쪽이 비어 있습니다)</div>';
   var c=$('cur'),ch=(act!==actOrig)?'<em>※ 저장 전입니다. 「GitHub 반영」을 눌러야 적용됩니다</em>':'';
   if(cur){c.className='cur';c.innerHTML='<small>현재 적용 담당자 (모든 페이지 하단에 표시)</small><b>'+esc(cur.t.trim())+ch+'</b>'}
   else{c.className='cur none';c.innerHTML='<small>현재 적용 담당자</small><b>선택하지 않음 — 모든 페이지에 담당자를 표시하지 않습니다'+ch+'</b>'}

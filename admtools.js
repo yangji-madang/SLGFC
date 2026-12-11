@@ -4,7 +4,7 @@
 (function () {
   if (window.__admtools) return; window.__admtools = 1;
   var D = document, B = D.body;
-  var COLORS = ['#1d2433', '#a5372f', '#c2570c', '#b08435', '#2f7d4f', '#2f5d9a', '#6b4d9a', '#7a8499'];
+  var COLORS = ['var(--navy,#162724)', '#a5372f', '#c2570c', '#b08435', '#2f7d4f', '#1b675a', '#6b4d9a', '#6a8a85'];
   var sel = null, last = null, undo = [], tip = null;
 
   function ed() { return B.classList.contains('editing'); }
@@ -19,19 +19,19 @@
   /* ---------- 스타일 ---------- */
   var st = D.createElement('style'); st.setAttribute('data-adm', '');
   st.textContent =
-    '#abx,#abxF{position:fixed;left:50%;transform:translateX(-50%);z-index:99990;display:none;align-items:center;gap:5px;flex-wrap:wrap;justify-content:center;max-width:96vw;background:#17294a;color:#fff;border-radius:8px;padding:6px 10px;font:12px/1.3 system-ui,"Malgun Gothic",sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)}' +
-    '#abx{bottom:12px}#abxF{bottom:58px;background:#fff;color:#17294a;border:1px solid #9fb0cc}' +
+    '#abx,#abxF{position:fixed;left:50%;transform:translateX(-50%);z-index:99990;display:none;align-items:center;gap:5px;flex-wrap:wrap;justify-content:center;max-width:96vw;background:linear-gradient(135deg,var(--navy,#103a39),var(--navy-b,#144c30));color:#fff;border-radius:8px;padding:6px 10px;font:12px/1.3 system-ui,"Malgun Gothic",sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.3)}' +
+    '#abx{bottom:12px}#abxF{bottom:58px;background:#fff;color:var(--navy,#114038);border:1px solid #7ebab0}' +
     'body.editing #abx,body.editing #abxF{display:flex}' +
     '#abx b.t,#abxF b.t{color:#f1bd4f;margin-right:2px}#abxF b.t{color:#8a6a1d}' +
-    '#abx .nm{background:#2c4572;border-radius:4px;padding:2px 7px;min-width:92px;text-align:center}' +
-    '#abx button,#abxF button,#abxF select{font:inherit;border:1px solid #8aa0c4;border-radius:4px;background:#fff;color:#17294a;padding:3px 8px;cursor:pointer}' +
+    '#abx .nm{background:linear-gradient(135deg,var(--navy,#184745),var(--navy-b,#1f5b3d));border-radius:4px;padding:2px 7px;min-width:92px;text-align:center}' +
+    '#abx button,#abxF button,#abxF select{font:inherit;border:1px solid #5cad9f;border-radius:4px;background:#fff;color:var(--navy,#114038);padding:3px 8px;cursor:pointer}' +
     '#abx button:hover,#abxF button:hover{background:#ffeec2}#abx button[disabled]{opacity:.4;cursor:default}' +
     '#abx button.dg{background:#ffe1de;border-color:#d98a83;color:#8a1f16}' +
-    '#abxF .sw{width:18px;height:18px;padding:0;border-radius:50%;border:1px solid #6b7690}' +
-    '#abxF input[type=color]{width:30px;height:24px;padding:0;border:1px solid #b8c4d8;background:#fff;cursor:pointer}' +
+    '#abxF .sw{width:18px;height:18px;padding:0;border-radius:50%;border:1px solid #5c7c77}' +
+    '#abxF input[type=color]{width:30px;height:24px;padding:0;border:1px solid #a1ccc4;background:#fff;cursor:pointer}' +
     '#abxSel{position:fixed;z-index:99980;pointer-events:none;border:2px dashed #e0a43a;border-radius:3px;background:rgba(240,190,80,.08);display:none}' +
-    '#abxSel i{position:absolute;left:-2px;top:-19px;background:#e0a43a;color:#17294a;font:700 11px/1 system-ui,sans-serif;padding:3px 6px;border-radius:3px 3px 0 0;font-style:normal;white-space:nowrap}' +
-    '#abxTip{position:fixed;left:50%;bottom:108px;transform:translateX(-50%);z-index:99995;background:#17294a;color:#fff;padding:6px 12px;border-radius:6px;font:12px system-ui,sans-serif;display:none}' +
+    '#abxSel i{position:absolute;left:-2px;top:-19px;background:#e0a43a;color:var(--navy,#114038);font:700 11px/1 system-ui,sans-serif;padding:3px 6px;border-radius:3px 3px 0 0;font-style:normal;white-space:nowrap}' +
+    '#abxTip{position:fixed;left:50%;bottom:108px;transform:translateX(-50%);z-index:99995;background:linear-gradient(135deg,var(--navy,#103a39),var(--navy-b,#144c30));color:#fff;padding:6px 12px;border-radius:6px;font:12px system-ui,sans-serif;display:none}' +
     '@media print{#abx,#abxF,#abxSel,#abxTip{display:none!important}}';
   D.head.appendChild(st);
 
@@ -196,7 +196,7 @@
       nfc.addEventListener('change', function () { wrap({ color: this.value }); });
       sw.addEventListener('mousedown', function (e) { e.preventDefault(); });
       sw.addEventListener('click', function (e) { var b = e.target.closest('[data-c]'); if (b) wrap({ color: b.getAttribute('data-c') }); });
-      var sty = D.createElement('style'); sty.setAttribute('data-adm', ''); sty.textContent = '#abxSw .sw{width:18px;height:18px;padding:0!important;border-radius:50%;border:1px solid #6b7690}'; D.head.appendChild(sty);
+      var sty = D.createElement('style'); sty.setAttribute('data-adm', ''); sty.textContent = '#abxSw .sw{width:18px;height:18px;padding:0!important;border-radius:50%;border:1px solid #5c7c77}'; D.head.appendChild(sty);
     }
   } else {
     /* 서식줄이 없는 페이지 : 같은 서식줄을 만들어 줍니다 */
@@ -204,7 +204,7 @@
     f.innerHTML = '<b class="t">서식</b>' +
       '<select id="aFont" title="글꼴"><option value="">글꼴</option><option>system-ui</option><option>Malgun Gothic</option><option>Gulim</option><option>Dotum</option><option>Batang</option><option>NanumGothic</option><option>Georgia</option></select>' +
       '<select id="aSize" title="글자 크기(pt)"><option value="">크기</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>14</option><option>16</option><option>18</option><option>22</option></select>' +
-      '<span style="color:#566074">글자색</span>' + swatches() + '<input type="color" id="aColor" value="#1d2433" title="그 밖의 색">' +
+      '<span style="color:#4b6560">글자색</span>' + swatches() + '<input type="color" id="aColor" value="var(--navy,#162724)" title="그 밖의 색">' +
       '<button type="button" id="aB"><b>B</b></button><button type="button" id="aU"><u>U</u></button><button type="button" id="aClr">서식 지우기</button>';
     D.body.appendChild(f);
     f.addEventListener('mousedown', function (e) { if (!e.target.closest('select,input')) e.preventDefault(); });

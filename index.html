@@ -6,17 +6,17 @@
 <title>플러스원 고환급특약 검색기</title>
 <style>
   :root{
-    --bg:#f4f6f9;
+    --bg:#f1f7f6;
     --panel:#ffffff;
-    --border:#dde2e8;
-    --text:#1c2530;
+    --border:#d7e4e2;
+    --text:#172724;--text-b:#1c2e31;
     --sub:#5b6672;
-    --accent:#1849a9;
-    --accent-soft:#eaf1fc;
-    --head-bg:#1d3f7a;
+    --accent:#095a4a;--accent-b:#0b6573;
+    --accent-soft:#d2f9f1;
+    --head-bg:#0e493e;--head-bg-b:#12535d;
     --head-text:#ffffff;
-    --row-alt:#f7f9fc;
-    --row-hover:#eef3fb;
+    --row-alt:#f3faf9;
+    --row-hover:#e0f8f3;
     --highlight:#fff6c8;
   }
   *{box-sizing:border-box;}
@@ -58,7 +58,7 @@
     border-radius:10px;
     padding:12px 16px;
     margin-bottom:10px;
-    box-shadow:0 1px 2px rgba(20,30,50,0.04);
+    box-shadow:0 1px 2px rgba(17,47,42,0.04);
   }
   .filter-grid{
     display:grid;
@@ -105,7 +105,7 @@
   }
   .chip input{display:none;}
   .chip.active{
-    background:var(--accent);
+    background:linear-gradient(135deg,var(--accent),var(--accent-b,var(--accent)));
     border-color:var(--accent);
     color:#fff;
     font-weight:600;
@@ -131,7 +131,7 @@
     white-space:nowrap;
   }
   .select-all-btn:hover{
-    background:var(--accent);
+    background:linear-gradient(135deg,var(--accent),var(--accent-b,var(--accent)));
     color:#fff;
     border-style:solid;
   }
@@ -173,7 +173,7 @@
     pointer-events:auto;
     width:15px;height:15px;
     border-radius:50%;
-    background:var(--accent);
+    background:linear-gradient(135deg,var(--accent),var(--accent-b,var(--accent)));
     border:2px solid #fff;
     box-shadow:0 0 0 1px var(--accent);
     cursor:pointer;
@@ -183,7 +183,7 @@
     pointer-events:auto;
     width:15px;height:15px;
     border-radius:50%;
-    background:var(--accent);
+    background:linear-gradient(135deg,var(--accent),var(--accent-b,var(--accent)));
     border:2px solid #fff;
     box-shadow:0 0 0 1px var(--accent);
     cursor:pointer;
@@ -202,7 +202,7 @@
     position:absolute;
     top:12px;
     height:4px;
-    background:var(--accent);
+    background:linear-gradient(135deg,var(--accent),var(--accent-b,var(--accent)));
     border-radius:2px;
   }
 
@@ -246,7 +246,7 @@
     border:1px solid var(--border);
     border-radius:10px;
     overflow:hidden;
-    box-shadow:0 1px 2px rgba(20,30,50,0.04);
+    box-shadow:0 1px 2px rgba(17,47,42,0.04);
   }
   .table-scroll{
     overflow-x:auto;
@@ -262,7 +262,7 @@
   thead th{
     position:sticky;
     top:0;
-    background:var(--head-bg);
+    background:linear-gradient(135deg,var(--head-bg),var(--head-bg-b,var(--head-bg)));
     color:var(--head-text);
     text-align:center;
     padding:9px 8px;
@@ -310,9 +310,9 @@
   .tag-뇌진단{background:#ffe14d;color:#3a2f00;}
   .tag-심장진단{background:#ff9f43;color:#3a1f00;}
   .tag-암진단{background:#7cc576;color:#173a12;}
-  .tag-순환계치료{background:#4fc3e8;color:#062a37;}
+  .tag-순환계치료{background:#4fc3e8;color:#063c32;}
   .tag-암치료{background:#9b4fa8;color:#fff;}
-  .tag-기타{background:#e3e7ec;color:#5b6672;}
+  .tag-기타{background:#dee9e7;color:#5b6672;}
 
   .empty-row td{
     text-align:center;

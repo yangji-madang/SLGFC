@@ -6,8 +6,8 @@
 <title>간편보험 인수기준 검색 (26.10월 기준)</title>
 <style>
 :root{
-  --navy:#14206b; --navy-d:#0d1650; --gold:#b8862b; --gold-l:#f6ecd2;
-  --red:#d71920; --pink:#f3dede; --line:#2b2b2b; --bg:#f4f5f9; --ink:#1b1b1b;
+  --navy:#0f4209;--navy-b:#0b4c2b; --navy-d:#0a3006;--navy-d-b:#07381f; --gold:#b8862b; --gold-l:#f6ecd2;
+  --red:#d71920; --pink:#f3dede; --line:#2b2b2b; --bg:#f1f7f0; --ink:#1b1b1b;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -36,12 +36,12 @@ h1 small{font-size:12px; color:var(--gold); font-weight:600; margin-left:8px}
   font:inherit; font-size:12px; padding:3px 10px; border-radius:16px; cursor:pointer;
   border:1.5px solid var(--navy); background:#fff; color:var(--navy);
 }
-.chip:hover,.chip.on{background:var(--navy); color:#fff}
+.chip:hover,.chip.on{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy))); color:#fff}
 .chip.gold{border-color:var(--gold); color:var(--gold)}
 .chip.gold:hover{background:var(--gold); color:#fff}
 .panel{background:#fff; border:2px solid var(--navy); border-radius:8px; padding:6px 10px; margin:8px 0}
 .grp{display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; padding:5px 0}
-.grp+.grp{border-top:1px dashed #c9cbe0}
+.grp+.grp{border-top:1px dashed #b7d4b4}
 .lb{flex:0 0 74px; font-weight:800; color:var(--navy); font-size:12px}
 .grp .chips{flex:1 1 400px; margin:0}
 .grp .bar{margin:0; flex:1 1 400px}
@@ -50,7 +50,7 @@ h1 small{font-size:12px; color:var(--gold); font-weight:600; margin-left:8px}
 table{border-collapse:separate; border-spacing:0; width:100%; table-layout:fixed; min-width:1000px}
 th,td{border-right:1px solid var(--line); border-bottom:1px solid var(--line); padding:6px 6px; text-align:center; vertical-align:middle}
 thead th{
-  background:var(--navy); color:#fff; font-size:13px; font-weight:700; position:sticky; top:0; z-index:3; padding:9px 4px;
+  background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy))); color:#fff; font-size:13px; font-weight:700; position:sticky; top:0; z-index:3; padding:9px 4px;
   border-right:1px solid #fff3;
 }
 thead th.sub{display:block}

@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>고용유지지원금 시뮬레이션 | 내 회사 예상 지원금 · 편집</title>
 <style>
-:root{--navy:#17294a;--blue:#2f5d9a;--sky:#eaf2fb;--gold:#b08435;--goldl:#f6edd6;--gold2:#e0a43a;--ink:#1d2433;--mut:#566074;--line:#c3cde0;--soft:#f3f6fb;--rosed:#a5372f}
+:root{--navy:#5a2c1c;--navy-b:#583d1b;--blue:#92472c;--blue-b:#8d622a;--sky:#fbefea;--gold:#b08435;--goldl:#f6edd6;--gold2:#e0a43a;--ink:#30211b;--ink-b:#33291d;--mut:#715b53;--line:#dec8c0;--soft:#fbf5f2;--rosed:#a5372f}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:#e9edf3}
+html{background:#f3ebe8}
 body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans CJK KR',sans-serif;color:var(--ink);font-size:11pt;line-height:1.5;word-break:keep-all;overflow-wrap:normal;text-wrap:pretty;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-a{color:#1763ad}
+a{color:#ab3d16}
 .bar{display:flex;gap:6px;width:210mm;max-width:100%;margin:8px auto 0;justify-content:flex-end;flex-wrap:wrap}
 .bar button,.bar a.lk{font:inherit;font-size:12px;padding:5px 12px;border:1px solid var(--navy);border-radius:4px;cursor:pointer;text-decoration:none}
-.bar button{background:var(--navy);color:#fff}.bar a.lk{background:#fff;color:var(--navy)}
-.pt{width:210mm;max-width:100%;margin:8px auto 14px;background:#fff;box-shadow:0 2px 14px rgba(20,40,80,.18);border-collapse:collapse}
+.bar button{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff}.bar a.lk{background:#fff;color:var(--navy)}
+.pt{width:210mm;max-width:100%;margin:8px auto 14px;background:#fff;box-shadow:0 2px 14px rgba(94,42,23,.18);border-collapse:collapse}
 .pt td{padding:0}
 .doc{padding:6mm 8mm 3mm}
-.ttl{position:relative;display:flex;align-items:center;gap:3mm;border-radius:2.4mm;padding:2.6mm 4mm 2mm;color:#fff;border-bottom:.9mm solid var(--gold2);background:radial-gradient(70% 220% at 100% 0%,rgba(224,164,58,.38),transparent 62%),linear-gradient(110deg,#17294a 0%,#244a80 55%,#2f6aa8 100%)}
+.ttl{position:relative;display:flex;align-items:center;gap:3mm;border-radius:2.4mm;padding:2.6mm 4mm 2mm;color:#fff;border-bottom:.9mm solid var(--gold2);background:radial-gradient(70% 220% at 100% 0%,rgba(224,164,58,.38),transparent 62%),linear-gradient(110deg,#59241b 0%,#763f21 55%,#99692a 100%)}
 .ttl h1{flex:none;font-size:18pt;line-height:1.1;white-space:nowrap;font-weight:800}
 .ttl .sub{flex:1;min-width:0;font-size:9.6pt;font-weight:700;line-height:1.34;border-left:1px solid rgba(255,255,255,.6);padding-left:3mm}
 .ttl .chips{flex:none;display:flex;flex-direction:column;gap:1mm;align-items:flex-end;padding-top:1.4mm}
-.ttl .chips span{background:rgba(10,24,52,.42);border:1px solid rgba(255,255,255,.6);border-radius:5mm;padding:.2mm 2.2mm;font-size:8.6pt;font-weight:700;white-space:nowrap}.ttl .chips{margin-left:auto;align-items:stretch!important}.ttl .chips span{text-align:center}
+.ttl .chips span{background:rgba(62,25,12,.42);border:1px solid rgba(255,255,255,.6);border-radius:5mm;padding:.2mm 2.2mm;font-size:8.6pt;font-weight:700;white-space:nowrap}.ttl .chips{margin-left:auto;align-items:stretch!important}.ttl .chips span{text-align:center}
 .ttl .chips b{color:#ffe08a}
 .ttl .qd{position:absolute;top:.8mm;right:3.4mm;font-size:6.8pt;font-weight:600}
 h2{display:flex;align-items:center;gap:2mm;font-size:13.4pt;font-weight:800;color:var(--navy);margin:3.6mm 0 1.6mm;break-after:avoid}
 h2:before{content:"";width:1.8mm;height:5.2mm;border-radius:1mm;background:linear-gradient(var(--blue),var(--gold2))}
-h2 small{margin-left:auto;font-size:8.6pt;font-weight:500;color:#6a7488}
+h2 small{margin-left:auto;font-size:8.6pt;font-weight:500;color:#856f67}
 p{margin:.8mm 0 1.2mm;font-size:10.4pt}
 .n{font-size:9pt;color:var(--mut)}
 .k{display:inline-block;font-size:8pt;font-weight:800;border-radius:2px;padding:0 3px;line-height:1.5;color:#fff;background:#b45309}
@@ -39,14 +39,14 @@ p{margin:.8mm 0 1.2mm;font-size:10.4pt}
 .span2{grid-column:span 2}
 .btns{display:flex;gap:2mm;margin-top:2mm}
 .btns button{font:inherit;font-size:11pt;font-weight:800;padding:1.4mm 5mm;border-radius:1.6mm;cursor:pointer;border:1px solid var(--navy)}
-.btns .go{background:var(--navy);color:#fff}.btns .rs{background:#fff;color:var(--navy)}
+.btns .go{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff}.btns .rs{background:#fff;color:var(--navy)}
 /* 결과 */
 .res{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2.4mm;margin-top:1.4mm}
-.big{background:linear-gradient(135deg,var(--navy),#2f5d9a);color:#fff;border-radius:2.4mm;border-bottom:1mm solid var(--gold2);padding:2.4mm 3.4mm}
-.big small{display:block;font-size:9.4pt;font-weight:700;color:#d8e6f8}
+.big{background:linear-gradient(135deg,var(--navy),#914f2c);color:#fff;border-radius:2.4mm;border-bottom:1mm solid var(--gold2);padding:2.4mm 3.4mm}
+.big small{display:block;font-size:9.4pt;font-weight:700;color:#f8e0d7}
 .big b{display:block;font-size:24pt;line-height:1.15;color:#ffe08a;white-space:nowrap}
-.big span{font-size:9pt;color:#e6eefa}
-.mini{border:1px solid #d3deee;border-top:1.2mm solid var(--blue);border-radius:2mm;background:#fff;padding:1.8mm 3mm}
+.big span{font-size:9pt;color:#faeae5}
+.mini{border:1px solid #edd9d2;border-top:1.2mm solid var(--blue);border-radius:2mm;background:#fff;padding:1.8mm 3mm}
 .mini small{display:block;font-size:9.4pt;font-weight:700;color:var(--mut)}
 .mini b{display:block;font-size:15pt;color:var(--navy);white-space:nowrap}
 .mini span{font-size:8.6pt;color:var(--mut)}
@@ -54,7 +54,7 @@ p{margin:.8mm 0 1.2mm;font-size:10.4pt}
 table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:9.8pt;line-height:1.42}
 .t th,.t td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.1mm 1.8mm;text-align:left;vertical-align:top}
 .t tr>*:last-child{border-right:0}.t tbody tr:last-child>*{border-bottom:0}
-.t thead th{background:var(--navy);color:#fff;text-align:center;position:sticky;top:0;z-index:3}
+.t thead th{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff;text-align:center;position:sticky;top:0;z-index:3}
 .t tbody th{background:var(--sky);color:var(--navy);font-weight:800;position:sticky;left:0;z-index:2;white-space:nowrap}
 .t thead th:first-child{left:0;z-index:4}
 .t td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -86,22 +86,22 @@ table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:9.8pt;lin
   .pt>tfoot>tr>td{vertical-align:bottom;height:1px}
 }
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.res{grid-template-columns:1fr}.ttl{flex-wrap:wrap}}
-.etabs{display:flex;gap:4px;width:210mm;max-width:100%;margin:8px auto 0;border-bottom:2px solid var(--navy,#1f3a6b);flex-wrap:wrap}.etabs a{font:inherit;font-size:12.5pt;font-weight:800;padding:6px 16px;border:1px solid #cdd8ea;border-bottom:0;background:#f3f6fb;color:var(--navy,#1f3a6b);border-radius:6px 6px 0 0;text-decoration:none;white-space:nowrap}.etabs a.on{background:var(--navy,#1f3a6b);color:#fff;border-color:var(--navy,#1f3a6b);cursor:default}@media print{.etabs{display:none!important}}</style>
+.etabs{display:flex;gap:4px;width:210mm;max-width:100%;margin:8px auto 0;border-bottom:2px solid var(--navy,#66301d);flex-wrap:wrap}.etabs a{font:inherit;font-size:12.5pt;font-weight:800;padding:6px 16px;border:1px solid #e9d3cb;border-bottom:0;background:#fbf5f2;color:var(--navy,#66301d);border-radius:6px 6px 0 0;text-decoration:none;white-space:nowrap}.etabs a.on{background:var(--navy,#66301d);color:#fff;border-color:var(--navy,#66301d);cursor:default}@media print{.etabs{display:none!important}}</style>
 <style data-adm>
 .bar .sec{background:#fff;color:var(--navy)}
 #bGh{background:#b08435;border-color:#8a6620}
-#gst{font-size:12px;color:#17294a;max-width:100%}
+#gst{font-size:12px;color:#5a2c1c;max-width:100%}
 .edtip{display:none;width:210mm;max-width:100%;margin:6px auto 0;background:#fff6e2;border:1px solid #ead9b0;border-left:4px solid #e0a43a;border-radius:4px;padding:4px 10px;font-size:12px;color:#5a4410}
 body.editing .edtip{display:block}
 body.editing [data-ed]{outline:1px dashed #b08435;outline-offset:1px;cursor:text}
 body.editing [data-ed]:focus{outline:2px solid #e0a43a;background:#fffbe9}
 body.editing [data-p]{cursor:text}
 body.editing #pt[contenteditable],body.editing #pbody[contenteditable]{outline:1px dashed #b08435}
-.fmt{display:none;width:210mm;max-width:100%;margin:4px auto 0;background:#fff;border:1px solid #c3cde0;border-radius:4px;padding:4px 8px;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;position:sticky;top:0;z-index:15}
+.fmt{display:none;width:210mm;max-width:100%;margin:4px auto 0;background:#fff;border:1px solid #dec8c0;border-radius:4px;padding:4px 8px;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;position:sticky;top:0;z-index:15}
 body.editing .fmt{display:flex}
-.fmt select,.fmt input[type=color],.fmt button{font:inherit;font-size:12px;border:1px solid #b8c4d8;border-radius:3px;background:#fff;padding:2px 6px;cursor:pointer}
+.fmt select,.fmt input[type=color],.fmt button{font:inherit;font-size:12px;border:1px solid #d7beb5;border-radius:3px;background:#fff;padding:2px 6px;cursor:pointer}
 .fmt input[type=color]{width:30px;height:24px;padding:0}
-.fmt b.t{color:#17294a}
+.fmt b.t{color:#5a2c1c}
 @media print{.fmt,.edtip,#gst,#cfgPanel,[data-adm]{display:none!important}}
 </style>
 </head>
@@ -123,9 +123,9 @@ body.editing .fmt{display:flex}
 <div class="fmt" data-adm id="fmt"><b class="t">서식</b>
   <select id="fFont" title="글꼴"><option value="">글꼴</option><option>system-ui</option><option>Malgun Gothic</option><option>Gulim</option><option>Dotum</option><option>Batang</option><option>NanumGothic</option><option>Georgia</option></select>
   <select id="fSize" title="글자 크기(pt)"><option value="">크기</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>14</option><option>16</option><option>18</option><option>22</option></select>
-  <input type="color" id="fColor" value="#1d2433" title="글자 색">
+  <input type="color" id="fColor" value="#30211b" title="글자 색">
   <button type="button" id="fB"><b>B</b></button><button type="button" id="fU"><u>U</u></button><button type="button" id="fClr">서식 지우기</button>
-  <span style="color:#566074">글자를 드래그해 선택한 뒤 적용하세요.</span></div>
+  <span style="color:#715b53">글자를 드래그해 선택한 뒤 적용하세요.</span></div>
 <div class="edtip" data-adm>편집 모드 : 글자와 서식(글꼴·크기·색·굵게·밑줄)을 수정할 수 있습니다. 팝업 설명은 Alt+클릭으로 열어 수정하세요. 편집 완료 후 'GitHub 반영'을 누르면 조회 페이지도 함께 바뀝니다.</div>
 
 <table class="pt"><tbody><tr><td>
@@ -367,7 +367,7 @@ var root=document.documentElement,editing=false,curId=null;
 var ov={};try{ov=JSON.parse((document.getElementById('pov')||{}).textContent||'{}')}catch(e){}
 var verHtml=root.getAttribute('data-ver')||'0',baseVer=verHtml;
 function $(i){return document.getElementById(i)}
-function gst(m,warn){var e=$('gst');e.textContent=m;e.style.color=warn?'#a5372f':'#17294a'}
+function gst(m,warn){var e=$('gst');e.textContent=m;e.style.color=warn?'#a5372f':'#5a2c1c'}
 function roots(){return Array.prototype.slice.call(document.querySelectorAll('#doc,[data-sheet]'))}
 /* 저장된 수정본(이 브라우저) 적용 */
 (function(){
@@ -544,12 +544,12 @@ var F=[['cap','1일 상한액(원)',1],['maxDays','연 한도(일)',1],['minCut'
 ['unpaidRate','무급 평균임금 반영률(%)',1],['train','직업능력개발 월 지원(원)',1]];
 var D=[['cnt','대상 근로자 수(명)'],['wage','월 통상임금(원)'],['hours','월 소정근로시간'],['cut','단축률(%)'],['pay','지급률(%)'],['months','실시 기간(개월)'],['avg','월 평균임금(원)']];
 var d=document.createElement('details');d.setAttribute('data-adm','');d.id='cfgPanel';d.open=true;
-d.style.cssText='width:210mm;max-width:100%;margin:8px auto 0;background:#fff;border:1px solid #c3cde0;border-left:4px solid #b08435;border-radius:4px;padding:6px 10px;font-size:12px';
-var h='<summary style="cursor:pointer;font-weight:800;color:#17294a">계산 설정값 (조회 페이지의 계산에 바로 반영됩니다)</summary><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px 10px;margin-top:6px">';
-F.forEach(function(f){h+='<label style="display:flex;flex-direction:column;gap:2px;font-weight:700">'+f[1]+'<input data-k="'+f[0]+'" type="number" step="'+f[2]+'" value="'+K.cfg[f[0]]+'" style="padding:3px 5px;font:inherit;border:1px solid #c3cde0;border-radius:3px"></label>'});
-h+='</div><div style="font-weight:800;margin:8px 0 2px;color:#17294a">입력 기본값</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px 10px">';
-D.forEach(function(f){h+='<label style="display:flex;flex-direction:column;gap:2px;font-weight:700">'+f[1]+'<input data-d="'+f[0]+'" type="number" value="'+K.cfg.defaults[f[0]]+'" style="padding:3px 5px;font:inherit;border:1px solid #c3cde0;border-radius:3px"></label>'});
-h+='</div><div style="margin-top:6px;color:#566074">지원비율 2/3는 66.6667 로 입력하면 정확히 2/3로 계산됩니다. 화면 설명 문구의 숫자는 아래 본문에서 직접 고치세요.</div>';
+d.style.cssText='width:210mm;max-width:100%;margin:8px auto 0;background:#fff;border:1px solid #dec8c0;border-left:4px solid #b08435;border-radius:4px;padding:6px 10px;font-size:12px';
+var h='<summary style="cursor:pointer;font-weight:800;color:#5a2c1c">계산 설정값 (조회 페이지의 계산에 바로 반영됩니다)</summary><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px 10px;margin-top:6px">';
+F.forEach(function(f){h+='<label style="display:flex;flex-direction:column;gap:2px;font-weight:700">'+f[1]+'<input data-k="'+f[0]+'" type="number" step="'+f[2]+'" value="'+K.cfg[f[0]]+'" style="padding:3px 5px;font:inherit;border:1px solid #dec8c0;border-radius:3px"></label>'});
+h+='</div><div style="font-weight:800;margin:8px 0 2px;color:#5a2c1c">입력 기본값</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px 10px">';
+D.forEach(function(f){h+='<label style="display:flex;flex-direction:column;gap:2px;font-weight:700">'+f[1]+'<input data-d="'+f[0]+'" type="number" value="'+K.cfg.defaults[f[0]]+'" style="padding:3px 5px;font:inherit;border:1px solid #dec8c0;border-radius:3px"></label>'});
+h+='</div><div style="margin-top:6px;color:#715b53">지원비율 2/3는 66.6667 로 입력하면 정확히 2/3로 계산됩니다. 화면 설명 문구의 숫자는 아래 본문에서 직접 고치세요.</div>';
 d.innerHTML=h;
 var tip=document.querySelector('.edtip');tip.parentNode.insertBefore(d,tip.nextSibling);
 d.addEventListener('change',function(e){

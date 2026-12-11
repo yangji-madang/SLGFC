@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>시중 주요 은행 적금금리표</title>
 <style>
-:root{--navy:#16223F;--navy-soft:#2B3557;--gold:#C6A15B;--paper:#F3F2EF;--line:#D5D9E2;--ink:#1E2433;--ink-soft:#566074;--warn:#B23A2C}
+:root{--navy:#0f3728;--navy-b:#114220;--navy-soft:#1e3c31;--navy-soft-b:#23472e;--gold:#C6A15B;--paper:#F3F2EF;--line:#cddcd7;--ink:#172721;--ink-b:#1c2f22;--ink-soft:#4b655b;--warn:#B23A2C}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;font-size:16px;line-height:1.5}
 .wrap{max-width:1100px;margin:0 auto;padding:14px 16px 10px}
-header{background:var(--navy);color:#fff;border-radius:10px;padding:14px 18px;border-bottom:4px solid var(--gold)}
+header{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff;border-radius:10px;padding:14px 18px;border-bottom:4px solid var(--gold)}
 header h1{margin:0;font-size:26px;letter-spacing:-0.3px}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{background:var(--navy-soft);border-radius:999px;padding:3px 12px;font-size:14px}
+.chip{background:linear-gradient(135deg,var(--navy-soft),var(--navy-soft-b,var(--navy-soft)));border-radius:999px;padding:3px 12px;font-size:14px}
 .chip b{color:var(--gold)}
 .chip.stale{background:var(--warn)}
 .chip.stale b{color:#fff}
@@ -20,18 +20,18 @@ section{background:#fff;border:1px solid var(--line);border-radius:10px;margin-t
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%}
 th,td{border:1px solid var(--line);padding:7px 10px;text-align:center;white-space:nowrap;font-size:15.5px}
-th{background:var(--navy);color:#fff;font-size:15px}
+th{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff;font-size:15px}
 td.l{text-align:left}
 td.n{font-variant-numeric:tabular-nums}
 td.mx{font-weight:700;color:#7A4A00;background:#FFF8EC}
-tbody tr:nth-child(even) td:not(.mx){background:#F7F9FC}
+tbody tr:nth-child(even) td:not(.mx){background:#f3fbf8}
 .warnbox{background:#FDF0EE;border:1px solid #E8B9B2;color:var(--warn);border-radius:6px;padding:6px 10px;font-size:14px;margin:0 0 8px}
 .notes{font-size:14px;color:var(--ink-soft);margin:10px 0 0;padding-left:18px}
 .notes li{margin:3px 0}
 footer{display:flex;justify-content:flex-end;padding:8px 4px 4px}
 .copy{font-size:12.5px;color:var(--ink-soft)}
 .printbtn{font:inherit;font-size:14px;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:6px;padding:4px 14px;cursor:pointer}
-.printbtn:hover{background:var(--navy);color:#fff}
+.printbtn:hover{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff}
 .bar{display:flex;justify-content:flex-end;margin:0 0 8px}
 @media(max-width:640px){header h1{font-size:21px}th,td{font-size:14px;padding:6px 7px}}
 @media print{
@@ -65,7 +65,7 @@ footer{display:flex;justify-content:flex-end;padding:8px 4px 4px}
   <div class="bar">
     <span id="reloadMsg" style="font-size:13.5px;color:var(--ink-soft);align-self:center;margin-right:8px"></span>
     <button class="printbtn" id="reloadBtn" style="margin-right:6px">최신 금리 불러오기</button>
-    <a href="https://github.com/yangji-madang/SLGFC/actions/workflows/update-rates.yml" target="_blank" rel="noopener" style="text-decoration:none;margin-right:6px"><button type="button" class="printbtn" style="background:var(--navy);color:#fff">금감원 공시로 자동 갱신 실행</button></a>
+    <a href="https://github.com/yangji-madang/SLGFC/actions/workflows/update-rates.yml" target="_blank" rel="noopener" style="text-decoration:none;margin-right:6px"><button type="button" class="printbtn" style="background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff">금감원 공시로 자동 갱신 실행</button></a>
     <button class="printbtn" onclick="window.print()">인쇄</button>
   </div>
   <div id="staleBox"></div>

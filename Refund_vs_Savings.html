@@ -6,19 +6,19 @@
 <title>환급률과 적금 비교</title>
 <style>
 :root{
-  --navy:#16223F; --navy-soft:#2B3557; --gold:#C6A15B;
-  --paper:#F3F2EF; --line:#D5D9E2; --ink:#1E2433; --ink-soft:#566074;
-  --ins:#1F4E9C; --ins-bg:#E7EDF8; --sav:#B26A00; --sav-bg:#FBEFD9;
-  --calc:#EEF3FA; --ok:#13795B; --warn:#B23A2C;
+  --navy:#1b3711;--navy-b:#651f3c; --navy-soft:#263c1e;--navy-soft-b:#613044; --gold:#C6A15B;
+  --paper:#F3F2EF; --line:#d1dccd; --ink:#1b2717;--ink-b:#3c232e; --ink-soft:#52654b;
+  --ins:#235d0e;--ins-b:#b21b5a; --ins-bg:#ddf3d6; --sav:#B26A00; --sav-bg:#FBEFD9;
+  --calc:#e8f7e3; --ok:#13795B; --warn:#B23A2C;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;font-size:15px;line-height:1.5}
 .wrap{max-width:1280px;margin:0 auto;padding:14px 16px 10px}
-header{background:var(--navy);color:#fff;border-radius:10px;padding:14px 18px;border-bottom:4px solid var(--gold)}
+header{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff;border-radius:10px;padding:14px 18px;border-bottom:4px solid var(--gold)}
 header h1{margin:0;font-size:24px;letter-spacing:-0.3px}
-header p{margin:4px 0 0;font-size:13.5px;color:#D8DDEA}
+header p{margin:4px 0 0;font-size:13.5px;color:#d0e2ca}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{background:var(--navy-soft);border-radius:999px;padding:3px 12px;font-size:13px}
+.chip{background:linear-gradient(135deg,var(--navy-soft),var(--navy-soft-b,var(--navy-soft)));border-radius:999px;padding:3px 12px;font-size:13px}
 .chip b{color:var(--gold)}
 .chip.stale{background:var(--warn)}
 .chip.stale b{color:#fff}
@@ -30,33 +30,33 @@ table{border-collapse:collapse;width:100%}
 th,td{border:1px solid var(--line);padding:5px 8px;text-align:center;white-space:nowrap}
 th.hi{background:var(--ins-bg);color:var(--ins);font-size:14px}
 th.hs{background:var(--sav-bg);color:var(--sav);font-size:14px}
-td.lb{background:#F4F6FA;font-weight:600;font-size:13.5px;text-align:left;color:var(--navy);min-width:128px}
+td.lb{background:#f1f8ef;font-weight:600;font-size:13.5px;text-align:left;color:var(--navy);min-width:128px}
 td.lbs{background:#FFF8EC;color:#7A4A00}
 td.sp,th.sp{border-top:none;border-bottom:none;background:#fff;width:14px;min-width:14px;padding:0}
 td.calc{background:var(--calc);font-weight:700}
 td.blank{background:#FAFAFB}
 td.num{text-align:right}
-input[type=text],select{font:inherit;border:1px solid #9AA9C2;border-radius:5px;padding:5px 7px;background:#fff;color:var(--ink);width:100%}
+input[type=text],select{font:inherit;border:1px solid #8db280;border-radius:5px;padding:5px 7px;background:#fff;color:var(--ink);width:100%}
 input[type=text]{min-width:120px}
 input.r{text-align:right}
-input[readonly]{background:#F1F3F7;color:var(--ink-soft)}
+input[readonly]{background:#eff5ed;color:var(--ink-soft)}
 input:focus,select:focus{outline:2px solid var(--gold)}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 8px}
 button{font:inherit;font-size:13.5px;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:6px;padding:5px 12px;cursor:pointer}
-button:hover{background:var(--navy);color:#fff}
-button.pri{background:var(--navy);color:#fff}
-button.pri:hover{background:var(--navy-soft)}
+button:hover{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff}
+button.pri{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff}
+button.pri:hover{background:linear-gradient(135deg,var(--navy-soft),var(--navy-soft-b,var(--navy-soft)))}
 button.mini{padding:3px 8px;font-size:12.5px}
-button.del{border-color:#B8BFCC;color:#7A8499;padding:2px 8px;font-size:12px;margin-left:6px}
+button.del{border-color:#b3c4ac;color:#738a6a;padding:2px 8px;font-size:12px;margin-left:6px}
 label.chk{font-size:13.5px;display:flex;align-items:center;gap:5px;cursor:pointer}
 .neg{color:var(--warn)} .pos{color:var(--ok)}
-.badges{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;padding:12px;background:#F7F9FC;border:1px solid var(--line);border-radius:10px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;padding:12px;background:#f5faf3;border:1px solid var(--line);border-radius:10px}
 .badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;border:1px solid transparent}
 .badge.big{font-size:18px;padding:8px 20px;font-weight:700}
-.badge.ins{background:var(--ins);color:#fff}
+.badge.ins{background:linear-gradient(135deg,var(--ins),var(--ins-b,var(--ins)));color:#fff}
 .badge.sav{background:var(--sav);color:#fff}
-.badge.eq{background:#566074;color:#fff}
-.badge.wait{background:#E9ECF2;color:var(--ink-soft)}
+.badge.eq{background:#52654b;color:#fff}
+.badge.wait{background:#e6eee3;color:var(--ink-soft)}
 .badge.sub{background:#fff;border-color:var(--line);color:var(--ink)}
 .badge.sub b.i{color:var(--ins)} .badge.sub b.s{color:var(--sav)}
 .warnline{font-size:13px;color:var(--warn);margin-top:6px}
@@ -64,7 +64,7 @@ label.chk{font-size:13.5px;display:flex;align-items:center;gap:5px;cursor:pointe
 .notes li{margin:2px 0}
 footer{display:flex;justify-content:flex-end;padding:8px 4px 4px}
 .copy{font-size:12px;color:var(--ink-soft)}
-.modal{position:fixed;inset:0;background:rgba(22,34,63,.55);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto;z-index:20}
+.modal{position:fixed;inset:0;background:rgba(27,55,17,.55);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto;z-index:20}
 .modal.on{display:flex}
 .mbox{background:#fff;border-radius:10px;max-width:980px;width:100%;padding:14px 16px;border-top:5px solid var(--gold)}
 .mhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -153,17 +153,17 @@ footer{display:flex;justify-content:flex-end;padding:8px 4px 4px}
       <button class="pri" id="saveRateBtn">저장(이 브라우저)</button>
       <button id="restoreBtn">초기값 복원</button>
     </div>
-    <div class="bar" id="ghBar" style="display:none;margin-top:6px;padding:8px;background:#F7F9FC;border:1px solid var(--line);border-radius:8px">
+    <div class="bar" id="ghBar" style="display:none;margin-top:6px;padding:8px;background:#f5faf3;border:1px solid var(--line);border-radius:8px">
       <b style="font-size:13.5px;color:var(--navy)">GitHub 반영 (rates.json)</b>
       <input type="text" id="ghRepo" value="yangji-madang/SLGFC" style="width:190px" placeholder="저장소 owner/repo">
       <input type="text" id="ghBranch" value="main" style="width:70px" placeholder="브랜치">
       <input type="text" id="ghDir" value="" style="width:100px" placeholder="폴더(루트면 비움)">
-      <input type="password" id="ghTok" style="width:210px;border:1px solid #9AA9C2;border-radius:5px;padding:5px 7px;font:inherit" placeholder="GitHub 토큰(Contents 쓰기)" autocomplete="off">
+      <input type="password" id="ghTok" style="width:210px;border:1px solid #8db280;border-radius:5px;padding:5px 7px;font:inherit" placeholder="GitHub 토큰(Contents 쓰기)" autocomplete="off">
       <label class="chk"><input type="checkbox" id="ghRem"> 이 브라우저에 기억</label>
       <button class="pri" id="ghPubBtn">GitHub에 반영</button>
       <span id="ghMsg" style="font-size:13px;color:var(--ink-soft)"></span>
     </div>
-    <div id="autoBox" style="margin-top:8px;padding:9px 11px;background:#F7F9FC;border:1px solid var(--line);border-radius:8px;font-size:13.5px">
+    <div id="autoBox" style="margin-top:8px;padding:9px 11px;background:#f5faf3;border:1px solid var(--line);border-radius:8px;font-size:13.5px">
       <b style="color:var(--navy)">금리 갱신 방법 (쉬운 설명)</b>
       <div class="bar" style="margin:6px 0 4px">
         <button id="reloadBtn">① 최신 금리 불러오기</button>
