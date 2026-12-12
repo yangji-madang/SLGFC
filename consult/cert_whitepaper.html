@@ -348,7 +348,7 @@ function renderSum(){
       if(k==='dur')return '<td>'+(c.dur?rich(c.dur.s):'-')+'</td>';
       var v=(c.m||{})[k]||'-';var n=(v==='제한 없음'||v==='-');return '<td class="'+(n?'n':'y')+'">'+rich(v)+'</td>'}).join('')+'</tr>';
   });
-  h+='</tbody></table></div><div class="lg">※ 노란색 칸은 별도 요건이 있는 항목입니다. 확인 필요 항목은 상세 탭에 표시했습니다.</div><details class="wt" id="wt"></details>';
+  h+='</tbody></table></div><div class="lg">※ 노란색 칸은 별도 요건이 있는 항목입니다. 확인 필요 항목은 상세 탭에 표시했습니다.</div>';
   h+='<div class="hd">실무 점검표<small>인증별 소요기간 · 꼭 체크할 것 · 자주 하는 실수</small></div><div class="tw"><table class="g pk"><thead><tr><th>인증</th><th>신청~발급 소요</th><th class="ck">✔ 실무 체크포인트</th><th class="ms">✖ 자주 하는 실수</th></tr></thead><tbody>';
   cs.forEach(function(c){
     var li=function(a){return (a||[]).map(function(x){return '<li><b>'+esc(x.t)+'</b></li>'}).join('')};
@@ -357,7 +357,7 @@ function renderSum(){
   h+='</tbody></table></div><div class="lg">※ 소요기간은 공식 고시·서식 기준과 업계 통상·확인 필요 항목을 구분해 표시했습니다. 상세 내용과 근거는 상세 탭에서 확인하십시오.</div>';
   var pc=cs.filter(function(c){return c.pt&&c.pt.length})[0];
   if(pc)h+='<div class="hd">지자체별 특허출원·등록 지원제도<small>'+esc(pc.name)+' · 공고별 한도·비율은 확인 필요</small></div><div class="tw">'+ptTable(pc)+'</div>';
-  $('#p-sum').innerHTML=renderOverview(h);
+  $('#p-sum').innerHTML=renderOverview(h)+'<details class="wt" id="wt"></details>';
 }
 
 function hl(s,q){if(!q)return s;try{var re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');return s.replace(/(<[^>]+>)|([^<]+)/g,function(m,tag,txt){return tag?tag:txt.replace(re,'<mark>$1</mark>')})}catch(e){return s}}
