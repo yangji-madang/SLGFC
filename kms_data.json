@@ -418,6 +418,10 @@
        "pin": false
       },
       {
+       "br": true,
+       "pin": false
+      },
+      {
        "label": "파일 모음",
        "url": "https://yangji-madang.github.io/portal/file.html",
        "tags": [],
