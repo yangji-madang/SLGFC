@@ -62,6 +62,18 @@
   };
 
   /* 최근 변경된 항목은 변경 전 값을 취소선으로 함께 표시 */
+  /* 체크사항 : {{법령명|조문|표시}} 표기는 국가법령정보센터 조문 링크로 바꿉니다 */
+  G.pit = function (it, cls) {
+    var a = it.pit || [];
+    if (!a.length) return '<span class="sm">-</span>';
+    return a.map(function (l) {
+      var h = esc(l).replace(/\{\{([^|}]+)(?:\|([^|}]+))?(?:\|([^}]+))?\}\}/g, function (m, n, art, sh) {
+        return '<a href="https://www.law.go.kr/법령/' + encodeURIComponent(n) + (art ? '/' + encodeURIComponent(art) : '') + '" target="_blank" rel="noopener noreferrer">' + (sh || (n + (art ? ' ' + art : ''))) + '</a>';
+      });
+      return '<span class="ln bl' + (cls ? ' ' + cls : '') + '">· ' + h + '</span>';
+    }).join('');
+  };
+
   G.cv = function (it, f, html) {
     var c = G.cfg || {};
     if (c.showChg === false) return html;
@@ -101,12 +113,13 @@
       var u = G.safeUrl(s[1]);
       return '<li>' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(s[0]) + '</a>' : esc(s[0])) + '</li>';
     }).join('') + '</ol><div class="sm">확인일 ' + esc(G.fmtD(it.v)) + '</div>';
-    var cells = [['지역', c0], ['주체·소관', c1a], ['분류', c2], ['지원·정책명', c1], ['대상 기업', c3], ['지원 내용', c4], ['제한조건', c5], ['신청·문의', c6], ['확인·출처', c7]];
+    var c8 = G.pit(it);
+    var cells = [['지역', c0], ['분류', c2], ['대상 기업', c3], ['지원·정책명', c1], ['지원 내용', c4], ['제한조건', c5], ['체크사항', c8], ['주체·소관', c1a], ['신청·문의', c6], ['확인·출처', c7]];
     tr.innerHTML = cells.map(function (c, i) { return '<td data-l="' + esc(c[0]) + '">' + c[1] + '</td>'; }).join('');
     return tr;
   };
 
-  G.THEAD = '<tr><th style="min-width:80px">지역</th><th style="min-width:110px">주체·소관</th><th style="min-width:110px">분류</th><th style="min-width:200px">지원·정책명</th><th style="min-width:150px">대상 기업</th><th style="min-width:330px">지원 내용</th><th style="min-width:270px">제한조건</th><th style="min-width:190px">신청·문의</th><th style="min-width:230px">확인·출처</th></tr>';
+  G.THEAD = '<tr><th style="min-width:80px">지역</th><th style="min-width:110px">분류</th><th style="min-width:150px">대상 기업</th><th style="min-width:200px">지원·정책명</th><th style="min-width:330px">지원 내용</th><th style="min-width:270px">제한조건</th><th style="min-width:330px">체크사항</th><th style="min-width:110px">주체·소관</th><th style="min-width:190px">신청·문의</th><th style="min-width:230px">확인·출처</th></tr>';
 
   /* 필터 */
   G.F0 = function () { return { q: '', lv: '', tg: '', lt: '', lvm: 'or', tgm: 'or', ltm: 'or', qm: 'or', lvs: [], tgs: [], lts: [], cats: [], pfs: [], rels: [], chk: false, hideEnd: false, id: '', sido: '', sigun: '', nc: false }; };

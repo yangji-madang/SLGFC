@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>정부지원·세제지원 관리</title>
-<link rel="stylesheet" href="gov_support.css?v=20261103a">
+<link rel="stylesheet" href="gov_support.css?v=20261214a">
 <style>
 .two{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:10px;align-items:start}
 @media(max-width:900px){.two{grid-template-columns:1fr}}
@@ -177,7 +177,7 @@
       '<div class="w3"><label>대상 업종</label>'+cks('eInd',G.IND,it.ind)+'</div>'+
       '<div class="w3"><label>지원 형태</label>'+cks('ePf',G.PF,it.pf)+'</div>'+
       '<div class="w3"><label>제한조건 유형</label>'+cks('eLt',G.LT,it.lt)+'</div>'+
-      ta('eA','지원 내용 (줄 시작 ‘- ’ = 글머리)',it.a)+ta('eLim','제한조건 상세',it.lim)+ta('eW','신청·문의',it.w)+
+      ta('eA','지원 내용 (줄 시작 ‘- ’ = 글머리)',it.a)+ta('eLim','제한조건 상세',it.lim)+ta('ePit','체크사항 (한 줄에 한 항목 · 법령 링크는 {{법령명|제N조|표시문구}})',(it.pit||[]).join('\n'))+ta('eW','신청·문의',it.w)+
       ta('eCh','변경 내용 (이미 시행된 변경)',it.ch,'w3')+ta('eFu','예정·개정 내용 (정부안 등)',it.fu,'w3')+
       ta('eChk','확인필요 사유 (비우면 확인필요 표시 없음)',it.chk,'w3')+
       '<div class="w3"><label style="font-weight:400"><input type="checkbox" id="eEnd"'+(it.end?' checked':'')+'> 마감·종료 가능(접수기간 경과 등)</label></div>'+
@@ -209,7 +209,7 @@
     o.n=n; o.sn=$('eSn').value.trim()||n; o.lv=$('eLv').value; o.ag=$('eAg').value.trim(); o.r=$('eR').value.trim()||'전국'; o.q=$('eQ').value.trim();
     o.cat=$('eCat').value; o.rel=$('eRel').value; o.law=$('eLaw').value.trim(); o.fd=$('eFd').value.trim(); o.v=v||logd;
     o.tg=vals('eTg'); o.ind=vals('eInd'); o.pf=vals('ePf'); o.lt=vals('eLt');
-    o.a=nv.a; o.lim=nv.lim; o.w=nv.w; o.d=nv.d; o.ch=$('eCh').value; o.fu=$('eFu').value; o.chk=$('eChk').value.trim(); o.end=$('eEnd').checked; o.src=src;
+    o.a=nv.a; o.lim=nv.lim; o.w=nv.w; o.d=nv.d; o.ch=$('eCh').value; o.fu=$('eFu').value; o.pit=$('ePit').value.split('\n').map(function(x){return x.trim();}).filter(Boolean); o.chk=$('eChk').value.trim(); o.end=$('eEnd').checked; o.src=src;
     renderList(); msg('항목을 적용했습니다. (아직 GitHub에는 반영되지 않았습니다)',true);
     return true;
   }
