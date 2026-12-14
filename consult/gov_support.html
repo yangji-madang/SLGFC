@@ -35,12 +35,14 @@ body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','Apple SD Go
   <button type="button" data-t="tb">현황표</button>
   <button type="button" data-t="doc">필요서류</button>
   <button type="button" data-t="find">내 회사지원제도 찾기</button>
+  <button type="button" data-t="qmap">전체질문지도</button>
   <button type="button" data-t="my">내 회사 지원제도</button>
 </nav>
 <div id="frames">
   <iframe id="f-view" title="개요·현황표"></iframe>
   <iframe id="f-doc" title="필요서류"></iframe>
   <iframe id="f-find" title="내 회사지원제도 찾기"></iframe>
+  <iframe id="f-qmap" title="전체질문지도"></iframe>
   <iframe id="f-my" title="내 회사 지원제도"></iframe>
 </div>
 <script src="gov_support_data.js"></script>
@@ -53,7 +55,7 @@ body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','Apple SD Go
   var G=GS, $=function(i){return document.getElementById(i);};
   G.load(); G.setTop();
   document.title=(G.cfg.title||'정부지원·세제지원')+(G.preview?' (미리보기)':'');
-  var TABS={ov:'f-view',tb:'f-view',doc:'f-doc',find:'f-find',my:'f-my'}, SRC={'f-view':'gov_support_view.html','f-doc':'gov_support_doc.html','f-find':'gov_support_find.html','f-my':'gov_support_match.html'};
+  var TABS={ov:'f-view',tb:'f-view',doc:'f-doc',find:'f-find',qmap:'f-qmap',my:'f-my'}, SRC={'f-view':'gov_support_view.html','f-doc':'gov_support_doc.html','f-find':'gov_support_find.html','f-qmap':'gov_support_qmap.html','f-my':'gov_support_match.html'};
   var PRE=G.preview?'&preview=1':'';
   var Q0=G.fromQS(location.search), R={sido:Q0.sido||'',sigun:Q0.sigun||'',nc:!!Q0.nc}, cur='ov', ready={}, pend=null;
   function qs(){var p='embed=1';if(R.sido){p+='&sido='+encodeURIComponent(R.sido);if(R.sigun)p+='&sg='+encodeURIComponent(R.sigun);if(R.nc)p+='&nc=1';}return '?'+p+PRE;}
@@ -70,7 +72,7 @@ body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','Apple SD Go
   }
   window.addEventListener('message',function(e){
     if(e.origin!==location.origin||!e.data||!e.data.gs)return;
-    var id=null;['f-view','f-doc','f-find','f-my'].forEach(function(i){var w=$(i).contentWindow;if(w&&w===e.source)id=i;});
+    var id=null;['f-view','f-doc','f-find','f-qmap','f-my'].forEach(function(i){var w=$(i).contentWindow;if(w&&w===e.source)id=i;});
     if(!id)return;
     if(e.data.gs==='ready'){
       ready[id]=true;
@@ -78,13 +80,13 @@ body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','Apple SD Go
       if(id==='f-view')post(id,{gs:'vt',t:(cur==='tb'?'tb':'ov')});
       if(R.sido)post(id,{gs:'region',r:R});
       else if(e.data.r&&e.data.r.sido){/* 화면에 저장된 지역이 있으면 공유 지역으로 채택 */
-        R=e.data.r; ['f-view','f-doc','f-find','f-my'].forEach(function(i){if(i!==id)post(i,{gs:'region',r:R});});
+        R=e.data.r; ['f-view','f-doc','f-find','f-qmap','f-my'].forEach(function(i){if(i!==id)post(i,{gs:'region',r:R});});
       }
     }else if(e.data.gs==='item'){
       if(id!=='f-view'){pend=e.data.id;show('tb');if(ready['f-view']){post('f-view',{gs:'item',id:pend});pend=null;}}
     }else if(e.data.gs==='region'){
       R=e.data.r;
-      ['f-view','f-doc','f-find','f-my'].forEach(function(i){if(i!==id)post(i,{gs:'region',r:R});});
+      ['f-view','f-doc','f-find','f-qmap','f-my'].forEach(function(i){if(i!==id)post(i,{gs:'region',r:R});});
     }
   });
   $('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(b.dataset.t);});

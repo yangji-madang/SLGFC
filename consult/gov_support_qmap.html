@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전체질문지도 : 정부지원·세제지원</title>
+<link rel="stylesheet" href="gov_support.css?v=20261214a">
+<style>
+:root{--nv:#1f3550;--nv2:#3a5a82;--ln:#8aa3c0;--bg:#eef2f7;--gd:#c9a24a;--mut:#5a6b80}
+html,body{background:var(--bg)}
+body{display:block;min-height:0;margin:0}
+#top{max-width:210mm;margin:0 auto}
+.sheet{width:210mm;height:296.5mm;margin:10px auto;background:#fff;padding:5.5mm 6.5mm 5mm;display:flex;flex-direction:column;box-shadow:0 2px 14px rgba(31,53,80,.18);overflow:hidden;position:relative;break-after:page;page-break-after:always;box-sizing:border-box}
+.ttl{display:flex;align-items:center;gap:3mm;border-radius:2.4mm;padding:2.4mm 4mm 1.8mm;color:#fff;border-bottom:.9mm solid var(--gd);background:linear-gradient(110deg,#1f3550 0%,#2d4a6e 55%,#3f6690 100%)}
+.ttl h1{flex:none;font-size:17pt;line-height:1.1;white-space:nowrap;letter-spacing:-.01em;font-weight:800;margin:0;color:#fff}
+.ttl .sub{font-size:9.2pt;font-weight:700;line-height:1.34;flex:1;border-left:1px solid rgba(255,255,255,.6);padding-left:3.2mm;min-width:0}
+.ttl .chips{flex:none;display:flex;flex-direction:column;gap:1mm;align-items:flex-end}
+.ttl .qd{font-size:8.2pt;font-weight:800;color:#fff}
+.ttl .chp{font-size:8.4pt;font-weight:800;padding:0 2.6mm;border:1.2px solid rgba(255,255,255,.85);border-radius:4mm;color:#fff;white-space:nowrap}
+.top3{display:flex;gap:2mm;align-items:center;flex-wrap:wrap;font-size:8.6pt;color:var(--mut);margin:2mm 0 1mm}
+.legend span{display:inline-block;padding:0 1.6mm;border-radius:2mm;margin-right:1.4mm;font-weight:700}
+.legend .lq{background:#dfe9f5;color:#1f3550}.legend .ll{background:#e0f0e6;color:#1d5a3a}.legend .ln{background:#fbe3e3;color:#9a2b2b}
+.tw{flex:1 1 auto;min-height:0;position:relative;overflow:hidden;border:1px solid #c5d0de;border-radius:2mm;background:#fff}
+.tw .in{position:absolute;left:0;top:0;transform-origin:0 0;padding:3mm}
+.tw .mp{display:inline-flex;flex-direction:column;align-items:center}
+.b{border:1.3px solid #7f9cc0;border-radius:2mm;padding:1.4mm 2mm;background:#e4edf8;color:#1f3550;box-sizing:border-box;font-size:8.8pt;line-height:1.38;word-break:keep-all}
+.tw .mp>.b{width:var(--bw,38mm);flex:none;text-align:center}
+.b>b{display:block;font-weight:800;color:var(--nv)}
+.b[data-nd]{cursor:default}
+.cc{text-align:left;font-weight:500;margin-top:.8mm;font-size:7.6pt;color:#2c3e57}
+.cc a{color:#1d4f91;text-decoration:underline dotted;text-underline-offset:2px}
+.tw .kid>.b.lf{width:calc(var(--bw,38mm)*.92);flex:none}
+.b.lf{background:#e6f3ea;border-color:#6aa583;text-align:left!important}
+.b.lf .lh{display:block;font-size:7.2pt;font-weight:800;color:#1d5a3a;margin-bottom:.5mm}
+.b.lf a.sc{display:block;color:#13351f;font-weight:800;font-size:8.6pt;text-decoration:underline dotted;text-underline-offset:2px;cursor:pointer;padding:.3mm 0;line-height:1.3}
+.b.lf a.sc:hover{color:#0b5c8a}
+.b.lf small{display:block;font-size:7.2pt;font-weight:600;color:#3d5a49;margin-top:.8mm}
+.b.lf.no{background:#fbeaea;border-color:#d79a9a;color:#7a2a2a}
+.b.lf.no b{color:#8a2d2d}
+.tw .mp>.kids{display:flex;flex-direction:row;align-items:flex-start;gap:0;margin:5mm 0 0;padding:0;position:relative}
+.tw .mp>.kids:before{content:"";position:absolute;left:50%;top:-5mm;height:5mm;border-left:1.2px solid var(--ln)}
+.tw .mp .kid{display:flex;flex-direction:column;align-items:center;position:relative;padding:6mm 1.4mm 0}
+.tw .mp .kid:before{content:"";position:absolute;left:50%;top:0;height:6mm;border-left:1.2px solid var(--ln)}
+.tw .mp .kid.y:after{content:"";position:absolute;top:0;left:50%;right:0;border-top:1.2px solid var(--ln)}
+.tw .mp .kid.n:after{content:"";position:absolute;top:0;left:0;right:50%;border-top:1.2px solid var(--ln)}
+.tw .mp .kid:only-child:after{display:none}
+.tw .mp .kid>em{position:absolute;top:.4mm;font-style:normal;font-size:7.6pt;font-weight:800}
+.tw .mp .kid.y>em{left:calc(50% + 1mm);color:#1d5a3a}
+.tw .mp .kid.n>em{right:calc(50% + 1mm);color:#9a2b2b}
+.ft{margin-top:2.4mm;border-top:1.4px solid var(--gd);background:#f1f4f8;border-radius:0 0 1.5mm 1.5mm;padding:1.3mm 2.5mm 1.4mm;flex-shrink:0}
+.ft .law{font-size:6.6pt;color:var(--mut);line-height:1.4}
+.ft .law a{color:#1d4f91;text-decoration:underline dotted}
+.ft .row{display:flex;justify-content:space-between;align-items:center;margin-top:.8mm;font-size:7.8pt;gap:3mm}
+.ft .row .l{color:var(--nv);font-weight:700}
+.ft .row .r{color:var(--nv);font-weight:400;font-size:7pt;margin-left:auto;white-space:nowrap}
+.oo{max-width:210mm;margin:6px auto 0;padding:5px 10px;font-size:12px;color:#5a4a1a;background:#fbf4e1;border:1px solid #e6d3a0;border-radius:6px;box-sizing:border-box}
+@page{size:A4 portrait;margin:0}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:#fff}
+  #top,.oo,.slgct-fl,.slgct-pr{display:none!important}
+  .sheet{margin:0;box-shadow:none;zoom:1!important}
+  .sheet:last-of-type{break-after:auto;page-break-after:auto}
+  .tw{border:0}
+}
+</style>
+</head>
+<body>
+<div id="top">
+  <h1 id="ttl" data-fixed="1">전체질문지도<small>주제별 예·아니오 질문으로 후보 제도를 좁히는 도식 (A4 세로)</small></h1>
+  <span id="asof">기준일 : -</span>
+  <a class="lk" href="gov_support.html#find">내 회사지원제도 찾기</a>
+  <button type="button" class="lk" id="bPrint">인쇄</button>
+</div>
+<div class="oo">초록 상자의 제도명을 누르면 지원내용·제한조건을 볼 수 있고, ‘현황표에서 보기’로 해당 제도 행으로 이동합니다. 인쇄하면 주제별로 A4 세로 한 장씩 출력됩니다.</div>
+<div id="sheets"></div>
+<script src="gov_support_data.js"></script>
+<script src="gov_support_regions.js?v=20261103a"></script>
+<script src="gov_support_terms.js?v=20261103a"></script>
+<script src="gov_support_config.js"></script>
+<script src="gov_support_updates.js"></script>
+<script src="gov_support_common.js?v=20261103a"></script>
+<script src="gov_support_match_config.js"></script>
+<script src="gov_support_tree.js?v=20261214b"></script>
+<script>
+(function(){
+  'use strict';
+  var G=GS, esc=G.esc, $=function(i){return document.getElementById(i);};
+  G.load(); G.setTop();
+  var MC=window.GOV_MATCH_CONFIG||{}, EMB=/[?&]embed=1/.test(location.search);
+  var HID={}; (MC.hidden||[]).forEach(function(i){HID[i]=1;});
+  var BYID={}; G.items.filter(function(i){return !HID[i.id];}).forEach(function(i){BYID[i.id]=i;});
+  var TOP=window.GS_TREE.TOP, TREE=window.GS_TREE.TREE, asof=G.fmtD(G.asOf);
+  var KEYS=Object.keys(TOP);
+
+  function lawify(s){
+    return esc(s).replace(/\{\{([^|}]+)(?:\|([^|}]+))?(?:\|([^}]+))?\}\}/g,function(m,n,art,sh){
+      return '<a href="https://www.law.go.kr/법령/'+encodeURIComponent(n)+(art?'/'+encodeURIComponent(art):'')+'" target="_blank" rel="noopener noreferrer">'+(sh||(n+(art?' '+art:'')))+'</a>';});
+  }
+  function gain(n,a){
+    var r=[]; if(a==='y'){(n.ay||[]).forEach(function(x){r.push(x);});(n.ayy||[]).forEach(function(x){r.push(x);});}
+    else (n.ayn||[]).forEach(function(x){r.push(x);});
+    return r.filter(function(x){return BYID[x];});
+  }
+  function leaf(ids,cont){
+    var h='<div class="b lf" data-lf="1"><span class="lh">검토할 제도</span>';
+    ids.forEach(function(id){var it=BYID[id]; h+='<a class="sc" data-id="'+id+'">'+esc(it.sn||it.n.replace(/\(.*$/,''))+'</a>';});
+    if(cont) h+='<small>※ 다음 질문도 이어서 확인</small>';
+    return h+'</div>';
+  }
+  function none(msg){return '<div class="b lf no"><b>추가 후보 없음</b><small>'+esc(msg)+'</small></div>';}
+  function box(n){
+    return '<div class="b" data-nd="1"><b>'+esc(n.q)+'</b>'+(n.h?'<div class="cc">'+lawify(n.h)+'</div>':'')+'</div>';
+  }
+  function sub(id){
+    var n=TREE[id], same=(n.y&&n.y===n.n), h='<div class="mp">'+box(n)+'<div class="kids">';
+    function kid(a,inner){h+='<div class="kid '+a+'"><em>'+(a==='y'?'예':'아니오')+'</em>'+inner+'</div>';}
+    if(same){
+      var g=gain(n,'y');
+      kid('y',g.length?leaf(g,true):none('다음 질문으로 이동'));
+      kid('n',sub(n.n));
+    }else if(n.y||n.n){
+      kid('y',n.y?sub(n.y):none('해당 없음'));
+      kid('n',n.n?sub(n.n):none('해당 없음'));
+    }else{
+      var gy=gain(n,'y'), gn=gain(n,'n');
+      kid('y',gy.length?leaf(gy):none('해당 없음'));
+      kid('n',gn.length?leaf(gn):none('이 질문에서는 추가로 검토할 제도가 없습니다.'));
+    }
+    return h+'</div></div>';
+  }
+  function laws(k){
+    var seen={}, out=[];
+    Object.keys(TREE).forEach(function(id){var n=TREE[id]; if(n.tp!==k||!n.h) return;
+      (n.h.match(/\{\{[^}]+\}\}/g)||[]).forEach(function(m){var p=m.slice(2,-2).split('|'); var key=p[0]+'|'+(p[1]||''); if(seen[key]) return; seen[key]=1; out.push('{{'+p[0]+'|'+(p[1]||'')+'|'+p[0]+(p[1]?' '+p[1]:'')+'}}');});});
+    return out.length?'근거 : '+out.map(lawify).join('·'):'근거 : 각 제도별 공고문·법령(현황표의 ‘확인·출처’ 참조)';
+  }
+  var html='';
+  KEYS.forEach(function(k,i){
+    var t=TOP[k];
+    html+='<section class="sheet" data-tp="'+k+'"><div class="ttl"><h1>우리 회사에 맞는 제도 찾기 : '+esc(t.t)+'</h1><div class="sub">'+esc(t.d)+'</div><div class="chips"><span class="qd">기준일 '+esc(asof)+'</span><span class="chp">주제 '+(i+1)+' / '+KEYS.length+'</span></div></div>'+
+      '<div class="top3 legend"><span class="lq">질문</span><span class="ll">예 : 검토할 제도</span><span class="ln">아니오·해당 없음</span><span style="font-weight:500;background:none">질문마다 ‘예’이면 제도를 담고, 아래 질문까지 끝까지 확인합니다.</span></div>'+
+      '<div class="tw"><div class="in">'+sub(t.s)+'</div></div>'+
+      '<footer class="ft"><div class="law">'+laws(k)+'<br>※ 질문에 대한 답으로 후보 제도를 좁히는 안내용 도구이며 지원 확정을 뜻하지 않습니다. 실제 지원 여부는 공고문과 주관기관·세무서의 심사로 정해집니다. '+esc(asof)+' 기준.</div><div class="row"><span class="l" data-ct=""></span><span class="r">ⓒ2026. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></div></footer></section>';
+  });
+  $('sheets').innerHTML=html;
+  $('asof').textContent='기준일 : '+asof;
+
+  /* 쪽마다 상자 폭 후보를 바꿔 가며 가장 크게 들어가는 크기로 맞춘다 */
+  function fit(){
+    var cand=[28,30,33,36,39,42,46,50,56,62];
+    Array.prototype.forEach.call(document.querySelectorAll('.tw'),function(w){
+      var i=w.querySelector('.in'), best=0, bw=cand[0]; i.style.transform='none';
+      cand.forEach(function(c){ i.style.setProperty('--bw',c+'mm'); var z=Math.min(w.clientWidth/i.scrollWidth,w.clientHeight/i.scrollHeight,2); if(z>best+0.001){best=z;bw=c;} });
+      i.style.setProperty('--bw',bw+'mm'); var z=Math.min(w.clientWidth/i.scrollWidth,w.clientHeight/i.scrollHeight,2);
+      i.style.transform='scale('+z+')'; i.style.left=Math.max(0,(w.clientWidth-i.scrollWidth*z)/2)+'px';
+    });
+  }
+  function zoomFit(){
+    var s=$('sheets'), px=210/25.4*96; s.style.zoom=1;
+    var w=document.documentElement.clientWidth-16; if(w<px) s.style.zoom=Math.max(.3,w/px);
+  }
+  function relayout(){ $('sheets').style.zoom=1; fit(); zoomFit(); }
+
+  function goItem(id){
+    if(EMB&&window.parent!==window) parent.postMessage({gs:'item',id:id},location.origin);
+    else location.href='gov_support.html#tb';
+  }
+  function detail(id){
+    var it=BYID[id]; if(!it) return;
+    function ml(s){return esc(String(s||'')).replace(/\n/g,'<br>');}
+    G.pop('<h3>'+esc(it.n)+'</h3><p class="dpd">'+esc(it.ag||'')+'</p><table class="dpt"><tbody>'+
+      '<tr><th>지원내용</th><td>'+ml(it.a)+'</td></tr>'+
+      (it.lim?'<tr><th>제한조건</th><td>'+ml(it.lim)+'</td></tr>':'')+
+      '</tbody></table><p style="margin:10px 0 0;text-align:right"><button type="button" class="lk" data-go="'+esc(id)+'">현황표에서 보기</button></p>');
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a.sc[data-id]'); if(a){e.preventDefault();detail(a.dataset.id);return;}
+    var g=e.target.closest&&e.target.closest('[data-go]'); if(g) goItem(g.dataset.go);
+  });
+  function doPrint(){ relayout(); window.print(); }
+  $('bPrint').addEventListener('click',doPrint);
+  window.addEventListener('beforeprint',function(){ $('sheets').style.zoom=1; fit(); });
+  window.addEventListener('afterprint',relayout);
+  window.addEventListener('resize',zoomFit);
+  window.GSE={getRegion:function(){return null;},setRegion:function(){},print:doPrint};
+  relayout();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(relayout);
+  window.addEventListener('load',relayout);
+})();
+</script>
+<script src="gov_support_embed.js?v=20261205a"></script>
+<script src="../contacts.js"></script>
+<script src="../gc.js"></script>
+<script src="../pagetitle.js" data-repo="yangji-madang/SLGFC"></script>
+<script src="../share.js"></script>
+</body>
+</html>

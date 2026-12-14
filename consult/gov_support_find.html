@@ -185,6 +185,7 @@ table.rt{border-collapse:separate;border-spacing:0;border-top:1px solid var(--hd
 <script src="gov_support_common.js?v=20261103a"></script>
 <script src="gov_support_match_config.js"></script>
 <script src="gov_support_rules.js?v=20261103a"></script>
+<script src="gov_support_tree.js?v=20261214b"></script>
 <script>
 (function(){
   'use strict';
@@ -406,45 +407,7 @@ table.rt{border-collapse:separate;border-spacing:0;border-top:1px solid var(--hd
   function refresh(){ evalAll(); syncCtl(); renderRes(); renderPrint(); if(document.body.dataset.m==='t') renderTree(); sendH(); }
 
   /* ── 트리맵형 ── */
-  var TOP={
-    funds:{t:'자금·보증',d:'대출·보증서가 필요해요',s:'f1'},
-    rescue:{t:'재기·채무조정',d:'연체·폐업 부담이 있어요',s:'r1'},
-    hire:{t:'고용·사회보험',d:'채용·인건비·4대보험',s:'h1'},
-    grow:{t:'창업·R&D·수출',d:'성장 투자와 사업화',s:'c1'},
-    tax:{t:'세제·절세',d:'세액공제·감면',s:'t1'},
-    succ:{t:'가업승계·사업승계',d:'상속·증여·제3자 승계',s:'s1'}
-  };
-  var TREE={
-   f1:{tp:'funds',q:'소상공인(상시근로자 5인 미만, 제조·건설·운수·광업 등은 10인 미만)입니까?',h:'소상공인 요건은 {{소상공인 보호 및 지원에 관한 법률|제2조}}와 시행령의 업종별 상시근로자 기준을 따릅니다.',y:'f2',n:'f5'},
-   f2:{tp:'funds',q:'담보가 부족해 신용보증서가 필요합니까?',ay:['g03'],y:'f3',n:'f4'},
-   f3:{tp:'funds',q:'사업장이 서울·경기도(화성시 포함)에 있습니까?',h:'소재지에 따라 서울신용보증재단·경기신용보증재단·화성시 특례보증·바우처가 다릅니다. 해당 여부는 아래 판정에서 자동으로 걸러집니다.',ay:['g30','g32','g34','g33','g31'],y:'f4',n:'f4'},
-   f4:{tp:'funds',q:'저금리 직접융자(정책자금)가 필요합니까?',ay:['g02','g04'],y:null,n:null},
-   f5:{tp:'funds',q:'중소기업 정책자금(시설·운전자금 융자)이 필요합니까?',ay:['g01'],y:'f6',n:'f6'},
-   f6:{tp:'funds',q:'서울 또는 화성시 소재 중소기업이며 보증·특례가 필요합니까?',ay:['g30','g34'],y:null,n:null},
-   r1:{tp:'rescue',q:'대출 연체(또는 연체 우려)나 부실우려 채무가 있습니까?',h:'채무조정은 연체 중이거나 연체 우려가 있는 소상공인·자영업자가 대상입니다.',ay:['g05'],y:'r2',n:'r2'},
-   r2:{tp:'rescue',q:'폐업했거나 폐업을 준비 중입니까?',ay:['g06','g04'],y:null,n:null},
-   h1:{tp:'hire',q:'청년(만 15~34세)을 정규직으로 신규 채용했거나 채용할 계획입니까?',h:'청년일자리도약장려금과 통합고용세액공제는 같은 인건비에 중복 적용이 제한될 수 있습니다. {{조세특례제한법|제127조|중복지원 배제}}를 확인하세요.',ay:['g09','g16','g10'],y:'h2',n:'h2'},
-   h2:{tp:'hire',q:'청년 외 근로자를 추가 채용하거나 정규직으로 전환할 계획입니까?',ay:['g16','g10'],y:'h3',n:'h3'},
-   h3:{tp:'hire',q:'10인 미만 사업장이며 월 보수가 낮은 근로자를 고용하고 있습니까?',h:'두루누리는 근로자 수와 월평균 보수 기준을 모두 충족해야 합니다.',ay:['g07'],y:'h4',n:'h4'},
-   h4:{tp:'hire',q:'대표(자영업자) 본인이 고용보험에 가입했거나 가입할 계획입니까?',ay:['g08'],y:'h5',n:'h5'},
-   h5:{tp:'hire',q:'정년이 도달한 근로자를 계속 고용(정년연장·재고용)합니까?',ay:['g11'],y:'h6',n:'h6'},
-   h6:{tp:'hire',q:'경영성과급을 지급(약정)했거나 근로자 임금을 올렸습니까?',ay:['g21','g24'],y:'h7',n:'h7'},
-   h7:{tp:'hire',q:'경영 악화로 휴업·휴직 등 고용유지조치를 시행합니까?',ay:['g10','g22'],y:null,n:null},
-   c1:{tp:'grow',q:'사업자등록 후 7년이 지나지 않은 창업기업입니까?',h:'창업기업의 범위는 {{중소기업창업 지원법|제2조}}를 따릅니다.',ay:['g12','g19'],y:'c2',n:'c2'},
-   c2:{tp:'grow',q:'연구개발비·인력개발비를 지출하거나 연구소·전담부서가 있습니까?',ay:['g20'],y:'c3',n:'c3'},
-   c3:{tp:'grow',q:'수출을 하고 있거나 수출을 계획 중입니까?',ay:['g13'],y:'c4',n:'c4'},
-   c4:{tp:'grow',q:'스마트공장 등 설비 자동화·투자를 계획합니까?',ay:['g14','g17'],y:null,n:null},
-   t1:{tp:'tax',q:'법인사업자입니까?',ay:['g15'],y:'t2',n:'t2'},
-   t2:{tp:'tax',q:'소기업·소상공인으로 소득세 또는 법인세를 납부합니까?',ay:['g18'],y:'t3',n:'t3'},
-   t3:{tp:'tax',q:'설비·시설 투자를 했거나 올해 계획합니까?',ay:['g17'],y:'t4',n:'t4'},
-   t4:{tp:'tax',q:'근로자 급여를 늘렸거나 신규 채용(고용 증가)이 있습니까?',ay:['g16','g24'],y:'t5',n:'t5'},
-   t5:{tp:'tax',q:'협력사에 상생결제로 대금을 지급합니까?',ay:['g23'],y:'t6',n:'t6'},
-   t6:{tp:'tax',q:'대표 본인의 노후·폐업 대비(노란우산) 가입을 검토합니까?',ay:['g25'],y:'t7',n:'t7'},
-   t7:{tp:'tax',q:'개인 일반과세 사업자로 매출이 간이과세 기준 안팎입니까?',h:'간이과세 기준금액은 {{부가가치세법|제61조}}를 따릅니다.',ay:['g26'],y:null,n:null},
-   s1:{tp:'succ',q:'가업(10년 이상 영위)을 자녀 등에게 물려줄 계획이 있습니까?',h:'가업 요건은 {{상속세 및 증여세법|제18조}}와 {{조세특례제한법|제30조의6}}를 확인하세요.',y:'s2',n:'s3'},
-   s2:{tp:'succ',q:'생전에 증여로 승계합니까? (아니오 = 상속 시점에 승계)',ay:[],y:null,n:null,ayy:['g28'],ayn:['g27']},
-   s3:{tp:'succ',q:'자녀 등이 아닌 제3자(직원·외부인)에게 사업을 승계하거나 매각할 계획입니까?',ay:['g29'],y:null,n:null}
-  };
+  var TOP=window.GS_TREE.TOP, TREE=window.GS_TREE.TREE; /* 데이터 : gov_support_tree.js */
   var T={tp:null,path:[]};
   function node(id){return TREE[id];}
   function curNode(){
