@@ -14,12 +14,12 @@ body{display:block;min-height:0;margin:0}
 .ttl{display:flex;align-items:center;gap:3mm;border-radius:2.4mm;padding:2.4mm 4mm 1.8mm;color:#fff;border-bottom:.9mm solid var(--gd);background:linear-gradient(110deg,#1f3550 0%,#2d4a6e 55%,#3f6690 100%)}
 .ttl h1{flex:none;font-size:17pt;line-height:1.1;white-space:nowrap;letter-spacing:-.01em;font-weight:800;margin:0;color:#fff}
 .ttl .sub{font-size:9.2pt;font-weight:700;line-height:1.34;flex:1;border-left:1px solid rgba(255,255,255,.6);padding-left:3.2mm;min-width:0}
-.ttl .chips{flex:none;display:flex;flex-direction:column;gap:1mm;align-items:flex-end}
+.ttl .chips{flex:none;display:flex;flex-direction:column;gap:.8mm;align-items:flex-end}
 .ttl .qd{font-size:8.2pt;font-weight:800;color:#fff}
 .ttl .chp{font-size:8.4pt;font-weight:800;padding:0 2.6mm;border:1.2px solid rgba(255,255,255,.85);border-radius:4mm;color:#fff;white-space:nowrap}
 .top3{display:flex;gap:2mm;align-items:center;flex-wrap:wrap;font-size:8.6pt;color:var(--mut);margin:2mm 0 1mm}
 .legend span{display:inline-block;padding:0 1.6mm;border-radius:2mm;margin-right:1.4mm;font-weight:700}
-.legend .lq{background:#dfe9f5;color:#1f3550}.legend .ll{background:#e0f0e6;color:#1d5a3a}.legend .ln{background:#fbe3e3;color:#9a2b2b}
+.legend .ly{background:#e0f0e6;color:#1d5a3a}.legend .ln{background:#fbe3e3;color:#9a2b2b}
 .tw{flex:1 1 auto;min-height:0;position:relative;overflow:hidden;border:1px solid #c5d0de;border-radius:2mm;background:#fff}
 .tw .in{position:absolute;left:0;top:0;transform-origin:0 0;padding:3mm}
 .tw .mp{display:inline-flex;flex-direction:column;align-items:center}
@@ -47,6 +47,20 @@ body{display:block;min-height:0;margin:0}
 .tw .mp .kid>em{position:absolute;top:.4mm;font-style:normal;font-size:7.6pt;font-weight:800}
 .tw .mp .kid.y>em{left:calc(50% + 1mm);color:#1d5a3a}
 .tw .mp .kid.n>em{right:calc(50% + 1mm);color:#9a2b2b}
+.tw a.sc{cursor:pointer}
+.det{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:1.6mm;margin-top:1mm}
+.det .dh{grid-column:1/-1;font-size:7.6pt;font-weight:800;color:var(--nv)}
+.det .dc{border:1px solid #c5d0de;border-radius:1.6mm;padding:1.2mm 1.8mm;background:#fff;break-inside:avoid}
+.det h4{margin:0 0 .6mm;font-size:8pt;color:var(--nv)}
+.det .dg{display:grid;grid-template-columns:1fr 1fr;gap:1.6mm}
+.det .dg b{display:block;font-size:7.2pt;padding:0 1.2mm;border-radius:1.2mm;margin-bottom:.4mm}
+.det .dg b.ok{background:#e0f0e6;color:#1d5a3a}.det .dg b.no{background:#fbe3e3;color:#9a2b2b}
+.det ul{margin:0;padding-left:2.6mm;font-size:6.6pt;line-height:1.3;color:#22364f}
+.det .ds{margin:.4mm 0 0;font-size:6.4pt;line-height:1.3;color:#3b4d66}.det .ds em{font-style:normal;font-weight:800;color:var(--nv)}
+.det a{color:#1d4f91}
+.det.full{grid-template-columns:1fr;flex:1 1 auto;min-height:0;align-content:start;overflow:hidden}
+.dsheet .main{justify-content:flex-start}
+.main{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
 .ft{margin-top:2.4mm;border-top:1.4px solid var(--gd);background:#f1f4f8;border-radius:0 0 1.5mm 1.5mm;padding:1.3mm 2.5mm 1.4mm;flex-shrink:0}
 .ft .law{font-size:6.6pt;color:var(--mut);line-height:1.4}
 .ft .law a{color:#1d4f91;text-decoration:underline dotted}
@@ -135,25 +149,93 @@ body{display:block;min-height:0;margin:0}
       (n.h.match(/\{\{[^}]+\}\}/g)||[]).forEach(function(m){var p=m.slice(2,-2).split('|'); var key=p[0]+'|'+(p[1]||''); if(seen[key]) return; seen[key]=1; out.push('{{'+p[0]+'|'+(p[1]||'')+'|'+p[0]+(p[1]?' '+p[1]:'')+'}}');});});
     return out.length?'근거 : '+out.map(lawify).join('·'):'근거 : 각 제도별 공고문·법령(현황표의 ‘확인·출처’ 참조)';
   }
+  /* ── 검토할 제도 상세 요건 : 지원내용→지원가능요건, 제한조건→지원제외요건, 확인사항→확인 필요, 법령·출처→근거 ── */
+  function lines(t){return String(t||'').split('\n').map(function(x){return x.replace(/^\s*[-·•]\s*/,'').trim();}).filter(Boolean);}
+  function lawLink(t){
+    return esc(t).replace(/([가-힣]{3,}(?:법률|법|령|규칙|규정))\s(제\d+조(?:의\d+)?)/g,function(m,n,a){
+      if(n==='시행령'||n==='시행규칙') return m;
+      return '<a href="https://www.law.go.kr/법령/'+encodeURIComponent(n)+'/'+encodeURIComponent(a)+'" target="_blank" rel="noopener noreferrer">'+n+' '+a+'</a>';});
+  }
+  function card(id){
+    var it=BYID[id], ok=lines(it.a), no=lines(it.lim), w=lines(it.w);
+    if(w.length) ok.push('신청 : '+w[0]);
+    var src=(it.src||[]).slice(0,2).map(function(x){return '<a href="'+esc(x[1])+'" target="_blank" rel="noopener noreferrer">'+esc(x[0])+'</a>';});
+    var bs=[]; if(it.law) bs.push(lawLink(it.law)); src.forEach(function(x){bs.push(x);});
+    return '<div class="dc"><h4>'+esc(it.n)+'</h4><div class="dg"><div><b class="ok">지원가능요건</b><ul>'+ok.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>'+
+      '<div><b class="no">지원제외요건</b><ul>'+(no.length?no.map(function(x){return '<li>'+esc(x)+'</li>';}).join(''):'<li>별도 제한 없음(공고문 확인)</li>')+'</ul></div></div>'+
+      (it.chk?'<p class="ds"><em>확인 필요</em> '+esc(it.chk)+'</p>':'')+
+      (bs.length?'<p class="ds"><em>근거</em> '+bs.join(' / ')+'</p>':'')+'</div>';
+  }
+  function cands(k){
+    var seen={}, out=[];
+    Object.keys(TREE).forEach(function(id){var n=TREE[id]; if(n.tp!==k) return;
+      ['ay','ayy','ayn'].forEach(function(f){(n[f]||[]).forEach(function(x){if(BYID[x]&&!seen[x]){seen[x]=1;out.push(x);}});});});
+    return out.sort(function(a,b){return BYID[a].n.localeCompare(BYID[b].n,'ko');});
+  }
+  function dlen(ids){var n=0; ids.forEach(function(id){var it=BYID[id]; n+=(it.a||'').length+(it.lim||'').length+(it.chk||'').length;}); return n;}
+  var DETMAX=1200;
+  function ttl(h,sub,i,kind){
+    return '<header class="ttl"><h1>'+h+'</h1>'+(sub?'<div class="sub">'+esc(sub)+'</div>':'')+'<div class="chips"><span class="qd">기준일 '+esc(asof)+'</span><span class="chp">주제 '+(i+1)+' / '+KEYS.length+'</span><span class="chp">'+kind+'</span></div></header>';
+  }
+  function foot(k){
+    return '<footer class="ft"><div class="law">'+laws(k)+'<br>※ 질문에 대한 답으로 후보 제도를 좁히는 안내용 도구이며 지원 확정을 뜻하지 않습니다. 실제 지원 여부는 공고문과 주관기관·세무서의 심사로 정해집니다. '+esc(asof)+' 기준.</div><div class="row"><span class="l" data-ct=""></span><span class="r">ⓒ2026. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></div></footer>';
+  }
+  function det(ids,full){
+    return '<div class="det'+(full?' full':'')+'"><div class="dh">검토할 제도 상세 요건 : 지원내용·제한조건은 현황표 기준, 실제 요건은 공고문·법령 원문 확인</div>'+ids.map(card).join('')+'</div>';
+  }
   var html='';
   KEYS.forEach(function(k,i){
-    var t=TOP[k];
-    html+='<section class="sheet" data-tp="'+k+'"><div class="ttl"><h1>우리 회사에 맞는 제도 찾기 : '+esc(t.t)+'</h1><div class="sub">'+esc(t.d)+'</div><div class="chips"><span class="qd">기준일 '+esc(asof)+'</span><span class="chp">주제 '+(i+1)+' / '+KEYS.length+'</span></div></div>'+
-      '<div class="top3 legend"><span class="lq">질문</span><span class="ll">예 : 검토할 제도</span><span class="ln">아니오·해당 없음</span><span style="font-weight:500;background:none">질문마다 ‘예’이면 제도를 담고, 아래 질문까지 끝까지 확인합니다.</span></div>'+
-      '<div class="tw"><div class="in">'+sub(t.s)+'</div></div>'+
-      '<footer class="ft"><div class="law">'+laws(k)+'<br>※ 질문에 대한 답으로 후보 제도를 좁히는 안내용 도구이며 지원 확정을 뜻하지 않습니다. 실제 지원 여부는 공고문과 주관기관·세무서의 심사로 정해집니다. '+esc(asof)+' 기준.</div><div class="row"><span class="l" data-ct=""></span><span class="r">ⓒ2026. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></div></footer></section>';
+    var t=TOP[k], ids=cands(k), long=dlen(ids)>DETMAX;
+    html+='<section class="sheet" data-tp="'+k+'"><div class="main">'+ttl('우리 회사에 맞는 제도 찾기 : '+esc(t.t),t.d,i,'질문 지도')+
+      '<div class="top3 legend"><span class="ly">예</span><span class="ln">아니오</span><span style="font-weight:500;background:none">초록 상자 = 검토할 제도</span></div>'+
+      '<div class="tw"><div class="in">'+sub(t.s)+'</div></div>'+(long?'':det(ids,false))+'</div>'+foot(k)+'</section>';
+    if(long) html+='<section class="sheet dsheet" data-tp="'+k+'"><div class="main">'+ttl(esc(t.t)+' : 지원가능·지원제외 상세 요건','',i,'상세 요건')+det(ids,true)+'</div>'+foot(k)+'</section>';
   });
   $('sheets').innerHTML=html;
   $('asof').textContent='기준일 : '+asof;
 
   /* 쪽마다 상자 폭 후보를 바꿔 가며 가장 크게 들어가는 크기로 맞춘다 */
+  /* 상세 요건이 한 쪽에 안 들어가면 글자를 줄이지 않고 다음 쪽으로 넘긴다 */
+  var PAGED=false;
+  function paginate(){
+    if(PAGED) return; PAGED=true;
+    Array.prototype.slice.call(document.querySelectorAll('.dsheet')).forEach(function(sh){
+      var cur=sh, pages=[sh];
+      for(var g=0;g<8;g++){
+        var d=cur.querySelector('.det.full'), moved=[];
+        while(d.scrollHeight>d.clientHeight+1 && d.querySelectorAll('.dc').length>1){
+          var c=d.querySelectorAll('.dc'); moved.unshift(c[c.length-1]); d.removeChild(c[c.length-1]);
+        }
+        if(!moved.length) break;
+        var nx=sh.cloneNode(true), nd=nx.querySelector('.det.full');
+        Array.prototype.forEach.call(nd.querySelectorAll('.dc'),function(x){nd.removeChild(x);});
+        moved.forEach(function(x){nd.appendChild(x);});
+        cur.parentNode.insertBefore(nx,cur.nextSibling); pages.push(nx); cur=nx;
+      }
+      if(pages.length>1) pages.forEach(function(pg,i){var h=pg.querySelector('h1'); h.textContent=h.textContent+' ('+(i+1)+'/'+pages.length+')';});
+    });
+  }
   function fit(){
-    var cand=[28,30,33,36,39,42,46,50,56,62];
+    paginate();
+    var cand=[44,42,40,38,36,34,32,30,28];
     Array.prototype.forEach.call(document.querySelectorAll('.tw'),function(w){
-      var i=w.querySelector('.in'), best=0, bw=cand[0]; i.style.transform='none';
-      cand.forEach(function(c){ i.style.setProperty('--bw',c+'mm'); var z=Math.min(w.clientWidth/i.scrollWidth,w.clientHeight/i.scrollHeight,2); if(z>best+0.001){best=z;bw=c;} });
-      i.style.setProperty('--bw',bw+'mm'); var z=Math.min(w.clientWidth/i.scrollWidth,w.clientHeight/i.scrollHeight,2);
-      i.style.transform='scale('+z+')'; i.style.left=Math.max(0,(w.clientWidth-i.scrollWidth*z)/2)+'px';
+      var i=w.querySelector('.in'), pick=null, bz=0, bb=cand[cand.length-1]; i.style.transform='none';
+      for(var c=0;c<cand.length;c++){
+        i.style.setProperty('--bw',cand[c]+'mm');
+        var z=Math.min(w.clientWidth/i.scrollWidth,w.clientHeight/i.scrollHeight);
+        if(z>bz+0.001){bz=z;bb=cand[c];}
+        if(z>=1){pick=cand[c];break;}   /* 글자를 키우지 않고, 그대로 들어가는 가장 넓은 상자 폭을 쓴다 */
+      }
+      if(pick===null) pick=bb;
+      i.style.setProperty('--bw',pick+'mm');
+      var f=Math.min(w.clientWidth/i.scrollWidth,w.clientHeight/i.scrollHeight,1);
+      i.style.transform='scale('+f+')'; i.style.left=Math.max(0,(w.clientWidth-i.scrollWidth*f)/2)+'px';
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.det.full'),function(d){
+      d.style.zoom=1; var lo=0.85,hi=1;
+      if(d.scrollHeight<=d.clientHeight+1){return;}
+      for(var n=0;n<14;n++){var m=(lo+hi)/2; d.style.zoom=m; if(d.scrollHeight<=d.clientHeight+1) lo=m; else hi=m;}
+      d.style.zoom=lo;
     });
   }
   function zoomFit(){
