@@ -15,7 +15,7 @@
   }
   document.addEventListener('change', function (e) {
     var id = e.target && e.target.id;
-    if (id === 'rgsido' || id === 'rgsigun' || id === 'rgcen' || id === 'p_sido' || id === 'p_sigun') notify();
+    if (id === 'rgsido' || id === 'rgsigun' || id === 'rgcen' || id === 'p_sido' || id === 'p_sigun' || id === 'q_sido' || id === 'q_sigun' || id === 'm_sido' || id === 'm_sigun') notify();
   });
   window.addEventListener('message', function (e) {
     if (e.origin !== location.origin || !e.data || !e.data.gs || !window.GSE) return;
@@ -23,6 +23,7 @@
     if (m.gs === 'region') { last = JSON.stringify(m.r); window.GSE.setRegion(m.r); last = cur() || last; }
     else if (m.gs === 'vt' && window.GSE.vt) window.GSE.vt(m.t);
     else if (m.gs === 'print' && window.GSE.print) window.GSE.print();
+    else if (m.gs === 'item' && window.GSE.item) window.GSE.item(m.id);
   });
   window.addEventListener('load', function () { setTimeout(function () { last = cur(); parent.postMessage({ gs: 'ready', r: c0() }, location.origin); }, 50); });
 })();

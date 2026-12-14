@@ -95,6 +95,7 @@
   /* 탭 틀(gov_support.html) 삽입용 연결부 */
   window.GSE={
     vt:function(t){vtab(t);},
+    item:function(id){goItem(id);},
     getRegion:function(){return {sido:F.sido||'',sigun:F.sigun||'',nc:!!F.nc};},
     setRegion:function(r){F.sido=r.sido||'';F.sigun=r.sigun||'';F.nc=!!r.nc;G.regionSync(F);render();},
     print:function(){ if(document.body.dataset.vt==='ov'){window.__gsn=(window.__gsn||0)+1;$('prtov').click();} else {
