@@ -13,7 +13,9 @@ main{padding-bottom:40px}
 .mt button.on{background:var(--hd-bg);border-color:var(--hd-ln);box-shadow:inset 0 3px 0 #5f7b9c}
 .mt .nt{margin-left:auto;font-size:12px;color:var(--mut);padding-bottom:4px}
 .pane{display:none}
-body[data-m=q] #pq,body[data-m=m] #pm,body[data-m=t] #pt{display:block}
+body[data-m=q] #pq,body[data-m=m] #pm,body[data-m=t] #pt,body[data-m=k] #pk{display:block}
+body[data-m=k] #rs{display:none}
+#pk iframe{display:block;width:100%;height:calc(100vh - 56px);min-height:560px;border:0;background:#eef2f7}
 body[data-m=t] .rq{display:none}
 body:not([data-m=t]) .rt2{display:none}
 /* 질문 선택형 */
@@ -139,14 +141,16 @@ table.rt{border-collapse:separate;border-spacing:0;border-top:1px solid var(--hd
 <div class="fixf"><div class="cpf"><span class="ct" id="ctct"></span><span class="cr" id="cpyt"></span></div></div>
 <main>
   <div class="mt noprint" id="mt" role="tablist">
-    <button type="button" data-m="q" class="on">질문 선택형</button>
-    <button type="button" data-m="m">질문 지도형</button>
-    <button type="button" data-m="t">질문 찾기 (트리맵형)</button>
-    <span class="nt oo">선택형·지도형은 입력이 서로 연동됩니다 · 입력값은 이 브라우저에만 저장됩니다</span>
+    <button type="button" data-m="q" class="on">Data입력형</button>
+    <button type="button" data-m="m">스무고개형1</button>
+    <button type="button" data-m="t">스무고개형2</button>
+    <button type="button" data-m="k">Tree Map형</button>
+    <span class="nt oo">Data입력형·스무고개형1은 입력이 서로 연동됩니다 · 입력값은 이 브라우저에만 저장됩니다</span>
   </div>
 
   <div class="pane" id="pq"></div>
   <div class="pane" id="pm"></div>
+  <div class="pane" id="pk"><iframe id="fk" title="Tree Map형 : 전체질문지도"></iframe></div>
   <div class="pane" id="pt">
     <section class="sec">
       <h2>1. 무엇부터 확인할까요? <span class="hint oo">주제를 고르면 그 주제의 첫 질문으로 시작합니다</span></h2>
@@ -433,7 +437,7 @@ table.rt{border-collapse:separate;border-spacing:0;border-top:1px solid var(--hd
   }
   function renderTree(){
     $('tp').innerHTML=Object.keys(TOP).map(function(k){var o=TOP[k];return '<button type="button" data-tp="'+k+'" class="'+(T.tp===k?'on':'')+'"><b>'+esc(o.t)+'</b><span>'+esc(o.d)+'</span></button>';}).join('');
-    $('tnote').innerHTML='입력한 회사 정보(질문 선택형·지도형)가 있으면 후보 제도를 ‘적합 / 확인필요 / 비해당’으로 함께 판정합니다. 현재 입력 항목 <b>'+Q.filter(function(q){return valTxt(q);}).length+'</b>개.';
+    $('tnote').innerHTML='입력한 회사 정보(Data입력형·스무고개형1)가 있으면 후보 제도를 ‘적합 / 확인필요 / 비해당’으로 함께 판정합니다. 현재 입력 항목 <b>'+Q.filter(function(q){return valTxt(q);}).length+'</b>개.';
     $('tflowsec').hidden=$('tmapsec').hidden=!T.tp;
     if(!T.tp){ $('flow').innerHTML=''; $('tmap').innerHTML=''; return; }
     var h='', cur=curNode();
@@ -487,14 +491,22 @@ table.rt{border-collapse:separate;border-spacing:0;border-top:1px solid var(--hd
   }
   function setMode(m){
     document.body.dataset.m=m;
+    if(m==='k'&&!$('fk').getAttribute('src')) $('fk').src='gov_support_qmap.html?embed=1';
     Array.prototype.forEach.call(document.querySelectorAll('#mt button'),function(b){b.classList.toggle('on',b.dataset.m===m);});
     if(m==='t'){ TN={}; refresh(); } else refresh();
     try{sessionStorage.setItem('govFindMode',m);}catch(e){}
   }
-  function doPrint(){ G.hf(); window.print(); }
+  function doPrint(){
+    if(document.body.dataset.m==='k'){ var w=$('fk').contentWindow; if(w) w.postMessage({gs:'print'},location.origin); return; }
+    G.hf(); window.print();
+  }
   $('bPrint').addEventListener('click',doPrint);
   window.addEventListener('beforeprint',G.hf);
 
+  window.addEventListener('message',function(e){ /* Tree Map형(안쪽 프레임)에서 온 제도 이동 요청을 틀로 전달 */
+    if(e.origin!==location.origin||!e.data||e.data.gs!=='item') return;
+    var f=$('fk'); if(f&&f.contentWindow===e.source) goItem(e.data.id);
+  });
   window.GSE={
     getRegion:function(){return {sido:S.v.sido||'',sigun:S.v.sigun||'',nc:false};},
     setRegion:function(r){
