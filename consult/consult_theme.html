@@ -17,10 +17,10 @@ body.editing .edtip{display:block}
 .sheet{width:210mm;height:296.5mm;margin:10px auto;background:#fff;display:flex;flex-direction:column;box-shadow:0 2px 14px rgba(27,65,10,.18);overflow:hidden;position:relative;page-break-after:always;break-after:page}
 .sheet:last-of-type{page-break-after:auto;break-after:auto}
 /* ===== 1쪽 ===== */
-.hd{flex:none;position:relative;height:41mm;background:linear-gradient(100deg,#1e3106 0%,#20470a 45%,#2b6422 62%,#92bf96 82%,#f0f8f2 100%);color:#fff;padding:4mm 7mm 0;overflow:hidden}
+.hd{flex:none;position:relative;height:41mm;background:linear-gradient(100deg,#345312 0%,#37650f 45%,#3f8133 62%,#a5cca9 82%,#f3faf4 100%);color:#fff;padding:4mm 7mm 0;overflow:hidden}
 .cap{display:flex;align-items:center;gap:2.5mm;color:var(--gold2);font-size:8pt;font-weight:700;letter-spacing:.34em}
 .cap:before{content:"";width:9mm;height:.5mm;background:var(--gold2)}
-.hl{margin-top:2mm;font-size:13.5pt;font-weight:800;line-height:1.3}
+.hl{margin-top:2mm;font-size:14.85pt;font-weight:800;line-height:1.3}
 .hl .y{color:#ffe14d}
 .hsub{margin-top:1.8mm;border-left:.7mm solid var(--gold2);padding-left:2.6mm;font-size:9.5pt;font-weight:600;line-height:1.4;color:#dcf2d2}
 .lg{position:absolute;right:7mm;top:4mm;width:34mm;height:12.5mm;background:#fff;display:block}
@@ -50,7 +50,7 @@ body.editing .edtip{display:block}
 .ft .cp{flex:none;font-size:7pt;font-weight:400;white-space:nowrap}
 .ft [data-ct]{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden}
 /* ===== 2쪽 ===== */
-.p2h{flex:none;height:16mm;background:linear-gradient(100deg,#1e3106 0%,#20470a 45%,#2b6422 62%,#92bf96 82%,#f0f8f2 100%);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 7mm;font-size:16pt;font-weight:800}
+.p2h{flex:none;height:16mm;background:linear-gradient(100deg,#345312 0%,#37650f 45%,#3f8133 62%,#a5cca9 82%,#f3faf4 100%);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 7mm;font-size:16pt;font-weight:800}
 .p2h .lg{position:static;height:10.5mm;width:31mm;background:transparent}
 .p2t{flex:none;text-align:center;margin-top:7mm;font-size:19pt;font-weight:800;color:#6b3fa0}
 .p2s{flex:none;text-align:center;margin-top:3mm;font-size:14pt;font-weight:800}
@@ -85,7 +85,8 @@ html{background:#fff}
 .bar,.edtip,[data-adm],#abx,#abxF,#abxSel,#abxTip{display:none!important}
 .sheet{margin:0;box-shadow:none}
 .tbox{outline:none!important}
-@page{size:A4;margin:0}
+@page{size:A4;margin:6mm 0}
+.sheet{zoom:.95;margin:0 auto}
 }
 </style>
 </head><body class="">
