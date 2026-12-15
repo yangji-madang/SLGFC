@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-15",
  "title": "Mr. Yoon's PORTAL",
  "sections": [
   {
@@ -62,6 +62,19 @@
        "label": "정책자금",
        "url": "https://yangji-madang.github.io/SLGFC/consult/policyfund_whitepaper.html",
        "tags": [],
+       "pin": false
+      },
+      {
+       "br": true,
+       "pin": false
+      },
+      {
+       "label": "인사노무",
+       "url": "https://yangji-madang.github.io/SLGFC/consult/insa_nomu.html",
+       "tags": [
+        "인사",
+        "노무"
+       ],
        "pin": false
       }
      ]
