@@ -30,7 +30,7 @@ iframe{width:100%;height:100%;border:0;display:block;background:#e9edf3}
 <body>
 <div class="bar">
   <nav class="tabs" id="tabs"><button type="button" data-t="graph" class="on">인포그래픽</button><button type="button" data-t="detail">상세 페이지</button></nav>
-  <div class="act"><span id="ctMount"></span><button type="button" id="prt">인쇄 / PDF 저장</button></div>
+  <div class="act"><span id="ctMount"></span><button type="button" id="prtall" title="모든 탭의 문서를 한 번에 인쇄">전체인쇄</button><button type="button" id="prt">인쇄 / PDF 저장</button></div>
 </div>
 <section class="pane on" id="p-graph"><iframe id="f-graph" title="종합소득세 인포그래픽"></iframe></section>
 <section class="pane" id="p-detail"><iframe id="f-detail" title="종합소득세 상세 페이지"></iframe></section>
@@ -50,10 +50,12 @@ function go(t,keep){cur=t;
  load(t);if(!keep){try{history.replaceState(null,'','#'+t)}catch(e){}}}
 document.getElementById('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.getAttribute('data-t'))});
 document.getElementById('prt').addEventListener('click',function(){var f=document.getElementById('f-'+cur);try{f.contentWindow.focus();f.contentWindow.print()}catch(e){window.print()}});
+document.getElementById('prtall').addEventListener('click',function(){var d=[];Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(x){try{d.push(JSON.parse(document.getElementById('part-'+x.getAttribute('data-t')).textContent))}catch(e){}});if(window.PrintAll&&d.length)PrintAll.run(d);else window.print()});
 window.addEventListener('hashchange',function(){var t=H[location.hash.slice(1)];if(t)go(t,true)});
 var t0=H[location.hash.slice(1)];go(t0||'graph',!t0);
 })();
 </script>
+<script src="../printall.js"></script>
 <script src="../contacts.js"></script>
 <script src="../gc.js"></script>
 <script src="../pagetitle.js" data-repo="yangji-madang/SLGFC"></script>
