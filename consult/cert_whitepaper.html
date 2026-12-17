@@ -915,10 +915,10 @@ try{
 
 /* 인쇄 바닥글 : 모든 쪽 하단 같은 위치(쪽 여백 상자) */
 function setPgFt(){
-  var ct=(document.querySelector('[data-ct]')||{}).textContent||'',yr=new Date().getFullYear();
+  var ct=document.documentElement.classList.contains('slgct-nop')?'':(document.querySelector('[data-ct]')||{}).textContent||'',yr=new Date().getFullYear();
   var q=function(t){return '"'+String(t).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,' ')+'"'};
   var st=document.getElementById('pgft');if(!st){st=document.createElement('style');st.id='pgft';document.head.appendChild(st)}
-  var ld=document.querySelector('#p-docs.on,#p-docs.act,#p-docs.active');st.textContent=(ld?'@page{size:A4 landscape;margin:8mm 8mm 13mm}':'')+'@page{@bottom-left{content:'+q(ct.trim())+';font:700 8pt sans-serif;color:#1f3a63;white-space:nowrap;vertical-align:middle;border-top:1px solid #17294a;padding-top:1mm;width:70%}@bottom-right{content:'+q('ⓒ'+yr+'. YOON HYUNCHUL, ALL RIGHTS RESERVED.')+';font:7.5pt sans-serif;color:#51606f;white-space:nowrap;vertical-align:middle;border-top:1px solid #17294a;padding-top:1mm;width:30%;text-align:right}}';
+  var ld=document.querySelector('#p-docs.on,#p-docs.act,#p-docs.active');st.textContent=(ld?'@page{size:A4 landscape;margin:8mm 8mm 13mm}':'')+'@page{@bottom-left{content:'+q(ct.trim())+';font:700 8pt sans-serif;color:#1f3a63;white-space:nowrap;vertical-align:middle;border-top:1px solid #17294a;padding-top:1mm;width:42%}@bottom-center{content:"-" counter(page) "/" counter(pages) "-";font:700 8pt sans-serif;color:#1f3a63;white-space:nowrap;vertical-align:middle;border-top:1px solid #17294a;padding-top:1mm;width:16%;text-align:center}@bottom-right{content:'+q('ⓒ'+yr+'. YOON HYUNCHUL, ALL RIGHTS RESERVED.')+';font:7.5pt sans-serif;color:#51606f;white-space:nowrap;vertical-align:middle;border-top:1px solid #17294a;padding-top:1mm;width:42%;text-align:right}}';
 }
 window.addEventListener('beforeprint',setPgFt);setPgFt();setInterval(setPgFt,3000);
 })();

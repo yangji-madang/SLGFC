@@ -263,10 +263,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.cla
 $('#prt').onclick=function(){document.body.classList.remove('all');window.print()};
 $('#prtall').onclick=function(){document.body.classList.add('all');window.print()};
 window.addEventListener('afterprint',function(){document.body.classList.remove('all')});
-function setPgFt(){var ct=(document.querySelector('[data-ct]')||{}).textContent||'',yr=D.meta.year;
+function setPgFt(){var ct=document.documentElement.classList.contains('slgct-nop')?'':(document.querySelector('[data-ct]')||{}).textContent||'',yr=D.meta.year;
  var q=function(t){return '"'+String(t).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,' ')+'"'};
  var st=document.getElementById('pgft');if(!st){st=document.createElement('style');st.id='pgft';document.head.appendChild(st)}
- st.textContent='@page{@bottom-left{content:'+q(ct.trim())+';font:700 8pt sans-serif;color:#23485f;white-space:nowrap;vertical-align:middle;border-top:1px solid #2f6f8f;padding-top:1mm;width:70%}@bottom-right{content:'+q('ⓒ'+yr+'. YOON HYUNCHUL,  ALL RIGHTS RESERVED.')+';font:7.5pt sans-serif;color:#51606f;white-space:pre;vertical-align:middle;border-top:1px solid #2f6f8f;padding-top:1mm;width:30%;text-align:right}}'}
+ st.textContent='@page{@bottom-left{content:'+q(ct.trim())+';font:700 8pt sans-serif;color:#23485f;white-space:nowrap;vertical-align:middle;border-top:1px solid #2f6f8f;padding-top:1mm;width:42%}@bottom-center{content:"-" counter(page) "/" counter(pages) "-";font:700 8pt sans-serif;color:#23485f;white-space:nowrap;vertical-align:middle;border-top:1px solid #2f6f8f;padding-top:1mm;width:16%;text-align:center}@bottom-right{content:'+q('ⓒ'+yr+'. YOON HYUNCHUL,  ALL RIGHTS RESERVED.')+';font:7.5pt sans-serif;color:#51606f;white-space:pre;vertical-align:middle;border-top:1px solid #2f6f8f;padding-top:1mm;width:42%;text-align:right}}'}
 window.addEventListener('beforeprint',setPgFt);setPgFt();setInterval(setPgFt,3000);
 window.__rebuild=function(d){D=d;build()};
 var h=(location.hash||'').replace('#','');if(h&&(h==='ig'||h==='ck'||T(h)))cur=h;

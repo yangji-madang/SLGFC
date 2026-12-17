@@ -192,7 +192,7 @@ table.rt tr.flash td{outline:2px solid var(--gold);outline-offset:-2px}
 .admin-only{display:none}
 body.admin .admin-only{display:block}
 html[data-viewer] .admin-only,html[data-viewer] .admin-link,html[data-viewer] #btnMode{display:none!important}
-@page{size:A4 landscape;margin:10mm 6mm 10mm 6mm;@bottom-center{content:"- " counter(page) " -";font-size:9px;color:#2d4544}}
+@page{size:A4 landscape;margin:10mm 6mm 10mm 6mm;@bottom-center{content:"-" counter(page) "/" counter(pages) "-";font-size:9px;color:#2d4544}}
 @media print{
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  body{background:#fff;font-size:11px}

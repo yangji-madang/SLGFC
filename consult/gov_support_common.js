@@ -539,7 +539,7 @@
     function q(x) { return '"' + String(x).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, ' ') + '"'; }
     var st = document.getElementById('hfStyle');
     if (!st) { st = document.createElement('style'); st.id = 'hfStyle'; document.head.appendChild(st); }
-    st.textContent = '@page{@top-left{content:' + q(t('fht')) + '}@top-right{content:' + q(t('fha')) + '}@bottom-left{content:' + q(t('ctct')) + '}@bottom-right{content:' + q(t('cpyt')) + '}}';
+    st.textContent = '@page{@top-left{content:' + q(t('fht')) + '}@top-right{content:' + q(t('fha')) + '}@bottom-left{content:' + q(document.documentElement.classList.contains('slgct-nop') ? '' : t('ctct')) + '}@bottom-right{content:' + q(t('cpyt')) + '}}';
   };
 
   /* 표 틀고정: 머리글 행 + 왼쪽 n개 열(예: ‘지원·정책명’까지)을 고정 : rowspan·colspan 반영 */
