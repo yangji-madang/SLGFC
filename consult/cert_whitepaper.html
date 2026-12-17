@@ -275,7 +275,7 @@ table.g td.mh,table.g th.mh{background:#ffe27a!important;color:#1d2433!important
     <div class="sub" id="sub"></div>
     <span class="qd" id="basis"></span>
     <span id="ctMount"></span>
-    <button type="button" id="prt">인쇄</button>
+    <button type="button" id="prtall" title="모든 탭의 문서를 한 번에 인쇄">전체인쇄</button><button type="button" id="prt">인쇄</button>
   </header>
   <nav class="tabs" id="tabs">
     <button type="button" data-t="info" class="on">인포그래픽</button>
@@ -923,6 +923,8 @@ function setPgFt(){
 window.addEventListener('beforeprint',setPgFt);setPgFt();setInterval(setPgFt,3000);
 })();
 </script>
+<script src="../printall.js"></script>
+<script>document.getElementById('prtall').addEventListener('click',function(){var ft=document.querySelector('footer.ft'),dk=document.getElementById('p-docs'),home=ft.parentNode,nx=ft.nextSibling;PrintAll.panes({skip:function(p){return p.id==='p-fnd'&&!p.classList.contains('tmode')},land:'#p-docs',before:function(){dk.parentNode.insertBefore(ft,dk)},after:function(){home.insertBefore(ft,nx)}})});</script>
 <script src="../contacts.js"></script>
 <script src="../copyright.js"></script>
 <script src="../gc.js"></script>

@@ -71,5 +71,45 @@
     });
   }
 
-  window.PrintAll = { run: run, prepare: prepare, clear: clear };
+
+  /* 같은 문서 안에 탭 화면(.pane)이 모두 들어 있는 페이지용 : 모든 탭 화면을 탭 순서대로 이어서 한 번에 인쇄합니다.
+   * opt.sel  : 탭 화면 선택자(기본 .pane)
+   * opt.skip : function(el) -> true 이면 그 탭은 인쇄에서 뺍니다(검색·입력 도구 화면 등)
+   * opt.land : 가로 용지로 인쇄할 탭 화면의 선택자 (없으면 세로)
+   * opt.before : 인쇄 직전에 실행할 함수, opt.after : 인쇄 뒤 원래대로 되돌리는 함수 */
+  function panes(opt) {
+    opt = opt || {};
+    var sel = opt.sel || '.pane';
+    if (!document.getElementById(STY + '2')) {
+      var s = document.createElement('style');
+      s.id = STY + '2';
+      s.textContent =
+        '@media print{' +
+        'html.pall ' + sel + '{display:block!important;break-before:page;page-break-before:always}' +
+        'html.pall ' + sel + '.pa-first{break-before:auto;page-break-before:auto}' +
+        'html.pall ' + sel + '.pa-skip{display:none!important}' +
+        (opt.land ? 'html.pall ' + opt.land + '{page:pa-land}@page pa-land{size:A4 landscape}' : '') +
+        '}';
+      document.head.appendChild(s);
+    }
+    var list = Array.prototype.slice.call(document.querySelectorAll(sel)), first = true;
+    list.forEach(function (p) {
+      var sk = opt.skip && opt.skip(p);
+      p.classList.toggle('pa-skip', !!sk);
+      p.classList.remove('pa-first');
+      if (!sk && first) { p.classList.add('pa-first'); first = false; }
+    });
+    document.documentElement.classList.add('pall');
+    if (opt.before) { try { opt.before(); } catch (e) {} }
+    var done = function () {
+      window.removeEventListener('afterprint', done);
+      document.documentElement.classList.remove('pall');
+      list.forEach(function (p) { p.classList.remove('pa-skip', 'pa-first'); });
+      if (opt.after) { try { opt.after(); } catch (e) {} }
+    };
+    window.addEventListener('afterprint', done);
+    setTimeout(function () { window.print(); }, 120);
+  }
+
+  window.PrintAll = { run: run, prepare: prepare, clear: clear, panes: panes };
 })();

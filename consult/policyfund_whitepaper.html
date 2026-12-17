@@ -285,7 +285,7 @@ table.g th.gh{text-align:center}table.g td.mh,table.g th.mh{background:#ffe27a!i
     <div class="sub" id="sub"></div>
     <span class="qd" id="basis"></span>
     <span id="ctMount"></span>
-    <button type="button" id="prt">인쇄</button>
+    <button type="button" id="prtall" title="모든 탭의 문서를 한 번에 인쇄">전체인쇄</button><button type="button" id="prt">인쇄</button>
   </header>
   <nav class="tabs" id="tabs">
     <button type="button" data-t="info" class="on">인포그래픽</button>
@@ -850,6 +850,8 @@ window.addEventListener('beforeprint',function(){$('#yr').textContent=new Date()
 fetch('policyfund_whitepaper.json?v='+Date.now(),{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){DATA=j;init()}).catch(function(){$('#p-info').innerHTML='<div class="hint">데이터를 불러오지 못했습니다. 잠시 후 다시 열어 주십시오.</div>'});
 })();
 </script>
+<script src="../printall.js"></script>
+<script>document.getElementById('prtall').addEventListener('click',function(){PrintAll.panes({skip:function(p){return p.id==='p-fnd'&&!p.classList.contains('tmode')},land:'#p-docs'})});</script>
 <script src="../contacts.js"></script>
 <script src="../copyright.js"></script>
 <script src="../gc.js"></script>
