@@ -140,7 +140,7 @@ table.sx td,table.sx th{font-size:12px;padding:2px 6px}
 </head>
 <body>
 <div class="tabs"><button type="button" data-p="1">1. 뇌심질환 진단</button><button type="button" data-p="2">2. 암치료 변천사</button><button type="button" data-p="3">3. 우리나라 인구현황</button><button type="button" data-p="4">4. 사망원인 현황</button><button type="button" data-p="5">5. 치매·장기요양</button><button type="button" data-p="6">6. 수술/입원 현황</button><button type="button" data-p="7">7. 연령대별 소득수준</button><button type="button" data-p="8">8. 보험영업 참고</button><button type="button" data-p="9">9. 뇌심 보완통계</button></div>
-<div class="toolbar"><button type="button" onclick="window.print()">인쇄</button></div>
+<div class="toolbar"><button type="button" id="prtall" title="모든 탭의 문서를 한 번에 인쇄">전체인쇄</button><button type="button" onclick="window.print()">인쇄</button></div>
 <div class="page" id="page">
   <div class="title">
     <h1>각종특약 비교 <em>보장 판단을 위한 의료·통계 자료</em></h1>
@@ -624,6 +624,8 @@ r5('');
 document.getElementById('q5').addEventListener('input',function(){r5(this.value.trim())});
 })();
 </script>
+<script src="../printall.js"></script>
+<script>document.getElementById('prtall').addEventListener('click',function(){PrintAll.panes({display:'flex',head:'.title',foot:'.pgft',minh:'279mm'})});</script>
 <script src="../contacts.js"></script>
 <script src="../copyright.js"></script>
 <script src="../gc.js"></script>
