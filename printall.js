@@ -125,5 +125,143 @@
     setTimeout(function () { window.print(); }, 120);
   }
 
-  window.PrintAll = { run: run, prepare: prepare, clear: clear, panes: panes };
+  /* ===== 탭마다 별도 문서(파일)를 쓰는 페이지용 : 문서들을 하나로 합쳐 한 번에 인쇄 =====
+   * PrintAll.merge([url1, url2, ...], opt)
+   *  각 문서를 보이지 않는 틀에 불러 실제로 그려진 화면을 가져온 뒤, 문서마다 CSS 를 .pa-sN 안으로 한정해
+   *  한 문서에 이어 붙입니다. 문서마다 자기 용지 설정(@page : 크기·여백·바닥글 상자)을 이름 붙은 쪽(page:pa-sN)으로
+   *  옮겨 그대로 지키므로 문서별 여백·가로/세로·바닥글이 인쇄에서도 같습니다.
+   *  opt.query : 주소 뒤에 붙일 값(기본 embed=1)  opt.wait : 문서당 최대 대기 ms(기본 7000) */
+  function splitSel(t) {
+    var out = [], d = 0, q = '', cur = '';
+    for (var i = 0; i < t.length; i++) {
+      var c = t[i];
+      if (q) { cur += c; if (c === q && t[i - 1] !== '\\') q = ''; continue; }
+      if (c === '"' || c === "'") { q = c; cur += c; continue; }
+      if (c === '(' || c === '[') d++; if (c === ')' || c === ']') d--;
+      if (c === ',' && d === 0) { out.push(cur); cur = ''; } else cur += c;
+    }
+    out.push(cur); return out;
+  }
+  function scopeSel(sel, cls) {
+    return splitSel(sel).map(function (x) {
+      x = x.trim();
+      if (/^(html|:root)(?![\w-])/.test(x)) {
+        x = x.replace(/^(html|:root)(?![\w-])/, '.' + cls).replace(/^(\.[\w-]+(?:\.[\w-]+|\[[^\]]*\]|:[\w-]+)*)\s+body(?![\w-])/, '$1');
+        return x;
+      }
+      if (/^body(?![\w-])/.test(x)) return x.replace(/^body(?![\w-])/, '.' + cls);
+      return '.' + cls + ' ' + x;
+    }).join(',');
+  }
+  function scopeRules(rules, cls, pg, pages) {
+    var o = '';
+    Array.prototype.forEach.call(rules, function (r) {
+      var t = r.type;
+      if (t === 1) {
+        o += scopeSel(r.selectorText, cls) + '{' + r.style.cssText + '}';
+      } else if (t === 4) {
+        o += '@media ' + r.conditionText + '{' + scopeRules(r.cssRules, cls, pg, pages) + '}';
+      } else if (t === 12) {
+        o += '@supports ' + r.conditionText + '{' + scopeRules(r.cssRules, cls, pg, pages) + '}';
+      } else if (t === 6) {
+        pages.push(r.cssText.replace(/^@page\s*(:[\w-]+)?/, '@page ' + pg + '$1'));
+      } else if (t === 5 || t === 7) {
+        o += r.cssText;
+      }
+    });
+    return o;
+  }
+
+  function loadDoc(url, opt) {
+    return new Promise(function (ok) {
+      var f = document.createElement('iframe');
+      f.style.cssText = 'position:fixed;left:-20000px;top:0;width:794px;height:1123px;border:0';
+      f.setAttribute('aria-hidden', 'true');
+      var u = url + (url.indexOf('?') < 0 ? '?' : '&') + (opt.query || 'embed=1');
+      var t0 = Date.now(), last = -1, same = 0;
+      f.onload = function () {
+        var tick = function () {
+          var d = f.contentDocument, h = d && d.body ? d.body.scrollHeight : 0;
+          same = (h === last && h > 0) ? same + 1 : 0; last = h;
+          if (same >= 3 || Date.now() - t0 > (opt.wait || 7000)) {
+            (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(function () { ok(f); });
+          } else setTimeout(tick, 250);
+        };
+        setTimeout(tick, 400);
+      };
+      f.src = u;
+      document.body.appendChild(f);
+    });
+  }
+
+  function cssOf(d) {
+    var txt = '', jobs = [];
+    Array.prototype.forEach.call(d.querySelectorAll('style,link[rel~="stylesheet"]'), function (n) {
+      if (n.tagName === 'STYLE') txt += n.textContent + '\n';
+      else jobs.push(fetch(n.href).then(function (r) { return r.text(); }).then(function (t) { txt += t + '\n'; }).catch(function () {}));
+    });
+    return Promise.all(jobs).then(function () { return txt; });
+  }
+
+  function merge(urls, opt) {
+    opt = opt || {};
+    clearMerge();
+    var host = document.createElement('div');
+    host.id = 'pa-merged';
+    var styleAll = document.createElement('style');
+    styleAll.id = 'pa-merged-style';
+    var pagesCss = [], bodyCss = '', frames = [];
+    var chain = Promise.resolve();
+    urls.forEach(function (url, i) {
+      chain = chain.then(function () { return loadDoc(url, opt); }).then(function (f) {
+        frames.push(f);
+        var d = f.contentDocument, cls = 'pa-s' + i, pg = 'pa-p' + i;
+        return cssOf(d).then(function (raw) {
+          var sh = new CSSStyleSheet();
+          raw = raw.replace(/@import[^;]*;/g, '');
+          try { sh.replaceSync(raw); } catch (e) { return; }
+          var pages = [];
+          bodyCss += scopeRules(sh.cssRules, cls, pg, pages);
+          pagesCss = pagesCss.concat(pages);
+          /* 안쪽 문서가 정한 변수(--ct, --cr 등)를 이 문서로 옮깁니다 */
+          for (var k = 0; k < d.documentElement.style.length; k++) {
+            var p = d.documentElement.style[k];
+            if (p.indexOf('--') === 0) document.documentElement.style.setProperty(p, d.documentElement.style.getPropertyValue(p));
+          }
+          var w = document.createElement('div');
+          w.className = cls + ' pa-sec ' + (d.documentElement.className || '') + ' ' + (d.body.className || '');
+          w.style.page = pg;
+          w.innerHTML = d.body.innerHTML.replace(/<script[\s\S]*?<\/script>/gi, '');
+          host.appendChild(w);
+        });
+      });
+    });
+    return chain.then(function () {
+      styleAll.textContent =
+        bodyCss + pagesCss.join('\n') +
+        '#pa-merged{display:none}' +
+        '@media print{' +
+        'html,body{height:auto!important;display:block!important;background:#fff!important;overflow:visible!important}' +
+        'body>*:not(#pa-merged){display:none!important}' +
+        '#pa-merged{display:block!important}' +
+        '#pa-merged .pa-sec{break-before:page;page-break-before:always}' +
+        '#pa-merged .pa-sec:first-child{break-before:auto;page-break-before:auto}' +
+        '}';
+      document.head.appendChild(styleAll);
+      document.body.appendChild(host);
+      frames.forEach(function (f) { if (f.parentNode) f.parentNode.removeChild(f); });
+    });
+  }
+  function clearMerge() {
+    ['pa-merged', 'pa-merged-style'].forEach(function (id) { var o = document.getElementById(id); if (o && o.parentNode) o.parentNode.removeChild(o); });
+  }
+  function mergeRun(urls, opt) {
+    merge(urls, opt).then(function () {
+      var done = function () { window.removeEventListener('afterprint', done); setTimeout(clearMerge, 300); };
+      window.addEventListener('afterprint', done);
+      setTimeout(function () { window.print(); }, 150);
+    });
+  }
+
+  window.PrintAll = { merge: merge, mergeRun: mergeRun, clearMerge: clearMerge, run: run, prepare: prepare, clear: clear, panes: panes };
 })();
