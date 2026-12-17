@@ -130,7 +130,8 @@
    *  각 문서를 보이지 않는 틀에 불러 실제로 그려진 화면을 가져온 뒤, 문서마다 CSS 를 .pa-sN 안으로 한정해
    *  한 문서에 이어 붙입니다. 문서마다 자기 용지 설정(@page : 크기·여백·바닥글 상자)을 이름 붙은 쪽(page:pa-sN)으로
    *  옮겨 그대로 지키므로 문서별 여백·가로/세로·바닥글이 인쇄에서도 같습니다.
-   *  opt.query : 주소 뒤에 붙일 값(기본 embed=1)  opt.wait : 문서당 최대 대기 ms(기본 7000) */
+   *  항목은 주소 문자열 또는 {url, query, prep, width} — query: 주소 뒤에 붙일 값(기본 embed=1), width: 문서를 불러올 때의 화면 폭 px(기본 794, 가로 문서는 1280 권장), prep(win, doc): 문서가 다 그려진 뒤 인쇄용 상태로 바꾸는 함수
+   *  opt.wait : 문서당 최대 대기 ms(기본 7000) */
   function splitSel(t) {
     var out = [], d = 0, q = '', cur = '';
     for (var i = 0; i < t.length; i++) {
@@ -153,38 +154,55 @@
       return '.' + cls + ' ' + x;
     }).join(',');
   }
-  function scopeRules(rules, cls, pg, pages) {
+  function scopeRules(rules, cls, ctx) {
     var o = '';
     Array.prototype.forEach.call(rules, function (r) {
       var t = r.type;
       if (t === 1) {
-        o += scopeSel(r.selectorText, cls) + '{' + r.style.cssText + '}';
+        var css = r.style.cssText.replace(/(^|;)\s*page:\s*([\w-]+)/, function (m0, p, v) { return v === 'auto' ? m0 : p + ' page: ' + ctx.pg + '-' + v; });
+        o += scopeSel(r.selectorText, cls) + '{' + css + '}';
       } else if (t === 4) {
-        o += '@media ' + r.conditionText + '{' + scopeRules(r.cssRules, cls, pg, pages) + '}';
+        o += '@media ' + r.conditionText + '{' + scopeRules(r.cssRules, cls, ctx) + '}';
       } else if (t === 12) {
-        o += '@supports ' + r.conditionText + '{' + scopeRules(r.cssRules, cls, pg, pages) + '}';
+        o += '@supports ' + r.conditionText + '{' + scopeRules(r.cssRules, cls, ctx) + '}';
       } else if (t === 6) {
-        pages.push(r.cssText.replace(/^@page\s*(:[\w-]+)?/, '@page ' + pg + '$1'));
+        var m = /^@page\s*([\w-]*)\s*(:[\w-]+)?\s*\{([\s\S]*)\}\s*$/.exec(r.cssText);
+        if (!m) return;
+        if (m[1]) ctx.named.push({ name: m[1], pseudo: m[2] || '', inner: m[3] });
+        else if (m[2]) ctx.pseudo.push('@page ' + ctx.pg + m[2] + '{' + m[3] + '}');
+        else ctx.base.push(m[3]);
       } else if (t === 5 || t === 7) {
         o += r.cssText;
       }
     });
     return o;
   }
+  /* 문서가 정한 쪽 설정을 이름 붙은 쪽으로 옮깁니다. 이름이 따로 있던 쪽(예 pmx)은 기본 쪽 설정을 먼저 깔고 그 위에 덧씁니다 */
+  function pageCss(ctx) {
+    var base = ctx.base.join(''), o = '@page ' + ctx.pg + '{' + base + '}' + ctx.pseudo.join('');
+    ctx.named.forEach(function (n) { o += '@page ' + ctx.pg + '-' + n.name + n.pseudo + '{' + base + '}@page ' + ctx.pg + '-' + n.name + n.pseudo + '{' + n.inner + '}'; });
+    return o;
+  }
 
-  function loadDoc(url, opt) {
+  function loadDoc(item, opt) {
+    var url = typeof item === 'string' ? item : item.url, prep = typeof item === 'string' ? null : item.prep;
+    var query = (typeof item === 'object' && item.query != null) ? item.query : (opt.query || 'embed=1');
     return new Promise(function (ok) {
       var f = document.createElement('iframe');
-      f.style.cssText = 'position:fixed;left:-20000px;top:0;width:794px;height:1123px;border:0';
+      f.style.cssText = 'position:fixed;left:-20000px;top:0;width:' + ((typeof item === 'object' && item.width) || 794) + 'px;height:1123px;border:0';
       f.setAttribute('aria-hidden', 'true');
-      var u = url + (url.indexOf('?') < 0 ? '?' : '&') + (opt.query || 'embed=1');
+      var u = url + (query ? (url.indexOf('?') < 0 ? '?' : '&') + query : '');
       var t0 = Date.now(), last = -1, same = 0;
       f.onload = function () {
         var tick = function () {
           var d = f.contentDocument, h = d && d.body ? d.body.scrollHeight : 0;
           same = (h === last && h > 0) ? same + 1 : 0; last = h;
           if (same >= 3 || Date.now() - t0 > (opt.wait || 7000)) {
-            (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(function () { ok(f); });
+            if (prep) { try { f.contentWindow.print = function () {}; prep(f.contentWindow, d); } catch (e) {} }
+            /* 문서가 인쇄 직전에 하는 조정(표 폭 맞춤 등)을 인쇄할 때와 똑같이 먼저 실행해 둡니다 */
+            var go = function () { try { f.contentWindow.dispatchEvent(new f.contentWindow.Event('beforeprint')); } catch (e) {} };
+            if (prep) setTimeout(go, 900); else go();
+            (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve()).then(function () { setTimeout(function () { ok(f); }, prep ? 1400 : 300); });
           } else setTimeout(tick, 250);
         };
         setTimeout(tick, 400);
@@ -195,12 +213,12 @@
   }
 
   function cssOf(d) {
-    var txt = '', jobs = [];
-    Array.prototype.forEach.call(d.querySelectorAll('style,link[rel~="stylesheet"]'), function (n) {
-      if (n.tagName === 'STYLE') txt += n.textContent + '\n';
-      else jobs.push(fetch(n.href).then(function (r) { return r.text(); }).then(function (t) { txt += t + '\n'; }).catch(function () {}));
+    /* 문서에 적힌 순서(링크·스타일 섞임)를 그대로 지켜 이어 붙입니다 */
+    var jobs = Array.prototype.map.call(d.querySelectorAll('style,link[rel~="stylesheet"]'), function (n) {
+      if (n.tagName === 'STYLE') return Promise.resolve(n.textContent);
+      return fetch(n.href).then(function (r) { return r.text(); }).catch(function () { return ''; });
     });
-    return Promise.all(jobs).then(function () { return txt; });
+    return Promise.all(jobs).then(function (a) { return a.join('\n'); });
   }
 
   function merge(urls, opt) {
@@ -220,9 +238,9 @@
           var sh = new CSSStyleSheet();
           raw = raw.replace(/@import[^;]*;/g, '');
           try { sh.replaceSync(raw); } catch (e) { return; }
-          var pages = [];
-          bodyCss += scopeRules(sh.cssRules, cls, pg, pages);
-          pagesCss = pagesCss.concat(pages);
+          var ctx = { pg: pg, base: [], pseudo: [], named: [] };
+          bodyCss += scopeRules(sh.cssRules, cls, ctx);
+          pagesCss.push(pageCss(ctx));
           /* 안쪽 문서가 정한 변수(--ct, --cr 등)를 이 문서로 옮깁니다 */
           for (var k = 0; k < d.documentElement.style.length; k++) {
             var p = d.documentElement.style[k];

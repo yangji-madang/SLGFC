@@ -28,7 +28,7 @@ body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','Apple SD Go
 <div id="top">
   <h1 id="ttl">중소기업·소상공인 정부지원·세제지원</h1>
   <span id="asof">기준일 : -</span>
-  <button type="button" class="lk" id="prt">인쇄</button>
+  <button type="button" class="lk" id="prtall" title="개요·현황표·필요서류를 한 번에 인쇄">전체인쇄</button><button type="button" class="lk" id="prt">인쇄</button>
 </div>
 <nav class="tabs" id="tabs" role="tablist">
   <button type="button" data-t="ov" class="on">개요 (도식)</button>
@@ -88,11 +88,22 @@ body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','Apple SD Go
     }
   });
   $('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(b.dataset.t);});
+  $('prtall').addEventListener('click',function(){
+    /* 문서 탭(개요·현황표 인쇄용 + 필요서류 전체 탭)을 한 번에 인쇄. 지원제도 찾기·내 회사 지원제도는 입력 결과 화면이라 제외 */
+    var q=qs().slice(1);
+    PrintAll.mergeRun([
+      {url:'gov_support_print.html',query:q,width:1280},
+      {url:'gov_support_doc.html',query:q,width:1280,prep:function(w,d){
+        Array.prototype.forEach.call(d.querySelectorAll('#ptb input[data-pt]'),function(c){c.checked=true;});
+        d.getElementById('bPS').click();}}
+    ]);
+  });
   $('prt').addEventListener('click',function(){post(TABS[cur],{gs:'print'});});
   window.addEventListener('hashchange',function(){show((location.hash||'#ov').slice(1),true);});
   var h=(location.hash||'#ov').slice(1); show(TABS[h]?h:'ov',true);
 })();
 </script>
+<script src="../printall.js"></script>
 <script src="../contacts.js"></script>
 <script src="../gc.js"></script>
 <script src="../pagetitle.js" data-repo="yangji-madang/SLGFC"></script>
