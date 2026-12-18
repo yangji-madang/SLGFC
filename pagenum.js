@@ -40,13 +40,16 @@
     return u === 'mm' ? n * MM : u === 'cm' ? n * MM * 10 : u === 'pt' ? n * 96 / 72 : u === 'in' ? n * 96 : n;
   }
   function pageInfo() {
-    var info = { boxes: false, bottom: null, rules: [] };
+    var info = { boxes: false, bottom: null, rules: [], own: false, leftText: false };
     function walk(rules) {
       for (var i = 0; i < rules.length; i++) {
         var r = rules[i];
         try {
           if (r.type === 6) { /* CSSPageRule */
             var cssText = r.cssText || '';
+            var cb = box(cssText, 'center'), lb = box(cssText, 'left');
+            if (cb !== null && /counter\(\s*pages\s*\)/.test(cb)) info.own = true;
+            if (lb !== null && hasText(lb)) info.leftText = true;
             ['left', 'right', 'center'].forEach(function (p) { var bx = box(cssText, p); if (bx !== null && hasText(bx)) info.boxes = true; }); /* 내용이 비어 있는 박스(머리글 끄기용)는 제외 */
             var mb = px(r.style && r.style.marginBottom);
             if (mb !== null && (info.bottom === null || mb > info.bottom)) info.bottom = mb;
@@ -85,6 +88,7 @@
   var PNC = '"-" counter(page) "/" counter(pages) "-"';
   function ruleCss(rule) {
     var t = rule.text, L = box(t, 'left'), R = box(t, 'right'), C = box(t, 'center');
+    if (C !== null && /counter\(\s*pages\s*\)/.test(C)) return ''; /* 페이지가 이미 -현재/전체- 를 직접 인쇄하면 건드리지 않는다(중복 방지) */
     var sel = /^[A-Za-z_][\w-]*$/.test(rule.sel) ? ' ' + rule.sel : (rule.sel ? '' : '');
     if (rule.sel && !/^[A-Za-z_][\w-]*$/.test(rule.sel)) return ''; /* :first 등은 건너뜀 */
     /* 담당자 정보를 인쇄하는 경우 : 담당자 정보와 copyright 사이(copyright 바로 앞)에 쪽번호 */
@@ -109,9 +113,17 @@
 
   function injectMargin(info, rep) {
     var old = document.getElementById(STY); if (old) old.parentNode.removeChild(old);
+    if (info.own && !rep) { /* 페이지가 -현재/전체- 를 직접 인쇄 : 담당자 정보가 길어 번호와 겹치지 않도록 칸 폭만 조정 */
+      if (!info.leftText) return;
+      var sl = ['']; info.rules.forEach(function (r) { if (/^[A-Za-z_][\w-]*$/.test(r.sel)) sl.push(' ' + r.sel); });
+      var e2 = document.createElement('style'); e2.id = STY; e2.setAttribute('media', 'print');
+      e2.textContent = sl.map(function (x) { return '@page' + x + '{@bottom-left{width:40%;white-space:normal;line-height:1.3}@bottom-center{width:20%}@bottom-right{width:40%}}'; }).join('\n');
+      document.head.appendChild(e2); return;
+    }
     var rules = info.rules.length ? info.rules : [{ sel: '', text: '' }];
     var css = rules.map(ruleCss).filter(Boolean);
     if (info.rules.length && !info.rules.some(function (r) { return !r.sel; })) css.unshift(ruleCss({ sel: '', text: '' }));
+    if (!css.length && !rep) { var o = document.getElementById(STY); if (o) o.parentNode.removeChild(o); return; }
     if (rep) {
       var sels = ['']; info.rules.forEach(function (r) { if (/^[A-Za-z_][\w-]*$/.test(r.sel)) sels.push(' ' + r.sel); });
       rep.blk.setAttribute('data-pn-rep', '');
