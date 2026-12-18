@@ -241,6 +241,9 @@
           var ctx = { pg: pg, base: [], pseudo: [], named: [] };
           bodyCss += scopeRules(sh.cssRules, cls, ctx);
           pagesCss.push(pageCss(ctx));
+          /* item.fix : 합쳐 인쇄할 때만 쓰는 보정. css 안의 & 는 이 문서의 바깥 상자, page 는 이 문서의 쪽 규칙에 덧붙입니다 */
+          var fx = (typeof urls[i] === 'object' && urls[i].fix) || null;
+          if (fx) { if (fx.css) bodyCss += '@media print{' + fx.css.replace(/&/g, '.' + cls) + '}'; if (fx.page) pagesCss.push('@page ' + pg + '{' + fx.page + '}'); }
           /* 안쪽 문서가 정한 변수(--ct, --cr 등)를 이 문서로 옮깁니다 */
           for (var k = 0; k < d.documentElement.style.length; k++) {
             var p = d.documentElement.style[k];

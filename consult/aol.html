@@ -42,7 +42,9 @@ iframe{width:100%;border:0;display:block;background:transparent;min-height:60vh}
 })();
 </script>
 <script src="../printall.js"></script>
-<script>document.getElementById('prtall').addEventListener('click',function(){var u=[];document.querySelectorAll('#tabs button').forEach(function(b){var f=document.getElementById('f-'+b.dataset.t);if(f)u.push(f.getAttribute('data-src').replace(/[?&]embed=1/,''))});PrintAll.mergeRun(u)});</script>
+<script>document.getElementById('prtall').addEventListener('click',function(){var F=function(m,pl,pr){var s='font:700 7.4pt system-ui,"Malgun Gothic",sans-serif;color:#661754;white-space:nowrap;vertical-align:top;padding-top:2mm;border-top:.4mm solid #b08435';return 'margin:'+m+';@bottom-left{content:var(--ct);'+s+';padding-left:'+pl+'}@bottom-center{content:"-" counter(page) "/" counter(pages) "-";'+s+'}@bottom-right{content:var(--cr);'+s.replace('700 7.4pt','400 7.4pt')+';padding-right:'+pr+'}'};
+var FX={graph:{css:'&.pa-sec .pg{height:274mm!important}&.pa-sec .ft{display:none!important}',page:F('8mm 8mm 13mm','0','0')},sum:{css:'&.pa-sec .pg{width:auto!important;height:284mm!important;padding-bottom:0!important}&.pa-sec .pgin{height:278mm!important}&.pa-sec .ft{display:none!important}',page:F('0 0 13mm','6.5mm','6.5mm')}};
+var u=[];document.querySelectorAll('#tabs button').forEach(function(b){var f=document.getElementById('f-'+b.dataset.t);if(f){var s=f.getAttribute('data-src').replace(/[?&]embed=1/,'');u.push(FX[b.dataset.t]?{url:s,fix:FX[b.dataset.t]}:s)}});PrintAll.mergeRun(u)});</script>
 <script src="../contacts.js"></script>
 <script src="../pagetitle.js"></script>
 <script src="../share.js"></script>
