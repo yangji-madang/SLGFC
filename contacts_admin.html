@@ -68,7 +68,7 @@ h1{margin:0 0 4px;font-size:21px;color:#164212}
   <div id="list"></div>
   <button type="button" class="add" id="add">＋ 담당자 추가</button>
   <div class="prev"><b>하단 표시 미리보기 (인쇄물 왼쪽 아래에 이렇게 찍힙니다)</b><div id="pv"></div></div>
-  <div class="cpe">
+  <div class="cpe" data-pn-skip>
     <b>Copyright 문구 (하단 우측 표시) — 생성/수정</b>
     <div class="r2"><input type="text" id="cpIn" maxlength="200" placeholder="예) ⓒ{YEAR}. YOON HYUNCHUL, ALL RIGHTS RESERVED."><button type="button" id="cpDef">기본 문구</button></div>
     <div class="h">{YEAR} 를 넣으면 페이지를 열 때마다 해당 연도로 자동 변경됩니다. 문구를 비우면 기본 문구가 적용됩니다.</div>
@@ -195,5 +195,6 @@ load();
 </script>
 <script src="gc.js"></script>
 <script src="pagetitle.js" data-repo="yangji-madang/SLGFC" data-view="-"></script>
+<script src="pagenum.js"></script>
 </body>
 </html>
