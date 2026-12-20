@@ -143,7 +143,7 @@
      "pin": true,
      "links": [
       {
-       "label": "개념 : 1. 법인세",
+       "label": "1. 법인세",
        "url": "https://yangji-madang.github.io/SLGFC/consult/corptax_info.html",
        "tags": [
         "세금",
@@ -154,7 +154,7 @@
        "pin": true
       },
       {
-       "label": "개념 : 2. 상속세",
+       "label": "2. 상속세",
        "url": "https://yangji-madang.github.io/SLGFC/consult/inhtax_info.html",
        "tags": [
         "세금",
@@ -165,7 +165,7 @@
        "pin": true
       },
       {
-       "label": "개념 : 3. 증여세",
+       "label": "3. 증여세",
        "url": "https://yangji-madang.github.io/SLGFC/consult/gifttax_info.html",
        "tags": [
         "세금",
@@ -176,7 +176,7 @@
        "pin": true
       },
       {
-       "label": "개념 : 4. 소득세",
+       "label": "4. 소득세",
        "url": "https://yangji-madang.github.io/SLGFC/consult/inctax_info.html",
        "tags": [
         "세금",
