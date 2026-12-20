@@ -204,7 +204,7 @@ function render(){
       '<td>' + esc(it.date) + '</td><td class="l">' + esc(it.note) + '</td>';
     tb.appendChild(tr);
   });
-  document.getElementById('copy').textContent = '(C)' + new Date().getFullYear() + '. YOON HYUNCHUL, ALL RIGHT RESERVED.';
+  document.getElementById('copy').textContent = 'ⓒ' + new Date().getFullYear() + '. YOON HYUNCHUL, ALL RIGHTS RESERVED.';
 }
 document.getElementById('reloadBtn').onclick = function(){
   var m = document.getElementById('reloadMsg'); m.textContent = '불러오는 중…';
