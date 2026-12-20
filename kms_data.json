@@ -78,7 +78,18 @@
        "pin": false
       },
       {
-       "label": "고용지원제도 보기",
+       "label": "중소기업 정부지원정책",
+       "url": "https://yangji-madang.github.io/SLGFC/consult/gov_support.html",
+       "tags": [
+        "정부",
+        "지원",
+        "정책",
+        "세제"
+       ],
+       "pin": false
+      },
+      {
+       "label": "고용지원제도",
        "url": "https://https://yangji-madang.github.io/SLGFC/consult/empsupport_info_graph1.html",
        "tags": [
         "고용",
@@ -89,7 +100,7 @@
        "pin": false
       },
       {
-       "label": "고용유지 지원제도",
+       "label": "고용유지지원제도",
        "url": "https://https://yangji-madang.github.io/SLGFC/consult/empkeep_info_graph.html",
        "tags": [
         "고용",
@@ -105,17 +116,6 @@
         "출산",
         "육아",
         "모성보호"
-       ],
-       "pin": false
-      },
-      {
-       "label": "중소기업 정부지원정책 보기",
-       "url": "https://yangji-madang.github.io/SLGFC/consult/gov_support.html",
-       "tags": [
-        "정부",
-        "지원",
-        "정책",
-        "세제"
        ],
        "pin": false
       },
