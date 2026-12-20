@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-20",
  "title": "Mr. Yoon's PORTAL",
  "sections": [
   {
@@ -46,6 +46,15 @@
        "pin": false
       },
       {
+       "label": "인사노무",
+       "url": "https://yangji-madang.github.io/SLGFC/consult/insa_nomu.html",
+       "tags": [
+        "인사",
+        "노무"
+       ],
+       "pin": false
+      },
+      {
        "label": "인증제도",
        "url": "https://yangji-madang.github.io/SLGFC/consult/cert_whitepaper.html",
        "tags": [
@@ -69,34 +78,8 @@
        "pin": false
       },
       {
-       "label": "인사노무",
-       "url": "https://yangji-madang.github.io/SLGFC/consult/insa_nomu.html",
-       "tags": [
-        "인사",
-        "노무"
-       ],
-       "pin": false
-      }
-     ]
-    },
-    {
-     "title": "정부지원제도",
-     "pin": false,
-     "links": [
-      {
-       "label": "중소기업 정부지원정책 보기",
-       "url": "https://yangji-madang.github.io/SLGFC/consult/gov_support.html",
-       "tags": [
-        "정부",
-        "지원",
-        "정책",
-        "세제"
-       ],
-       "pin": true
-      },
-      {
        "label": "고용지원제도 보기",
-       "url": "https://yangji-madang.github.io/SLGFC/consult/empsupport_info_graph1.html",
+       "url": "https://https://yangji-madang.github.io/SLGFC/consult/empsupport_info_graph1.html",
        "tags": [
         "고용",
         "지원",
@@ -107,7 +90,7 @@
       },
       {
        "label": "고용유지 지원제도",
-       "url": "https://yangji-madang.github.io/SLGFC/consult/empkeep_info_graph.html",
+       "url": "https://https://yangji-madang.github.io/SLGFC/consult/empkeep_info_graph.html",
        "tags": [
         "고용",
         "지원",
@@ -117,7 +100,7 @@
       },
       {
        "label": "출산.육아지원제도",
-       "url": "https://yangji-madang.github.io/SLGFC/luvmom/baby_child.html",
+       "url": "https://https://yangji-madang.github.io/SLGFC/luvmom/baby_child.html",
        "tags": [
         "출산",
         "육아",
@@ -126,7 +109,14 @@
        "pin": false
       },
       {
-       "br": true,
+       "label": "중소기업 정부지원정책 보기",
+       "url": "https://yangji-madang.github.io/SLGFC/consult/gov_support.html",
+       "tags": [
+        "정부",
+        "지원",
+        "정책",
+        "세제"
+       ],
        "pin": false
       },
       {
