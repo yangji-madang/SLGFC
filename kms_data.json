@@ -124,6 +124,20 @@
        "pin": false
       },
       {
+       "label": "가업상속공제 통합 판정 및 탐색기",
+       "url": "https://syskr.com/tax/inherit_2.html",
+       "tags": [
+        "가업승계",
+        "가업상속",
+        "가업증여"
+       ],
+       "pin": false
+      },
+      {
+       "br": true,
+       "pin": false
+      },
+      {
        "label": "2027년 예산 개요(확정)",
        "url": "https://yangji-madang.github.io/SLGFC/consult/budget2027_compare.html",
        "tags": [],
