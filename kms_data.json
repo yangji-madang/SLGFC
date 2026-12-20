@@ -124,6 +124,19 @@
        "pin": false
       },
       {
+       "label": "가업승계",
+       "url": "https://yangji-madang.github.io/SLGFC/consult/biz_succession.html",
+       "tags": [
+        "가업",
+        "승계",
+        "상속",
+        "공제",
+        "증여",
+        "특례"
+       ],
+       "pin": false
+      },
+      {
        "label": "가업상속공제 통합 판정 및 탐색기",
        "url": "https://syskr.com/tax/inherit_2.html",
        "tags": [
