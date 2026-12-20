@@ -50,10 +50,15 @@
             var cb = box(cssText, 'center'), lb = box(cssText, 'left');
             if (cb !== null && /counter\(\s*pages\s*\)/.test(cb)) info.own = true;
             if (lb !== null && hasText(lb)) info.leftText = true;
+            var rb = box(cssText, 'right');
+            if (lb !== null && hasText(lb) && !info.L) info.L = { text: resolve(lb), ref: lb };
+            if (rb !== null && hasText(rb) && !info.R) info.R = { text: resolve(rb), ref: rb };
             ['left', 'right', 'center'].forEach(function (p) { var bx = box(cssText, p); if (bx !== null && hasText(bx)) info.boxes = true; }); /* 내용이 비어 있는 박스(머리글 끄기용)는 제외 */
             var mb = px(r.style && r.style.marginBottom);
             if (mb !== null && (info.bottom === null || mb > info.bottom)) info.bottom = mb;
-            info.rules.push({ sel: (r.selectorText || '').trim(), text: cssText });
+            var szm = /(?:^|[;{\s])size\s*:\s*([^;}]+)/i.exec(cssText);
+            if (cb !== null && /counter\(\s*pages\s*\)/.test(cb) && !info.C) info.C = { ref: cb };
+            info.rules.push({ sel: (r.selectorText || '').trim(), text: cssText, size: szm ? szm[1].trim() : '', ml: px(r.style && r.style.marginLeft), mr: px(r.style && r.style.marginRight) });
           } else if (r.cssRules && (r.type === 4 || r.type === 12)) { /* @media / @supports */
             if (r.type === 4 && r.media && r.media.mediaText && !/print|all/.test(r.media.mediaText)) continue;
             walk(r.cssRules);
@@ -85,17 +90,55 @@
     return 'font-family:system-ui,\'Malgun Gothic\',sans-serif;font-size:' + fs + ';font-weight:' + (prop(ref, 'font-weight') || '700') + ';color:' + (prop(ref, 'color') || '#111') + ';white-space:nowrap;vertical-align:' + (prop(ref, 'vertical-align') || 'middle') + ';' +
       (bt ? 'border-top:' + bt + ';' : '') + (pt ? 'padding-top:' + pt + ';' : '') + (bg ? 'background:' + bg + ';' : '');
   }
+  function resolve(ref) { /* 박스 content 의 글자(문자열 + var()) 를 풀어 실제 글자로 */
+    var c = contentOf(ref).replace(/var\(\s*(--[\w-]+)\s*\)/g, function (m, v) { return getComputedStyle(document.documentElement).getPropertyValue(v) || '""'; }), out = '';
+    c.replace(/"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'/g, function (m, a, b) { out += (a !== undefined ? a : b); return m; });
+    return out.replace(/\\([0-9a-f]{1,6})\s?/gi, '\u00a0').replace(/\\(.)/g, '$1');
+  }
+  var cv = document.createElement('canvas').getContext('2d');
+  function measure(o) { /* 박스 글꼴로 글자 폭(px) 측정 */
+    var ref = o.ref, m = /(?:^|[;\s])font(?:-size)?\s*:[^;]*?([\d.]+)(pt|px|mm)/i.exec(ref) || [], n = parseFloat(m[1]) || 8, u = m[2] || 'pt';
+    var sz = u === 'pt' ? n * 96 / 72 : u === 'mm' ? n * MM : n;
+    var w = /(?:^|[;\s:])(bold|[1-9]00)(?=[\s;]|$)/i.exec(ref); w = w ? w[1] : '400';
+    cv.font = w + ' ' + sz + 'px system-ui, "Malgun Gothic", sans-serif';
+    return cv.measureText(o.text.trim()).width;
+  }
+  /* 쪽 크기(px) : @page size 해석 (기본 A4 세로) */
+  function pageW(size) {
+    var t = (size || 'A4').toLowerCase(), land = /landscape/.test(t), w = 794, h = 1123, m;
+    if (/a3/.test(t)) { w = 1123; h = 1587; } else if (/a5/.test(t)) { w = 559; h = 794; } else if (/b5/.test(t)) { w = 665; h = 945; }
+    else if (/letter/.test(t)) { w = 816; h = 1056; } else if (/legal/.test(t)) { w = 816; h = 1344; }
+    else if ((m = /([\d.]+(?:mm|cm|px|pt|in))\s+([\d.]+(?:mm|cm|px|pt|in))/.exec(t))) { w = px(m[1]); h = px(m[2]); }
+    else if ((m = /^([\d.]+(?:mm|cm|px|pt|in))$/.exec(t.trim()))) { w = h = px(m[1]); }
+    return land ? Math.max(w, h) : Math.min(w, h);
+  }
+  /* 담당자 정보(왼쪽)와 copyright(오른쪽) 사이 빈 곳의 정확한 가운데에 번호를 놓는다.
+     (Chrome 은 가운데 칸을 쪽 중앙에 고정하므로, 가운데 칸을 줄 전체 폭으로 펴고 번호가 올 자리만큼 왼쪽 안쪽 여백을 준다) */
+  function gapCss(info) {
+    if (!info.L || !info.R || !info.L.text.trim() || !info.R.text.trim()) return '';
+    var lm = measure(info.L), rm = measure(info.R);
+    var nw = measure({ text: '-00/00-', ref: ((info.C && info.C.ref) || info.R.ref).replace(/font-weight\s*:[^;]*;?/i, '') + ';font-weight:700' });
+    var def = null; info.rules.forEach(function (r) { if (!r.sel) def = r; });
+    var seen = {}, out = [];
+    var list = info.rules.slice(); if (!def) list.unshift({ sel: '', text: '' });
+    list.forEach(function (r) {
+      if (r.sel && !/^[A-Za-z_][\w-]*$/.test(r.sel)) return;
+      if (seen[r.sel]) return; seen[r.sel] = 1;
+      var size = r.size || (def && def.size) || 'A4', ml = r.ml !== null && r.ml !== undefined ? r.ml : (def && def.ml != null ? def.ml : 10 * MM), mr = r.mr !== null && r.mr !== undefined ? r.mr : (def && def.mr != null ? def.mr : 10 * MM);
+      if (!ml && ml !== 0) ml = 10 * MM; if (!mr && mr !== 0) mr = 10 * MM;
+      var W = pageW(size) - ml - mr, mid = (lm + (W - rm)) / 2;
+      var Wc = Math.round(Math.abs(lm - rm) + nw + 24); /* 가운데 칸은 쪽 중앙에 놓이므로, 번호 자리까지 닿을 만큼만 넓힌다 */
+      var P = Math.max(0, Math.round(mid - nw / 2 - (W - Wc) / 2));
+      out.push('@page' + (r.sel ? ' ' + r.sel : '') + '{@bottom-left{width:auto}@bottom-right{width:auto}@bottom-center{box-sizing:border-box;width:' + Wc + 'px;text-align:left;padding-left:' + P + 'px;background:none}}');
+    });
+    return out.join('\n');
+  }
   var PNC = '"-" counter(page) "/" counter(pages) "-"';
   function ruleCss(rule) {
     var t = rule.text, L = box(t, 'left'), R = box(t, 'right'), C = box(t, 'center');
     if (C !== null && /counter\(\s*pages\s*\)/.test(C)) return ''; /* 페이지가 이미 -현재/전체- 를 직접 인쇄하면 건드리지 않는다(중복 방지) */
     var sel = /^[A-Za-z_][\w-]*$/.test(rule.sel) ? ' ' + rule.sel : (rule.sel ? '' : '');
     if (rule.sel && !/^[A-Za-z_][\w-]*$/.test(rule.sel)) return ''; /* :first 등은 건너뜀 */
-    /* 담당자 정보를 인쇄하는 경우 : 담당자 정보와 copyright 사이(copyright 바로 앞)에 쪽번호 */
-    if (R !== null && L !== null && hasText(L) && !/@bottom-center/.test(t)) {
-      var rc = contentOf(R);
-      if (rc) return '@page' + sel + '{@bottom-right{content:' + PNC + ' "\\00a0\\00a0\\00a0\\00a0" ' + rc + '}}';
-    }
     /* 담당자 정보를 인쇄하지 않거나 바닥글 박스가 없는 경우 : 라인의 중앙 */
     var ref = (R !== null ? R : (L !== null ? L : (C !== null ? C : '')));
     return '@page' + sel + '{@bottom-center{content:' + PNC + ';text-align:center;' + styleFrom(ref) + '}}';
@@ -113,16 +156,15 @@
 
   function injectMargin(info, rep) {
     var old = document.getElementById(STY); if (old) old.parentNode.removeChild(old);
-    if (info.own && !rep) { /* 페이지가 -현재/전체- 를 직접 인쇄 : 담당자 정보가 길어 번호와 겹치지 않도록 칸 폭만 조정 */
-      if (!info.leftText) return;
-      var sl = ['']; info.rules.forEach(function (r) { if (/^[A-Za-z_][\w-]*$/.test(r.sel)) sl.push(' ' + r.sel); });
-      var e2 = document.createElement('style'); e2.id = STY; e2.setAttribute('media', 'print');
-      e2.textContent = sl.map(function (x) { return '@page' + x + '{@bottom-left{width:40%;white-space:normal;line-height:1.3}@bottom-center{width:20%}@bottom-right{width:40%}}'; }).join('\n');
+    if (info.own && !rep) { /* 페이지가 -현재/전체- 를 직접 인쇄 : 칸 폭만 조정해 담당자 정보와 copyright 의 정확한 중간에 오게 한다 */
+      var g = gapCss(info); if (!g) return;
+      var e2 = document.createElement('style'); e2.id = STY; e2.setAttribute('media', 'print'); e2.textContent = g;
       document.head.appendChild(e2); return;
     }
     var rules = info.rules.length ? info.rules : [{ sel: '', text: '' }];
     var css = rules.map(ruleCss).filter(Boolean);
     if (info.rules.length && !info.rules.some(function (r) { return !r.sel; })) css.unshift(ruleCss({ sel: '', text: '' }));
+    if (!rep) { var gc = gapCss(info); if (gc) css.push(gc); }
     if (!css.length && !rep) { var o = document.getElementById(STY); if (o) o.parentNode.removeChild(o); return; }
     if (rep) {
       var sels = ['']; info.rules.forEach(function (r) { if (/^[A-Za-z_][\w-]*$/.test(r.sel)) sels.push(' ' + r.sel); });
@@ -140,40 +182,50 @@
     var el = document.createElement('style'); el.id = STY + '-b';
     el.textContent = '@media screen{.pgn[data-new]{display:none!important}}' +
       '.pgn{font-weight:700;white-space:nowrap;text-align:center;pointer-events:none}' +
-      '.pgn[data-abs]{position:absolute;left:50%;transform:translateX(-50%)}';
+      '.pgn{position:absolute}';
     document.head.appendChild(el);
+  }
+  /* 시트형 : 번호를 담당자 정보 글자 끝과 copyright 글자 시작의 정확한 가운데에 놓는다(담당자 정보가 없으면 줄의 가운데) */
+  function textBox(el) { var r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); }
+  function place(p, e, sp) {
+    var pr = p.getBoundingClientRect(); if (!pr.width) return;
+    var ct = p.querySelector('[data-ct]');
+    if (!ct) {
+      for (var i = 0; i < p.children.length; i++) {
+        var k = p.children[i];
+        if (k === sp || k === e || k.contains(e) || e.contains(k) || k.classList.contains('pgn') || PN.test(k.textContent) || !k.textContent.trim()) continue;
+        ct = k; break;
+      }
+    }
+    var cr = textBox(e), left = pr.left, right = pr.right, hasCt = false;
+    if (ct && ct.textContent.trim() && getComputedStyle(ct).display !== 'none') { var tb = textBox(ct); if (tb.width) { left = tb.right; right = cr.left; hasCt = true; } }
+    var mid = (left + right) / 2;
+    if (getComputedStyle(p).position === 'static') p.style.position = 'relative';
+    sp.style.position = 'absolute'; sp.style.margin = '0'; sp.style.flex = 'none';
+    sp.style.left = ((mid - pr.left) / pr.width * 100).toFixed(2) + '%';
+    sp.style.transform = 'translateX(-50%)';
+    sp.style.top = (e.getBoundingClientRect().top - pr.top - (parseFloat(getComputedStyle(p).borderTopWidth) || 0)) + 'px';
   }
   function sheetMode(els) {
     injectCss();
     var N = els.length;
     els.forEach(function (e, i) {
       var p = e.parentElement; if (!p) return;
-      var txt = fmt(i + 1, N), done = false;
-      /* 이미 있는 '1 / 2' 식 쪽표시는 새 형식으로 바꾼다 */
+      var txt = fmt(i + 1, N), sp = null;
       var kids = p.querySelectorAll('.pn,.pgn,[class*="pn"]');
       for (var k = 0; k < kids.length; k++) {
         var q = kids[k];
         if (q === e || q.contains(e) || e.contains(q)) continue;
-        if (q.classList.contains('pgn') || PN.test(q.textContent)) {
-          if (q.textContent !== txt) q.textContent = txt;
-          done = true; break;
-        }
+        if (q.classList.contains('pgn') || PN.test(q.textContent)) { sp = q; break; }
       }
-      if (done) return;
-      var cs = getComputedStyle(p), sp = p.querySelector(':scope > .pgn');
       if (!sp) {
         sp = document.createElement('span'); sp.className = 'pgn'; sp.setAttribute('data-new', '');
-        if (/flex/.test(cs.display)) { p.insertBefore(sp, e); }
-        else {
-          if (cs.position === 'static') p.style.position = 'relative';
-          sp.setAttribute('data-abs', '');
-          p.insertBefore(sp, e.nextSibling);
-        }
+        p.insertBefore(sp, e.nextSibling);
       }
       var ecs = getComputedStyle(e);
-      sp.style.font = ecs.font; sp.style.color = ecs.color; sp.style.lineHeight = ecs.lineHeight;
-      if (sp.hasAttribute('data-abs')) sp.style.top = e.offsetTop + 'px';
+      sp.style.font = ecs.font; sp.style.color = ecs.color; sp.style.lineHeight = ecs.lineHeight; sp.style.whiteSpace = 'nowrap';
       if (sp.textContent !== txt) sp.textContent = txt;
+      place(p, e, sp);
     });
   }
 
