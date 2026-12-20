@@ -120,6 +120,10 @@
        "pin": false
       },
       {
+       "br": true,
+       "pin": false
+      },
+      {
        "label": "2027년 예산안 확정 비교",
        "url": "https://yangji-madang.github.io/SLGFC/consult/budget2027_compare.html",
        "tags": [],
