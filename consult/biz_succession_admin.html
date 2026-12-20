@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>가업상속공제·증여특례 관리</title>
+<style>
+html{font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif}
+body{margin:0;background:#eef2f8;word-break:keep-all;font-size:14px;color:#1d2433}
+.tb{position:sticky;top:0;z-index:10;background:linear-gradient(135deg,#17294a,#2a4470);color:#fff;padding:6px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tb b{margin-right:auto}
+.tb button,.tb select,.tb input{font:inherit;font-size:13px;border-radius:4px;border:1px solid #7f93b5;padding:3px 7px}
+.tb button{background:#2a4470;color:#fff;cursor:pointer}.tb button.pri{background:#b08435;border-color:#b08435}
+.tb input[type=color]{padding:0;width:32px;height:26px}.tb input[type=password]{width:150px}
+#st{padding:4px 10px;font-size:13px;color:#17294a;background:#fff4d6}
+.mn{display:grid;grid-template-columns:200px 1fr;gap:8px;padding:8px;max-width:1300px;margin:0 auto}
+.ls{background:#fff;border:1px solid #d5dbe6;border-radius:6px;padding:6px;height:fit-content;position:sticky;top:48px}
+.ls button{display:block;width:100%;text-align:left;font:inherit;font-size:13px;padding:4px 8px;margin:2px 0;border:1px solid #d5dbe6;background:#f3f6fb;border-radius:4px;cursor:pointer}
+.ls button.on{background:#17294a;color:#fff}
+.ed{background:#fff;border:1px solid #d5dbe6;border-radius:6px;padding:8px 10px;min-width:0}
+.ed h3{margin:8px 0 4px;color:#17294a;font-size:15px;border-left:5px solid #b08435;padding-left:6px}
+.g2{display:grid;grid-template-columns:110px 1fr;gap:4px 8px;align-items:start}
+.g2>label{font-weight:700;padding-top:4px}
+input.t,select.t{font:inherit;width:100%;box-sizing:border-box;padding:3px 6px;border:1px solid #9fb0cc;border-radius:4px}
+.rt{min-height:22px;border:1px solid #9fb0cc;border-radius:4px;padding:3px 6px;background:#fffdf6}
+.rt:focus{outline:2px solid #b08435}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{border:1px solid #d5dbe6;padding:3px;vertical-align:top}th{background:#e8edf4;color:#17294a}
+.rm{font:inherit;font-size:12px;cursor:pointer;border:1px solid #b4443c;color:#b4443c;background:#fff;border-radius:4px}
+.ad{font:inherit;font-size:12px;cursor:pointer;border:1px solid #17294a;color:#17294a;background:#fff;border-radius:4px;margin-top:3px;padding:2px 8px}
+.hp{font-size:12px;color:#566074;margin:2px 0 6px}
+.cp{text-align:right;font-size:11px;color:#566074;padding:3px 10px}
+@media print{.tb,#st,.ls{display:none}.mn{display:block}}
+</style></head><body>
+<div class="tb"><b>가업상속공제·증여특례 관리</b>
+<select id="ff"><option value="">글꼴</option><option>system-ui</option><option>Malgun Gothic</option><option>Apple SD Gothic Neo</option><option>serif</option><option>monospace</option></select>
+<select id="fs"><option value="">크기</option><option value="2">작게</option><option value="3">보통</option><option value="4">크게</option><option value="5">아주 크게</option></select>
+<input type="color" id="fc" value="#17294a" title="글자색">
+<button id="bb"><b>B</b></button><button id="bu"><u>U</u></button><button id="bi"><i>I</i></button>
+<button id="mk1" title="선택 문구를 법령 링크로 : {{법령명|조문|표시문구}}">법령링크</button>
+<button id="mk2" title="선택 문구를 용어 설명으로 : [[용어]]">용어</button>
+<button id="mk3" title="확인필요 표시 삽입">⚠</button>
+<input type="password" id="tk" placeholder="GitHub 토큰">
+<button class="pri" id="sv">GitHub 저장</button><button id="dl">JSON 내려받기</button><button id="vw">조회 페이지</button><button id="prt">인쇄</button><span id="ctMount"></span></div>
+<div id="st">왼쪽에서 항목을 고르고 문구를 수정하십시오. 노란 칸은 글꼴·크기·색·굵게·밑줄·기울임을 적용할 수 있고, 법령은 {{법령명|조문|표시문구}}, 용어는 [[용어]] 형식으로 입력합니다. 수정 후 「GitHub 저장」을 누르면 조회 페이지에 반영됩니다.</div>
+<div class="mn"><div class="ls" id="ls"></div><div class="ed" id="ed"></div></div>
+<div class="cp">ⓒ<span id="yr">2026</span>. YOON HYUNCHUL, ALL RIGHTS RESERVED.</div>
+<script src="../admtools.js"></script>
+<script src="../contacts.js"></script>
+<script src="../copyright.js"></script>
+<script src="../gc.js"></script>
+<script src="../pagetitle.js" data-repo="yangji-madang/SLGFC"></script>
+<script>
+(function(){
+var REPO='yangji-madang/SLGFC',PATH='consult/biz_succession.json',TKEY='info_gh_token';
+var D=null,cur='meta',st=document.getElementById('st'),$=function(s){return document.querySelector(s)};
+var SECS=[['meta','기본정보'],['keys','핵심 변경(요약 1쪽)'],['cmp','비교표(요약 2쪽)'],['inh','가업상속공제 탭'],['gift','증여특례 탭'],['excl','제외·이슈 업종'],['gl','용어 설명']];
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function rt(p,v){return '<div class="rt" contenteditable="true" data-rt="'+p+'">'+(v==null?'':v)+'</div>'}
+function ip(p,v){return '<input class="t" data-ip="'+p+'" value="'+esc(v)+'">'}
+function get(p){var o=D;p.split('.').forEach(function(k){o=o==null?o:o[k]});return o}
+function set(p,v){var a=p.split('.'),o=D;for(var i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=v}
+function arr(p){return get(p)}
+function ls(){$('#ls').innerHTML=SECS.map(function(s){return '<button data-s="'+s[0]+'" class="'+(s[0]===cur?'on':'')+'">'+s[1]+'</button>'}).join('')}
+function tabl(head,body){return '<table><thead><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join('')+'<th></th></tr></thead><tbody>'+body+'</tbody></table>'}
+function rmb(p,i){return '<td><button class="rm" data-rm="'+p+'" data-i="'+i+'">삭제</button></td>'}
+function show(){
+  ls();var h='';
+  if(cur==='meta'){h='<h3>기본정보</h3><div class="g2"><label>제목</label>'+ip('meta.title',D.meta.title)+'<label>부제</label>'+ip('meta.sub',D.meta.sub)+'<label>기준일</label>'+ip('meta.basis',D.meta.basis)+'<label>유의 문구</label>'+rt('meta.notice',D.meta.notice)+'</div>'}
+  if(cur==='keys'){h='<h3>핵심 변경(카드)</h3>'+tabl(['큰 문구','제목','2026','2027'],D.keys.map(function(k,i){return '<tr><td>'+ip('keys.'+i+'.big',k.big)+'</td><td>'+ip('keys.'+i+'.lab',k.lab)+'</td><td>'+rt('keys.'+i+'.a',k.a)+'</td><td>'+rt('keys.'+i+'.b',k.b)+'</td>'+rmb('keys',i)+'</tr>'}).join(''))+'<button class="ad" data-ad="keys">+ 카드 추가</button>'}
+  if(cur==='cmp'){h='<h3>비교표</h3><div class="hp">구분 행은 「구분」만 입력합니다.</div>'+tabl(['항목/구분','상속 2026','상속 2027','증여 2026','증여 2027'],D.cmp.map(function(r,i){return r.g!=null?'<tr><td colspan="5">'+ip('cmp.'+i+'.g',r.g)+'</td>'+rmb('cmp',i)+'</tr>':'<tr><td>'+ip('cmp.'+i+'.k',r.k)+'</td><td>'+rt('cmp.'+i+'.ia',r.ia)+'</td><td>'+rt('cmp.'+i+'.ib',r.ib)+'</td><td>'+rt('cmp.'+i+'.ga',r.ga)+'</td><td>'+rt('cmp.'+i+'.gb',r.gb)+'</td>'+rmb('cmp',i)+'</tr>'}).join(''))+'<button class="ad" data-ad="cmp">+ 행 추가</button><button class="ad" data-ad="cmpg">+ 구분 추가</button>'}
+  if(cur==='inh'||cur==='gift'){h=D[cur].map(function(s,si){return '<h3>'+esc(s.t)+'</h3>'+tabl(['항목','2026','2027','체크사항·근거'],s.rows.map(function(r,i){var p=cur+'.'+si+'.rows.'+i;return '<tr><td>'+ip(p+'.k',r.k)+'</td><td>'+rt(p+'.a',r.a)+'</td><td>'+rt(p+'.b',r.b)+'</td><td>'+rt(p+'.pit',r.pit)+'</td>'+rmb(cur+'.'+si+'.rows',i)+'</tr>'}).join(''))+'<button class="ad" data-ad="row" data-p="'+cur+'.'+si+'.rows">+ 행 추가</button>'}).join('')}
+  if(cur==='excl'){h='<h3>제외·이슈 업종</h3><div class="hp">구분: x=제외, c=조건부, o=포함. 검색어는 공백으로 구분합니다.</div>'+tabl(['업종','대분류','구분','내용','검색어'],D.excl.map(function(e,i){var p='excl.'+i;return '<tr><td>'+ip(p+'.n',e.n)+'</td><td>'+ip(p+'.c',e.c)+'</td><td><select class="t" data-ip="'+p+'.s">'+['x','c','o'].map(function(o){return '<option'+(o===e.s?' selected':'')+'>'+o+'</option>'}).join('')+'</select></td><td>'+rt(p+'.m',e.m)+'</td><td>'+ip(p+'.kw',e.kw)+'</td>'+rmb('excl',i)+'</tr>'}).join(''))+'<button class="ad" data-ad="excl">+ 업종 추가</button>'}
+  if(cur==='gl'){h='<h3>용어 설명</h3><div class="g2">'+Object.keys(D.gl).map(function(k){return '<label>'+esc(k)+'</label>'+rt('gl.'+k,D.gl[k])}).join('')+'</div>'}
+  $('#ed').innerHTML=h;
+}
+document.addEventListener('input',function(e){var t=e.target;if(t.dataset.rt)set(t.dataset.rt,t.innerHTML);else if(t.dataset.ip)set(t.dataset.ip,t.value)});
+document.addEventListener('change',function(e){var t=e.target;if(t.dataset&&t.dataset.ip)set(t.dataset.ip,t.value)});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.s){cur=b.dataset.s;show();return}
+  if(b.dataset.rm){var a=arr(b.dataset.rm);if(confirm('이 행을 삭제할까요?')){a.splice(+b.dataset.i,1);show()}return}
+  var ad=b.dataset.ad;if(!ad)return;
+  if(ad==='keys')D.keys.push({big:'',lab:'',a:'',b:''});
+  if(ad==='cmp')D.cmp.push({k:'',ia:'',ib:'',ga:'',gb:''});
+  if(ad==='cmpg')D.cmp.push({g:''});
+  if(ad==='row')arr(b.dataset.p).push({k:'',a:'',b:'',pit:''});
+  if(ad==='excl')D.excl.push({n:'',c:'',s:'c',m:'',kw:''});
+  show();
+});
+function ex(c,v){document.execCommand(c,false,v)}
+$('#ff').onchange=function(){if(this.value)ex('fontName',this.value);this.value=''};
+$('#fs').onchange=function(){if(this.value)ex('fontSize',this.value);this.value=''};
+$('#fc').onchange=function(){ex('foreColor',this.value)};
+$('#bb').onclick=function(){ex('bold')};$('#bu').onclick=function(){ex('underline')};$('#bi').onclick=function(){ex('italic')};
+['#bb','#bu','#bi','#mk1','#mk2','#mk3'].forEach(function(s){$(s).onmousedown=function(e){e.preventDefault()}});
+function wrap(f){var sel=getSelection();if(!sel.rangeCount)return;var t=sel.toString();if(!t&&f!==3)return;document.execCommand('insertText',false,f===1?'{{법령명|제 조|'+t+'}}':f===2?'[['+t+']]':'⚠확인필요')}
+$('#mk1').onclick=function(){wrap(1)};$('#mk2').onclick=function(){wrap(2)};$('#mk3').onclick=function(){wrap(3)};
+$('#vw').onclick=function(){window.open('biz_succession.html','_blank')};
+$('#prt').onclick=function(){window.print()};
+$('#dl').onclick=function(){var b=new Blob([JSON.stringify(D,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='biz_succession.json';a.click()};
+try{$('#tk').value=localStorage.getItem(TKEY)||''}catch(e){}
+$('#sv').onclick=async function(){
+  var t=$('#tk').value.trim();if(!t){st.textContent='GitHub 토큰을 입력하십시오.';return}
+  try{localStorage.setItem(TKEY,t)}catch(e){}
+  D.ver=new Date().toISOString().slice(0,10);
+  var api='https://api.github.com/repos/'+REPO+'/contents/'+PATH,h={Authorization:'Bearer '+t,Accept:'application/vnd.github+json'};
+  try{
+    st.textContent='저장 중...';var sha,g=await fetch(api,{headers:h});if(g.ok)sha=(await g.json()).sha;
+    var enc=btoa(unescape(encodeURIComponent(JSON.stringify(D,null,1))));
+    var r=await fetch(api,{method:'PUT',headers:h,body:JSON.stringify({message:'biz_succession.json 수정',content:enc,sha:sha})});
+    st.textContent=r.ok?'저장되었습니다. 조회 페이지에 곧 반영됩니다(GitHub Pages 갱신에 1~2분 걸릴 수 있습니다).':'저장 실패 : '+r.status+' (토큰 권한을 확인하십시오)';
+  }catch(x){st.textContent='저장 실패 : '+x.message}
+};
+$('#yr').textContent=new Date().getFullYear();
+fetch('biz_succession.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){D=j;cur='meta';show()}).catch(function(){st.textContent='데이터를 불러오지 못했습니다.'});
+})();
+</script>
+<script src="../share.js"></script>
+<script src="../pagenum.js"></script>
+</body></html>
