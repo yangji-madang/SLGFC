@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026년 · 2027년 출산·육아 지원 비교요약표</title>
+<style>
+:root{--navy:#0b3d33;--navy-b:#1a6b45;--navy2:#1a5a45;--gold:#b08435;--line:#cfdcd5;--soft:#f3f8f5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#e6efe9}
+body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',sans-serif;word-break:keep-all;overflow-wrap:normal;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{max-width:1180px;margin:8px auto 0;display:flex;flex-direction:column;gap:6px;padding:0 6px}
+.ttl{display:flex;align-items:center;gap:12px;background:linear-gradient(110deg,#084235,#187d36);color:#fff;border-bottom:3px solid var(--gold);border-radius:6px;padding:5px 12px;flex-wrap:wrap}
+.ttl h1{font-size:17pt;font-weight:800;white-space:nowrap;line-height:1.1}
+.ttl .sub{flex:1;font-size:9.6pt;font-weight:600;border-left:1px solid rgba(255,255,255,.55);padding-left:12px;line-height:1.3;min-width:200px}
+.ttl button{font:inherit;font-size:11pt;font-weight:700;padding:4px 14px;border:1px solid #ffe08a;background:var(--gold);color:#fff;border-radius:4px;cursor:pointer;white-space:nowrap}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy);flex-wrap:wrap}
+.tabs button{font:inherit;font-size:12pt;font-weight:800;padding:6px 20px;border:1px solid var(--line);border-bottom:0;background:var(--soft);color:var(--navy2);border-radius:6px 6px 0 0;cursor:pointer}
+.tabs button.on{background:linear-gradient(135deg,var(--navy),var(--navy-b));color:#fff;border-color:var(--navy)}
+.pane{display:none}.pane.on{display:block}
+iframe{width:100%;border:0;display:block;background:transparent;min-height:60vh}
+iframe.fx{height:calc(100vh - 128px);min-height:520px;background:#fff;border:1px solid var(--line)}
+.cp{max-width:1180px;margin:4px auto 10px;text-align:right;font-size:8pt;color:#4f6158;padding:0 6px}
+</style></head><body>
+<div class="wrap">
+<header class="ttl"><h1>2026 · 2027 비교요약표</h1><div class="sub">출산·육아 지원 : 인포그래픽 · 2027년 변경내용 · 제도 상세 · 지원금 Simulation</div><span id="ctMount"></span><button id="prtall" type="button" title="모든 탭의 문서를 한 번에 인쇄">전체인쇄</button><button id="prt" type="button" title="현재 탭만 인쇄">인쇄</button></header>
+<nav class="tabs" id="tabs"><button type="button" data-t="graph" class="on">인포그래픽</button><button type="button" data-t="chg">2027년 변경내용</button><button type="button" data-t="det">제도 상세</button><button type="button" data-t="sim">지원금 Simulation</button></nav>
+<section class="pane on" id="p-graph"><iframe id="f-graph" title="인포그래픽" data-src="baby_child_2027_graph.html?embed=1"></iframe></section>
+<section class="pane" id="p-chg"><iframe id="f-chg" title="2027년 변경내용" data-src="baby_child_2027_chg.html?embed=1"></iframe></section>
+<section class="pane" id="p-det"><iframe id="f-det" class="fx" title="제도 상세" data-src="baby_child.html?embed=1&v=pt"></iframe></section>
+<section class="pane" id="p-sim"><iframe id="f-sim" class="fx" title="지원금 Simulation" data-src="baby_child.html?embed=1&v=ps"></iframe></section>
+</div>
+<div class="cp">ⓒ<span class="yrs">2026</span>. YOON HYUNCHUL, ALL RIGHTS RESERVED.</div>
+<script>
+(function(){
+ var H={graph:'graph',info:'graph',chg:'chg',change:'chg',det:'det',detail:'det',sim:'sim'},cur='graph';
+ document.querySelectorAll('.yrs').forEach(function(e){e.textContent=new Date().getFullYear()});
+ function fit(f){if(f.classList.contains('fx'))return;try{var d=f.contentDocument;if(!d||!d.body)return;f.style.height=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+'px'}catch(e){}}
+ function load(t){var f=document.getElementById('f-'+t);if(!f.getAttribute('src')){f.onload=function(){fit(f);setTimeout(function(){fit(f)},600);setTimeout(function(){fit(f)},1800)};f.src=f.getAttribute('data-src')}else fit(f)}
+ function go(t,noHash){cur=t;document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
+  document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id==='p-'+t)});load(t);if(!noHash)history.replaceState(null,'','#'+t)}
+ document.getElementById('tabs').onclick=function(e){var b=e.target.closest('button');if(b)go(b.dataset.t)};
+ document.getElementById('prt').onclick=function(){var f=document.getElementById('f-'+cur);try{f.contentWindow.focus();f.contentWindow.print()}catch(e){window.print()}};
+ window.addEventListener('hashchange',function(){var t=H[location.hash.slice(1)];if(t)go(t,true)});
+ window.addEventListener('resize',function(){fit(document.getElementById('f-'+cur))});
+ setInterval(function(){fit(document.getElementById('f-'+cur))},1500);
+ go(H[location.hash.slice(1)]||'graph',!H[location.hash.slice(1)]);
+})();
+</script>
+<script src="../printall.js"></script>
+<script>
+document.getElementById('prtall').addEventListener('click',function(){
+ var u=[];
+ document.querySelectorAll('#tabs button').forEach(function(b){
+  var f=document.getElementById('f-'+b.dataset.t);if(!f)return;
+  var s=f.getAttribute('data-src'),m=/^([^?]+)\?embed=1(?:&(.*))?$/.exec(s);
+  if(m&&m[2])u.push({url:m[1],query:'embed=1&'+m[2],width:1280,fix:{css:'&{min-height:0!important;height:auto!important}'}});else u.push(m?m[1]:s.replace(/[?&]embed=1/,''));
+ });
+ PrintAll.mergeRun(u);
+});
+</script>
+<script src="../contacts.js"></script>
+<script src="../pagetitle.js" data-repo="yangji-madang/SLGFC"></script>
+<script src="../share.js"></script>
+</body></html>

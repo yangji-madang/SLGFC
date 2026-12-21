@@ -22,6 +22,7 @@ footer .cp .cr{font-weight:900;margin-left:auto;white-space:pre-wrap}
 #asof{font-size:12px;font-weight:700;background:rgba(255,255,255,.16);border-radius:10px;padding:1px 8px;white-space:nowrap;order:2}
 #top button{order:3}
 s.oldv{color:#9ca3af;text-decoration:line-through;text-decoration-color:#9ca3af}
+@media print{#res s.oldv{display:none}#res td[data-l="출처"] a:nth-of-type(n+7){display:none}}
 #top small{font-size:11.5px;opacity:.95}
 #top button{font:inherit;font-size:12px;border:1px solid #fff;background:transparent;color:#fff;border-radius:4px;padding:1px 8px;cursor:pointer}
 #top #srcL{order:3;display:inline-flex;align-items:center;gap:3px;font-size:12px;white-space:nowrap;cursor:pointer}#top #srcL input{margin:0}
@@ -272,7 +273,13 @@ body{word-break:keep-all;overflow-wrap:break-word}
  #sim textarea{min-height:30px;font-size:11px}
  #sim .src{font-size:9px}
 }
+
+html.emb #top h1,html.emb #top small,html.emb #goSim,html.emb #prtT,html.emb #prt,html.emb #prtL{display:none}
+html.emb #top{position:static}
+html.emb body.ept #pgM,html.emb body.eps #pgS,html.emb body.eps #psup,html.emb body.eps #tgl{display:none!important}
+@media screen{html.emb body.ept #res{height:calc(100vh - 150px);min-height:360px}}
 </style>
+<script>(function(){var q=location.search;if(window.self!==window.top&&/[?&]embed=1/.test(q)){var m=/[?&]v=(pt|ps)/.exec(q);window.EMBV=m?m[1]:"";document.documentElement.classList.add("emb");document.addEventListener("DOMContentLoaded",function(){if(window.EMBV)document.body.classList.add("e"+window.EMBV);});}})();</script>
 </head>
 <body>
 <div class="fx">
@@ -1079,7 +1086,7 @@ function setPT(){
   $("#ptL2").innerHTML='<b class="ptt">'+esc(CFG.prtTitleSim||"우리 지역 출산·육아 지원금 예시")+'</b>'+(n2?'<span class="pta">('+esc(n2)+')</span>':'');$("#ptR2").textContent=r;var pnT=CFG.prtNote||"※ 아래 내용은 기준일 시점이며 세부사항에 따라 실수령액이 달라질 수 있으니 정확한 내용은 담당부서를 통해 확인하시기 바랍니다.";$("#pn1").textContent=pnT;$("#pn2").textContent=pnT;
 }
 var T0=document.title;
-window.addEventListener("beforeprint",function(){setPT();T0=document.title||T0;document.title=" ";});
+window.addEventListener("beforeprint",function(){if(window.EMBV){document.body.classList.remove("ps");document.body.classList.remove("pt");document.body.classList.add(window.EMBV);}setPT();T0=document.title||T0;document.title=" ";});
 function applyCfg(){
   var u=window.BABY_CHILD_UPDATES,ao=fmtD(CFG.asOf||(u&&u.asOf)||"");
   ctBuild();
