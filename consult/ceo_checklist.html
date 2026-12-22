@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-ver="1797981249216"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>기업경영 필수점검</title><style>
+<html lang="ko" data-ver="1797981335689"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>기업경영 필수점검</title><style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{font-family:system-ui,-apple-system,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;background:#dfe3e8;color:#222a35;word-break:keep-all;line-height:1.38}
 .bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;justify-content:center;padding:8px;background:#eef1f5;border-bottom:1px solid #c9d0da}
@@ -51,6 +51,26 @@ tbody{border-top:2px solid #7d899c}
 @page{size:A4 portrait;margin:0}
 @media print{body{background:#fff}.bar,#pop,.scr{display:none!important}.sheet{margin:0;box-shadow:none;height:296.6mm;break-after:page}.sheet:last-child{break-after:auto}.term{border:0}.law{text-decoration-color:#9aa9bd}}
 @media screen and (max-width:820px){.sheet{zoom:.48}}
+
+/* 색감 보강 */
+.grid .card:nth-child(1),tbody:nth-of-type(1){--c:#2f5fa8!important}
+.grid .card:nth-child(2),tbody:nth-of-type(2){--c:#1f7a63!important}
+.grid .card:nth-child(3),tbody:nth-of-type(3){--c:#6a4bb0!important}
+.grid .card:nth-child(4),tbody:nth-of-type(4){--c:#a3600f!important}
+.grid .card:nth-child(5),tbody:nth-of-type(5){--c:#b0444c!important}
+.grid .card:nth-child(6),tbody:nth-of-type(6){--c:#12758c!important}
+.grid .card:nth-child(7),tbody:nth-of-type(7){--c:#52742a!important}
+.grid .card:nth-child(8),tbody:nth-of-type(8){--c:#94448a!important}
+.card{background:color-mix(in srgb,var(--c) 11%,#fff);border:1px solid color-mix(in srgb,var(--c) 45%,#fff);border-top:0;overflow:hidden}
+.card h2{background:color-mix(in srgb,var(--c) 30%,#fff);margin:-1.3mm -2.6mm 0;padding:.5mm 2.6mm .4mm;border-bottom:2px solid var(--c)}
+.risk{padding-top:.7mm;padding-bottom:.7mm}
+.sub{color:color-mix(in srgb,var(--c) 75%,#222)}
+.risk{background:#fff;border-left:3px solid var(--c)}
+header{background:linear-gradient(90deg,#cfe0f7,#e6f3ee);border-left-color:#2f5fa8}
+.lead{background:#fdf0cf;border-color:#d9a93f}
+.area{background:color-mix(in srgb,var(--c) 18%,#fff);border-left-width:6px}
+.result>div:first-child{background:#fdf1ee;border-color:#dcab9f}
+.result>div:last-child{background:#ecf4fd;border-color:#a9c5e6}
 </style></head><body>
 <nav class="bar"><button id="prt">인쇄</button><button id="tg">담당자 정보 숨기기</button><button id="rs">체크 지우기</button></nav>
 <main>
