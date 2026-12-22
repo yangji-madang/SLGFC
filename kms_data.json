@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-22",
  "title": "Mr. Yoon's PORTAL",
  "sections": [
   {
@@ -18,6 +18,16 @@
         "컨설팅",
         "테마",
         "주제"
+       ],
+       "pin": false
+      },
+      {
+       "label": "CEO CHECKLIST",
+       "url": "https://yangji-madang.github.io/SLGFC/consult/ceo_checklist.html",
+       "tags": [
+        "checklist",
+        "ceo",
+        "법인운영"
        ],
        "pin": false
       }
