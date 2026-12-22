@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko" data-ver="1797979990647"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>기업경영 필수점검 · 편집</title><style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:system-ui,-apple-system,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;background:#dfe3e8;color:#222a35;word-break:keep-all;line-height:1.38}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;justify-content:center;padding:8px;background:#eef1f5;border-bottom:1px solid #c9d0da}
+.bar button{font:inherit;font-size:14px;padding:6px 16px;border:1px solid #9aa7ba;border-radius:6px;background:#fff;color:#2b3b55;cursor:pointer}
+.sheet{width:210mm;height:297mm;margin:10px auto;padding:9mm 9mm 6mm;background:#fff;display:flex;flex-direction:column;box-shadow:0 2px 10px #0002;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;background:#e8edf4;border-left:5px solid #2e4263;padding:2mm 3.5mm}
+h1{font-size:17pt;color:#24344f;letter-spacing:-.3px}header span{font-size:9.5pt;color:#4d5b73;white-space:nowrap}
+.lead{margin:2.6mm 0;padding:2mm 3mm;border-top:1px solid #c5b592;border-bottom:1px solid #c5b592;background:#faf7f0;text-align:center;font-size:12.5pt}
+.lead p+p{margin-top:.8mm}.lead b{color:#7a5a24}
+.grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:2.4mm;flex:1;min-height:0}
+.card{border:1px solid #cdd4de;border-top:3px solid var(--c);border-radius:5px;padding:1.3mm 2.6mm 1mm;display:flex;flex-direction:column;background:#fdfdfe}
+.card h2{display:flex;align-items:center;gap:1.8mm;font-size:12.5pt;color:var(--c)}
+.card svg{width:5.6mm;height:5.6mm;fill:none;stroke:var(--c);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sub{font-size:9.8pt;color:#667186;margin:.2mm 0 .8mm}
+.items{font-size:11.8pt;line-height:1.55;margin-top:.6mm}
+.risk{margin-top:auto;background:#f8f0ea;border-radius:4px;padding:1.1mm 2mm;font-size:10.8pt;color:#6f3c29;line-height:1.42}
+.risk b{display:block;font-size:8.5pt;color:#9a5a40}
+.basis{font-size:7.8pt;color:#697386;margin-top:.7mm;white-space:nowrap}
+.law{color:#2f5580;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:.5px}
+.term{border-bottom:1px dotted #47648f;cursor:help}
+.note{font-size:8pt;color:#667186;text-align:center;margin-top:1.6mm}
+footer{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:3mm;border-top:1px solid #c9d0da;margin-top:1.4mm;padding-top:1.2mm;font-size:7.6pt;color:#4d5768;white-space:nowrap}
+footer .pg{text-align:center}
+footer .cr{text-align:right}.nowho footer{grid-template-columns:1fr auto 1fr}.nowho .who{visibility:hidden;width:0;overflow:hidden}
+#ctPr{display:none!important}
+.meta{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:3mm;margin:2.4mm 0 1.8mm;font-size:10pt}
+label{display:flex;align-items:end;gap:2mm;white-space:nowrap}
+input{font:inherit;width:0;border:0;border-bottom:1px solid #8b96a8;flex:1;min-width:0;background:transparent;outline:0}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10pt}
+th,td{border:1px solid #c3cad5;padding:0 1.8mm;height:6.15mm;vertical-align:middle;text-align:left}
+thead th{background:#e8edf4;color:#24344f;text-align:center;height:6.4mm}
+tbody{border-top:2px solid #7d899c}
+.area{color:var(--c);background:#f7f8fa;border-left:4px solid var(--c);font-size:10pt;line-height:1.35}
+.lw{font-size:8pt;white-space:nowrap;color:#697386;padding:0 1.2mm}
+.yn{padding:0;text-align:center}
+.yn button{width:4.6mm;height:4.6mm;border:1.2px solid #66738a;border-radius:2px;background:#fff;cursor:pointer;vertical-align:middle;font:700 9pt/1 system-ui;color:#fff}
+.yn button.on[data-v=Y]{background:#4f7663;border-color:#4f7663}.yn button.on[data-v=N]{background:#9a5a47;border-color:#9a5a47}
+.yn button.on::after{content:"✓"}
+.result{display:grid;grid-template-columns:1.25fr 1fr;gap:3mm;margin-top:2.2mm;flex:1;min-height:0;font-size:9.5pt}
+.result>div{border:1px solid #c3cad5;border-radius:5px;padding:1.6mm 2.6mm;display:flex;flex-direction:column}
+.result b{color:#24344f;font-size:10pt}
+.cnt{display:grid;grid-template-columns:1fr 1fr;column-gap:4mm;flex:1;align-content:space-around}
+.cnt span{display:flex;justify-content:space-between;border-bottom:1px dotted #aab3c2;white-space:nowrap}
+.cnt i{font-style:normal;font-weight:700;color:#9a5a47;min-width:8mm;text-align:right}
+.top label{flex:1}
+#pop{position:fixed;left:50%;top:30%;width:min(340px,92vw);margin-left:max(-170px,-46vw);background:#fff;border:1px solid #7d899c;border-radius:8px;box-shadow:0 8px 30px #0004;z-index:20;font-size:14px}
+#pop[hidden]{display:none}.ph{display:flex;justify-content:space-between;padding:8px 12px;background:#e8edf4;cursor:move;border-radius:8px 8px 0 0;touch-action:none;color:#24344f}
+.ph button{border:0;background:none;font-size:18px;cursor:pointer}#pop p{padding:12px;line-height:1.55}#pop a{display:block;padding:0 12px 12px;color:#2f5580}
+@page{size:A4 portrait;margin:0}
+@media print{body{background:#fff}.bar,#pop,.scr{display:none!important}.sheet{margin:0;box-shadow:none;height:296.6mm;break-after:page}.sheet:last-child{break-after:auto}.term{border:0}.law{text-decoration-color:#9aa9bd}}
+@media screen and (max-width:820px){.sheet{zoom:.48}}
+</style><style data-adm="">body.editing [contenteditable]{outline:1px dashed #c99a3a;cursor:text}body.editing [contenteditable]:focus{outline:2px solid #e0a43a;background:#fff4d6}#gst{width:100%;text-align:center;font-size:12px;color:#1e410e}.bar{flex-wrap:wrap}.bar a{font-size:14px;align-self:center}body.editing{padding-bottom:110px}@media print{body.editing [contenteditable]{outline:0;background:none}}</style></head><body>
+<nav class="bar"><button id="prt">인쇄</button><button id="tg">담당자 정보 숨기기</button><button id="rs">체크 지우기</button><button type="button" data-adm="" id="bEdit">글자 편집</button><button type="button" data-adm="" id="bGh">⬆ GitHub 반영</button><button type="button" data-adm="" id="bTk">토큰 삭제</button><button type="button" data-adm="" id="bRst">원래대로</button><a data-adm="" href="ceo_checklist.html" target="_blank" rel="noopener">조회 페이지</a><span data-adm="" id="gst"></span></nav>
+<main>
+<article class="sheet p1">
+<header data-e=""><h1>대표님 회사의 경영 필수점검</h1><span>8개 분야 · 2026.12.23. 기준</span></header>
+<div class="lead" data-e=""><p><b>매출</b>은 매일 보고받지만, <b>Risk</b>는 조사·분쟁·상속의 날에 청구서로 도착함</p><p>지금 점검하면 <b>관리</b>, 미루면 <b>비용</b> : 우리 회사의 빈틈부터 확인할 시간</p></div>
+<div class="grid" data-e=""><section class="card" style="--c:#4a6385">
+<h2><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM15 2v5h5M9 12h8M9 16h8"/></svg><span>1. 정관·지배구조</span></h2>
+<p class="sub">회사의 헌법과 지분의 뿌리</p>
+<div class="items"><div>1. <span class="term" data-term="정관">정관</span>과 등기부의 일치 여부</div><div>2. 임원 보수·퇴직금 지급규정</div><div>3. 주주명부와 실제 소유 일치</div></div>
+<div class="risk"><b>미비 시 Risk</b>결의 취소·보수 <span class="term" data-term="손금불산입">손금불산입</span><br><span class="term" data-term="명의신탁">차명주식</span>의 증여세 과세</div>
+<div class="basis">근거 : <a class="law" href="https://www.law.go.kr/법령/상법/제388조" target="_blank" data-law="상법|제388조">상법 제388조</a> · <a class="law" href="https://www.law.go.kr/법령/상속세및증여세법/제45조의2" target="_blank" data-law="상속세 및 증여세법|제45조의2">상증법 제45조의2</a></div></section><section class="card" style="--c:#56766a">
+<h2><svg viewBox="0 0 24 24"><path d="M3 21h18M6 17v-6M11 17V7M16 17v-9M4 8l6-5 4 3 6-4"/></svg><span>2. 재무 건전성</span></h2>
+<p class="sub">재무제표에 쌓이는 숨은 부담</p>
+<div class="items"><div>1. <span class="term" data-term="가지급금">가지급금</span>·<span class="term" data-term="가수금">가수금</span> 잔액</div><div>2. <span class="term" data-term="미처분이익잉여금">미처분이익잉여금</span> 규모</div><div>3. 법인자금·개인자금의 구분</div></div>
+<div class="risk"><b>미비 시 Risk</b><span class="term" data-term="인정이자">인정이자</span> 과세·상여 처분<br>주식가치 상승으로 상속세 증가</div>
+<div class="basis">근거 : <a class="law" href="https://www.law.go.kr/법령/법인세법시행령/제89조" target="_blank" data-law="법인세법 시행령|제89조">법인세령 제89조</a> · <a class="law" href="https://www.law.go.kr/법령/상속세및증여세법시행령/제54조" target="_blank" data-law="상속세 및 증여세법 시행령|제54조">상증령 제54조</a></div></section><section class="card" style="--c:#7a6a93">
+<h2><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 15l6-7M9.5 8.5h.01M14.5 14.5h.01"/></svg><span>3. 세무·절세</span></h2>
+<p class="sub">낼 세금은 내고, 돌려받을 세금은 챙기기</p>
+<div class="items"><div>1. 보수·배당·퇴직금 통합 설계</div><div>2. 고용·R&amp;D 세액공제 적용</div><div>3. <span class="term" data-term="경정청구">경정청구</span> 대상 환급 검토</div></div>
+<div class="risk"><b>미비 시 Risk</b>가산세와 추징세액 발생<br>법정 5년 경과 시 환급 불가</div>
+<div class="basis">근거 : <a class="law" href="https://www.law.go.kr/법령/국세기본법/제45조의2" target="_blank" data-law="국세기본법|제45조의2">국세기본법 제45조의2</a> · <a class="law" href="https://www.law.go.kr/법령/조세특례제한법/제29조의8" target="_blank" data-law="조세특례제한법|제29조의8">조특법 제29조의8</a></div></section><section class="card" style="--c:#8a6d45">
+<h2><svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21c0-5 3-7 7-7s7 2 7 7M17 4a4 4 0 0 1 0 7M18 14c3 1 4 3 4 7"/></svg><span>4. 인사·노무</span></h2>
+<p class="sub">직원 한 명부터 시작되는 법적 의무</p>
+<div class="items"><div>1. 근로계약서·임금명세서 교부</div><div>2. 2027년 최저임금 10,700원</div><div>3. 퇴직급여·법정의무교육</div></div>
+<div class="risk"><b>미비 시 Risk</b>임금체불 : 5년 이하 징역 또는<br>5천만원 이하 벌금(2026.10.8.~)</div>
+<div class="basis">근거 : <a class="law" href="https://www.law.go.kr/법령/근로기준법/제17조" target="_blank" data-law="근로기준법|제17조">근로기준법 제17조</a> · <a class="law" href="https://www.law.go.kr/법령/근로기준법/제43조" target="_blank" data-law="근로기준법|제43조">근로기준법 제43조</a></div></section><section class="card" style="--c:#8b5e5e">
+<h2><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5zM8 12l3 3 5-6"/></svg><span>5. 안전·배상·정보보호</span></h2>
+<p class="sub">사고 한 번이 대표의 책임이 되는 영역</p>
+<div class="items"><div>1. <span class="term" data-term="위험성평가">위험성평가</span> 실시와 기록</div><div>2. <span class="term" data-term="중대재해">중대재해</span> 대응체계(5인 이상)</div><div>3. 개인정보 안전조치</div></div>
+<div class="risk"><b>미비 시 Risk</b>사망사고 : 경영책임자 1년 이상<br>징역 또는 10억원 이하 벌금</div>
+<div class="basis">근거 : <a class="law" href="https://www.law.go.kr/법령/산업안전보건법/제36조" target="_blank" data-law="산업안전보건법|제36조">산안법 제36조</a> · <a class="law" href="https://www.law.go.kr/법령/중대재해처벌등에관한법률/제6조" target="_blank" data-law="중대재해 처벌 등에 관한 법률|제6조">중대재해법 제6조</a></div></section><section class="card" style="--c:#47707f">
+<h2><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6zM5 10v8M10 10v8M14 10v8M19 10v8M3 21h18"/></svg><span>6. 자금·정부지원</span></h2>
+<p class="sub">빌리는 조건과 받을 수 있는 지원</p>
+<div class="items"><div>1. 차입금 만기·<span class="term" data-term="연대보증">연대보증</span> 현황</div><div>2. 정책자금·보증 활용 가능성</div><div>3. 벤처·이노비즈 인증, 연구소</div></div>
+<div class="risk"><b>미비 시 Risk</b>심사 탈락·조달비용 증가<br>신청기한 경과로 지원 기회 상실</div>
+<div class="basis">근거 : <a class="law" href="https://www.law.go.kr/법령/중소기업진흥에관한법률" target="_blank" data-law="중소기업진흥에 관한 법률|">중소기업진흥법</a> · <a class="law" href="https://www.law.go.kr/법령/벤처기업육성에관한특별법" target="_blank" data-law="벤처기업육성에 관한 특별법|">벤처기업법</a></div></section><section class="card" style="--c:#5d6b47">
+<h2><svg viewBox="0 0 24 24"><path d="M12 3v5M6 14v-3h12v3M12 8v3M3 14h6v6H3zM15 14h6v6h-6z"/></svg><span>7. 가업승계·지분이전</span></h2>
+<p class="sub">준비 기간이 곧 절세 폭</p>
+<div class="items"><div>1. <span class="term" data-term="비상장주식 평가">비상장주식 가치</span> 확인</div><div>2. 후계자와 지분 이전 일정</div><div>3. <span class="term" data-term="가업상속공제">가업상속공제</span> 요건 점검</div></div>
+<div class="risk"><b>미비 시 Risk</b>2027.7.1. 이후 : 경영 20년 미만은<br>공제·증여특례 적용 제외</div>
+<div class="basis">근거 : <a class="law" href="https://www.law.go.kr/법령/상속세및증여세법/제18조의2" target="_blank" data-law="상속세 및 증여세법|제18조의2">상증법 제18조의2</a> · <a class="law" href="https://www.law.go.kr/법령/조세특례제한법/제30조의6" target="_blank" data-law="조세특례제한법|제30조의6">조특법 제30조의6</a></div></section><section class="card" style="--c:#6b5b73">
+<h2><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0zM12 12v7a2.5 2.5 0 0 1-5 0M12 2v1"/></svg><span>8. 대표 유고·보장</span></h2>
+<p class="sub">대표가 곧 신용인 회사의 안전장치</p>
+<div class="items"><div>1. 유고 시 직무대행·의사결정</div><div>2. <span class="term" data-term="상속세 재원">상속세 재원</span> 확보 여부</div><div>3. 보험 계약자·수익자 구조</div></div>
+<div class="risk"><b>미비 시 Risk</b>6개월 내 상속세 신고 부담<br>지분·자산 급매와 경영권 약화</div>
+<div class="basis">근거 : <a class="law" href="https://www.law.go.kr/법령/상속세및증여세법/제67조" target="_blank" data-law="상속세 및 증여세법|제67조">상증법 제67조</a> · <a class="law" href="https://www.law.go.kr/법령/상속세및증여세법/제8조" target="_blank" data-law="상속세 및 증여세법|제8조">상증법 제8조</a></div></section></div>
+<p class="note" data-e="">공개 법령 기준의 일반 정보임. 개별 적용은 세무사·노무사·변호사 확인 필요.<span class="scr"> 밑줄 용어·법령을 누르면 설명 창이 열림.</span></p>
+<footer><span class="who" data-ct></span><span class="pg">-1/2-</span><span class="cr">ⓒ2026. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></footer>
+</article>
+<article class="sheet p2">
+<header data-e=""><h1>우리 회사 셀프 체크리스트</h1><span>Y : 갖춤 · N : 미비 또는 모름</span></header>
+<div class="meta"><label>회사명<input id="m1"></label><label>점검일<input id="m2"></label><label>점검자<input id="m3"></label></div>
+<table data-e=""><colgroup><col style="width:27mm"><col><col style="width:35mm"><col style="width:10mm"><col style="width:10mm"></colgroup><thead><tr><th>분야</th><th>핵심 체크포인트</th><th>근거</th><th>Y</th><th>N</th></tr></thead><tbody style="--c:#4a6385"><tr><th class="area" rowspan="4">1. 정관·<br>지배구조</th><td>1. 정관과 등기부가 일치하고 최근 법 개정을 반영함</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/상법/제317조" target="_blank" data-law="상법|제317조">상법 제317조</a></td><td class="yn"><button type="button" data-q="1" data-a="1" data-v="Y" aria-label="1번 Y"></button></td><td class="yn"><button type="button" data-q="1" data-a="1" data-v="N" aria-label="1번 N"></button></td></tr><tr><td>2. 임원 보수·상여·퇴직금 지급기준을 갖춤</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/법인세법시행령/제44조" target="_blank" data-law="법인세법 시행령|제44조">법인세령 제44조</a></td><td class="yn"><button type="button" data-q="2" data-a="1" data-v="Y" aria-label="2번 Y"></button></td><td class="yn"><button type="button" data-q="2" data-a="1" data-v="N" aria-label="2번 N"></button></td></tr><tr><td>3. 주주총회·이사회 의사록을 작성·보관함</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/상법/제373조" target="_blank" data-law="상법|제373조">상법 제373조</a></td><td class="yn"><button type="button" data-q="3" data-a="1" data-v="Y" aria-label="3번 Y"></button></td><td class="yn"><button type="button" data-q="3" data-a="1" data-v="N" aria-label="3번 N"></button></td></tr><tr><td>4. 주주명부와 실제 주식 소유자가 같음</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/상속세및증여세법/제45조의2" target="_blank" data-law="상속세 및 증여세법|제45조의2">상증법 제45조의2</a></td><td class="yn"><button type="button" data-q="4" data-a="1" data-v="Y" aria-label="4번 Y"></button></td><td class="yn"><button type="button" data-q="4" data-a="1" data-v="N" aria-label="4번 N"></button></td></tr></tbody><tbody style="--c:#56766a"><tr><th class="area" rowspan="4">2. 재무 건전성</th><td>1. 가지급금·가수금이 없거나 정리계획이 있음</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/법인세법시행령/제89조" target="_blank" data-law="법인세법 시행령|제89조">법인세령 제89조</a></td><td class="yn"><button type="button" data-q="5" data-a="2" data-v="Y" aria-label="5번 Y"></button></td><td class="yn"><button type="button" data-q="5" data-a="2" data-v="N" aria-label="5번 N"></button></td></tr><tr><td>2. 미처분이익잉여금의 정리·활용계획이 있음</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/상법/제462조" target="_blank" data-law="상법|제462조">상법 제462조</a></td><td class="yn"><button type="button" data-q="6" data-a="2" data-v="Y" aria-label="6번 Y"></button></td><td class="yn"><button type="button" data-q="6" data-a="2" data-v="N" aria-label="6번 N"></button></td></tr><tr><td>3. 법인자금 지출의 적격증빙을 보관함</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/법인세법/제116조" target="_blank" data-law="법인세법|제116조">법인세법 제116조</a></td><td class="yn"><button type="button" data-q="7" data-a="2" data-v="Y" aria-label="7번 Y"></button></td><td class="yn"><button type="button" data-q="7" data-a="2" data-v="N" aria-label="7번 N"></button></td></tr><tr><td>4. 부채비율·현금흐름·신용등급을 정기 관리함</td><td class="lw">경영관리 항목</td><td class="yn"><button type="button" data-q="8" data-a="2" data-v="Y" aria-label="8번 Y"></button></td><td class="yn"><button type="button" data-q="8" data-a="2" data-v="N" aria-label="8번 N"></button></td></tr></tbody><tbody style="--c:#7a6a93"><tr><th class="area" rowspan="4">3. 세무·절세</th><td>1. 대표의 보수·배당·퇴직금을 함께 설계함</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/소득세법/제22조" target="_blank" data-law="소득세법|제22조">소득세법 제22조</a></td><td class="yn"><button type="button" data-q="9" data-a="3" data-v="Y" aria-label="9번 Y"></button></td><td class="yn"><button type="button" data-q="9" data-a="3" data-v="N" aria-label="9번 N"></button></td></tr><tr><td>2. 통합고용 등 세액공제 적용을 매년 검토함</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/조세특례제한법/제29조의8" target="_blank" data-law="조세특례제한법|제29조의8">조특법 제29조의8</a></td><td class="yn"><button type="button" data-q="10" data-a="3" data-v="Y" aria-label="10번 Y"></button></td><td class="yn"><button type="button" data-q="10" data-a="3" data-v="N" aria-label="10번 N"></button></td></tr><tr><td>3. 최근 5년분 환급(경정청구)을 검토함</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/국세기본법/제45조의2" target="_blank" data-law="국세기본법|제45조의2">국세기본법 제45조의2</a></td><td class="yn"><button type="button" data-q="11" data-a="3" data-v="Y" aria-label="11번 Y"></button></td><td class="yn"><button type="button" data-q="11" data-a="3" data-v="N" aria-label="11번 N"></button></td></tr><tr><td>4. 업무용승용차의 비용·운행기록을 관리함</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/법인세법/제27조의2" target="_blank" data-law="법인세법|제27조의2">법인세법 제27조의2</a></td><td class="yn"><button type="button" data-q="12" data-a="3" data-v="Y" aria-label="12번 Y"></button></td><td class="yn"><button type="button" data-q="12" data-a="3" data-v="N" aria-label="12번 N"></button></td></tr></tbody><tbody style="--c:#8a6d45"><tr><th class="area" rowspan="4">4. 인사·노무</th><td>1. 전 직원에게 근로계약서·임금명세서를 교부함</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/근로기준법/제17조" target="_blank" data-law="근로기준법|제17조">근로기준법 제17조</a></td><td class="yn"><button type="button" data-q="13" data-a="4" data-v="Y" aria-label="13번 Y"></button></td><td class="yn"><button type="button" data-q="13" data-a="4" data-v="N" aria-label="13번 N"></button></td></tr><tr><td>2. 2027년 최저임금(시급 10,700원)을 반영함</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/최저임금법/제6조" target="_blank" data-law="최저임금법|제6조">최저임금법 제6조</a></td><td class="yn"><button type="button" data-q="14" data-a="4" data-v="Y" aria-label="14번 Y"></button></td><td class="yn"><button type="button" data-q="14" data-a="4" data-v="N" aria-label="14번 N"></button></td></tr><tr><td>3. 임금·퇴직금 체불이 없고 지급재원을 준비함</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/근로기준법/제36조" target="_blank" data-law="근로기준법|제36조">근로기준법 제36조</a></td><td class="yn"><button type="button" data-q="15" data-a="4" data-v="Y" aria-label="15번 Y"></button></td><td class="yn"><button type="button" data-q="15" data-a="4" data-v="N" aria-label="15번 N"></button></td></tr><tr><td>4. 취업규칙(10인 이상)·법정의무교육을 갖춤</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/근로기준법/제93조" target="_blank" data-law="근로기준법|제93조">근로기준법 제93조</a></td><td class="yn"><button type="button" data-q="16" data-a="4" data-v="Y" aria-label="16번 Y"></button></td><td class="yn"><button type="button" data-q="16" data-a="4" data-v="N" aria-label="16번 N"></button></td></tr></tbody><tbody style="--c:#8b5e5e"><tr><th class="area" rowspan="4">5. 안전·배상·<br>정보보호</th><td>1. 위험성평가를 실시하고 결과를 기록함</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/산업안전보건법/제36조" target="_blank" data-law="산업안전보건법|제36조">산안법 제36조</a></td><td class="yn"><button type="button" data-q="17" data-a="5" data-v="Y" aria-label="17번 Y"></button></td><td class="yn"><button type="button" data-q="17" data-a="5" data-v="N" aria-label="17번 N"></button></td></tr><tr><td>2. 안전보건관리체계를 구축함(5인 이상)</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/중대재해처벌등에관한법률/제4조" target="_blank" data-law="중대재해 처벌 등에 관한 법률|제4조">중대재해법 제4조</a></td><td class="yn"><button type="button" data-q="18" data-a="5" data-v="Y" aria-label="18번 Y"></button></td><td class="yn"><button type="button" data-q="18" data-a="5" data-v="N" aria-label="18번 N"></button></td></tr><tr><td>3. 산재보상을 넘는 배상책임의 대비책이 있음</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/산업재해보상보험법/제80조" target="_blank" data-law="산업재해보상보험법|제80조">산재보험법 제80조</a></td><td class="yn"><button type="button" data-q="19" data-a="5" data-v="Y" aria-label="19번 Y"></button></td><td class="yn"><button type="button" data-q="19" data-a="5" data-v="N" aria-label="19번 N"></button></td></tr><tr><td>4. 개인정보 안전조치와 유출 대응절차가 있음</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/개인정보보호법/제29조" target="_blank" data-law="개인정보 보호법|제29조">개인정보법 제29조</a></td><td class="yn"><button type="button" data-q="20" data-a="5" data-v="Y" aria-label="20번 Y"></button></td><td class="yn"><button type="button" data-q="20" data-a="5" data-v="N" aria-label="20번 N"></button></td></tr></tbody><tbody style="--c:#47707f"><tr><th class="area" rowspan="4">6. 자금·<br>정부지원</th><td>1. 차입금 만기·금리·연대보증 현황을 파악함</td><td class="lw">경영관리 항목</td><td class="yn"><button type="button" data-q="21" data-a="6" data-v="Y" aria-label="21번 Y"></button></td><td class="yn"><button type="button" data-q="21" data-a="6" data-v="N" aria-label="21번 N"></button></td></tr><tr><td>2. 정책자금·보증 활용 가능성을 매년 점검함</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/중소기업진흥에관한법률" target="_blank" data-law="중소기업진흥에 관한 법률|">중소기업진흥법</a></td><td class="yn"><button type="button" data-q="22" data-a="6" data-v="Y" aria-label="22번 Y"></button></td><td class="yn"><button type="button" data-q="22" data-a="6" data-v="N" aria-label="22번 N"></button></td></tr><tr><td>3. 벤처·이노비즈 인증과 연구소 설립을 검토함</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/벤처기업육성에관한특별법" target="_blank" data-law="벤처기업육성에 관한 특별법|">벤처기업법</a></td><td class="yn"><button type="button" data-q="23" data-a="6" data-v="Y" aria-label="23번 Y"></button></td><td class="yn"><button type="button" data-q="23" data-a="6" data-v="N" aria-label="23번 N"></button></td></tr><tr><td>4. 고용지원금 등 정부지원을 정기 확인함</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/고용보험법/제21조" target="_blank" data-law="고용보험법|제21조">고용보험법 제21조</a></td><td class="yn"><button type="button" data-q="24" data-a="6" data-v="Y" aria-label="24번 Y"></button></td><td class="yn"><button type="button" data-q="24" data-a="6" data-v="N" aria-label="24번 N"></button></td></tr></tbody><tbody style="--c:#5d6b47"><tr><th class="area" rowspan="4">7. 가업승계·<br>지분이전</th><td>1. 최근 1년 안에 비상장주식 가치를 평가함</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/상속세및증여세법시행령/제54조" target="_blank" data-law="상속세 및 증여세법 시행령|제54조">상증령 제54조</a></td><td class="yn"><button type="button" data-q="25" data-a="7" data-v="Y" aria-label="25번 Y"></button></td><td class="yn"><button type="button" data-q="25" data-a="7" data-v="N" aria-label="25번 N"></button></td></tr><tr><td>2. 후계자와 지분 이전 일정을 정함</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/조세특례제한법/제30조의6" target="_blank" data-law="조세특례제한법|제30조의6">조특법 제30조의6</a></td><td class="yn"><button type="button" data-q="26" data-a="7" data-v="Y" aria-label="26번 Y"></button></td><td class="yn"><button type="button" data-q="26" data-a="7" data-v="N" aria-label="26번 N"></button></td></tr><tr><td>3. 가업상속공제·증여특례 요건을 확인함</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/상속세및증여세법/제18조의2" target="_blank" data-law="상속세 및 증여세법|제18조의2">상증법 제18조의2</a></td><td class="yn"><button type="button" data-q="27" data-a="7" data-v="Y" aria-label="27번 Y"></button></td><td class="yn"><button type="button" data-q="27" data-a="7" data-v="N" aria-label="27번 N"></button></td></tr><tr><td>4. 상속분쟁(유류분) 대비책을 마련함</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/민법/제1112조" target="_blank" data-law="민법|제1112조">민법 제1112조</a></td><td class="yn"><button type="button" data-q="28" data-a="7" data-v="Y" aria-label="28번 Y"></button></td><td class="yn"><button type="button" data-q="28" data-a="7" data-v="N" aria-label="28번 N"></button></td></tr></tbody><tbody style="--c:#6b5b73"><tr><th class="area" rowspan="4">8. 대표 유고·<br>보장</th><td>1. 대표 유고 시 직무대행·승계 절차를 정함</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/상법/제389조" target="_blank" data-law="상법|제389조">상법 제389조</a></td><td class="yn"><button type="button" data-q="29" data-a="8" data-v="Y" aria-label="29번 Y"></button></td><td class="yn"><button type="button" data-q="29" data-a="8" data-v="N" aria-label="29번 N"></button></td></tr><tr><td>2. 예상 상속세와 납부재원을 확보함</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/상속세및증여세법/제67조" target="_blank" data-law="상속세 및 증여세법|제67조">상증법 제67조</a></td><td class="yn"><button type="button" data-q="30" data-a="8" data-v="Y" aria-label="30번 Y"></button></td><td class="yn"><button type="button" data-q="30" data-a="8" data-v="N" aria-label="30번 N"></button></td></tr><tr><td>3. 대표의 퇴직·유고 보상 재원을 준비함</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/법인세법시행령/제44조" target="_blank" data-law="법인세법 시행령|제44조">법인세령 제44조</a></td><td class="yn"><button type="button" data-q="31" data-a="8" data-v="Y" aria-label="31번 Y"></button></td><td class="yn"><button type="button" data-q="31" data-a="8" data-v="N" aria-label="31번 N"></button></td></tr><tr><td>4. 보험 계약자·피보험자·수익자를 점검함</td><td class="lw"><a class="law" href="https://www.law.go.kr/법령/상속세및증여세법/제8조" target="_blank" data-law="상속세 및 증여세법|제8조">상증법 제8조</a></td><td class="yn"><button type="button" data-q="32" data-a="8" data-v="Y" aria-label="32번 Y"></button></td><td class="yn"><button type="button" data-q="32" data-a="8" data-v="N" aria-label="32번 N"></button></td></tr></tbody></table>
+<div class="result">
+<div class="sum"><b>분야별 N 개수</b><div class="cnt"><span>1. 정관·지배구조<i id="c1"></i></span><span>2. 재무 건전성<i id="c2"></i></span><span>3. 세무·절세<i id="c3"></i></span><span>4. 인사·노무<i id="c4"></i></span><span>5. 안전·배상·정보보호<i id="c5"></i></span><span>6. 자금·정부지원<i id="c6"></i></span><span>7. 가업승계·지분이전<i id="c7"></i></span><span>8. 대표 유고·보장<i id="c8"></i></span></div></div>
+<div class="top" data-e=""><b>우선 해결 과제</b><label>1.<input id="t1"></label><label>2.<input id="t2"></label><label>3.<input id="t3"></label></div>
+</div>
+<p class="note" data-e="">N 항목이 곧 점검의 출발점임. 해당 여부는 업종·인원·지분구조에 따라 달라 전문가 확인 필요.</p>
+<footer><span class="who" data-ct></span><span class="pg">-2/2-</span><span class="cr">ⓒ2026. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></footer>
+</article>
+</main>
+<div id="pop" hidden><div class="ph"><b></b><button type="button" aria-label="닫기">×</button></div><p></p><a target="_blank">국가법령정보센터에서 조문 보기</a></div><script>
+const T={"정관": "회사의 목적·조직·운영을 정한 기본규칙. 변경에는 주주총회 특별결의가 필요함.", "손금불산입": "회계상 비용이라도 세법상 비용으로 인정하지 않는 것. 그만큼 법인세가 늘어남.", "명의신탁": "실제 소유자와 주주명부상 명의자가 다른 상태. 요건에 해당하면 증여로 보아 과세할 수 있음.", "가지급금": "지출은 있었으나 사용처나 계정이 확정되지 않은 돈. 특수관계인 대여로 보면 인정이자 대상임.", "가수금": "입금은 있었으나 내용이 확정되지 않은 돈. 매출누락 여부를 확인받을 수 있음.", "미처분이익잉여금": "배당이나 적립으로 처분하지 않고 쌓인 이익. 비상장주식 평가액을 높이는 요인임.", "인정이자": "특수관계인에게 무상 또는 낮은 이율로 빌려준 경우 세법이 받은 것으로 보는 이자.", "경정청구": "세금을 더 냈거나 공제를 빠뜨린 경우 바로잡아 돌려 달라고 청구하는 절차. 원칙적으로 5년 이내.", "위험성평가": "사업장의 유해·위험요인을 찾아 위험을 줄이는 대책을 세우는 절차. 50인 이상 사업장 과태료는 2027.1.1.부터 적용.", "중대재해": "사망자 발생 등 법에서 정한 중대한 산업·시민 재해.", "연대보증": "주채무자와 같은 순위로 빚을 책임지는 보증. 대표 개인 재산까지 영향이 미칠 수 있음.", "비상장주식 평가": "시장가격이 없는 주식의 가치를 순손익가치와 순자산가치 등으로 계산하는 것.", "가업상속공제": "요건을 갖춘 기업을 상속할 때 상속재산에서 일정액을 공제하는 제도. 2026.12.2. 국회 통과 개정안은 2027.7.1. 이후 경영 20년 이상, 사후관리 10년, 한도 경영연수×20억원(최대 1,000억원)임. 공포 조문 확인 필요.", "상속세 재원": "상속세를 낼 현금. 상속세는 상속개시일이 속한 달의 말일부터 6개월 이내 신고·납부가 원칙임."},W={"상법|제388조": "이사의 보수는 정관에 정하지 않으면 주주총회 결의로 정함.", "상속세 및 증여세법|제45조의2": "명의신탁재산의 증여 의제.", "법인세법 시행령|제89조": "부당행위계산의 시가 산정(금전 대여의 적정 이자율 포함).", "상속세 및 증여세법 시행령|제54조": "비상장주식등의 평가.", "국세기본법|제45조의2": "경정 등의 청구.", "조세특례제한법|제29조의8": "통합고용세액공제.", "근로기준법|제17조": "근로조건의 명시(서면 교부).", "근로기준법|제43조": "임금 지급(통화·직접·전액·정기).", "산업안전보건법|제36조": "위험성평가의 실시.", "중대재해 처벌 등에 관한 법률|제6조": "중대산업재해 사업주와 경영책임자등의 처벌.", "상속세 및 증여세법|제18조의2": "가업상속공제. 2026.12.2. 개정안 국회 통과, 2027.7.1. 시행분 공포 조문 확인 필요.", "조세특례제한법|제30조의6": "가업의 승계에 대한 증여세 과세특례. 2027.7.1. 이후 증여분 요건 강화.", "상속세 및 증여세법|제67조": "상속세 과세표준 신고.", "상속세 및 증여세법|제8조": "상속재산으로 보는 보험금.", "상법|제317조": "설립등기와 변경등기.", "법인세법 시행령|제44조": "퇴직급여의 손금불산입.", "상법|제373조": "총회의 의사록.", "상법|제462조": "이익의 배당.", "법인세법|제116조": "지출증명서류의 수취 및 보관.", "소득세법|제22조": "퇴직소득.", "법인세법|제27조의2": "업무용승용차 관련비용의 손금불산입 특례.", "최저임금법|제6조": "최저임금의 효력.", "근로기준법|제36조": "금품 청산.", "근로기준법|제93조": "취업규칙의 작성·신고.", "중대재해 처벌 등에 관한 법률|제4조": "사업주와 경영책임자등의 안전 및 보건 확보의무.", "산업재해보상보험법|제80조": "다른 보상이나 배상과의 관계.", "개인정보 보호법|제29조": "안전조치의무.", "고용보험법|제21조": "고용창출의 지원.", "민법|제1112조": "유류분의 권리자와 유류분.", "상법|제389조": "대표이사.", "중소기업진흥에 관한 법률|": "중소기업 자금지원 등의 근거 법률.", "벤처기업육성에 관한 특별법|": "벤처기업 확인과 지원의 근거 법률."},K='bizcheck_v1';let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const bs=[...document.querySelectorAll('.yn button')],ins=[...document.querySelectorAll('input')];
+function draw(){bs.forEach(b=>b.classList.toggle('on',S['q'+b.dataset.q]===b.dataset.v));
+for(let a=1;a<=8;a++){const r=bs.filter(b=>b.dataset.a==a&&b.dataset.v==='N');const done=bs.some(b=>b.dataset.a==a&&S['q'+b.dataset.q]);
+document.getElementById('c'+a).textContent=done?r.filter(b=>b.classList.contains('on')).length+'개':''}}
+bs.forEach(b=>b.onclick=()=>{const k='q'+b.dataset.q;S[k]=S[k]===b.dataset.v?'':b.dataset.v;save();draw()});
+ins.forEach(i=>{i.value=S[i.id]||'';i.oninput=()=>{S[i.id]=i.value;save()}});
+document.getElementById('rs').onclick=()=>{if(!confirm('입력한 체크 내용을 모두 지울까요?'))return;S={};save();ins.forEach(i=>i.value='');draw()};
+document.getElementById('prt').onclick=()=>window.print();
+const tg=document.getElementById('tg'),PK='slgfc_ct_print';
+function who(h){document.body.classList.toggle('nowho',h);tg.textContent=h?'담당자 정보 보이기':'담당자 정보 숨기기'}
+try{who(localStorage.getItem(PK)==='hide')}catch(e){}
+tg.onclick=()=>{const h=!document.body.classList.contains('nowho');who(h);try{localStorage.setItem(PK,h?'hide':'show')}catch(e){}document.documentElement.classList.toggle('slgct-nop',h)};
+const pop=document.getElementById('pop'),ph=pop.querySelector('.ph');
+function show(t,d,u){pop.querySelector('b').textContent=t;pop.querySelector('p').textContent=d;const a=pop.querySelector('a');a.hidden=!u;a.style.display=u?'block':'none';if(u)a.href=u;pop.hidden=false}
+document.addEventListener('click',e=>{if(document.body.classList.contains('editing')){if(e.target.closest('.law'))e.preventDefault();return}const t=e.target.closest('.term'),l=e.target.closest('.law');
+if(t)show(t.dataset.term,T[t.dataset.term]);if(l){e.preventDefault();const[n,a]=l.dataset.law.split('|');show((n+' '+a).trim(),W[l.dataset.law]||'',l.href)}});
+ph.querySelector('button').onclick=()=>pop.hidden=true;
+ph.onpointerdown=e=>{if(e.target.tagName==='BUTTON')return;const r=pop.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;ph.setPointerCapture(e.pointerId);
+ph.onpointermove=m=>{pop.style.margin=0;pop.style.left=m.clientX-dx+'px';pop.style.top=m.clientY-dy+'px'};ph.onpointerup=()=>ph.onpointermove=null};
+draw();
+</script><script src="../contacts.js"></script><script data-adm="">(function(){
+'use strict';
+var FN='ceo_checklist_admin.html',VN='ceo_checklist.html';
+var GH={o:'yangji-madang',r:'SLGFC',b:'main',pa:'consult/'+FN,pv:'consult/'+VN};
+var TKEY='info_gh_token',LKEY='ceochk_edit';
+var D=document,root=D.documentElement,editing=false;
+var verHtml=root.getAttribute('data-ver')||'0',baseVer=verHtml;
+function $(i){return D.getElementById(i)}
+function gst(m,w){var e=$('gst');e.textContent=m;e.style.color=w?'#a5372f':'#1e410e'}
+function sheets(){return [].slice.call(D.querySelectorAll('.sheet'))}
+function clean(n){
+  [].forEach.call(n.querySelectorAll('[contenteditable],[data-ed]'),function(e){e.removeAttribute('contenteditable');e.removeAttribute('data-ed')});
+  [].forEach.call(n.querySelectorAll('.yn button'),function(e){e.classList.remove('on')});
+  [].forEach.call(n.querySelectorAll('.cnt i'),function(e){e.textContent=''});
+  [].forEach.call(n.querySelectorAll('[data-ct]'),function(e){e.textContent=''});
+}
+function overflow(){var bad=[];sheets().forEach(function(s,i){var o=s.scrollHeight>s.clientHeight+2;
+  [].forEach.call(s.querySelectorAll('.card'),function(c){if(c.scrollHeight>c.clientHeight+2)o=true});if(o)bad.push((i+1)+'쪽')});return bad}
+function save(){
+  try{localStorage.setItem(LKEY,JSON.stringify({from:verHtml,ver:baseVer,html:sheets().map(function(s){var c=s.cloneNode(true);clean(c);return c.innerHTML})}))}catch(e){}
+  var b=overflow();if(b.length)gst(b.join(', ')+' : 내용이 한 쪽(칸)을 넘었습니다. 글을 줄여 주세요.',true);
+}
+/* 이 브라우저에 임시 저장된 수정본 적용 : 화면 동작 스크립트를 다시 연결하기 위해 새로 고친 직후에 적용 */
+(function(){
+  var sv=null;try{sv=JSON.parse(localStorage.getItem(LKEY)||'null')}catch(e){}
+  if(!sv||!(sv.from===verHtml||sv.ver===verHtml))return;
+  var changed=false;
+  sheets().forEach(function(s,i){
+    var meta={};[].forEach.call(s.querySelectorAll('input'),function(x){meta[x.id]=x.value});
+    var tmp=D.createElement('div');tmp.innerHTML=sv.html[i]||'';if(!tmp.firstChild)return;
+    /* 입력칸·체크버튼은 원래 요소를 그대로 두고 글자 영역만 바꿈 */
+    var a=s.querySelectorAll('[data-e]'),b=tmp.querySelectorAll('[data-e]');
+    [].forEach.call(a,function(el,k){if(b[k])el.innerHTML=b[k].innerHTML});
+  });
+  baseVer=sv.ver||baseVer;
+})();
+function skip(el){return el.matches('svg,input,button,script,style,[data-ct],[data-adm],.yn,.pg')}
+function hosts(rt){var out=[];(function w(el){if(skip(el))return;
+  if([].some.call(el.childNodes,function(n){return n.nodeType===3&&n.nodeValue.trim()})){out.push(el);return}
+  [].forEach.call(el.children,w)})(rt);return out}
+function setEdit(on){
+  editing=on;D.body.classList.toggle('editing',on);$('bEdit').textContent=on?'편집 완료·저장':'글자 편집';
+  if(on)sheets().forEach(function(r){hosts(r).forEach(function(h){if(h.querySelector('input,.cnt'))return;h.setAttribute('contenteditable','true')})});
+  else{[].forEach.call(D.querySelectorAll('[contenteditable]'),function(h){h.removeAttribute('contenteditable')});save()}
+}
+D.addEventListener('input',function(e){if(editing&&e.target.closest&&e.target.closest('[contenteditable]'))save()});
+$('bEdit').onclick=function(){setEdit(!editing)};
+function buildHtml(ver,mode){
+  if(editing)setEdit(false);
+  var doc=root.cloneNode(true);doc.setAttribute('data-ver',ver);doc.removeAttribute('class');doc.removeAttribute('style');
+  clean(doc);
+  [].forEach.call(doc.querySelectorAll('#abx,#abxF,#abxSel,#abxTip,#slgctCss,#ctPr,#bShare,#slgShareCss,script[data-goatcounter],script[src*="gc.zgo.at"]'),function(e){e.remove()});
+  var g=doc.querySelector('#gst');if(g)g.textContent='';
+  var bd=doc.querySelector('body');bd.removeAttribute('class');bd.removeAttribute('style');
+  var p=doc.querySelector('#pop');p.setAttribute('hidden','');p.removeAttribute('style');
+  doc.querySelector('#tg').textContent='담당자 정보 숨기기';
+  if(mode==='view'){
+    [].forEach.call(doc.querySelectorAll('[data-adm]'),function(e){e.remove()});
+    var t=doc.querySelector('title');t.textContent=t.textContent.replace(/ · 편집$/,'');
+  }
+  return '<!DOCTYPE html>\n'+doc.outerHTML;
+}
+function b64(s){var b=new TextEncoder().encode(s),o='',i;for(i=0;i<b.length;i+=8192)o+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(o)}
+function d64(s){var b=atob(s.replace(/\n/g,'')),u=new Uint8Array(b.length),i;for(i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new TextDecoder().decode(u)}
+function api(tk,p,opt){return fetch('https://api.github.com/repos/'+GH.o+'/'+GH.r+'/contents/'+p+(opt&&opt.q||''),{method:opt&&opt.m||'GET',cache:'no-store',headers:{'Authorization':'Bearer '+tk,'Accept':'application/vnd.github+json'},body:opt&&opt.body})}
+async function push(tk){
+  try{
+    if(editing)setEdit(false);gst('GitHub 확인 중...');
+    var rv=await api(tk,GH.pv,{q:'?ref='+GH.b});
+    if(rv.status===401||rv.status===403){try{localStorage.removeItem(TKEY)}catch(e){}gst('토큰 권한을 확인하세요(Contents 쓰기 권한 필요).',true);return}
+    var rem='';if(rv.ok){var m=/<html[^>]*data-ver="(\d+)"/.exec(d64((await rv.json()).content));rem=m?m[1]:''}
+    if(rem&&rem!==baseVer&&rem!==verHtml&&!confirm('GitHub에 이 화면과 다른 최신 수정본이 있습니다.\n그대로 덮어쓸까요?')){gst('취소했습니다.');return}
+    var ver=String(Date.now()),msg='ceo_checklist: 웹 편집 반영';
+    var files=[[GH.pa,buildHtml(ver,'admin')],[GH.pv,buildHtml(ver,'view')]];
+    for(var i=0;i<files.length;i++){
+      var cur=await api(tk,files[i][0],{q:'?ref='+GH.b}),sha=cur.ok?(await cur.json()).sha:undefined;
+      var r=await api(tk,files[i][0],{m:'PUT',body:JSON.stringify({message:msg,content:b64(files[i][1]),branch:GH.b,sha:sha})});
+      if(!r.ok){gst('반영 실패('+r.status+') : '+files[i][0],true);return}
+    }
+    baseVer=ver;save();gst('반영 완료 : 편집·조회 페이지가 갱신되었습니다(1~2분 소요).');
+  }catch(e){gst('오류 : '+e.message,true)}
+}
+$('bGh').onclick=function(){
+  var tk='';try{tk=localStorage.getItem(TKEY)||''}catch(e){}
+  if(!tk){tk=(prompt('GitHub 토큰(Contents 쓰기 권한)을 입력하세요.\n이 브라우저에만 저장됩니다.')||'').trim();
+    if(!tk)return;if(/[^\x21-\x7e]/.test(tk)){gst('토큰에 한글·공백이 섞여 있습니다.',true);return}try{localStorage.setItem(TKEY,tk)}catch(e){}}
+  push(tk);
+};
+$('bTk').onclick=function(){if(confirm('저장된 GitHub 토큰을 삭제할까요?')){try{localStorage.removeItem(TKEY)}catch(e){}gst('토큰을 삭제했습니다.')}};
+$('bRst').onclick=function(){if(confirm('임시 저장된 수정 내용을 지우고 마지막 반영 상태로 되돌릴까요?')){try{localStorage.removeItem(LKEY)}catch(e){}location.reload()}};
+window.__emkAdm={cfgChanged:save,buildHtml:buildHtml};
+})();
+</script><script data-adm="" src="../admtools.js"></script><script data-adm="" src="../share.js"></script></body></html>
