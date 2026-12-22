@@ -56,7 +56,7 @@ table.myth tr:nth-child(even) td.o{background:var(--redl)}table.myth tr:nth-chil
 .pf{display:flex;justify-content:flex-end;gap:12px;align-items:flex-end;margin:10px 0 0;padding-top:4px;border-top:1.5px solid var(--gold);font-size:11px}
 .pf .l{margin-right:auto;color:var(--navy);font-weight:700;font-size:12px}.pf .l:empty{display:none}.pf .r{font-size:10px;color:var(--navy)}
 @media(max-width:640px){.g3,.g4,.g5{grid-template-columns:1fr 1fr}.g6{grid-template-columns:1fr}.ttl{flex-wrap:wrap}.tl{grid-template-columns:76px 1fr}}
-@media print{
+@media print{section:has(>h3#s6){break-before:page;page-break-before:always}
  @page{size:A4 portrait;margin:8mm 9mm 13mm;@bottom-left{content:var(--ct);font:700 7.4pt system-ui,'Malgun Gothic',sans-serif;color:#661754;white-space:nowrap;vertical-align:top;padding-top:2mm;border-top:.4mm solid #b08435}@bottom-right{content:var(--cr);font:7.4pt system-ui,'Malgun Gothic',sans-serif;color:#661754;white-space:nowrap;vertical-align:top;padding-top:2mm;border-top:.4mm solid #b08435}@bottom-center{content:"-" counter(page) "/" counter(pages) "-";font:700 7.4pt system-ui,'Malgun Gothic',sans-serif;color:#661754;white-space:nowrap;vertical-align:top;padding-top:2mm;border-top:.4mm solid #b08435}}
  html,body{background:#fff}.bar{display:none!important}
  body{font-size:10pt;line-height:1.36}  /* 인쇄 안전장치: 줄간격 1.45→1.36 (마지막 쪽이 꽉 차 있어 PC 글꼴 차이로 한 줄만 넘어가던 위험 제거, 글자 폭 +10% 조건까지 검증) */
