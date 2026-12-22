@@ -21,7 +21,7 @@ a{color:#aa1186}a.lw{text-decoration:underline dotted;color:inherit}a.lw:hover{c
 .toc{margin:6px 0 0;font-size:12px;color:var(--mut);text-align:center;padding:3px 6px;border:1px dashed var(--line);border-radius:5px}
 section{margin-top:12px}
 h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:17px;color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:3px;break-after:avoid;page-break-after:avoid}
-h3 span{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#f1dcab;font-size:13px}
+h3 span{display:inline;color:inherit;font-size:inherit}h3 span::after{content:". "}
 h4{margin:10px 0 4px;font-size:14px;color:var(--navy);border-left:4px solid var(--gold);padding-left:7px;break-after:avoid;page-break-after:avoid}
 .lead{margin:4px 0 6px}
 .bl{margin:4px 0 0;padding-left:18px}.bl li{margin-bottom:3px}
@@ -57,7 +57,7 @@ table.myth tr:nth-child(even) td.o{background:var(--redl)}table.myth tr:nth-chil
 .pf .l{margin-right:auto;color:var(--navy);font-weight:700;font-size:12px}.pf .l:empty{display:none}.pf .r{font-size:10px;color:var(--navy)}
 @media(max-width:640px){.g3,.g4,.g5{grid-template-columns:1fr 1fr}.g6{grid-template-columns:1fr}.ttl{flex-wrap:wrap}.tl{grid-template-columns:76px 1fr}}
 @media print{section:has(>h3#s6){break-before:page;page-break-before:always}
- @page{size:A4 portrait;margin:8mm 9mm 13mm;@bottom-left{content:var(--ct);font:700 7.4pt system-ui,'Malgun Gothic',sans-serif;color:#661754;white-space:nowrap;vertical-align:top;padding-top:2mm;border-top:.4mm solid #b08435}@bottom-right{content:var(--cr);font:7.4pt system-ui,'Malgun Gothic',sans-serif;color:#661754;white-space:nowrap;vertical-align:top;padding-top:2mm;border-top:.4mm solid #b08435}@bottom-center{content:"-" counter(page) "/" counter(pages) "-";font:700 7.4pt system-ui,'Malgun Gothic',sans-serif;color:#661754;white-space:nowrap;vertical-align:top;padding-top:2mm;border-top:.4mm solid #b08435}}
+ 
  html,body{background:#fff}.bar{display:none!important}
  body{font-size:10pt;line-height:1.36}  /* 인쇄 안전장치: 줄간격 1.45→1.36 (마지막 쪽이 꽉 차 있어 PC 글꼴 차이로 한 줄만 넘어가던 위험 제거, 글자 폭 +10% 조건까지 검증) */
  .sheet{max-width:none;width:auto;margin:0;padding:0;box-shadow:none}
@@ -73,7 +73,7 @@ table.myth tr:nth-child(even) td.o{background:var(--redl)}table.myth tr:nth-chil
  a{color:inherit}.fn a{color:var(--red)}
 }
 </style>
-<script>if(window.self!==window.top&&/[?&]embed=1/.test(location.search))document.documentElement.classList.add("emb");</script><style>html.emb .bar{display:none!important}html.emb body{padding-top:0!important}</style></head><body>
+<script>if(window.self!==window.top&&/[?&]embed=1/.test(location.search))document.documentElement.classList.add("emb");</script><style>html.emb .bar{display:none!important}html.emb body{padding-top:0!important}</style><link rel="stylesheet" href="aol_pf.css"><script src="aol_pf.js"></script></head><body>
 <div class="bar"><a class="btn" id="goInfo" href="aol.html#sum">요약</a><button id="pr">인쇄</button></div>
 <main class="sheet" id="sheet">
 <header class="ttl"><h1>정관컨설팅 A to Z</h1><div class="sub">정관의 법적 개념부터 기재사항, 미이행 위험, 오해와 진실, 판례까지</div><div class="qd">기준일 <b id="qd">2026.11.28</b></div></header>
