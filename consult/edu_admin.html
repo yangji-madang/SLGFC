@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>교육훈련 지원제도 관리</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Malgun Gothic','Noto Sans CJK KR',sans-serif;font-size:8.5pt;color:#1d2733;word-break:keep-all;background:#eef1f6}
+.tb{position:sticky;top:0;z-index:9;display:flex;gap:5px;flex-wrap:wrap;align-items:center;background:#1f3a5f;color:#fff;padding:6px 10px}
+.tb button,.tb select,.tb input{font:inherit;font-size:8.5pt;padding:3px 8px;border:1px solid #cbd5e3;border-radius:4px;background:#fff;color:#1f3a5f}
+.tb input[type=color]{width:34px;padding:0;height:26px}.tb .slgct-pr{color:#fff}
+#st{padding:4px 10px;background:#fff6dc;font-size:9.5pt}
+.main{display:flex;gap:8px;padding:8px}
+#list{width:240px;flex:none;background:#fff;border-radius:6px;padding:4px;max-height:80vh;overflow:auto}
+#list button{display:block;width:100%;text-align:left;font:inherit;border:0;border-bottom:1px solid #e3e8ef;background:#fff;padding:5px 6px;cursor:pointer}
+#list button.on{background:#e8edf4;font-weight:800}
+#form{flex:1;background:#fff;border-radius:6px;padding:8px 12px;min-width:0}
+.f{margin-bottom:7px}.f>b{display:block;background:#e8edf4;color:#1f3a5f;padding:2px 6px;font-size:9.5pt}
+.ed{border:1px solid #d5dde8;background:#fffdf2;padding:4px 8px;min-height:1.8em;line-height:1.45}
+input.n{font:inherit;width:100%;padding:3px 6px;border:1px solid #d5dde8;background:#fffdf2}
+footer{display:flex;justify-content:space-between;padding:6px 12px;font-size:9.5pt;color:#566578}footer span:last-child{margin-left:auto}
+@media(max-width:700px){.main{flex-direction:column}#list{width:auto;max-height:30vh}}
+@page{size:A4 portrait;margin:8mm 8mm 13mm}
+@media print{.tb,#st,#list{display:none!important}body{background:#fff}.main{padding:0}.ed{background:#fff}.f{break-inside:avoid}}
+</style></head>
+<body>
+<div class="tb"><b>교육훈련 지원제도 관리</b>
+<select id="ff"><option value="">글꼴</option><option>맑은 고딕</option><option>돋움</option><option>바탕</option><option>굴림</option></select>
+<select id="fs"><option value="">크기</option><option value="1">아주 작게</option><option value="2">작게</option><option value="3">보통</option><option value="4">크게</option><option value="5">아주 크게</option></select>
+<input type="color" id="fc" title="글자색"><button data-c="bold"><b>B</b></button><button data-c="underline"><u>U</u></button><button data-c="italic"><i>I</i></button><button data-c="removeFormat">서식 지움</button>
+<input type="password" id="tk" placeholder="GitHub 토큰">
+<button id="sv">GitHub 저장</button><button id="dl">JSON 내려받기</button><button id="vw">조회 페이지</button><button id="prt">인쇄</button><span id="ctMount"></span></div>
+<div id="st">왼쪽에서 항목을 고른 뒤 노란 칸을 수정하십시오. 칸 안에서 Enter를 누르면 항목 줄이 나뉩니다. 수정 후 「GitHub 저장」을 누르면 조회 페이지에 반영됩니다.</div>
+<div class="main"><div id="list"></div><div id="form"></div></div>
+<footer><span data-ct></span><span>ⓒ2026. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></footer>
+<script>
+var REPO='yangji-madang/SLGFC',PATH='consult/edu.json',D,cur=0,dirty=false;
+var $=function(s){return document.querySelector(s)};
+function st(m){$('#st').textContent=m}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function toHtml(v){return Array.isArray(v)?v.map(function(x){return '<div>'+(x||'<br>')+'</div>'}).join(''):String(v==null?'':v)}
+function split(h){return h.replace(/<div[^>]*>/gi,'\n').replace(/<\/div>/gi,'').replace(/<br\s*\/?>/gi,'\n').replace(/&nbsp;/g,' ').split('\n').map(function(x){return x.trim()}).filter(Boolean)}
+function field(box,label,obj,key){var w=el('div','f');w.appendChild(el('b','',label));var e=el('div','ed');e.contentEditable='true';e.innerHTML=toHtml(obj[key]);
+ var arr=Array.isArray(obj[key]);e.oninput=function(){var p=split(e.innerHTML);obj[key]=arr?p:p.join('<br>');dirty=true};
+ e.onpaste=function(v){v.preventDefault();document.execCommand('insertText',false,(v.clipboardData||window.clipboardData).getData('text/plain'))};w.appendChild(e);box.appendChild(w)}
+function num(box,label,obj,key){var w=el('div','f');w.appendChild(el('b','',label));var e=el('input','n');e.type='number';e.value=obj[key]==null?'':obj[key];e.oninput=function(){obj[key]=e.value===''?null:Number(e.value);dirty=true};w.appendChild(e);box.appendChild(w)}
+var NAMES=['기본 정보·기준일','공통 check·참고','제도변경확인'];
+function list(){var l=$('#list');l.textContent='';NAMES.concat(D.items.map(function(i){return i.name.replace(/<[^>]+>/g,'')})).forEach(function(n,k){var b=el('button',k===cur?'on':'',n);b.onclick=function(){cur=k;list();form()};l.appendChild(b)})}
+function form(){var f=$('#form');f.textContent='';
+ if(cur===0){field(f,'제목',D.meta,'title');field(f,'부제',D.meta,'sub');field(f,'기준일',D.meta,'basis');field(f,'유의사항',D.meta,'notice');return}
+ if(cur===1){field(f,'공통 check사항',D,'common');field(f,'참고 사업',D,'ref');return}
+ if(cur===2){D.changes.forEach(function(c,k){field(f,(k+1)+'. 제목',c,'t');field(f,'내용',c,'c');field(f,'확인 필요 사항',c,'n')});return}
+ var i=D.items[cur-NAMES.length];
+ [['name','제도명'],['org','주관부서'],['tg','대상'],['req','요건'],['ben','혜택'],['lim','제한조건'],['when','신청시기'],['how','신청방법'],['chk','핵심 check사항'],['chg','2026년 대비 주요 변경']].forEach(function(x){field(f,x[1],i,x[0])});
+ num(f,'2026년 예산(억원)',i.bud,'y26');num(f,'2027년 예산(억원)',i.bud,'y27');field(f,'예산 구분(확정 보도·정부안)',i.bud,'st');field(f,'예산 설명',i.bud,'note')}
+['#ff','#fs','#fc'].forEach(function(s){$(s).addEventListener('change',function(){if(this.value)document.execCommand({'#ff':'fontName','#fs':'fontSize','#fc':'foreColor'}[s],false,this.value);var a=document.activeElement;if(a&&a.oninput)a.oninput();if(s!=='#fc')this.value=''})});
+Array.prototype.forEach.call(document.querySelectorAll('[data-c]'),function(b){b.onmousedown=function(e){e.preventDefault()};b.onclick=function(){document.execCommand(b.dataset.c);var a=document.activeElement;if(a&&a.oninput)a.oninput()}});
+function json(){return JSON.stringify(D,null,1)}
+$('#dl').onclick=function(){var a=el('a');a.href=URL.createObjectURL(new Blob([json()],{type:'application/json'}));a.download='edu.json';a.click()};
+$('#vw').onclick=function(){window.open('edu.html','_blank')};$('#prt').onclick=function(){window.print()};
+try{$('#tk').value=localStorage.getItem('info_gh_token')||''}catch(e){}
+function b64(s){var u=new TextEncoder().encode(s),r='';for(var i=0;i<u.length;i++)r+=String.fromCharCode(u[i]);return btoa(r)}
+$('#sv').onclick=function(){var t=$('#tk').value.trim();if(!t)return st('GitHub 토큰을 먼저 입력하십시오.');try{localStorage.setItem('info_gh_token',t)}catch(e){}
+ var api='https://api.github.com/repos/'+REPO+'/contents/'+PATH,h={Authorization:'Bearer '+t,Accept:'application/vnd.github+json'};st('저장 중…');
+ fetch(api,{headers:h,cache:'no-store'}).then(function(r){if(r.status===404)return {};if(!r.ok)throw new Error(r.status);return r.json()}).then(function(o){
+  return fetch(api,{method:'PUT',headers:h,body:JSON.stringify({message:'교육훈련 지원제도 수정',content:b64(json()),sha:o.sha})})}).then(function(r){if(!r.ok)throw new Error(r.status);dirty=false;st('저장했습니다. 1~2분 후 조회 페이지에 반영됩니다.')}).catch(function(e){st('저장 실패 ('+e.message+'). 토큰 권한과 연결 상태를 확인하십시오.')})};
+window.onbeforeunload=function(e){if(dirty){e.preventDefault();e.returnValue=''}};
+fetch('edu.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){D=j;list();form()}).catch(function(){st('edu.json을 불러오지 못했습니다.')});
+</script>
+<script src="../contacts.js"></script>
+<script src="../copyright.js"></script>
+<script src="../gc.js"></script>
+<script src="../share.js"></script>
+<script src="../pagenum.js"></script>
+</body></html>
