@@ -137,20 +137,6 @@
        "pin": false
       },
       {
-       "label": "출산.육아지원제도",
-       "url": "https://yangji-madang.github.io/SLGFC/luvmom/baby_child.html",
-       "tags": [
-        "출산",
-        "육아",
-        "모성보호"
-       ],
-       "pin": false
-      },
-      {
-       "br": true,
-       "pin": false
-      },
-      {
        "label": "가업승계",
        "url": "https://yangji-madang.github.io/SLGFC/consult/biz_succession.html",
        "tags": [
@@ -170,6 +156,20 @@
         "가업승계",
         "가업상속",
         "가업증여"
+       ],
+       "pin": false
+      },
+      {
+       "br": true,
+       "pin": false
+      },
+      {
+       "label": "출산.육아지원제도",
+       "url": "https://yangji-madang.github.io/SLGFC/luvmom/baby_child.html",
+       "tags": [
+        "출산",
+        "육아",
+        "모성보호"
        ],
        "pin": false
       },
