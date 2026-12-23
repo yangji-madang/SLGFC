@@ -28,16 +28,18 @@ body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','Apple SD Go
 <div id="top">
   <h1 id="ttl">중소기업·소상공인 정부지원·세제지원</h1>
   <span id="asof">기준일 : -</span>
-  <button type="button" class="lk" id="prtall" title="개요·현황표·필요서류를 한 번에 인쇄">전체인쇄</button><button type="button" class="lk" id="prt">인쇄</button>
+  <button type="button" class="lk" id="prtall" title="인포그래픽·개요·현황표·필요서류를 한 번에 인쇄">전체인쇄</button><button type="button" class="lk" id="prt">인쇄</button>
 </div>
 <nav class="tabs" id="tabs" role="tablist">
-  <button type="button" data-t="ov" class="on">개요 (도식)</button>
+  <button type="button" data-t="info" class="on">인포그래픽</button>
+  <button type="button" data-t="ov">개요 (도식)</button>
   <button type="button" data-t="tb">현황표</button>
   <button type="button" data-t="doc">필요서류</button>
   <button type="button" data-t="find">내 회사지원제도 찾기</button>
   <button type="button" data-t="my">내 회사 지원제도</button>
 </nav>
 <div id="frames">
+  <iframe id="f-info" title="인포그래픽"></iframe>
   <iframe id="f-view" title="개요·현황표"></iframe>
   <iframe id="f-doc" title="필요서류"></iframe>
   <iframe id="f-find" title="내 회사지원제도 찾기"></iframe>
@@ -53,14 +55,14 @@ body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','Apple SD Go
   var G=GS, $=function(i){return document.getElementById(i);};
   G.load(); G.setTop();
   document.title=(G.cfg.title||'정부지원·세제지원')+(G.preview?' (미리보기)':'');
-  var TABS={ov:'f-view',tb:'f-view',doc:'f-doc',find:'f-find',my:'f-my'}, SRC={'f-view':'gov_support_view.html','f-doc':'gov_support_doc.html','f-find':'gov_support_find.html','f-my':'gov_support_match.html'};
+  var TABS={info:'f-info',ov:'f-view',tb:'f-view',doc:'f-doc',find:'f-find',my:'f-my'}, SRC={'f-info':'gov_support_info.html','f-view':'gov_support_view.html','f-doc':'gov_support_doc.html','f-find':'gov_support_find.html','f-my':'gov_support_match.html'};
   var PRE=G.preview?'&preview=1':'';
-  var Q0=G.fromQS(location.search), R={sido:Q0.sido||'',sigun:Q0.sigun||'',nc:!!Q0.nc}, cur='ov', ready={}, pend=null;
+  var Q0=G.fromQS(location.search), R={sido:Q0.sido||'',sigun:Q0.sigun||'',nc:!!Q0.nc}, cur='info', ready={}, pend=null;
   function qs(){var p='embed=1';if(R.sido){p+='&sido='+encodeURIComponent(R.sido);if(R.sigun)p+='&sg='+encodeURIComponent(R.sigun);if(R.nc)p+='&nc=1';}return '?'+p+PRE;}
   function post(id,m){var f=$(id);if(f&&f.contentWindow&&ready[id])f.contentWindow.postMessage(m,location.origin);}
   function load(id){var f=$(id);if(!f.getAttribute('src'))f.src=SRC[id]+qs();}
   function show(t,noHash){
-    if(!TABS[t])t='ov'; cur=t;
+    if(!TABS[t])t='info'; cur=t;
     Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){var on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
     Array.prototype.forEach.call(document.querySelectorAll('#frames iframe'),function(f){f.classList.toggle('on',f.id===TABS[t]);});
     load(TABS[t]);
@@ -70,7 +72,7 @@ body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','Apple SD Go
   }
   window.addEventListener('message',function(e){
     if(e.origin!==location.origin||!e.data||!e.data.gs)return;
-    var id=null;['f-view','f-doc','f-find','f-my'].forEach(function(i){var w=$(i).contentWindow;if(w&&w===e.source)id=i;});
+    var id=null;['f-info','f-view','f-doc','f-find','f-my'].forEach(function(i){var w=$(i).contentWindow;if(w&&w===e.source)id=i;});
     if(!id)return;
     if(e.data.gs==='ready'){
       ready[id]=true;
@@ -78,13 +80,13 @@ body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','Apple SD Go
       if(id==='f-view')post(id,{gs:'vt',t:(cur==='tb'?'tb':'ov')});
       if(R.sido)post(id,{gs:'region',r:R});
       else if(e.data.r&&e.data.r.sido){/* 화면에 저장된 지역이 있으면 공유 지역으로 채택 */
-        R=e.data.r; ['f-view','f-doc','f-find','f-my'].forEach(function(i){if(i!==id)post(i,{gs:'region',r:R});});
+        R=e.data.r; ['f-info','f-view','f-doc','f-find','f-my'].forEach(function(i){if(i!==id)post(i,{gs:'region',r:R});});
       }
     }else if(e.data.gs==='item'){
       if(id!=='f-view'){pend=e.data.id;show('tb');if(ready['f-view']){post('f-view',{gs:'item',id:pend});pend=null;}}
     }else if(e.data.gs==='region'){
       R=e.data.r;
-      ['f-view','f-doc','f-find','f-my'].forEach(function(i){if(i!==id)post(i,{gs:'region',r:R});});
+      ['f-info','f-view','f-doc','f-find','f-my'].forEach(function(i){if(i!==id)post(i,{gs:'region',r:R});});
     }
   });
   $('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(b.dataset.t);});
@@ -92,6 +94,7 @@ body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','Apple SD Go
     /* 문서 탭(개요·현황표 인쇄용 + 필요서류 전체 탭)을 한 번에 인쇄. 지원제도 찾기·내 회사 지원제도는 입력 결과 화면이라 제외 */
     var q=qs().slice(1);
     PrintAll.mergeRun([
+      {url:'gov_support_info.html',query:q,width:1280},
       {url:'gov_support_print.html',query:q,width:1280},
       {url:'gov_support_doc.html',query:q,width:1280,prep:function(w,d){
         Array.prototype.forEach.call(d.querySelectorAll('#ptb input[data-pt]'),function(c){c.checked=true;});
@@ -99,8 +102,8 @@ body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','Apple SD Go
     ]);
   });
   $('prt').addEventListener('click',function(){post(TABS[cur],{gs:'print'});});
-  window.addEventListener('hashchange',function(){show((location.hash||'#ov').slice(1),true);});
-  var h=(location.hash||'#ov').slice(1); show(TABS[h]?h:'ov',true);
+  window.addEventListener('hashchange',function(){show((location.hash||'#info').slice(1),true);});
+  var h=(location.hash||'#info').slice(1); show(TABS[h]?h:'info',true);
 })();
 </script>
 <script src="../printall.js"></script>

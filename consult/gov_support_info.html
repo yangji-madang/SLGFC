@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>인포그래픽 : 2027년 정부지원·세제지원 한눈에 보기</title>
+<link rel="stylesheet" href="gov_support.css?v=20261214a">
+<style>
+:root{--nv:#1f3550;--nv2:#3a5a82;--ln:#b9c7d8;--bg:#eef2f7;--gd:#c9a24a;--mut:#5a6b80;--tx:#22364f}
+html,body{background:var(--bg)}
+body{display:block;min-height:0;margin:0}
+#top{max-width:210mm;margin:0 auto}
+.sheet{width:210mm;height:296.5mm;margin:10px auto;background:#fff;padding:5.5mm 6.5mm 5mm;display:flex;flex-direction:column;box-shadow:0 2px 14px rgba(31,53,80,.18);overflow:hidden;position:relative;break-after:page;page-break-after:always;box-sizing:border-box}
+.ttl{display:flex;align-items:center;gap:3mm;border-radius:2.4mm;padding:2.4mm 4mm 1.8mm;color:#fff;border-bottom:.9mm solid var(--gd);background:linear-gradient(110deg,#1f3550 0%,#2d4a6e 55%,#3f6690 100%)}
+.ttl h1{flex:none;font-size:16pt;line-height:1.1;white-space:nowrap;letter-spacing:-.01em;font-weight:800;margin:0;color:#fff}
+.ttl .sub{font-size:8.6pt;font-weight:700;line-height:1.34;flex:1;border-left:1px solid rgba(255,255,255,.6);padding-left:3.2mm;min-width:0}
+.ttl .chips{flex:none;margin-left:auto;display:flex;flex-direction:column;gap:.8mm;align-items:flex-end}
+.ttl .qd{font-size:8.2pt;font-weight:800;color:#fff}
+.ttl .chp{font-size:8.4pt;font-weight:800;padding:0 2.6mm;border:1.2px solid rgba(255,255,255,.85);border-radius:4mm;color:#fff;white-space:nowrap}
+.main{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;gap:1.6mm}
+/* 핵심 지표 */
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6mm;margin-top:1.2mm}
+.kp>div{border:1px solid #d3dce8;border-radius:2mm;background:#f6f8fb;padding:1mm 2mm;line-height:1.3}
+.kp small{display:block;font-size:6.8pt;color:var(--mut);font-weight:700}
+.kp b{display:block;font-size:9.6pt;color:var(--nv);font-weight:800}
+.kp em{font-style:normal;font-size:6.4pt;font-weight:800;color:#2f6b57}
+/* 구획 */
+.sec{display:flex;flex-direction:column;border-radius:2mm;overflow:hidden;border:1px solid var(--sb)}
+.sec.fr{flex:1 1 0;min-height:0}
+.sec>h2{margin:0;display:flex;align-items:baseline;gap:2.4mm;padding:.9mm 2.6mm;font-size:10pt;font-weight:800;color:var(--st);background:var(--sh)}
+.sec>h2 small{font-size:7pt;font-weight:600;color:var(--st);opacity:.85}
+.sec.g{--sh:#dcefe3;--sb:#b9d9c5;--st:#1d5a3a;--sc:#f4faf6}
+.sec.l{--sh:#dde8f6;--sb:#b7cbe4;--st:#1f3a60;--sc:#f4f8fd}
+.sec.t{--sh:#f1e8cf;--sb:#dccd9f;--st:#5c4710;--sc:#fbf8ee}
+.hd,.rw{display:grid;grid-template-columns:23mm 27mm 33mm 30mm 41mm 37mm;gap:0}
+.hd>div{font-size:6.8pt;font-weight:800;color:var(--st);background:var(--sc);padding:.5mm 1.4mm;border-bottom:1px solid var(--sb);border-right:1px solid var(--sb)}
+.hd>div:last-child,.rw>div:last-child{border-right:0}
+.rows{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+.rw{flex:1 1 auto;min-height:0;border-bottom:1px solid var(--sb);background:#fff}
+.rw:last-child{border-bottom:0}
+.rw>div{padding:.8mm 1.4mm;font-size:6.9pt;line-height:1.32;color:var(--tx);border-right:1px solid #e1e8f1;overflow:hidden;word-break:keep-all}
+.rw .nm{background:var(--sc);font-weight:800;font-size:8pt;line-height:1.28;color:var(--st);display:flex;flex-direction:column;gap:.6mm}
+.rw .nm i{font-style:normal;font-size:6.4pt;font-weight:800;padding:0 1.4mm;border-radius:2mm;align-self:flex-start;background:var(--sh);color:var(--st)}
+.rw .nm i.nw{background:#e9e1f4;color:#4b3a72}
+.rw .ch{background:#fbfcfe}
+.rw .ch b{color:var(--st)}
+.rw a{color:#1d4f91}
+.bg{background:var(--sc)}
+.bg .big{display:block;font-size:10.6pt;font-weight:800;color:var(--st);line-height:1.15}
+.bg .d{display:block;font-size:6.8pt;font-weight:800;margin-top:.2mm}
+.bg .up{color:#2f6b57}.bg .dn{color:#9a5a5a}.bg .na{color:#6b7a8c;font-weight:700}
+.bg small{display:block;font-size:6.5pt;color:#46566b;line-height:1.28;margin-top:.4mm}
+.sheet.s2 .rw>div{font-size:7.7pt}.sheet.s2 .rw .nm{font-size:8.6pt}.sheet.s2 .bg .big{font-size:11.4pt}.sheet.s2 .bg .d,.sheet.s2 .bg small{font-size:7.2pt}.sheet.s2 .hd>div{font-size:7.2pt}
+.nt{border:1px dashed #c7b98a;background:#fffaf0;border-radius:2mm;padding:1mm 2.2mm;font-size:6.9pt;line-height:1.4;color:#4a3d15}
+.nt b{color:#5c4710}
+.ft{margin-top:2mm;border-top:1.4px solid var(--gd);background:#f1f4f8;border-radius:0 0 1.5mm 1.5mm;padding:1.3mm 2.5mm 1.4mm;flex-shrink:0}
+.ft .law{font-size:6.4pt;color:var(--mut);line-height:1.4}
+.ft .law a{color:#1d4f91;text-decoration:underline dotted}
+.ft .row{display:flex;justify-content:space-between;align-items:center;margin-top:.8mm;font-size:7.8pt;gap:3mm}
+.ft .row .l{color:var(--nv);font-weight:700}
+.ft .row .r{color:var(--nv);font-weight:400;font-size:7pt;margin-left:auto;white-space:nowrap}
+.oo{max-width:210mm;margin:6px auto 0;padding:5px 10px;font-size:12px;color:#5a4a1a;background:#fbf4e1;border:1px solid #e6d3a0;border-radius:6px;box-sizing:border-box}
+@page{size:A4 portrait;margin:0}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:#fff}
+  #top,.oo,.slgct-fl,.slgct-pr{display:none!important}
+  .sheet footer.ft{display:block!important}
+  .sheet{margin:0;box-shadow:none;zoom:1!important}
+  .sheet:last-of-type{break-after:auto;page-break-after:auto}
+}
+</style>
+</head>
+<body>
+<div id="top">
+  <h1 id="ttl" data-fixed="1">인포그래픽<small>2027년 정부지원·세제지원 한눈에 보기 (A4 세로 2쪽)</small></h1>
+  <span id="asof">기준일 : -</span>
+  <a class="lk" href="gov_support.html#tb">현황표</a>
+  <button type="button" class="lk" id="bPrint">인쇄</button>
+</div>
+<div class="oo">무상지원금·유상지원금·세제지원별로 대상·요건·제한사항, 2026년 대비 달라진 점, 2027년 예산(2026년 대비 증감)을 한 장씩 정리했습니다. 인쇄하면 A4 세로 2쪽으로 출력됩니다. 예산 증감 중 2026년 값을 확인하지 못한 항목은 ‘확인 필요’로 표시했습니다.</div>
+<div id="sheets"></div>
+<script src="gov_support_data.js"></script>
+<script src="gov_support_regions.js?v=20261103a"></script>
+<script src="gov_support_terms.js?v=20261103a"></script>
+<script src="gov_support_config.js"></script>
+<script src="gov_support_updates.js"></script>
+<script src="gov_support_common.js?v=20261103a"></script>
+<script>
+(function(){
+  'use strict';
+  var G=GS, esc=G.esc, $=function(i){return document.getElementById(i);};
+  G.load(); G.setTop();
+  var asof=G.fmtD(G.asOf);
+  var BYID={}; G.items.forEach(function(i){BYID[i.id]=i;});
+
+  function L(a){return a.map(function(x,i){return (i+1)+'. '+x;}).join('<br>');}
+  /* 예산 칸 : big=2027 금액, o=2026 금액(문자), d=증감 문구, cls=up|dn|na, ov/nv=막대 길이(0~100) */
+  function B(big,o,d,cls,ov,nv,extra){
+    return '<span class="big">'+big+'</span>'+(o?'<span class="d na">2026년 '+o+'</span>':'')+'<span class="d '+(cls||'na')+'">'+d+'</span>'+
+      (extra?'<small>'+extra+'</small>':'');
+  }
+  var NA='확인 필요';
+
+  /* ───── 무상지원금 ───── */
+  var GR=[
+   {n:'청년일자리<br>도약장려금',t:'확대',id:'g09',
+    a:['5인 이상 우선지원대상기업','만 15~34세 청년 정규직 신규채용'],
+    r:['2026.1.1 이후 채용','주 28시간 이상·월 평균임금 450만원 이하','매출 요건 충족(피보험자 수×1,900만원)'],
+    l:['인위적 감원 시 지원 종료','소비·향락업·보험료 체납·임금체불 명단 공개 사업주 제외'],
+    c:['2년 최대 지원 720만→1,800만원','수도권 재직 청년 포함','지역 대기업으로 확대'],
+    b:B('9,810억','9,080억','▲730억 (+8.0%)','up',92,100,'지원 10.5만→16만명')},
+   {n:'두루누리 사회보험료 지원',t:'확대',id:'g07',
+    a:['근로자 10인 미만 사업장','월평균보수 270만원 미만 근로자'],
+    r:['보험료 80% 지원(사업주·근로자 부담분)','신규 가입자(1년 이내 사회보험 가입이력 없음)'],
+    l:['예술인·노무제공자는 재산세 과표 6억원 이상 또는 종합소득 4,300만원 이상 시 제외'],
+    c:['지원 대상 보험료 확대 : 고용·국민연금→산재·건강보험료 포함','10인 미만 저임금 노동자·노무제공자 신규 포함','지원 인원 108만→180만명'],
+    b:B('7,140억','',NA+' (2026년 예산)','na',0,0,'세부 요건은 시행공고 확인')},
+   {n:'소상공인 고용보험료 지원',t:'확대',id:'g08',
+    a:['고용보험에 가입한 소상공인 대표(자영업자)'],
+    r:['보험료 최대 80%를 5년간 지원','비의도적 폐업 시 구직급여 최대 7개월'],
+    l:['세부 소득요건은 공고 기준'],
+    c:['지원 규모 약 3만명→2030년까지 약 7만명 확대 계획'],
+    b:B('199억','',NA+' (2026년 예산)','na',0,0,'2027년 예산 기준 금액')},
+   {n:'희망리턴패키지',t:'소폭 증액',id:'g06',
+    a:['폐업했거나 폐업 예정인 소상공인'],
+    r:['점포철거비 최대 600만원','재기사업화 최대 2,000만원(자부담 50%)','새출발기금 연계 시 최대 1,000만원'],
+    l:['모집 규모·시기는 공고별 상이'],
+    c:['2027년 세부 사업 변경은 공고 확인 필요'],
+    b:B('3,153억','3,056억','▲97억 (+3.2%)','up',97,100)},
+   {n:'소상공인 건강돌봄지원',t:'신설',nw:1,
+    a:['국가건강검진을 받은 소상공인(약 200만명 계획)'],
+    r:['2026년 매출 발생 또는 2027년 창업','건강보험공단 검진정보로 수검 확인','검진일 휴업 시 10만원 또는 대체인력 인건비 최대 10만원'],
+    l:['세부 요건은 시행공고 확인'],
+    c:['2027년 신설 사업','국회 심의에서 정부안 2,050억 감액 확정'],
+    b:B('1,330억','없음(신설)','정부안 2,050억 대비 ▼720억(-35.1%)','dn',0,65)}
+  ];
+  /* ───── 유상지원금 ───── */
+  var LN=[
+   {n:'중소기업 정책자금(중진공)',t:'확대',id:'g01',
+    a:['창업·성장·재도약·긴급경영안정 중소기업'],
+    r:['자금별 업력·신용위험등급 요건','기업당 융자한도 60억원(지방소재 70억원, 2026년 기준)','접수 2027.1.4부터'],
+    l:['융자제한기업 제외','5년 내 이용 횟수 제한','고의 부정사용 시 신청 제한'],
+    c:['청년전용창업자금 2,000→4,000억원','긴급경영안정 금리 기준금리+0.5%p→기준금리','비수도권 배정 60%→62.5% 이상','세부자금 14→10개','혁신기업 프로그램 1,000억원·메가프로젝트 이차보전 2,000억원 신설'],
+    b:B('5조2,506억','4조4,313억','▲8,193억 (+18.5%)','up',84,100,'융자 4.25조+이차보전 1조')},
+   {n:'소상공인 정책자금(소진공)',t:'확대',id:'g02',
+    a:['소상공인법상 소상공인'],
+    r:['일반경영안정·성장촉진·긴급경영안정·재도전특별자금','직접대출·대리대출(은행) 방식'],
+    l:['신용·체납 등 융자제외 요건','자금별 한도·금리는 공고문 기준'],
+    c:['융자 공급 규모 확대','자금별 세부 변경은 공고 확인 필요'],
+    b:B('4조5,500억','3조3,620억','▲1조1,880억 (+35.3%)','up',74,100,'융자 공급 기준')},
+   {n:'소상공인 신용보증(지역신보)',t:'변경',id:'g03',
+    a:['지역신용보증재단 이용 소상공인'],
+    r:['상권정보 등 비금융정보 반영 심사','취약계층 특례보증 1,700억원'],
+    l:['100% 전액보증 원칙 금지(자체 재원 확보 시 예외)','재보증 비율 50% 이상→30% 수준(중·저신용자 50~60% 유지)','지역·상품별 요건 상이'],
+    c:['2026.6.19 보증체계 개편 시행','재보증 출연 재원 2배 확대'],
+    b:B('3,429억','1,681억','▲1,748억 (+104.0%)','up',49,100,'재보증 출연 기준')},
+   {n:'새출발기금(채무조정)',t:'기간 확대',id:'g05',
+    a:['부실(우려) 소상공인·자영업자'],
+    r:['사업 영위기간 2020.4~2026.6','총채무 1억원 이하 저소득 부실차주 무담보채무 원금감면 최대 90%'],
+    l:['협약 금융기관 채무에 한정','적용 개시일 확인 필요'],
+    c:['사업 영위기간 2025.6→2026.6로 1년 확대','신청기간 2027년까지 연장'],
+    b:B(NA,'','2027년 예산 확인 필요','na',0,0,'장기연체 특별 채무조정은 정부안 7,000억원(국회 확정액 확인 필요)')}
+  ];
+  /* ───── 세제지원 : 조세지출이라 예산 대신 시행시기·효과 ───── */
+  var TX=[
+   {n:'중소기업 특별세액감면 외 졸업 후 점감',t:'확대',id:'g18',
+    a:['감면업종 중소기업(졸업 후 3년 점감)'],
+    r:['제조업 등 소기업 수도권 내 20%·외 30%, 중기업 수도권 외 15%','감면한도 1억원−감소인원×500만원'],
+    l:['중기업 수도권 내 제외','상시근로자 감소 시 한도 축소'],
+    c:['졸업 유예 5년(상장 7년) 후 3년간 점감 적용','예시 : 비수도권 제조업 15%→7.5%','영상·웹툰 콘텐츠 제작비 세액공제 점감 확대'],
+    b:'<span class="big">2027.1.1</span><span class="d na">시행</span><small>조세지출 : 예산사업 아님</small>'},
+   {n:'통합고용세액공제',t:'축소',id:'g16',
+    a:['상시근로자를 늘린 중소·중견기업'],
+    r:['중소기업 우대(청년·장애인 등) 1년차 700만·2년차 1,600만·3년차 1,700만원','기본 400만·900만·1,000만원'],
+    l:['소비성서비스업 제외','고용 감소 시 감소분만 공제 배제'],
+    c:['대기업 제외','육아휴직 복귀자 추가공제(중소 1,300만원) 2026.12.31 종료','중소기업 공제 금액 변동 없음'],
+    b:'<span class="big">2027.1.1</span><span class="d na">시행</span><small>정부안 기준, 국회 확정 반영 여부 확인 필요</small>'},
+   {n:'통합투자·R&amp;D 세액공제',t:'변경·신설',id:'g17',
+    a:['투자·연구개발하는 중소기업'],
+    r:['투자 중소 기본공제 일반 10%·신성장 12%·국가전략 25%','연구·인력개발비 당기분 25%·증가분 50%'],
+    l:['소비성서비스업·부동산임대업 제외','투자 후 5년 내 전용 시 추징'],
+    c:['지방 우대 도입','안전시설 투자 가속상각 신설','게임콘텐츠 제작비 10% 세액공제 신설','국내생산세액공제 신설(6대 분야)'],
+    b:'<span class="big">2027.1.1</span><span class="d na">시행</span><small>신성장사업화시설 적용기한 2029.12.31</small>'},
+   {n:'소상공인·개인사업자 세제',t:'연장·확대',id:'g26',
+    a:['연매출 10억원 이하 개인사업자','과표 4억원 이하 음식점업','성실사업자','저소득 소상공인'],
+    r:['카드·현금영수증 매출 1.3%(한도 1,000만원)','음식점 의제매입 9/109','성실사업자 월세 세액공제'],
+    l:['연매출 10억원 초과 개인사업자 제외','근로장려금은 소득요건 충족 가구'],
+    c:['카드 우대공제 2027.12.31까지 연장(당초 1.0%·500만원 축소 예정)','의제매입 우대 2028.12.31까지 연장','월세 공제 한도 1,000만→1,400만원, 2029.12.31까지','근로장려금(단독) 최대 165→180만원, 소득 2,200→2,600만원'],
+    b:'<span class="big">2027.1.1</span><span class="d na">시행</span><small>근로장려금은 2028.5 정기신청부터</small>'},
+   {n:'가업상속공제',t:'요건 강화·한도 확대',id:'g27',
+    a:['피상속인이 20년 이상 경영한 중소·중견기업'],
+    r:['경영기간 10년→20년 이상','한도 25년 500억·40년 800억·50년 이상 1,000억원(20년 400억·30년 600억 유지)','필수의료 병·의원·박물관업 추가'],
+    l:['사후관리 : 20년 경영 20년, 25년 15년, 30년 이상 10년','공시의무 위반 시 과태료 5,000만원 이하','상속인 18세 이상·2년 이상 직접 종사'],
+    c:['경영기간 10년→20년','한도 구조 변경(경영연수×20억원, 최대 1,000억원)','전문기술·노하우 심사위원회 인정'],
+    b:'<span class="big">2027.7.1</span><span class="d na">상속개시분부터</span><small>조세지출 : 예산사업 아님</small>'},
+   {n:'가업승계 증여세 과세특례·제3자 승계',t:'변경·신설',id:'g28',
+    a:['증여자 경영기간 20년 이상 가업','제3자 승계 : 20년 이상 경영한 60세 이상 최대주주'],
+    r:['10억원 공제 후 10%(과표 120억 초과분 20%) 유지','한도 경영연수×20억원(최대 1,000억원)','제3자 양도세 20% 감면(한도 경영연수×5,000만원)'],
+    l:['사후관리 5년→10년','위반 시 증여세 추징'],
+    c:['증여자 경영기간 20년 이상 요건 도입','제3자 사업승계 과세특례 신설 : 2028.1.1~2030.12.31 양도분','승계기업 5년간 소득·법인세 10% 감면(연 5억원 한도)'],
+    b:'<span class="big">2027.7.1</span><span class="d na">증여분부터</span><small>제3자 승계는 2028.1.1 양도분부터</small>'}
+  ];
+
+  function lawify(s){
+    return esc(s).replace(/\{\{([^|}]+)\|([^|}]+)\|([^}]+)\}\}/g,function(m,n,a,sh){
+      return '<a href="https://www.law.go.kr/법령/'+encodeURIComponent(n)+'/'+encodeURIComponent(a)+'" target="_blank" rel="noopener noreferrer">'+sh+'</a>';});
+  }
+  function rows(list){
+    return list.map(function(x){
+      return '<div class="rw"><div class="nm">'+x.n+'<i'+(x.nw?' class="nw"':'')+'>'+x.t+'</i></div><div>'+L(x.a)+'</div><div>'+L(x.r)+'</div><div>'+L(x.l)+'</div><div class="ch">'+L(x.c)+'</div><div class="bg">'+x.b+'</div></div>';
+    }).join('');
+  }
+  function sec(cls,h,sub,list,budgetLabel){
+    return '<section class="sec fr '+cls+'" style="flex-grow:'+list.length+'"><h2>'+h+'<small>'+sub+'</small></h2><div class="hd"><div>제도</div><div>1. 대상</div><div>2. 요건</div><div>3. 제한사항</div><div>4. 2026년 대비 달라진 점</div><div>5. '+budgetLabel+'</div></div><div class="rows">'+rows(list)+'</div></section>';
+  }
+  function ttl(i,kind){
+    return '<header class="ttl"><h1>2027년 정부지원·세제지원 한눈에 보기</h1><div class="sub">'+kind+'</div><div class="chips"><span class="qd">기준일 '+esc(asof)+'</span><span class="chp">인포그래픽 '+i+' / 2</span></div></header>';
+  }
+  function lawsOf(ids,extra){
+    var seen={}, out=[];
+    ids.forEach(function(id){var it=BYID[id]; if(!it||!it.law) return;
+      String(it.law).replace(/([가-힣]{3,}(?:법률|법))\s(제\d+조(?:의\d+)?)/g,function(m,n,a){var k=n+a; if(seen[k]) return; seen[k]=1; out.push('{{'+n+'|'+a+'|'+n+' '+a+'}}');});});
+    (extra||[]).forEach(function(e){out.push(e);});
+    return out.length?'근거 법령 : '+out.map(lawify).join(' · ')+(ids.length?'':' · 그 외 사업은 각 공고문(현황표의 ‘확인·출처’ 참조)'):'';
+  }
+  function foot(ids,extra,note){
+    return '<footer class="ft"><div class="law">'+lawsOf(ids,extra)+'<br>'+note+'</div><div class="row"><span class="l" data-ct=""></span><span class="r">ⓒ2026. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></div></footer>';
+  }
+  var P1='※ 예산은 2027년 국회 확정(2026.12.2) 기준이며 출처 : 중소벤처기업부·고용노동부·재정경제부 보도자료, 정책브리핑, 국회 보도. 지원 확정이 아니라 안내용 요약이므로 실제 요건은 공고문·법령 원문을 확인하세요. '+esc(asof)+' 기준.';
+  var P2='※ 2026년 세제개편(국회 의결 2026.12.2)과 후속 시행령 기준이며 세제지원은 조세지출이라 예산 대신 시행시기를 표시했습니다. 개별 적용 여부는 세무 전문가 확인이 필요합니다. '+esc(asof)+' 기준.';
+
+  var kp1='<div class="kp"><div><small>중소벤처기업부 예산</small><b>18조2,869억원</b><em>2026년 16조5,233억<br>▲1조7,636억 (+10.7%)</em></div>'+
+    '<div><small>중소기업 정책자금(융자+이차보전)</small><b>5조2,506억원</b><em>2026년 4조4,313억<br>▲8,193억 (+18.5%)</em></div>'+
+    '<div><small>전 부처 소상공인 예산</small><b>8조5,871억원</b><em>2026년 6조7,578억<br>▲1조8,293억 (+27.1%)</em></div>'+
+    '<div><small>고용노동부 예산</small><b>39조1,401억원</b><em>2026년 37조6,761억<br>▲1조4,639억 (+3.9%)</em></div></div>';
+  var s1='<section class="sheet"><div class="main">'+ttl(1,'무상지원금·유상지원금 : 대상·요건·제한사항, 2026년 대비 달라진 점, 2027년 예산')+
+    sec('g','무상지원금','보조금·장려금·보험료 지원 (갚지 않는 지원)',GR,'2027년 예산 (2026년 대비)')+
+    sec('l','유상지원금','융자·보증·채무조정 (갚아야 하는 지원)',LN,'2027년 예산 (2026년 대비)')+
+    '</div>'+foot([],['{{소상공인 보호 및 지원에 관한 법률|제9조|소상공인 보호 및 지원에 관한 법률 제9조}}','{{중소기업진흥에 관한 법률|제66조|중소기업진흥에 관한 법률 제66조}}'],P1)+'</section>';
+
+  var fix='<div class="nt"><b>확인 필요</b> 1. 두루누리·소상공인 고용보험료 지원 2026년 예산 비교값 2. 새출발기금·장기연체 특별 채무조정 2027년 확정 예산 3. 통합고용세액공제 대기업 제외·육아휴직 복귀자 추가공제 종료의 국회 확정 반영 여부 4. 정책자금·소진공 자금별 2027년 세부 공고(2027.1.4 접수 전후)</div>';
+  var s2='<section class="sheet s2"><div class="main">'+ttl(2,'예산 총괄·세제지원 : 2027년부터 달라지는 세제')+kp1+
+    sec('t','세제지원','법인·개인사업자 세액감면·공제와 가업승계 세제',TX,'시행시기·비고')+fix+'</div>'+
+    foot(['g16','g17','g18','g20','g27','g28'],['{{부가가치세법|제46조|부가가치세법 제46조}}','{{조세특례제한법|제108조|조세특례제한법 제108조}}','{{조세특례제한법|제122조의3|조세특례제한법 제122조의3}}','{{조세특례제한법|제100조의3|조세특례제한법 제100조의3}}'],P2)+'</section>';
+  $('sheets').innerHTML=s1+s2;
+  $('asof').textContent='기준일 : '+asof;
+
+  function zoomFit(){
+    var s=$('sheets'), px=210/25.4*96; s.style.zoom=1;
+    var w=document.documentElement.clientWidth-16; if(w<px) s.style.zoom=Math.max(.3,w/px);
+  }
+  function doPrint(){ $('sheets').style.zoom=1; window.print(); }
+  $('bPrint').addEventListener('click',doPrint);
+  window.addEventListener('beforeprint',function(){ $('sheets').style.zoom=1; });
+  window.addEventListener('afterprint',zoomFit);
+  window.addEventListener('resize',zoomFit);
+  window.GSE={getRegion:function(){return null;},setRegion:function(){},print:doPrint};
+  zoomFit();
+})();
+</script>
+<script src="gov_support_embed.js?v=20261205a"></script>
+<script src="../contacts.js"></script>
+<script src="../gc.js"></script>
+<script src="../pagetitle.js" data-repo="yangji-madang/SLGFC"></script>
+<script src="../share.js"></script>
+<script src="../pagenum.js"></script>
+</body>
+</html>
