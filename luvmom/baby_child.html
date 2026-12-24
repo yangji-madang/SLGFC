@@ -291,7 +291,7 @@ html.emb #bt,html.emb #gpane{display:none!important}
 </head>
 <body>
 <div class="fx">
-<nav id="bt"><button type="button" class="on" data-t="main">제도·지원금</button><button type="button" data-t="graph">인포그래픽</button><span class="sp"></span><button type="button" class="ac" id="btAll" title="인포그래픽 + 제도 상세 + 지원금 Simulation 전체 인쇄">전체인쇄(탭 전체)</button><button type="button" class="ac" id="btPrt" title="인포그래픽 탭만 인쇄" style="display:none">인포그래픽 인쇄</button></nav>
+<nav id="bt"><button type="button" class="on" data-t="graph">인포그래픽</button><button type="button" data-t="main">제도·지원금</button><span class="sp"></span><button type="button" class="ac" id="btAll" title="인포그래픽 + 제도 상세 + 지원금 Simulation 전체 인쇄">전체인쇄(탭 전체)</button><button type="button" class="ac" id="btPrt" title="인포그래픽 탭만 인쇄" style="display:none">인포그래픽 인쇄</button></nav>
 <div id="gpane"><iframe id="gf" title="인포그래픽" data-src="baby_child_2027_graph.html?embed=1"></iframe></div>
 <div id="top">
   <h1 id="hTitle">출산·육아 지원금 검색</h1>
@@ -1835,14 +1835,14 @@ simRender();
  if(document.documentElement.classList.contains("emb"))return;
  var bt=document.getElementById("bt"),gf=document.getElementById("gf"),pr=document.getElementById("btPrt");
  function fit(){try{var d=gf.contentDocument;if(d&&d.body)gf.style.height=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+"px"}catch(e){}}
- function go(t){document.body.classList.toggle("tg",t==="graph");bt.querySelectorAll("button[data-t]").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});pr.style.display=t==="graph"?"":"none";
-  if(t==="graph"){if(!gf.getAttribute("src")){gf.onload=function(){fit();setTimeout(fit,600)};gf.src=gf.dataset.src}else fit();location.hash="graph"}else if(location.hash==="#graph")history.replaceState(null,"",location.pathname+location.search)}
+ function go(t){document.body.classList.toggle("tg",t==="graph");bt.querySelectorAll("button[data-t]").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});pr.style.display=t==="graph"?"":"none";document.getElementById("btAll").title="인포그래픽 + 제도 상세 + 지원금 Simulation 전체 인쇄";
+  if(t==="graph"){if(!gf.getAttribute("src")){gf.onload=function(){fit();setTimeout(fit,600)};gf.src=gf.dataset.src}else fit();history.replaceState(null,"",location.pathname+location.search)}else history.replaceState(null,"",location.pathname+location.search+"#main")}
  bt.onclick=function(e){var b=e.target.closest("button[data-t]");if(b)go(b.dataset.t)};
  pr.onclick=function(){try{gf.contentWindow.focus();gf.contentWindow.print()}catch(e){}};
  document.getElementById("btAll").onclick=function(){var f={css:"&{min-height:0!important;height:auto!important;padding:0!important;border:0!important}",page:"size:A4 landscape;margin:10mm 8mm 11mm 8mm"};
   PrintAll.mergeRun(["baby_child_2027_graph.html",{url:"baby_child.html",query:"embed=1&v=pt",width:1280,fix:f},{url:"baby_child.html",query:"embed=1&v=ps",width:1280,fix:f}])};
  window.addEventListener("resize",fit);
- if(location.hash==="#graph")go("graph");
+ go(location.hash==="#main"?"main":"graph");
 })();
 </script>
 <script src="../gc.js"></script>
