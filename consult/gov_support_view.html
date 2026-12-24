@@ -315,5 +315,11 @@
 <script src="../gc.js"></script>
 <script src="../pagetitle.js" data-repo="yangji-madang/SLGFC"></script>
 <script src="../share.js"></script>
+<style id="cpPrint">@media print{ /* 화면을 바로 인쇄해도 매 쪽에 copyright·쪽번호 표시 */
+  @page{margin-bottom:12mm;
+    @bottom-center{content:"-" counter(page) "/" counter(pages) "-";font-weight:700;font-size:9.5px;color:#111;vertical-align:top;padding-top:1.2mm}
+    @bottom-right{content:"ⓒ2026. YOON HYUNCHUL, ALL RIGHTS RESERVED.";font-weight:900;font-size:9.5px;color:#13490f;vertical-align:top;padding-top:1.2mm;white-space:nowrap}}
+  footer .cr{display:none!important}
+}</style>
 </body>
 </html>
