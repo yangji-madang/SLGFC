@@ -146,6 +146,20 @@ td .h.red{background:#fadedd;color:#a52a2a!important}
 .mh{color:var(--c,#213f63);font-weight:900}
 .st3>div>b{color:#213f63}
 @media print{.dt h3{font-size:10.5pt}.card h3{font-size:10.5pt}}
+/* 인포그래픽 (A4 2쪽) */
+.igg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.igc{border:1px solid var(--c);border-radius:6px;overflow:hidden;break-inside:avoid;background:#fff}
+.igc h3{background:var(--c);color:#fff;font-size:9pt;font-weight:900;margin:0 0 2px;padding:2px 6px;line-height:1.3;letter-spacing:-.3px}
+.igr{display:flex;gap:4px;padding:1px 4px;font-size:8pt;line-height:1.3;letter-spacing:-.2px}
+.igr>b{flex:0 0 36px;text-align:center;align-self:flex-start;border-radius:3px;font-size:7.5pt;font-weight:900;background:#dcf0ec;color:#0f6a5a}
+.igr>span{flex:1;min-width:0}
+.igr.k>b{background:#d8e7fd;color:#1450a8}.igr.k>span{color:#1656b4;font-weight:700}
+.igr.p>b{background:#fadedd;color:#a52a2a}.igr.p>span{color:#9b3b3b}
+#p-ig h2.cat{font-size:10pt;margin:6px 0 3px;padding:2px 8px}
+#p-ig .igp+.igp{margin-top:14px}
+@media(max-width:760px){.igg{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.igg{grid-template-columns:1fr}}
+@media print{.igg{grid-template-columns:repeat(3,1fr);gap:3px}.igp+.igp{break-before:page;margin-top:0!important}.igg{gap:2.5px}.igr{font-size:7.8pt;line-height:1.24;padding:.5px 4px}.igr>b{font-size:7.2pt}.igc h3{font-size:9.3pt;margin-bottom:1px;padding:1.5px 6px}#p-ig h2.cat{font-size:9.5pt;margin:4px 0 2px}}
 </style></head>
 <body><div class="wrap">
 <header class="ttl"><h1 id="tt">2027 중소기업 교육훈련 지원제도</h1><span class="sub" id="sub"></span>
@@ -153,6 +167,7 @@ td .h.red{background:#fadedd;color:#a52a2a!important}
 <nav class="tabs" id="tabs"></nav>
 <div class="tools"><input id="q" placeholder="검색 : 제도명, 대상, 혜택"><button type="button" id="gl">용어설명</button><button type="button" id="lw">관련법규</button></div>
 <main>
+<section class="pane" id="p-ig"></section>
 <section class="pane" id="p-info"></section>
 <section class="pane" id="p-sum"></section>
 <section class="pane" id="p-det"></section>
@@ -189,6 +204,14 @@ function stages(i){return '<div class="st3"><div><b>신청 단계</b>'+lines(i.m
 function cs(c){return ' style="--c:'+COL[c]+'"'}
 function inCat(c){return D.items.filter(function(i){return i.cat===c}).sort(function(a,b){return a.name.localeCompare(b.name,'ko')})}
 function each(fn){return CATS.map(function(c,n){var l=inCat(c);return l.length?fn(c,n,l):''}).join('')}
+function rIg(){var cats=[];each(function(c,n,l){cats.push([c,n,l]);return ''});
+ var total=0,rows=cats.map(function(x){var r=Math.ceil(x[2].length/3);total+=r;return r});
+ var half=Math.ceil(total/2),acc=0,pg=['',''];
+ cats.forEach(function(x,k){var p=acc<half&&acc+rows[k]<=half+1?0:1;acc+=rows[k];var c=x[0];
+  pg[p]+='<h2 class="cat"'+cs(c)+'>'+(x[1]+1)+'. '+c+'</h2><div class="igg">'+x[2].map(function(i){
+   function r(n,v,cl){return '<div class="igr'+(cl?' '+cl:'')+'"><b>'+n+'</b><span>'+clean((v&&v.length?v:['확인 필요']).join(' ').replace(/^!/,''))+'</span></div>'}
+   return '<article class="igc" data-id="'+i.id+'" style="--c:'+COL[c]+'"><h3>'+esc(i.name)+'</h3>'+r('대상',i.g1||i.tg)+r('요건',i.g2||i.req,'k')+r('혜택',i.g3||i.ben,'k')+r('사후관리',i.g4||i.post,'p')+'</article>'}).join('')+'</div>'});
+ $('#p-ig').innerHTML=pg.map(function(h){return '<div class="igp">'+h+'</div>'}).join('')}
 function rInfo(){$('#p-info').innerHTML=each(function(c,n,l){return '<h2 class="cat"'+cs(c)+'>'+(n+1)+'. '+c+'</h2><div class="grid">'+l.map(function(i){return '<article class="card" data-id="'+i.id+'" style="--c:'+COL[c]+'"><h3>'+esc(i.name)+'</h3><div class="og">'+esc(i.org)+'</div>'
  +kv('대상',lines(i.tg))+kv('요건',lines(i.req),'key')+kv('혜택',lines(i.ben),'key')+kv('제한조건',lines(i.lim))+(hasPost(i)?kv('사후관리',lines(i.post),'post'):'')+kv('2027예산',budget(i))+'</article>'}).join('')+'</div>'})}
 function rSum(){$('#p-sum').innerHTML=each(function(c,n,l){return '<h2 class="cat"'+cs(c)+'>'+(n+1)+'. '+c+'</h2><div class="tw"><table><colgroup><col style="width:17%"><col style="width:22%"><col style="width:20%"><col style="width:16%"><col style="width:25%"></colgroup><thead><tr><th>제도명·주관·대상</th><th>요건·제한조건</th><th>혜택</th><th>2027 예산</th><th>신청·핵심 check</th></tr></thead><tbody>'
@@ -240,13 +263,13 @@ function pop(title,body,ev){$$('.pop').forEach(function(p){p.remove()});var p=do
 function card(id,ev){var i=D.items.filter(function(x){return x.id===id})[0],j=window.__J[id];
  pop(i.name+' : '+KN[j.k],'<div class="pc"><b>지원가능요건</b>'+lines(i.tg.concat(i.req))+'</div><div class="pc"><b>지원제외요건</b>'+lines(i.lim)+(j.no.length?'<div class="up">우리 회사 : '+j.no.map(esc).join(', ')+'</div>':'')+'</div><div class="pc"><b>확인 필요</b>'+lines(j.ask.concat(i.chk))+'</div><div class="pc"><b class="red">사후관리</b><div class="post">'+lines(i.post)+'</div></div><div class="pc"><b class="red">자주 하는 실수</b>'+(i.m1.length?lines(i.m1.concat(i.m2,i.m3)):'<div>확인된 자료 없음</div>')+'</div><div class="pc"><b>근거</b>'+'<div>'+links(i.laws)+'</div><div class="lk">출처 : '+links(i.src)+'</div></div><p><button type="button" data-go="'+i.id+'">상세 보기</button></p>',ev)}
 function allLaws(){var m={};D.items.forEach(function(i){i.laws.forEach(function(l){m[l.t]=l.u})});return Object.keys(m).sort(function(a,b){return a.localeCompare(b,'ko')}).map(function(t){return {t:t,u:m[t]}})}
-var TABS=[['info','인포그래픽'],['sum','요약'],['det','상세'],['fnd','내 회사에 맞는 제도 찾기']];
-function tab(k){if(!TABS.some(function(t){return t[0]===k}))k='info';$$('.pane').forEach(function(p){p.classList.toggle('on',p.id==='p-'+k)});$$('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===k)});$('.tools').style.display=k==='fnd'?'none':'';if(location.hash!=='#'+k)history.replaceState(null,'','#'+k)}
+var TABS=[['ig','인포그래픽'],['info','요약(카드형)'],['sum','요약(표형)'],['det','상세'],['fnd','내 회사에 맞는 제도 찾기']];
+function tab(k){if(!TABS.some(function(t){return t[0]===k}))k='ig';$$('.pane').forEach(function(p){p.classList.toggle('on',p.id==='p-'+k)});$$('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===k)});$('.tools').style.display=k==='fnd'?'none':'';if(location.hash!=='#'+k)history.replaceState(null,'','#'+k)}
 function go(id){$('#q').value='';search('');tab('det');var e=$('#d-'+id);if(e)e.scrollIntoView()}
-function search(v){v=v.trim().toLowerCase();['info','sum','det'].forEach(function(k){$$('#p-'+k+' [data-id]').forEach(function(e){e.style.display=!v||e.textContent.toLowerCase().indexOf(v)>=0?'':'none'})})}
+function search(v){v=v.trim().toLowerCase();['ig','info','sum','det'].forEach(function(k){$$('#p-'+k+' [data-id]').forEach(function(e){e.style.display=!v||e.textContent.toLowerCase().indexOf(v)>=0?'':'none'})})}
 function init(){$('#tt').textContent=D.meta.title;$('#sub').textContent=D.meta.sub;$('#qd').textContent='기준일 '+D.meta.basis;
  $('#tabs').innerHTML=TABS.map(function(t){return '<button type="button" data-t="'+t[0]+'">'+t[1]+'</button>'}).join('');
- rInfo();rSum();rDet();rFnd();tab(location.hash.slice(1));
+ rIg();rInfo();rSum();rDet();rFnd();tab(location.hash.slice(1));
  $('#q').oninput=function(){search(this.value)};
  $('#gl').onclick=function(e){pop('용어설명',D.gloss.slice().sort(function(a,b){return a[0].localeCompare(b[0],'ko')}).map(function(g){return '<p><b>'+esc(g[0])+'</b><br>'+clean(g[1])+'</p>'}).join(''),e)};
  $('#lw').onclick=function(e){pop('관련법규 (국가법령정보센터)',allLaws().map(function(l){return '<p>'+links([l])+'</p>'}).join(''),e)};
