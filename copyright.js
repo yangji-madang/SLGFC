@@ -10,6 +10,9 @@
   var DEF = 'ⓒ{YEAR}. YOON HYUNCHUL, ALL RIGHTS RESERVED.';
   var txt = null, busy = false;
 
+  /* 저작권 안내문(copyright 바로 위) 연동 */
+  if (!window.__slgNotice) { var nt = document.createElement('script'); nt.src = base + 'notice.js'; document.head.appendChild(nt); }
+
   function out(t) { return t.replace(/\{YEAR\}/g, String(new Date().getFullYear())); }
   function apply() {
     if (txt === null || busy) return;

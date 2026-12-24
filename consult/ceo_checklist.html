@@ -161,4 +161,5 @@ ph.querySelector('button').onclick=()=>pop.hidden=true;
 ph.onpointerdown=e=>{if(e.target.tagName==='BUTTON')return;const r=pop.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;ph.setPointerCapture(e.pointerId);
 ph.onpointermove=m=>{pop.style.margin=0;pop.style.left=m.clientX-dx+'px';pop.style.top=m.clientY-dy+'px'};ph.onpointerup=()=>ph.onpointermove=null};
 draw();
-</script><script src="../contacts.js"></script></body></html>
+</script><script src="../contacts.js"></script><script src="../notice.js"></script>
+</body></html>
