@@ -117,6 +117,35 @@ td .h{color:#2f4560}td .h.nm{font-size:9pt;font-weight:800;color:var(--c,#1f3a5f
 @media(max-width:760px){.st3{grid-template-columns:1fr}}
 .st3 .imp,.st3 .imp b{color:#1d2733!important;font-weight:700}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card h3{margin:-3px -7px 2px}}
+/* 색감 강화 : 제도명·항목명 */
+.ttl{background:linear-gradient(100deg,#2a5d94,#24776d);color:#fff;border-bottom:3px solid #d9ad55}
+.ttl h1,.ttl .sub,.ttl .qd{color:#fff}.ttl .sub{border-color:rgba(255,255,255,.5)}
+.tabs{border-bottom-color:#2f6aa8}
+.tabs button:nth-child(1){background:#e6f0fa;color:#2f6aa8}.tabs button:nth-child(2){background:#e3f2ef;color:#21806e}.tabs button:nth-child(3){background:#f0eaf6;color:#7a5799}.tabs button:nth-child(4){background:#faefe2;color:#a8692a}
+.tabs button:nth-child(1).on{background:#2f6aa8;color:#fff}.tabs button:nth-child(2).on{background:#21806e;color:#fff}.tabs button:nth-child(3).on{background:#7a5799;color:#fff}.tabs button:nth-child(4).on{background:#a8692a;color:#fff}
+h2.cat{background:var(--c);color:#fff;border-left:6px solid #d9ad55}
+.card{border:1.5px solid var(--c,#2f6aa8)}
+.card h3{background:var(--c,#2f6aa8);color:#fff;font-size:11.5pt;font-weight:900;padding:5px 9px}
+.card h3 .st{background:#fff;color:#1d2733}
+.card .og{color:var(--c,#2f6aa8);font-weight:700}
+.kv>b{font-size:8.5pt;font-weight:900;background:#e3eaf3;color:#213f63;border-left:3px solid #4a6d96}
+.kv[data-l="대상"]>b{background:#dcf0ec;color:#0f6a5a;border-color:#21806e}
+.kv[data-l="요건"]>b,.kv[data-l="혜택"]>b{background:#d8e7fd;color:#1450a8;border-color:#1d63c8}
+.kv[data-l="제한조건"]>b{background:#fcecd4;color:#8f540c;border-color:#c07c22}
+.kv[data-l="사후관리"]>b{background:#fadedd;color:#a52a2a;border-color:#bd3b3b}
+.kv[data-l="2027예산"]>b,.kv[data-l="신청시기"]>b,.kv[data-l="신청방법"]>b{background:#ebe2f6;color:#5b3490;border-color:#7a52ae}
+.kv[data-l="핵심check"]>b{background:#e6efd5;color:#4d6212;border-color:#748f24}
+.kv.key>div,.kv.key>div div,.key,.key div{color:#1656b4}
+table th{background:#2f5f94;color:#fff}
+td .h{display:inline-block;background:#e6edf6;color:#213f63;border-radius:3px;padding:0 5px;margin:2px 0 1px;font-weight:900}
+td .h.nm{display:block;background:var(--c);color:#fff;font-size:9.5pt;padding:2px 6px}
+td .h.red{background:#fadedd;color:#a52a2a!important}
+.dt{border:1.5px solid var(--c,#2f6aa8);border-left-width:5px}
+.dt h3{background:var(--c,#2f6aa8);color:#fff;font-size:11pt;font-weight:900;border-bottom:0;border-radius:4px;padding:3px 8px}
+.dt h3 small{color:#fff}
+.mh{color:var(--c,#213f63);font-weight:900}
+.st3>div>b{color:#213f63}
+@media print{.dt h3{font-size:10.5pt}.card h3{font-size:10.5pt}}
 </style></head>
 <body><div class="wrap">
 <header class="ttl"><h1 id="tt">2027 중소기업 교육훈련 지원제도</h1><span class="sub" id="sub"></span>
@@ -134,7 +163,7 @@ td .h{color:#2f4560}td .h.nm{font-size:9pt;font-weight:800;color:var(--c,#1f3a5f
 <script src="../printall.js"></script>
 <script>
 var D,CATS=['재직자 훈련','현장훈련·채용양성','근로자 개인 신청','중소벤처기업부','컨설팅·세제','다른 중앙부처','지방자치단체'],RG=['강원','경기','경남','경북','대구','대전','부산','서울','세종','울산','인천','전남광주','전북','제주','충남','충북'];
-var COL={'재직자 훈련':'#3d5f87','현장훈련·채용양성':'#3f7268','근로자 개인 신청':'#6b5a80','중소벤처기업부':'#8a6440','컨설팅·세제':'#4d7356','다른 중앙부처':'#805464','지방자치단체':'#66704a'};
+var COL={'재직자 훈련':'#2f6aa8','현장훈련·채용양성':'#21806e','근로자 개인 신청':'#7a5799','중소벤처기업부':'#a8692a','컨설팅·세제':'#438052','다른 중앙부처':'#a44f6c','지방자치단체':'#6d7d33'};
 var $=function(s,p){return (p||document).querySelector(s)},$$=function(s,p){return Array.prototype.slice.call((p||document).querySelectorAll(s))};
 /* 관리 페이지에서 넣은 서식(굵게·색·크기)만 남기고 나머지 태그는 제거 */
 function clean(h){var t=document.createElement('template');t.innerHTML=String(h==null?'':h);
@@ -154,7 +183,7 @@ function budget(i,full){var b=i.bud,h='';
   else h+='<div>증감 : 확인 필요</div>';
  }else h+='<span class="bud">'+(/해당 없음/.test(b.note)?'해당 없음':'확인 필요')+'</span>';
  if(full&&b.note)h+='<div class="nt">'+esc(b.note)+'</div>';return h}
-function kv(k,v,c){return '<div class="kv'+(c?' '+c:'')+'"><b>'+k+'</b><div>'+v+'</div></div>'}
+function kv(k,v,c){return '<div class="kv'+(c?' '+c:'')+'" data-l="'+k+'"><b>'+k+'</b><div>'+v+'</div></div>'}
 function hasPost(i){return i.post&&i.post.length&&!/^확인된 별도/.test(i.post[0])}
 function stages(i){return '<div class="st3"><div><b>신청 단계</b>'+lines(i.m1)+'</div><div><b>진행 단계</b>'+lines(i.m2)+'</div><div><b>사후관리 단계</b>'+lines(i.m3)+'</div></div>'}
 function cs(c){return ' style="--c:'+COL[c]+'"'}
