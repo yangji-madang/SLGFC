@@ -17,7 +17,7 @@ body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','Apple SD Go
 .lg i.r{background:#fde8e8;border-color:var(--red)}.lg i.b{background:#e3ecff;border-color:var(--blue)}.lg i.g{background:#e6f0ec;border-color:#5d7f72}.lg i.p{background:#fff;border:1.2px dashed #8a5a00}
 .gl{border-bottom:1.5px dotted var(--gold);cursor:help}.gl:hover{background:#fbf3df}
 a.lw{color:#0f5a8a;text-decoration:underline dotted}
-.tl{display:grid;grid-template-columns:39mm repeat(6,1fr);margin-top:1mm;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.tl{display:grid;grid-template-columns:33mm repeat(6,1fr) 31mm;margin-top:1mm;border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .tl>div{padding:.6mm 1.2mm;border-bottom:1px solid var(--line);font-size:8.4pt;line-height:1.2;display:flex;align-items:center}
 .tl .h{background:var(--hd);color:var(--hdt);font-weight:800;justify-content:center;text-align:center;font-size:8.6pt}
 .tl .h.l{justify-content:flex-start}
@@ -67,3 +67,5 @@ table.tb td.k{text-align:center;font-weight:800;white-space:nowrap}
 .dpop .pb{padding:6px 9px;line-height:1.45}.dpop .pb p{margin:2px 0}
 @media print{html{background:#fff}.bar,.dpop,.oo{display:none!important}.pg{box-shadow:none;margin:0;width:auto;padding:0;height:calc(297mm - 16mm - 3mm);overflow:hidden;break-after:page;break-inside:avoid}.pg:last-of-type{break-after:auto}.gl{border-bottom:0}a.lw{text-decoration:none;color:inherit}}
 html.emb .bar{display:none!important}
+
+.tl .h.y{background:#fff3d6;color:#6b4a00}.tl .y2{margin:.6mm .3mm;border:1.4px dashed #a8741a;background:#fffaf0;color:#5a3d00;border-radius:3px;font-size:7.4pt;font-weight:700;line-height:1.15;padding:.5mm 1mm;justify-content:center;text-align:center}
