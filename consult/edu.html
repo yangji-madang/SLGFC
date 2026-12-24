@@ -89,6 +89,34 @@ footer{font-size:8pt}
 a{color:inherit;text-decoration:none}
 }
 @media print{html.slgct-nop [data-ct]{visibility:hidden!important}}
+
+/* 색감·강조 (차분한 톤) */
+.ttl{background:#eaf1f8;color:#1f3a5f;border-bottom:3px solid #9db6d3}
+.ttl h1,.ttl .sub,.ttl .qd{color:#1f3a5f}.ttl .sub{border-color:#9db6d3}
+.tabs{border-bottom-color:#9db6d3}
+.tabs button:nth-child(n){background:#f4f6f9;color:#566578}
+.tabs button:nth-child(n).on{background:#3d5f87;color:#fff}
+h2{color:#2c4a6e;border-left-color:#b9a06c}
+h2.cat{background:#f3f6f9;background:color-mix(in srgb,var(--c) 10%,#fff);color:var(--c);border-left:4px solid var(--c);border-radius:3px;padding:3px 9px}
+.card{border:1px solid #d5dde8;border-top:3px solid var(--c,#3d5f87)}
+.card h3{background:#f4f6f9;background:color-mix(in srgb,var(--c,#3d5f87) 9%,#fff);color:#1d2733;font-size:10pt;font-weight:800;margin:-5px -8px 2px;padding:4px 8px}
+.card .og{color:#566578;font-weight:600}
+.kv>b{background:#eef1f5;color:#2f4560;font-weight:700;font-size:8pt}
+.kv.key>b{background:#e9f0fa;color:#2a5590}
+.kv.key>div,.kv.key>div div,.key,.key div{color:#2a5590;font-weight:700}
+.imp,.key .imp,.imp b{color:#9b3b3b!important;font-weight:700}
+.kv.post>b{background:#f8eded;color:#9b3b3b}.kv.post>div,.kv.post>div div,.post,.post div{color:#9b3b3b;font-weight:500}
+.red{color:#9b3b3b!important}
+table th{background:#e8edf4;color:#1f3a5f}
+td .h{color:#2f4560}td .h.nm{font-size:9pt;font-weight:800;color:var(--c,#1f3a5f)}.sg{display:block;font-size:7.8pt;color:#566578;margin-top:2px}
+.dt{border:1px solid #d5dde8;border-left:3px solid var(--c,#3d5f87)}
+.dt h3{color:#1f3a5f;border-bottom:1px solid #d5dde8;font-weight:800}
+.mh{margin-top:5px;font-weight:700;color:#2f4560}
+.st3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:2px}
+.st3>div{border:1px solid #e3e8ee;background:#f9fafb;border-radius:5px;padding:3px 6px}.st3>div>b{display:block;color:#2f4560}
+@media(max-width:760px){.st3{grid-template-columns:1fr}}
+.st3 .imp,.st3 .imp b{color:#1d2733!important;font-weight:700}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card h3{margin:-3px -7px 2px}}
 </style></head>
 <body><div class="wrap">
 <header class="ttl"><h1 id="tt">2027 중소기업 교육훈련 지원제도</h1><span class="sub" id="sub"></span>
@@ -106,7 +134,7 @@ a{color:inherit;text-decoration:none}
 <script src="../printall.js"></script>
 <script>
 var D,CATS=['재직자 훈련','현장훈련·채용양성','근로자 개인 신청','중소벤처기업부','컨설팅·세제','다른 중앙부처','지방자치단체'],RG=['강원','경기','경남','경북','대구','대전','부산','서울','세종','울산','인천','전남광주','전북','제주','충남','충북'];
-var COL={'재직자 훈련':'#1f3a5f','현장훈련·채용양성':'#2f6b5a','근로자 개인 신청':'#6a4c7d','중소벤처기업부':'#8a5a2b','컨설팅·세제':'#4f6272','다른 중앙부처':'#46607d','지방자치단체':'#5d6b45'};
+var COL={'재직자 훈련':'#3d5f87','현장훈련·채용양성':'#3f7268','근로자 개인 신청':'#6b5a80','중소벤처기업부':'#8a6440','컨설팅·세제':'#4d7356','다른 중앙부처':'#805464','지방자치단체':'#66704a'};
 var $=function(s,p){return (p||document).querySelector(s)},$$=function(s,p){return Array.prototype.slice.call((p||document).querySelectorAll(s))};
 /* 관리 페이지에서 넣은 서식(굵게·색·크기)만 남기고 나머지 태그는 제거 */
 function clean(h){var t=document.createElement('template');t.innerHTML=String(h==null?'':h);
@@ -117,7 +145,7 @@ function clean(h){var t=document.createElement('template');t.innerHTML=String(h=
  return t.innerHTML}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function href(u){return /^https?:\/\//.test(u)?esc(encodeURI(decodeURI(u))):'#'}
-function lines(a){return (a||[]).map(function(x){var x2=clean(x);return /^\d+\.\s/.test(x)?'<div class="ln num">'+x2+'</div>':'<div class="ln">'+x2+'</div>'}).join('')}
+function lines(a){return (a||[]).map(function(x){var imp=/^!/.test(x);if(imp)x=x.slice(1);var x2=clean(x);return '<div class="ln'+(/^\d+\.\s/.test(x)?' num':'')+(imp?' imp':'')+'">'+x2+'</div>'}).join('')}
 function won(n){return n.toLocaleString('ko-KR')+'억원'}
 function chg(i){return i.chg.length?i.chg:['확인된 변경 없음','2027년 공고 확인 필요']}
 function budget(i,full){var b=i.bud,h='';
@@ -126,18 +154,21 @@ function budget(i,full){var b=i.bud,h='';
   else h+='<div>증감 : 확인 필요</div>';
  }else h+='<span class="bud">'+(/해당 없음/.test(b.note)?'해당 없음':'확인 필요')+'</span>';
  if(full&&b.note)h+='<div class="nt">'+esc(b.note)+'</div>';return h}
-function kv(k,v){return '<div class="kv"><b>'+k+'</b><div>'+v+'</div></div>'}
+function kv(k,v,c){return '<div class="kv'+(c?' '+c:'')+'"><b>'+k+'</b><div>'+v+'</div></div>'}
+function hasPost(i){return i.post&&i.post.length&&!/^확인된 별도/.test(i.post[0])}
+function stages(i){return '<div class="st3"><div><b>신청 단계</b>'+lines(i.m1)+'</div><div><b>진행 단계</b>'+lines(i.m2)+'</div><div><b>사후관리 단계</b>'+lines(i.m3)+'</div></div>'}
+function cs(c){return ' style="--c:'+COL[c]+'"'}
 function inCat(c){return D.items.filter(function(i){return i.cat===c}).sort(function(a,b){return a.name.localeCompare(b.name,'ko')})}
 function each(fn){return CATS.map(function(c,n){var l=inCat(c);return l.length?fn(c,n,l):''}).join('')}
-function rInfo(){$('#p-info').innerHTML=each(function(c,n,l){return '<h2>'+(n+1)+'. '+c+'</h2><div class="grid">'+l.map(function(i){return '<article class="card" data-id="'+i.id+'" style="--c:'+COL[c]+'"><h3>'+esc(i.name)+'</h3><div class="og">'+esc(i.org)+'</div>'
- +kv('대상',lines(i.tg))+kv('요건',lines(i.req))+kv('혜택',lines(i.ben))+kv('제한조건',lines(i.lim))+kv('2027예산',budget(i))+'</article>'}).join('')+'</div>'})}
-function rSum(){$('#p-sum').innerHTML=each(function(c,n,l){return '<h2>'+(n+1)+'. '+c+'</h2><div class="tw"><table><colgroup><col style="width:17%"><col style="width:22%"><col style="width:20%"><col style="width:16%"><col style="width:25%"></colgroup><thead><tr><th>제도명·주관·대상</th><th>요건·제한조건</th><th>혜택</th><th>2027 예산</th><th>신청·핵심 check</th></tr></thead><tbody>'
- +l.map(function(i){return '<tr data-id="'+i.id+'"><td><div class="h">'+esc(i.name)+'</div><div class="nt">'+esc(i.org)+'</div>'+lines(i.tg)+'</td><td><div class="h">요건</div>'+lines(i.req)+'<div class="h">제한</div>'+lines(i.lim)+'</td><td>'+lines(i.ben)+ '<div class="h">2026 대비 변경</div>'+lines(chg(i))+'</td><td>'+budget(i)+'</td><td><div class="h">시기</div>'+lines(i.when)+'<div class="h">방법</div>'+lines(i.how)+'<div class="h">check</div>'+lines(i.chk)+'</td></tr>'}).join('')+'</tbody></table></div>'})}
+function rInfo(){$('#p-info').innerHTML=each(function(c,n,l){return '<h2 class="cat"'+cs(c)+'>'+(n+1)+'. '+c+'</h2><div class="grid">'+l.map(function(i){return '<article class="card" data-id="'+i.id+'" style="--c:'+COL[c]+'"><h3>'+esc(i.name)+'</h3><div class="og">'+esc(i.org)+'</div>'
+ +kv('대상',lines(i.tg))+kv('요건',lines(i.req),'key')+kv('혜택',lines(i.ben),'key')+kv('제한조건',lines(i.lim))+(hasPost(i)?kv('사후관리',lines(i.post),'post'):'')+kv('2027예산',budget(i))+'</article>'}).join('')+'</div>'})}
+function rSum(){$('#p-sum').innerHTML=each(function(c,n,l){return '<h2 class="cat"'+cs(c)+'>'+(n+1)+'. '+c+'</h2><div class="tw"><table><colgroup><col style="width:17%"><col style="width:22%"><col style="width:20%"><col style="width:16%"><col style="width:25%"></colgroup><thead><tr><th>제도명·주관·대상</th><th>요건·제한조건</th><th>혜택</th><th>2027 예산</th><th>신청·핵심 check</th></tr></thead><tbody>'
+ +l.map(function(i){return '<tr data-id="'+i.id+'"'+cs(c)+'><td><div class="h nm">'+esc(i.name)+'</div><div class="nt">'+esc(i.org)+'</div>'+lines(i.tg)+'</td><td><div class="h">요건</div><div class="key">'+lines(i.req)+'</div><div class="h">제한</div>'+lines(i.lim)+'<div class="h red">사후관리</div><div class="post">'+lines(i.post)+'</div></td><td><div class="key">'+lines(i.ben)+'</div>'+ '<div class="h">2026 대비 변경</div>'+lines(chg(i))+'</td><td>'+budget(i)+'</td><td><div class="h">시기</div>'+lines(i.when)+'<div class="h">방법</div>'+lines(i.how)+'<div class="h">check</div>'+lines(i.chk)+'</td></tr>'}).join('')+'</tbody></table></div>'})}
 function links(a){return a.map(function(l){return '<a href="'+href(l.u)+'" target="_blank" rel="noopener">'+esc(l.t)+'</a>'}).join(' | ')}
 function rDet(){var no=0;$('#p-det').innerHTML='<div class="chips">'+D.items.slice().sort(function(a,b){return a.name.localeCompare(b.name,'ko')}).map(function(i){return '<button type="button" data-go="'+i.id+'">'+esc(i.name)+'</button>'}).join('')+'</div>'
- +each(function(c,n,l){no=n+1;return '<h2>'+(n+1)+'. '+c+'</h2>'+l.map(function(i){return '<article class="dt" id="d-'+i.id+'" data-id="'+i.id+'"><h3>'+esc(i.name)+'<small>주관 : '+esc(i.org)+'</small></h3><div class="cols"><div>'
- +kv('대상',lines(i.tg))+kv('요건',lines(i.req))+kv('혜택',lines(i.ben))+kv('제한조건',lines(i.lim))+'</div><div>'+kv('2027예산',budget(i,1))+kv('신청시기',lines(i.when))+kv('신청방법',lines(i.how))+kv('핵심check',lines(i.chk))+'</div></div>'
- +'<div class="chg"><b>2026년 대비 주요 변경</b>'+lines(chg(i))+'</div>'+'<div class="lk"><b>법령</b> : '+links(i.laws)+'</div><div class="lk"><b>출처</b> : '+links(i.src)+'</div></article>'}).join('')})
+ +each(function(c,n,l){no=n+1;return '<h2 class="cat"'+cs(c)+'>'+(n+1)+'. '+c+'</h2>'+l.map(function(i){return '<article class="dt" id="d-'+i.id+'" data-id="'+i.id+'"'+cs(c)+'><h3>'+esc(i.name)+'<small>주관 : '+esc(i.org)+'</small></h3><div class="cols"><div>'
+ +kv('대상',lines(i.tg))+kv('요건',lines(i.req),'key')+kv('혜택',lines(i.ben),'key')+kv('제한조건',lines(i.lim))+'</div><div>'+kv('2027예산',budget(i,1))+kv('신청시기',lines(i.when))+kv('신청방법',lines(i.how))+kv('핵심check',lines(i.chk))+'</div></div>'
+ +kv('사후관리',lines(i.post),hasPost(i)?'post':'')+(i.m1&&i.m1.length?'<div class="mh">신청·진행·사후관리 실무 유의사항 <small>(규정·적발 사례 기반, 공식 통계 아님)</small></div>'+stages(i):'<div class="nt">단계별 유의사항 : 확인된 자료 없음 (선정 공고 확인 필요)</div>')+'<div class="chg"><b>2026년 대비 주요 변경</b>'+lines(chg(i))+'</div>'+'<div class="lk"><b>법령</b> : '+links(i.laws)+'</div><div class="lk"><b>출처</b> : '+links(i.src)+'</div></article>'}).join('')})
  +'<h2>'+(no+1)+'. 공통 check사항</h2><div class="dt">'+D.common.map(function(x,k){return '<div class="ln num">'+(k+1)+'. '+clean(x)+'</div>'}).join('')+'</div>'
  +'<h2>'+(no+2)+'. 참고 : 직접 지원 대상이 아니거나 확인이 필요한 사업</h2><div class="dt">'+D.ref.map(function(x,k){return '<div class="ln num">'+(k+1)+'. '+clean(x)+'</div>'}).join('')+'</div>'}
 
@@ -169,7 +200,7 @@ function rFnd(){var J={};D.items.forEach(function(i){J[i.id]=judge(i)});
   +'<div class="chips"><button type="button" data-v="map">'+(VIEW==='map'?'● ':'')+'지도형(Tree Map)</button><button type="button" data-v="list">'+(VIEW==='list'?'● ':'')+'목록형(check)</button></div>';
  if(VIEW==='map')h+='<h2>2. 제도 지도</h2><p class="nt oo">칸을 누르면 지원가능요건, 지원제외요건, 확인 필요, 근거가 열림.</p><div class="tm">'+each(function(c,n,l){return '<div class="tg" style="flex:'+l.length+' 1 '+Math.min(100,l.length*13)+'%;border-color:'+COL[c]+'"><h4>'+c+'</h4><div class="tb2">'+l.map(function(i){var j=J[i.id];return '<button type="button" class="leaf '+j.k+'" data-card="'+i.id+'">'+esc(i.name)+'<small>'+KN[j.k]+'</small></button>'}).join('')+'</div></div>'})+'</div>';
  else h+='<h2>2. 제도별 판정</h2><div class="tw"><table><colgroup><col style="width:30%"><col style="width:14%"><col style="width:56%"></colgroup><thead><tr><th>제도명</th><th>판정</th><th>사유·확인 필요</th></tr></thead><tbody>'+sorted.map(function(i){var j=J[i.id];return '<tr><td><a href="#det" data-go="'+i.id+'">'+esc(i.name)+'</a></td><td class="'+j.k+'">'+KN[j.k]+'</td><td>'+lines(j.k==='no'?j.no:j.ask.length?j.ask:j.yes)+'</td></tr>'}).join('')+'</tbody></table></div>';
- h+='<h2>3. 검토할 제도 핵심</h2><div class="grid">'+good.map(function(i){var j=J[i.id];return '<div class="card"><h3>'+esc(i.name)+' <span class="st">'+KN[j.k]+'</span></h3>'+kv('혜택',lines(i.ben))+kv('신청시기',lines(i.when))+kv('확인필요',lines(j.ask.length?j.ask:['신청 시점 공고 조건']))+'</div>'}).join('')+'</div>';
+ h+='<h2>3. 검토할 제도 핵심</h2><div class="grid">'+good.map(function(i){var j=J[i.id];return '<div class="card"><h3>'+esc(i.name)+' <span class="st">'+KN[j.k]+'</span></h3>'+kv('혜택',lines(i.ben),'key')+(hasPost(i)?kv('사후관리',lines(i.post),'post'):'')+kv('신청시기',lines(i.when))+kv('확인필요',lines(j.ask.length?j.ask:['신청 시점 공고 조건']))+'</div>'}).join('')+'</div>';
  $('#p-fnd').innerHTML=h;window.__J=J}
 
 function pop(title,body,ev){$$('.pop').forEach(function(p){p.remove()});var p=document.createElement('div');p.className='pop';
@@ -178,7 +209,7 @@ function pop(title,body,ev){$$('.pop').forEach(function(p){p.remove()});var p=do
  var h=$('.ph',p),dr;h.onpointerdown=function(e){if(e.target.tagName==='BUTTON')return;dr={x:e.clientX-p.offsetLeft,y:e.clientY-p.offsetTop};h.setPointerCapture(e.pointerId)};
  h.onpointermove=function(e){if(!dr)return;p.style.left=(e.clientX-dr.x)+'px';p.style.top=(e.clientY-dr.y)+'px'};h.onpointerup=function(){dr=null};$('button',h).onclick=function(){p.remove()}}
 function card(id,ev){var i=D.items.filter(function(x){return x.id===id})[0],j=window.__J[id];
- pop(i.name+' : '+KN[j.k],'<div class="pc"><b>지원가능요건</b>'+lines(i.tg.concat(i.req))+'</div><div class="pc"><b>지원제외요건</b>'+lines(i.lim)+(j.no.length?'<div class="up">우리 회사 : '+j.no.map(esc).join(', ')+'</div>':'')+'</div><div class="pc"><b>확인 필요</b>'+lines(j.ask.concat(i.chk))+'</div><div class="pc"><b>근거</b>'+'<div>'+links(i.laws)+'</div><div class="lk">출처 : '+links(i.src)+'</div></div><p><button type="button" data-go="'+i.id+'">상세 보기</button></p>',ev)}
+ pop(i.name+' : '+KN[j.k],'<div class="pc"><b>지원가능요건</b>'+lines(i.tg.concat(i.req))+'</div><div class="pc"><b>지원제외요건</b>'+lines(i.lim)+(j.no.length?'<div class="up">우리 회사 : '+j.no.map(esc).join(', ')+'</div>':'')+'</div><div class="pc"><b>확인 필요</b>'+lines(j.ask.concat(i.chk))+'</div><div class="pc"><b class="red">사후관리</b><div class="post">'+lines(i.post)+'</div></div><div class="pc"><b class="red">자주 하는 실수</b>'+(i.m1.length?lines(i.m1.concat(i.m2,i.m3)):'<div>확인된 자료 없음</div>')+'</div><div class="pc"><b>근거</b>'+'<div>'+links(i.laws)+'</div><div class="lk">출처 : '+links(i.src)+'</div></div><p><button type="button" data-go="'+i.id+'">상세 보기</button></p>',ev)}
 function allLaws(){var m={};D.items.forEach(function(i){i.laws.forEach(function(l){m[l.t]=l.u})});return Object.keys(m).sort(function(a,b){return a.localeCompare(b,'ko')}).map(function(t){return {t:t,u:m[t]}})}
 var TABS=[['info','인포그래픽'],['sum','요약'],['det','상세'],['fnd','내 회사에 맞는 제도 찾기']];
 function tab(k){if(!TABS.some(function(t){return t[0]===k}))k='info';$$('.pane').forEach(function(p){p.classList.toggle('on',p.id==='p-'+k)});$$('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t===k)});$('.tools').style.display=k==='fnd'?'none':'';if(location.hash!=='#'+k)history.replaceState(null,'','#'+k)}
