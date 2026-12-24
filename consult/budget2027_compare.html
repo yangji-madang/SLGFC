@@ -100,6 +100,9 @@ table.t{width:100%;border-collapse:collapse;font-size:13.5px}
 .prw{position:relative;display:inline-block}#prm{position:absolute;right:0;top:100%;margin-top:3px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:30;min-width:190px}#prm[hidden]{display:none}#prm button{display:block;width:100%;text-align:left;background:#fff;color:#4c2464;border:0;border-bottom:1px solid var(--line);padding:8px 10px;font-size:13.5px;cursor:pointer;border-radius:0}#prm button:last-child{border-bottom:0}#prm button:hover{background:var(--soft)}#prm small{color:var(--mut);font-weight:400}
 .po{display:none}@media print{.po{display:inline}}
 </style>
+<style>.discl{margin:12px 0 0;font-size:11.5px;color:var(--mut)}
+/* 요약 인쇄 : 카드를 위아래로 배치해 1쪽 중소기업, 2쪽 출산·육아. 항목·상자는 쪽 사이에서 잘리지 않음 */
+@media print{.discl{display:none!important}#p-s .cards{display:block}#p-s .card{break-inside:avoid;margin:0 0 8px}#p-s .card.b{break-before:page}#p-s li,#p-s .stat,#p-s .note{break-inside:avoid}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -141,8 +144,9 @@ table.t{width:100%;border-collapse:collapse;font-size:13.5px}
 <div class="pane" id="p-b"></div>
 <div class="pane" id="p-r"></div>
 
+<div class="discl noprint">※ 수치는 2026.12.2~12.3 부처 발표·언론 보도 기준이며 법령·지침 원문을 대체하지 않습니다. 이 페이지는 판단 참고용이며 세무·법률·투자 자문이 아닙니다.</div>
+
 <div class="foot">
-  <div>※ 수치는 2026.12.2~12.3 부처 발표·언론 보도 기준이며 법령·지침 원문을 대체하지 않습니다. 이 페이지는 판단 참고용이며 세무·법률·투자 자문이 아닙니다.</div>
   <div class="cp">ⓒ<span id="yr">2026</span>. YOON HYUNCHUL, ALL RIGHTS RESERVED.</div>
 </div>
 </div>
