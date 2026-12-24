@@ -14,7 +14,10 @@
       if (/^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|NOSCRIPT)$/.test(e.tagName)) continue;
       if (e.closest('[data-cp-skip],.slg-nt,#slg-wm')) continue;
       var t = e.textContent;
-      if (!t || t.length > 120 || !CP.test(t)) continue;
+      if (!t || t.length > 120) continue;
+      /* copyright 뒤에 다른 표시가 덧붙은 줄(예: · 문지기)은 첫 글자 덩어리로 판별합니다 */
+      var head = e.firstChild && e.firstChild.nodeType === 3 ? e.firstChild.nodeValue : '';
+      if (!CP.test(t) && !CP.test(head)) continue;
       var inner = false;
       for (var c = 0; c < e.children.length; c++) if (CP.test(e.children[c].textContent)) { inner = true; break; }
       if (!inner) hit.push(e);
@@ -145,7 +148,7 @@
   }
   function css() {
     var s = document.createElement('style'); s.id = 'slg-nt-css';
-    s.textContent = '.slg-nt{display:block;box-sizing:border-box;width:100%;flex:none;height:auto;min-height:0;align-self:stretch;grid-column:1/-1;clear:both;margin:4px 0 2px;padding:3px 0 0;border:0;border-top:1px dashed #9aa3ad;' +
+    s.textContent = '.slg-nt{display:block;box-sizing:border-box;width:100%;flex:none;height:auto;min-height:0;align-self:stretch;grid-column:1/-1;clear:both;break-after:avoid;break-inside:avoid;margin:4px 0 2px;padding:3px 0 0;border:0;border-top:1px dashed #9aa3ad;' +
       'text-align:center;line-height:1.35;font-weight:400;letter-spacing:0;word-break:keep-all;white-space:normal;opacity:.9}' +
       '.slg-nt span{display:inline-block;max-width:100%}' +
       '.slg-nt-up{position:absolute;left:0;bottom:100%;margin:0 0 1px}';
