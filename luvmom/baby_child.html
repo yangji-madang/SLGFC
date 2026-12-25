@@ -955,6 +955,19 @@ function amtH(d){
   if(/소득\s?무관/.test(h)){return h.replace(/소득\s?무관/g,ni);}
   return caCls(d).indexOf(' r')>0?h+'<br>'+ni:h;
 }
+/* 출처 표시 : 정부발표 1건(필수, 복수면 "~ 등") + 언론보도 1건(중앙일간지 → 기타매체 순, 복수면 "~ 등") */
+var SRC_GOV=/(^|\.)(go\.kr|gov\.kr|or\.kr)$/;
+var SRC_CEN=/(^|\.)(chosun\.com|joongang\.co\.kr|donga\.com|hani\.co\.kr|khan\.co\.kr|hankookilbo\.com|munhwa\.com|seoul\.co\.kr|segye\.com|kmib\.co\.kr|mk\.co\.kr|hankyung\.com|mt\.co\.kr|fnnews\.com|sedaily\.com|asiae\.co\.kr|heraldcorp\.com|heraldk\.com|etoday\.co\.kr|dt\.co\.kr)$/;
+function srcHost(u){var m=String(u).match(/^https?:\/\/(?:www\.)?([^\/]+)/);return m?m[1]:"";}
+function srcA(s,more){return '<a href="'+s[1]+'" target="_blank" rel="noopener noreferrer">'+s[0]+'</a>'+(more?' 등':'');}
+function srcPick(list){
+  var g=[],c=[],o=[];
+  (list||[]).forEach(function(s){var h=srcHost(s[1]);if(SRC_GOV.test(h)&&!/(^|\.)go\.seoul\.co\.kr$/.test(h)){g.push(s);}else if(SRC_CEN.test(h)){c.push(s);}else{o.push(s);}});
+  var pr=c.length?c:o,out=[];
+  if(g.length){out.push(srcA(g[0],g.length>1));}
+  if(pr.length){out.push(srcA(pr[0],pr.length>1||(c.length&&o.length>0)));}
+  return out.join('<br>');
+}
 function row(d){
   var area=d.r==="전국"?'<span class="tg n">전국</span>':'<b>'+d.r+'</b><br><span class="sm">'+d.q+'</span>';
   var ap='<div class="ap"><div><b>접수처</b> : '+cv(d,'w')+'</div><div><b>기한</b> : '+cv(d,'d')+'</div><div><b>서류</b> : '+cv(d,'x')+'</div></div>';
@@ -962,7 +975,7 @@ function row(d){
   var fu=d.fu?'<span class="tg f">예정</span>'+(d.fd?'<b class="fd">['+cv(d,'fd')+']</b> ':'')+cv(d,'fu'):(d.fd&&d.end?'<b class="fd">'+d.fd+'</b>':'—');
   var rc=d.rel==="공식"?"o":(d.rel==="보도"?"n":"r");
   var sr='<span class="tg '+rc+'">'+d.rel+'</span>'+(d.chk?'<span class="tg w">확인필요</span>':'')+'<br>';
-  d.src.forEach(function(s,i){sr+=(i?'<br>':'')+'<a href="'+s[1]+'" target="_blank" rel="noopener noreferrer">'+s[0]+'</a>';});
+  sr+=srcPick(d.src);
   var cls=d.c==="예정(신설)"?"pend":(d.end?"end":"");
   return '<tr class="'+cls+(d.__pg?' pgb':'')+'"><td data-l="기간"><span class="pr">'+perLab(d)+'</span></td><td data-l="지원주체">'+area+'</td><td data-l="유형">'+d.c+'</td><td data-l="지원명">'+d.n+'</td><td data-l="지원금액"'+caCls(d)+'>'+amtH(d)+'</td><td data-l="지급방식">'+cv(d,'p')+'</td><td data-l="신청방법">'+ap+'</td><td data-l="기존 대비 변경">'+ch+'</td><td data-l="향후 변경 예정">'+fu+'</td><td data-l="출처">'+sr+'</td></tr>';
 }
