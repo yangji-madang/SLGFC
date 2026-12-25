@@ -146,20 +146,116 @@ table.sx td,table.sx th{font-size:12px;padding:2px 6px}
 @media print{.oo{display:none!important}}
 </style>
 <style>@media print{.page{zoom:.97;min-height:285mm}#p4 .cb{min-height:30px;padding:1px 2px;flex-direction:column}#p4 .cb b,#p4 .cb span{font-size:9px;line-height:1.15}#p4 #tb4 td{padding:1px 2px!important}#p4 #tb4 td.l{font-size:10pt}#p4 .chart{padding:3px 6px;margin-top:3px}#p4 .hb{margin:0!important}}</style>
+<style>
+table{width:auto;max-width:100%}
+.cols>table,.grid>div>table{width:auto}
+#tb4,table.full{width:100%}
+.tl{width:100%}
+.tm{white-space:normal}
+.cols>.chart,.cols>table{min-width:0}
+.hb>span:first-child{overflow-wrap:anywhere}
+svg text{font-family:inherit}
+@media print{
+.ri,.tlist,.warn,.srch,.oo{display:none!important}
+.tm{border-bottom:0!important;color:inherit!important;font-weight:inherit!important;cursor:auto!important}
+.pane .src{font-size:8.5pt;margin-top:3mm}
+#p1,#p2,#p3,#p5,#p6,#p7,#p8{font-size:10pt}
+}
+@media print{
+.pane .hb{margin:0!important;font-size:9.5pt!important}
+.pane .hb .t{height:4.2mm!important}
+.pane .hb>span:first-child{font-size:9.5pt!important}
+.pane .hb .v{font-size:10pt!important}
+.pane .chart{padding:2px 6px!important;margin-top:2mm!important}
+.pane .chart h3{font-size:10pt!important;margin:0 0 1px!important}
+.pane .chart small{font-size:8pt!important;line-height:1.25}
+.pane .sec{margin-top:2.5mm!important}
+.pane .sec h2{font-size:12pt!important;margin-bottom:2px!important}
+.pane table{font-size:9.5pt!important}
+.pane td{padding:2px 5px!important}
+.pane th{padding:2px 4px!important;font-size:9.5pt!important}
+.pane .tl div{padding:2px 8px!important;font-size:9.5pt!important}
+.pane .note{font-size:9pt!important;margin:2px 0 0!important}
+.pane .cols{gap:3mm!important}
+.pane .points{margin-top:3mm!important;padding:3px 8px!important;font-size:9.5pt!important}
+.pane .nest{min-height:0!important}
+#p2 .pagebrk,#p7 .pagebrk{break-before:page}
+#p1{zoom:.74}#p5{zoom:.9}#p2 .pagebrk,#p2 .pagebrk~.sec{zoom:.88}#p7 .pagebrk,#p7 .pagebrk~.sec{zoom:.92}
+}
+</style>
 </head>
 <body>
-<div class="tabs"><button type="button" data-p="1">1. 뇌심질환 진단</button><button type="button" data-p="2">2. 암치료 변천사</button><button type="button" data-p="3">3. 우리나라 인구현황</button><button type="button" data-p="4">4. 사망원인 현황</button><button type="button" data-p="5">5. 치매·장기요양</button><button type="button" data-p="6">6. 수술/입원 현황</button><button type="button" data-p="7">7. 연령대별 소득수준</button><button type="button" data-p="8">8. 보험영업 참고</button><button type="button" data-p="9">9. 뇌심 보완통계</button><button type="button" data-p="10">10. 수명·기대여명</button><button type="button" data-p="11">11. 암 환자현황</button><button type="button" data-p="12">12. 뇌·심 환자현황</button></div>
+<div class="tabs"><button type="button" data-p="1">암</button><button type="button" data-p="2">뇌심질환</button><button type="button" data-p="3">치매.장기요양</button><button type="button" data-p="4">사망원인</button><button type="button" data-p="5">수술입원 현황</button><button type="button" data-p="6">수명</button><button type="button" data-p="7">인구.소득현황</button><button type="button" data-p="8">보험영업 참고</button></div>
 <div class="toolbar"><button type="button" id="prtall" title="모든 탭의 문서를 한 번에 인쇄">전체인쇄</button><button type="button" onclick="window.print()">인쇄</button></div>
 <div class="page" id="page">
   <div class="title">
     <h1>건강.통계.특약정보</h1>
-    <p><span class="oo">용어(파란 점선)·ⓘ를 누르면 설명과 출처 팝업 | </span>확인되지 않은 수치는 '확인 필요'로 표시</p>
+    <p class="oo">용어(파란 점선)·ⓘ를 누르면 설명과 출처 팝업이 열립니다</p>
   </div>
+
+<!-- ========== 1. 암 ========== -->
 <div class="pane" id="p1">
+<section class="sec">
+ <h2><span class="nn">1.</span>암 치료의 변천 : 수술 → 약물 → 방사선 → 입자선<span class="ri" data-t="ref_cancer">i</span></h2>
+ <div class="tl">
+  <div class="y">19세기 말~</div><div><b>수술(외과적 절제)</b> : 암 치료의 출발점. 이후 <a class="tm" data-t="radio">방사선치료</a>가 병행 발전</div>
+  <div class="y">1940년대~</div><div><b>세포독성 항암화학요법</b> : 정상세포 일부도 손상 → 구토·탈모 등 부작용</div>
+  <div class="y">2000년대~</div><div><b><a class="tm" data-t="target">표적항암제</a></b> : 암세포의 특정 분자만 겨냥 (정밀의료의 시작)</div>
+  <div class="y">2010년대~</div><div><b><a class="tm" data-t="immune">면역항암제</a></b> : 면역세포의 암 공격력을 되살리는 방식</div>
+  <div class="y g">2007</div><div><b><a class="tm" data-t="proton">양성자치료</a></b> 국내 첫 도입 : 국립암센터(2026 현재 국립암센터·삼성서울병원 2곳 운영)</div>
+  <div class="y g">2023.4</div><div><b><a class="tm" data-t="carbon">중입자치료</a></b> 국내 첫 가동 : 세브란스병원, 전립선암 2기 환자 12회 치료</div>
+  <div class="y g">2027~31</div><div>서울대병원 부산 기장센터(2027 개시 예정) · 서울아산병원(2031 가동 목표)</div>
+ </div>
+</section>
+<section class="sec">
+ <h2><span class="nn">2.</span>중입자치료 : 국내 비용과 해외 치료성적<span class="ri" data-t="ref_carbon">i</span></h2>
+ <div class="cols">
+  <table>
+   <thead><tr><th class="l">구분</th><th class="l">내용</th></tr></thead>
+   <tbody>
+    <tr><td class="l">국내 비용</td><td class="l">전립선암 12회 환자부담 약 5,000만~5,500만원</td></tr>
+    <tr><td class="l">해외 치료(과거)</td><td class="l">1억~1억 7천만원 (일본·독일)</td></tr>
+    <tr><td class="l">치료 실적</td><td class="l">437명(전립선암 378명 포함, 보도 시점)</td></tr>
+    <tr><td class="l">확대 암종</td><td class="l">두경부·육종·재발성 직장암 등</td></tr>
+    <tr><td class="l">간·폐·췌장</td><td class="l">자료별 상이(6,000만~8,000만 이하)</td></tr>
+   </tbody>
+  </table>
+  <div class="chart" style="margin-top:0"><h3>일본 QST(구 NIRS) 5년 치료성적(%) <span class="ri" data-t="ref_cure">i</span></h3><div id="hb2"></div><small>국내 완치율 통계는 없음(2023년 개시). 병기·추적기간이 달라 암종 간 단순 비교 불가.</small></div>
+ </div>
+</section>
+<section class="sec">
+ <h2><span class="nn">3.</span>암 발생·유병·생존 (2023 국가암등록통계)<span class="ri" data-t="ref_ca">i</span></h2>
+ <div class="cols"><div class="chart"><h3>신규 암 환자(만명)</h3><div id="hb11a"></div><small>2023년 288,613명 · 65세 이상 50.4% · 유병자 273.3만명(5.3%)</small></div><div class="chart"><h3>암종별 발생 비중(%)</h3><div id="hb11c"></div></div></div>
+ <div class="cols"><div class="chart"><h3>암종별 5년 <a class="tm" data-t="surv">상대생존율</a>(%)</h3><div id="hb11d"></div><small>전체 73.7%(2001~05년 54.2%)</small></div><div class="chart"><h3>병기별 5년 상대생존율(%)</h3><div id="hb11f"></div><small>진단 시 분포 : 국한 43.6% · 국소 27.0% · 원격 20.5%</small></div></div>
+ <p class="note">1. 평생 암 발생 확률 : 남 44.6%, 여 38.2%<br>2. 췌장암은 원격 병기 비중 43.3%에 5년 생존율 2.4%, 폐암은 원격 40.7%에 13.9%</p>
+</section>
+<section class="sec">
+ <h2><span class="nn">4.</span>암 사망 (2025 사망원인통계)<span class="ri" data-t="ref_death25">i</span></h2>
+ <div class="cols"><div class="chart"><h3>암종별 사망률(10만 명당, 2025)</h3><div id="hb1d"></div><small>전체 암 177.1(남 219.9, 여 134.7) · 사망 90,203명(전체의 24.9%)</small></div><div class="chart"><h3>암종별 사망자 수(명, 2024)</h3><div id="hb1e"></div><small>2024 사망 88,933명 중 비중. 2025 암종별 사망자 수는 확인된 공표 자료 없음</small></div></div>
+</section>
+<section class="sec">
+ <h2><span class="nn">5.</span>수술·입원·치료비</h2>
+ <table>
+  <thead><tr><th class="l">구분</th><th class="l">내용</th><th class="l">출처</th></tr></thead>
+  <tbody>
+   <tr><td class="l"><a class="tm" data-t="sanjeong">산정특례</a> 암 환자</td><td class="l">166만명 (중증질환 전체 302만명, 희귀난치성 116만명)</td><td class="l">2025 건강보험통계연보</td></tr>
+   <tr><td class="l">암 수술 건수 증감</td><td class="l">위암 -11% · 간암 -13.7% · 폐암 -10.8% (2024년, 전년 대비)</td><td class="l">2024 주요수술 통계연보 보도</td></tr>
+   <tr><td class="l">소득상실(강의 가정)</td><td class="l">연봉 5천만원×60%×2~5년 = 6천만~1억원</td><td class="l">강의자료 추정</td></tr>
+   <tr><td class="l">표적·면역항암(비급여)</td><td class="l">연 약 7,000만~1억원</td><td class="l">강의자료 추정</td></tr>
+   <tr><td class="l">다빈치 로봇수술(비급여)</td><td class="l">1,000만~1,500만원</td><td class="l">강의자료 추정</td></tr>
+  </tbody>
+ </table>
+</section>
+<p class="src"><b>출처 :</b> 국가데이터처 2025년 사망원인통계(2026.9.22) · 국가암정보센터 암 사망 통계 · 보건복지부·중앙암등록본부 2023 국가암등록통계(2026.1.20) · 건강보험통계연보 2025 · 일본 QST 병원 · 강의자료 추정치는 공식통계 아님</p>
+<div class="tlist"><b>용어</b> : <a class="tm" data-t="radio">방사선치료</a> · <a class="tm" data-t="proton">양성자</a> · <a class="tm" data-t="carbon">중입자</a> · <a class="tm" data-t="target">표적항암제</a> · <a class="tm" data-t="immune">면역항암제</a> · <a class="tm" data-t="surv">상대생존율</a> · <a class="tm" data-t="stage">요약병기</a> · <a class="tm" data-t="sanjeong">산정특례</a> · <a class="tm" data-t="rate">사망률</a> · <a class="tm" data-t="prev">유병률</a></div>
+</div>
+
+<!-- ========== 2. 뇌심질환 ========== -->
+<div class="pane" id="p2">
 <section class="sec brain">
     <h2><span class="nn">1.</span>뇌질환 : 뇌출혈·뇌경색(특정 진단) vs 뇌혈관질환(전체)</h2>
     <div class="grid">
-      <div class="nest" style="min-height:330px">
+      <div class="nest" style="min-height:300px">
         <div class="lab"><b>뇌혈관질환 진단비</b><span class="r">I60~I69 (가장 넓음)</span><span class="x">+ I64 · I67 · I68 · I69</span></div>
         <div class="l2"><div class="lab"><b>뇌졸중 진단비</b><span class="r">I60~I63, I65~I66</span><span class="x">+ I63 뇌경색 · I65·I66</span></div>
           <div class="l3"><b>뇌출혈 진단비</b><span class="r">I60~I62 (가장 좁음)</span><span class="x">I60 지주막하출혈</span><span class="x">I61 뇌내출혈</span><span class="x">I62 기타 두개내출혈</span></div>
@@ -170,12 +266,11 @@ table.sx td,table.sx th{font-size:12px;padding:2px 6px}
         <p class="note">※ 뇌경색(I63)은 뇌출혈 진단비 제외, 뇌졸중·뇌혈관질환 진단비에서 보장</p>
       </div>
     </div>
-  </section>
-
-  <section class="sec heart">
+</section>
+<section class="sec heart">
     <h2><span class="nn">2.</span>심장질환 : 급성심근경색(특정 진단) vs 허혈심장질환(질환군)</h2>
     <div class="grid">
-      <div class="nest" style="min-height:300px">
+      <div class="nest" style="min-height:280px">
         <div class="lab"><b>확대 심장질환 진단비(상품별)</b><span class="r">허혈심장질환 + 심근병증·부정맥·심부전</span><span class="x">+ I42~I43 · I47~I49 · I50</span></div>
         <div class="l2"><div class="lab"><b>허혈심장질환 진단비</b><span class="r">I20~I25</span><span class="x">+ I20 협심증 · I24 · I25</span></div>
           <div class="l3"><b>급성심근경색 진단비</b><span class="r">I21~I23 (가장 좁음)</span><span class="x">I21 급성심근경색증</span><span class="x">I22 후속심근경색증</span><span class="x">I23 후 특정 합병증</span></div>
@@ -183,148 +278,110 @@ table.sx td,table.sx th{font-size:12px;padding:2px 6px}
       </div>
       <div><table id="tb2"></table></div>
     </div>
-  </section>
-
-  <div class="points">
+</section>
+<div class="points">
     <p><b class="t">핵심 포인트</b></p>
     <p>1. 뇌출혈·급성심근경색 특약은 혈관 파열·급성 경색만 보장 → 뇌경색(I63)·협심증(I20)은 제외</p>
     <p>2. 허혈심장질환(I20~I25)은 심장질환 전체가 아님 → 부정맥·심부전은 확대형(상품별)만 보장</p>
     <p>● 포함 &nbsp; △ 상품·보험사별 확인 &nbsp; – 제외 &nbsp;|&nbsp; 최종 확인: 가입 약관 별표 분류표·진단서의 KCD 코드</p>
-  </div>
-  <p class="src"><b>참고:</b>
-    <a href="https://shinhangroup.com/kr/archive/insight/extend/detail/33164" target="_blank" rel="noopener">신한금융그룹 인사이트(2026.7.22)</a> ·
-    삼성화재 약관 별표 예시(<a href="https://dazabi.com/Content/insurance_guides/cerebro_cardiovascular_coverage.php" target="_blank" rel="noopener">다자비</a>) ·
-    <a href="https://kbthink.com/insurance/trend/cerebrovascular-disease.html" target="_blank" rel="noopener">KB Think</a> ·
-    <a href="https://blog.signalplanner.co.kr/?p=7817" target="_blank" rel="noopener">시그널플래너</a> ·
-    통계청 KCD</p>
-  <div class="tlist"><b>용어</b> : <a class="tm" data-t="kcd">KCD 질병코드</a></div>
-
 </div>
-<div class="pane" id="p2">
-<section class="sec">
- <h2><span class="nn">1.</span>암 치료의 변천 : 수술 → 약물 → 방사선 → 입자선<span class="ri" data-t="ref_cancer">i</span></h2>
- <div class="tl">
-  <div class="y">19세기 말~</div><div><b>수술(외과적 절제)</b> : 암 치료의 출발점. 이후 <a class="tm" data-t="radio">방사선치료</a>가 병행 발전 <a class="tm" data-t="gen">(일반 의학사)</a></div>
-  <div class="y">1940년대~</div><div><b>세포독성 항암화학요법</b> : 정상세포 일부도 손상 → 구토·탈모 등 부작용 <a class="tm" data-t="gen">(일반 의학사)</a></div>
-  <div class="y">2000년대~</div><div><b><a class="tm" data-t="target">표적항암제</a></b> : 암세포의 특정 분자만 겨냥 (정밀의료의 시작)</div>
-  <div class="y">2010년대~</div><div><b><a class="tm" data-t="immune">면역항암제</a></b> : 면역세포의 암 공격력을 되살리는 방식</div>
-  <div class="y g">2007</div><div><b><a class="tm" data-t="proton">양성자치료</a></b> 국내 첫 도입 : 국립암센터(2026 현재 국립암센터·삼성서울병원 2곳 운영)</div>
-  <div class="y g">2023.4</div><div><b><a class="tm" data-t="carbon">중입자치료</a></b> 국내 첫 가동 : 세브란스병원, 전립선암 2기 환자 12회 치료</div>
-  <div class="y g">2027~31</div><div>서울대병원 주관 부산 기장센터(2027 개시 예정) · 서울아산병원(2031 가동 목표)</div>
- </div>
+<section class="sec pagebrk">
+ <h2><span class="nn">3.</span>뇌졸중·급성심근경색 발생과 치명률 (2024, 질병관리청)<span class="ri" data-t="ref_brain">i</span></h2>
+ <div class="cols"><div class="chart"><h3>발생 건수(건)</h3><div id="hb12a"></div><small>2015년 대비 뇌졸중 +8.7%, 심근경색 +22.5% · 재발 비중 뇌졸중 20.0%, 심근경색 9.8%</small></div><div class="chart"><h3>성별 발생 건수(건)</h3><div id="hb12b"></div><small>뇌졸중 발생률 10만 명당 216.4명(남 246.0)</small></div></div>
+ <div class="cols"><div class="chart"><h3><a class="tm" data-t="fatal">치명률</a>(%)</h3><div id="hb12c"></div></div><div class="chart"><h3>80세 이상 발생 비중(%)</h3><div id="hb12d"></div><small>여성 치명률(1년) : 심근경색 22.4% vs 남 13.1%, 뇌졸중 22.0% vs 남 18.2%</small></div></div>
 </section>
 <section class="sec">
- <h2><span class="nn">2.</span>중입자치료 : 국내 치료환경 · 비용<span class="ri" data-t="ref_carbon">i</span></h2>
- <div class="cols">
+ <h2><span class="nn">4.</span>환자 코드군 비중 <a class="tm" data-t="ref_lec">(강의자료)</a></h2>
+ <div class="cols"><div class="chart"><h3>뇌혈관질환 환자 코드별 비중(%)</h3><div id="hb9c"></div></div><div class="chart"><h3>허혈성심장질환 내 비중(%)</h3><div id="hb9d"></div><small>심사 2018년 기준. 나머지는 I24·I25 등</small></div></div>
+ <div class="cols"><div class="chart"><h3>기타 형태 심장병(I30~I52) 환자수(명, 2022)</h3><div id="hb9e"></div></div>
   <table>
-   <thead><tr><th class="l">기관</th><th>개시</th></tr></thead>
+   <thead><tr><th class="l"><a class="tm" data-t="five">5배 법칙</a> 점검</th><th class="l">수치</th></tr></thead>
    <tbody>
-    <tr><td class="l">세브란스(연세암병원)</td><td class="c" style="width:90px">2023 운영중</td></tr>
-    <tr><td class="l">서울대병원 기장센터</td><td class="c">2027 예정</td></tr>
-    <tr><td class="l">서울아산병원</td><td class="c">2031 목표</td></tr>
+    <tr><td class="l">뇌경색 ≈ 뇌출혈 5배</td><td class="l">53.7만 vs 10.7만 → 약 5.0배</td></tr>
+    <tr><td class="l">협심증 ≈ 심근경색 5배</td><td class="l">68.3% vs 11.4% → 약 6.0배(산출)</td></tr>
+    <tr><td class="l">부정맥 ≈ 뇌출혈 5배</td><td class="l">I47~I49 약 47.6만 → 약 4.4배(산출)</td></tr>
    </tbody>
-  </table>
-  <table>
-   <thead><tr><th class="l">구분</th><th class="l">내용</th></tr></thead>
-   <tbody>
-    <tr><td class="l">국내 비용</td><td class="l">전립선암 12회 환자부담 약 5,000만~5,500만원</td></tr>
-    <tr><td class="l">해외 치료(과거)</td><td class="l">1억~1억 7천만원 (일본·독일)</td></tr>
-    <tr><td class="l">치료 실적</td><td class="l">437명(전립선암 378명 포함, 보도 시점)</td></tr>
-    <tr><td class="l">확대 암종</td><td class="l">두경부·육종·재발성 직장암 등. 간·폐·췌장 가격은 자료별 상이(6,000만~8,000만 이하)</td></tr>
-   </tbody>
-  </table>
- </div>
- <div class="chart"><h3>해외 치료성적 : 일본 QST(구 NIRS), 5년 기준(%) <span class="ri" data-t="ref_cure">i</span></h3><div id="hb2"></div><small>※ QST 치료 환자 중 전립선 31.5%·골연부 9.5%·두경부 9.5%(~2024.3). 국내 완치율 통계는 없음(2023년 개시). 환자 선별·병기·추적기간이 달라 암종 간 단순 비교 불가.</small></div>
+  </table></div>
 </section>
 <section class="sec">
- <h2><span class="nn">3.</span>국내 암 환자 5년 <span class="tm" data-t="surv">상대생존율</span> (참고)</h2>
- <p class="note" style="margin:0">2018~2022년 진단 72.9%(국가암등록통계) · 2019~2023년 진단 73.7%(최신판 보도) ※ 판에 따라 수치가 달라 병기, 인용 시 발표 연도 확인</p>
-</section>
-<div class="tlist"><b>용어</b> : <a class="tm" data-t="radio">방사선치료</a> · <a class="tm" data-t="proton">양성자</a> · <a class="tm" data-t="carbon">중입자</a> · <a class="tm" data-t="target">표적항암제</a> · <a class="tm" data-t="immune">면역항암제</a> · <a class="tm" data-t="surv">상대생존율</a></div>
-</div>
-
-<div class="pane" id="p3">
-<section class="sec">
- <h2><span class="nn">1.</span>2025년 연령구조 (인구주택총조사 · 11.1 기준)<span class="ri" data-t="ref_pop">i</span></h2>
- <div class="bar"><span style="width:10.1%;background:linear-gradient(135deg,#368f72,#3e96a4)">10.1</span><span style="width:69.2%;background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)))">15~64세 69.2%</span><span style="width:20.7%;background:var(--heart)">65+ 20.7</span></div>
+ <h2><span class="nn">5.</span>입원·수술·진료비 · 사망</h2>
+ <div class="cols"><div class="chart"><h3>뇌혈관질환 평균 입원일수(일) <span class="ri" data-t="ref_lec">i</span></h3><div id="hb6c"></div><small>뇌=장기 입원, 심장=수술 많음(<a class="tm" data-t="sumok">심수뇌장</a>)</small></div><div class="chart"><h3>2023 총 진료비(억원) · 2025 스텐트</h3><div id="hb6d"></div><small>뇌졸중이 심근경색의 약 5.3배. 스텐트(<a class="tm" data-t="pci">PCI</a>) 2025년 진료비 1조 33억원(+19.2%, 급여 기준)</small></div></div>
+ <div class="cols"><div class="chart"><h3>연령별 사망률(10만 명당, 2024)</h3><div id="hb2a"></div><small>2025년 사망원인 순위 : 심장 2위 · 뇌혈관 4위</small></div><div class="chart"><h3>평생 사망확률(%, 2025 생명표)</h3><div id="hb2b"></div><small>심장·뇌혈관 제거 시 기대수명 +1.1년 · +0.8년</small></div></div>
  <table>
-  <thead><tr><th class="l">구분</th><th>인구</th><th>비중</th><th>전년 대비</th></tr></thead>
+  <thead><tr><th class="l">뇌·심 발병 후 예상비용(강의 가정)</th><th class="l">금액</th></tr></thead>
   <tbody>
-   <tr><td class="l">총인구</td><td class="r">5,181.7만명</td><td class="c">100%</td><td class="c">+1.2만명(+0.02%)</td></tr>
-   <tr><td class="l">유소년(0~14세)</td><td class="r">522.5만명</td><td class="c">10.1%</td><td class="c">-19.6만명(-3.6%)</td></tr>
-   <tr><td class="l"><a class="tm" data-t="work">생산연령</a>(15~64세)</td><td class="r">3,587만명</td><td class="c">69.2%</td><td class="c">-39.3만명(-1.1%)</td></tr>
-   <tr class="hl"><td class="l">고령(65세 이상)</td><td class="r">1,072.3만명</td><td class="c">20.7%</td><td class="c">+60.1만명(+5.9%)</td></tr>
+   <tr><td class="l">소득상실(연봉 5천만원×60%×2년)</td><td class="l">6천만원</td></tr>
+   <tr><td class="l">진단·입원·수술·약제비</td><td class="l">5,000만원 내외</td></tr>
+   <tr><td class="l">간병(월 280만원×24개월)</td><td class="l">약 6,700만원</td></tr>
+   <tr><td class="l">재활(연 1,000만원×10년 이상)</td><td class="l">1억원 이상</td></tr>
+  </tbody>
+ </table>
+</section>
+<p class="src"><b>출처 :</b> 신한금융그룹 인사이트(2026.7.22) · 삼성화재 약관 별표 · KB Think · 질병관리청 2024 심뇌혈관질환 발생통계 · 국가데이터처 2024 사망원인통계·2025 생명표 · 강의자료 인용(공식통계 아님)</p>
+<div class="tlist"><b>용어</b> : <a class="tm" data-t="kcd">KCD 질병코드</a> · <a class="tm" data-t="fatal">치명률</a> · <a class="tm" data-t="golden">골든타임</a> · <a class="tm" data-t="i671">I67.1</a> · <a class="tm" data-t="i639">I63.9</a> · <a class="tm" data-t="afib">심방세동</a> · <a class="tm" data-t="five">5배 법칙</a> · <a class="tm" data-t="sumok">심수뇌장</a> · <a class="tm" data-t="pci">PCI</a></div>
+</div>
+
+<!-- ========== 3. 치매.장기요양 ========== -->
+<div class="pane" id="p3">
+<div class="srch"><label for="q5"><b>검색</b></label><input id="q5" type="search" placeholder="등급(예: 3등급), 용어(예: 인지지원, 유병률)"><span class="cnt" id="c5"></span></div>
+<section class="sec">
+ <h2><span class="nn">1.</span>장기요양 등급 기준과 2025년 인정자<span class="ri" data-t="ref_ltc">i</span></h2>
+ <div class="cols" style="grid-template-columns:auto 1fr"><table id="tb5"></table><div class="chart" style="margin-top:0"><h3>등급별 인정자(천명)</h3><div id="hb5a"></div><small>4등급이 가장 많음</small></div></div>
+ <p class="note">근거 : <a href="https://www.law.go.kr/법령/노인장기요양보험법시행령" target="_blank" rel="noopener">노인장기요양보험법 시행령 제7조</a></p>
+</section>
+<section class="sec">
+ <h2><span class="nn">2.</span>장기요양 이용과 재정 (2025 노인장기요양보험 통계연보)<span class="ri" data-t="ref_ltc">i</span></h2>
+ <div class="cols"><div class="chart"><h3>인정자(만명)</h3><div id="hb3a"></div><small>제도 시행 이후 처음 120만명 돌파 · 인정률 90.1% · 신청자 155.1만명</small></div><div class="chart"><h3>급여비용(조원, 2025)</h3><div id="hb3b"></div><small>총 17.68조원(+9.3%) · 1인당 월평균 급여비 154.0만원(공단부담 140.8만원)</small></div></div>
+</section>
+<section class="sec">
+ <h2><span class="nn">3.</span>치매 환자 현황<span class="ri" data-t="ref_dem">i</span></h2>
+ <div class="cols"><div class="chart"><h3>65세 이상 <a class="tm" data-t="dem">추정치매환자</a>(만명)</h3><div id="hb5b"></div><small>2023 치매역학조사 유병률 적용 추정. 중증도 : 경도 67.7% · 중등도 29.5% · 중증 2.8%</small></div><div class="chart"><h3>치매 상병자·<a class="tm" data-t="mci">경도인지장애</a>(만명)</h3><div id="hb3c"></div><small>상병자 : 건강보험 진료 기준(65세 이상). 경도인지장애는 2025년 약 298만명 → 2033년 400만명 전망</small></div></div>
+ <table id="tb5b"></table>
+</section>
+<section class="sec">
+ <h2><span class="nn">4.</span>치매 사망·비용</h2>
+ <div class="cols"><div class="chart"><h3>치매 사망(2025)</h3><div id="hb3d"></div><small>치매 사망 16,321명(+9.0%) · 알츠하이머 사망확률 2005년 0.7% → 2025년 5.2%</small></div><div class="chart"><h3>치매 1인 연간 관리비(만원, 2022)</h3><div id="hb8a"></div><small>치매 진료비 2023년 3조 3,372억원(10년간 +141.4%) · 치매안심센터 등록·관리율 57.1%(2025, 목표 80%)</small></div></div>
+</section>
+<p class="src"><b>출처 :</b> 국민건강보험공단 2025 노인장기요양보험 통계연보(2026.6.30) · 보건복지부·중앙치매센터 치매역학조사 · 국가데이터처 2026 고령자 삶의 질(2026.12) · 2025 사망원인통계 · 국회예산정책처 치매 지원 정책·사업 평가(2026.11)</p>
+<div class="tlist"><b>용어</b> : <a class="tm" data-t="ltc">장기요양인정점수</a> · <a class="tm" data-t="cog">인지지원등급</a> · <a class="tm" data-t="dem">치매유병률</a> · <a class="tm" data-t="mci">경도인지장애</a> · <a class="tm" data-t="home">재가·시설급여</a> · <a class="tm" data-t="cdr">CDR</a></div>
+</div>
+
+<!-- ========== 4. 사망원인 ========== -->
+<div class="pane" id="p4">
+<div class="srch"><label for="q4"><b>검색</b></label><input id="q4" type="search" placeholder="연령(예: 50대) 또는 사망원인(예: 암, 자해, 폐렴)"><span class="cnt" id="c4"></span></div>
+<section class="sec">
+ <h2><span class="nn">1.</span>2025년 사망원인통계 핵심 (2026.9.22 발표)<span class="ri" data-t="ref_death25">i</span></h2>
+ <table class="fit">
+  <tbody>
+   <tr><td class="l">1. 사망자</td><td class="l">362,968명(+1.2%) · <a class="tm" data-t="crude">조사망률</a> 712.6 · 연령표준화 285.3(-9.3) · 80세 이상 54.7%</td></tr>
+   <tr><td class="l">2. 10대 사인</td><td class="l">암 · 심장 · 폐렴 · 뇌혈관 · 자살 · 알츠하이머 · 당뇨 · 패혈증 · 고혈압성 · 간 (10대 합 67.2%, 3대 사인 42.7%)</td></tr>
+   <tr><td class="l">3. 연령별 1위</td><td class="l">0세 출생전후기 병태 · 1~9세 암 · 10~40대 자살 · 50대 이상 암 (50대 암 33.7%, 자살 12.3%)</td></tr>
+   <tr><td class="l">4. 주요 지표</td><td class="l">암 177.1 · 폐렴 60.8 · 자살 27.8(14,144명) · 치매 32.0(16,321명) · 패혈증·알츠하이머 사망률 증가</td></tr>
   </tbody>
  </table>
 </section>
 <section class="sec">
- <h2><span class="nn">2.</span>10년 추이와 노년층 현황</h2>
- <div class="cols">
-  <table>
-   <thead><tr><th class="l">지표</th><th>수치</th></tr></thead>
-   <tbody>
-    <tr><td class="l">생산연령 비중 정점</td><td class="r">2015년 73.4% → 2025년 69.2%</td></tr>
-    <tr><td class="l">고령 비중</td><td class="r">2024년 19.5% → 2025년 20.7%</td></tr>
-    <tr><td class="l"><a class="tm" data-t="aging">노령화지수</a></td><td class="r">2020년 132.5 → 2025년 205.2</td></tr>
-    <tr><td class="l"><a class="tm" data-t="dep">노년부양비</a></td><td class="r">29.9명(전년 +2.0)</td></tr>
-    <tr><td class="l">중위연령</td><td class="r">46.8세(+0.6세)</td></tr>
-   </tbody>
-  </table>
-  <table>
-   <thead><tr><th class="l">노년층·가구</th><th>수치</th></tr></thead>
-   <tbody>
-    <tr><td class="l">65세 이상 1인가구</td><td class="r">245.6만 가구(+7.3%)</td></tr>
-    <tr><td class="l">전체 1인가구</td><td class="r">824만(36.6%)</td></tr>
-    <tr><td class="l">최다 연령대(전체 인구)</td><td class="r">50대 16.7%</td></tr>
-    <tr><td class="l">그 다음</td><td class="r">60대 15.3% · 40대 14.8%</td></tr>
-    <tr><td class="l">내국인 / 외국인</td><td class="r">4,971만 / 211만</td></tr>
-   </tbody>
-  </table>
- </div>
- <div class="cols"><div class="chart"><h3>구성비 변화(%)</h3><div id="hb3a"></div></div><div class="chart"><h3>노령화지수(유소년 100명당 고령)</h3><div id="hb3b"></div></div></div>
- <div class="warn">※ <b>연령대별(10세 구간) 10년 시계열</b>은 KOSIS 원자료 확인 전이라 수록하지 않았습니다. 필요 시 KOSIS 표 기준으로 추가하겠습니다.</div>
-</section>
-<div class="tlist"><b>용어</b> : <a class="tm" data-t="work">생산연령인구</a> · <a class="tm" data-t="aging">노령화지수</a> · <a class="tm" data-t="dep">노년부양비</a> · <a class="tm" data-t="super">초고령사회</a></div>
-</div>
-
-<div class="pane" id="p4">
-<div class="srch"><label for="q4"><b>검색</b></label><input id="q4" type="search" placeholder="연령(예: 50대) 또는 사망원인(예: 암, 자해, 폐렴)"><span class="cnt" id="c4"></span></div>
-<section class="sec">
- <h2><span class="nn">1.</span>연령별 사망원인 1~5위 (2024년 사망원인통계, 인구 10만 명당)<span class="ri" data-t="ref_death">i</span></h2>
+ <h2><span class="nn">2.</span>연령별 사망원인 1~5위 (2024년 사망원인통계, 인구 10만 명당)<span class="ri" data-t="ref_death">i</span></h2>
  <table id="tb4"></table>
  <div id="lg4" class="lgd"></div>
  <div class="cols" style="grid-template-columns:1.05fr 1fr"><div><div class="chart"><h3>악성신생물(암) 사망률 (10만 명당)</h3><div id="hb4a"></div></div>
   <div class="chart"><h3>고의적 자해(자살) 사망률 (10만 명당)</h3><div id="hb4b"></div></div></div><div class="chart"><h3>남녀별 10대 사망원인 (전 연령, 2024, 10만 명당)</h3><table class="sx"><thead><tr><th>순위</th><th class="l">남자</th><th>사망률</th><th class="l">여자</th><th>사망률</th></tr></thead><tbody><tr><td>1</td><td class="l">악성신생물(암)</td><td>215.1</td><td class="l">악성신생물(암)</td><td>133.7</td></tr><tr><td>2</td><td class="l">심장 질환</td><td>66.2</td><td class="l">심장 질환</td><td>65.3</td></tr><tr><td>3</td><td class="l">폐렴</td><td>61.5</td><td class="l">폐렴</td><td>56.5</td></tr><tr><td>4</td><td class="l">뇌혈관 질환</td><td>48.1</td><td class="l">뇌혈관 질환</td><td>48.3</td></tr><tr><td>5</td><td class="l">고의적 자해(자살)</td><td>41.8</td><td class="l">알츠하이머병</td><td>32.8</td></tr><tr><td>6</td><td class="l">당뇨병</td><td>23.2</td><td class="l">고혈압성 질환</td><td>20.5</td></tr><tr><td>7</td><td class="l">간 질환</td><td>21.8</td><td class="l">당뇨병</td><td>20.2</td></tr><tr><td>8</td><td class="l">만성 하기도 질환</td><td>16.6</td><td class="l">패혈증</td><td>18.1</td></tr><tr><td>9</td><td class="l">알츠하이머병</td><td>15.0</td><td class="l">고의적 자해(자살)</td><td>16.6</td></tr><tr><td>10</td><td class="l">패혈증</td><td>12.1</td><td class="l">간 질환</td><td>8.8</td></tr></tbody></table></div></div>
- <p class="note">※ 0세는 보고서 그림 4, 나머지는 통계표 7 기준. 사망률 = <a class="tm" data-t="rate">인구 10만 명당 사망자 수</a>. <b>전 연령 합계 1~5위</b> : 암 · 심장 · 폐렴 · 뇌혈관 · 자살 (총 사망 358,569명, 조사망률 702.6). 남녀별은 통계표 7(보고서 p.49) 기준.</p>
-
- </section>
-<div class="tlist"><b>용어</b> : <a class="tm" data-t="rate">사망률</a> · <a class="tm" data-t="kcd">KCD</a> · <a class="tm" data-t="malig">악성신생물</a></div>
+ <p class="note">※ 연령별·남녀별 순위는 2025년 상세 통계표를 확인하지 못해 2024년 표를 사용함(2025년은 위 1번 요약). 사망률 = <a class="tm" data-t="rate">인구 10만 명당 사망자 수</a>.</p>
+</section>
+<p class="src"><b>출처 :</b> 국가데이터처 2025년 사망원인통계(2026.9.22) · 2024년 사망원인통계 결과 보고서(통계표 7)</p>
 </div>
 
+<!-- ========== 5. 수술입원 현황 ========== -->
 <div class="pane" id="p5">
-<div class="srch"><label for="q5"><b>검색</b></label><input id="q5" type="search" placeholder="등급(예: 3등급), 용어(예: 인지지원, 유병률)"><span class="cnt" id="c5"></span></div>
 <section class="sec">
- <h2><span class="nn">1.</span>장기요양 등급 기준과 2025년 인정자<span class="ri" data-t="ref_ltc">i</span></h2>
- <table id="tb5"></table>
- <p class="note">근거 : <a href="https://www.law.go.kr/법령/노인장기요양보험법시행령" target="_blank" rel="noopener">노인장기요양보험법 시행령 제7조</a> · 전체 인정자 1,235,045명(2024년 1,165,030명)</p>
-</section>
-<div class="cols"><div class="chart"><h3>2025 등급별 인정자(천명)</h3><div id="hb5a"></div></div><div class="chart"><h3>65세 이상 추정 치매환자(만명)</h3><div id="hb5b"></div><small>2030·2050은 중앙치매센터 전망</small></div></div>
-<section class="sec">
- <h2><span class="nn">2.</span>치매 환자 현황 (65세 이상 <a class="tm" data-t="dem">추정치매환자</a>)</h2>
- <table id="tb5b"></table>
- <div class="warn">※ 자료마다 추정 기준(역학조사·인구추계)이 달라 수치가 다릅니다. <b>성별·연령대별 연도별 환자 수</b>는 확보하지 못해 수록하지 않았습니다. 중앙치매센터 「대한민국 치매현황」 표 기준으로 추가할지 확인 부탁드립니다.</div>
-</section>
-<div class="tlist"><b>용어</b> : <a class="tm" data-t="ltc">장기요양인정점수</a> · <a class="tm" data-t="cog">인지지원등급</a> · <a class="tm" data-t="dem">치매유병률</a> · <a class="tm" data-t="mci">경도인지장애</a></div>
-</div>
-
-<div class="pane" id="p6">
-<section class="sec">
- <h2><span class="nn">1.</span>2025년 주요 35개 수술 (건강보험 통계연보)<span class="ri" data-t="ref_surg">i</span></h2>
- <div class="cols"><table><thead><tr><th class="l">구분(2025)</th><th>수치</th></tr></thead><tbody><tr><td class="l">35개 수술 총 건수</td><td class="r">2,151,936건(+4.8%)</td></tr><tr><td class="l">총 진료비</td><td class="r">10조 6,738억원(+14.7%)</td></tr><tr><td class="l">건당 진료비</td><td class="r">496만원(2021년 393만)</td></tr><tr><td class="l">수술 환자</td><td class="r">1,783,270명</td></tr><tr><td class="l">60세 이상 비중</td><td class="r">환자 57.7% · 진료비 65.3%</td></tr></tbody></table><div class="chart"><h3>수술 건수 상위 5(천건)</h3><div id="hb6f"></div><small>백내장 1위, 제왕절개·치핵·담낭절제 순</small></div></div><div class="cols"><div class="chart"><h3>진료비 상위 5(억원)</h3><div id="hb6a"></div></div><div class="chart"><h3>건당 진료비 상·하위(만원)</h3><div id="hb6g"></div><small>심장수술·우회술 고액, 치핵·백내장 저액</small></div></div>
+ <h2><span class="nn">1.</span>2025년 주요 35개 수술 (건강보험 주요수술 통계연보)<span class="ri" data-t="ref_surg">i</span></h2>
+ <div class="cols"><table class="fit"><thead><tr><th class="l">구분(2025)</th><th>수치</th></tr></thead><tbody><tr><td class="l">35개 수술 총 건수</td><td class="r">2,151,941건(+4.8%)</td></tr><tr><td class="l">총 진료비</td><td class="r">10조 6,738억원(+14.7%)</td></tr><tr><td class="l">건당 진료비</td><td class="r">496만원(2021년 393만)</td></tr><tr><td class="l">수술 환자</td><td class="r">1,783,270명</td></tr><tr><td class="l">내시경하 척추수술</td><td class="r">31,729건(+57.4%)</td></tr><tr><td class="l">제왕절개 진료비</td><td class="r">6,562억원(+14%)</td></tr></tbody></table>
+ <div class="chart" style="margin-top:0"><h3>수술 건수 TOP5(만건)</h3><div id="hb6f"></div></div></div>
+ <div class="cols"><div class="chart"><h3>수술 진료비 TOP5(억원)</h3><div id="hb6a"></div></div><div class="chart"><h3>건당 진료비(만원)</h3><div id="hb6g"></div></div></div>
 </section>
 <section class="sec">
- <h2><span class="nn">2.</span>연령대별 수술 환자 수</h2>
- <table>
+ <h2><span class="nn">2.</span>연령대별 수술 환자<span class="ri" data-t="ref_surg">i</span></h2>
+ <table class="fit">
   <thead><tr><th class="l">연령대</th><th>환자 수</th><th class="l">상위 수술(환자 수)</th></tr></thead>
   <tbody>
    <tr><td class="l">60대</td><td class="r">414,141명</td><td class="l">백내장 157,403 · 척추 46,433 · 무릎관절 25,972 · 스텐트 22,041</td></tr>
@@ -332,71 +389,107 @@ table.sx td,table.sx th{font-size:12px;padding:2px 6px}
    <tr><td class="l">80세 이상</td><td class="r">206,707명</td><td class="l">백내장·척추 순(건수 미확인) · 담도 · 고관절 · 무릎관절</td></tr>
   </tbody>
  </table>
- <p class="note">※ 진료비 기준은 <a class="tm" data-t="noncov">급여</a>만 포함(비급여 제외). 65~69세 진료비 1조 5,068억원으로 연령대 중 최고.</p>
- <div class="cols"><div class="chart"><h3>뇌혈관질환 평균 입원일수(일) <span class="ri" data-t="ref_lec">i</span></h3><div id="hb6c"></div><small>뇌=장기 입원, 심장=수술 많음(심수뇌장)</small></div><div class="chart"><h3>2023 총 진료비(억원)</h3><div id="hb6d"></div><small>뇌졸중이 심근경색의 약 5.3배(건강보험 청구)</small></div></div>
- <div class="warn">※ <b>성별, 병원 종별(상급종합·종합·병원·의원) 비용, 질환별 입원 횟수 추이</b>는 수록 가능한 공식 수치를 확보하지 못했습니다. 건강보험통계연보 표 기준으로 추가할지 확인 부탁드립니다.</div>
+ <div class="cols"><div class="chart"><h3>60대 이상 수술(2025)</h3><div id="hb6b"></div><small>환자 약 103만명(전체의 57.7%) · 진료비 6조 9,707억원(65.3%) · 65~69세 진료비 1조 5,068억원으로 연령대 중 최고</small></div>
+ <table class="fit"><thead><tr><th class="l">연령대</th><th class="l">최다 수술</th></tr></thead><tbody><tr><td class="l">20~30대</td><td class="l">제왕절개</td></tr><tr><td class="l">40대</td><td class="l">치핵</td></tr><tr><td class="l">50대 이상</td><td class="l">백내장</td></tr></tbody></table></div>
+ <p class="note">※ 진료비는 <a class="tm" data-t="noncov">급여</a>만 포함(건강보험·의료급여, 비급여 제외).</p>
 </section>
-<div class="tlist"><b>용어</b> : <a class="tm" data-t="noncov">급여·비급여</a> · <a class="tm" data-t="pci">PCI(스텐트)</a> · <a class="tm" data-t="tert">상급종합병원</a></div>
+<section class="sec">
+ <h2><span class="nn">3.</span>병원 종별(의원·병원·종합병원·상급종합) 비용<span class="ri" data-t="ref_tier">i</span></h2>
+ <div class="cols"><div class="chart"><h3>종별 건강보험 진료비(조원, 2024)</h3><div id="hb5c"></div><small>상급종합은 2023년 20.0조 → 2024년 18.8조(의료공백 영향 분석), 종합병원은 18.3조 → 19.8조</small></div><div class="chart"><h3>종별 건강보험 <a class="tm" data-t="cover">보장률</a>(%, 2024)</h3><div id="hb5d"></div><small>전체 64.9% · 병원급 이상 상승, 요양병원·약국 비급여 증가로 상쇄</small></div></div>
+ <div class="cols"><div class="chart"><h3>병원급 <a class="tm" data-t="noncov">비급여</a> 진료비(억원, 2025.9월분)</h3><div id="hb5e"></div><small>1,251개 항목 총 7,499억원 · 1위 항목 상급병실료(1인실), 도수치료</small></div><div class="chart"><h3>급여 치료재료 청구액(억원, 2025)</h3><div id="hb5f"></div><small>총 6조 6,949억원(+8.7%) · 종합병원이 상급종합 추월 · 1위 중재적시술용(스텐트 등) 1조 5,134억원</small></div></div>
+</section>
+<section class="sec">
+ <h2><span class="nn">4.</span>건강보험 전체 진료비 (2025 건강보험통계연보)<span class="ri" data-t="ref_nhi">i</span></h2>
+ <div class="cols"><div class="chart"><h3>진료비(조원)</h3><div id="hb5g"></div><small>2025년 124.46조원(+7.1%) · 급여비 94.25조원(75.7%)</small></div><div class="chart"><h3>1인당 연간 진료비(만원, 2025)</h3><div id="hb5h"></div><small>65세 이상 진료비 57.65조원(+10.5%)은 전체의 46.3%</small></div></div>
+ <p class="note">1. 1인당 월평균 진료비 201,840원 · 입내원일수 월 1.71회 · 1일당 진료비 117,933원(+9.7%)<br>2. 12개 만성질환 진료 2,313만명 : 고혈압 778만, 관절병증 750만, 정신·행동장애 445만</p>
+</section>
+<p class="src"><b>출처 :</b> 국민건강보험공단 2025 주요수술 통계연보(2026.8.31) · 2025 건강보험통계연보(2026.11.30) · 2024 건강보험 환자 진료비 실태조사(2025.12.30) · 보건복지부 2025년 하반기 비급여 보고(2026.9.10) · 심평원 2025 급여 치료재료 청구현황. 2025년 종별 진료비는 확인된 공표 자료 없어 2024년 사용</p>
+<div class="tlist"><b>용어</b> : <a class="tm" data-t="noncov">급여·비급여</a> · <a class="tm" data-t="pci">PCI(스텐트)</a> · <a class="tm" data-t="tert">상급종합병원</a> · <a class="tm" data-t="tier">의원·병원·종합병원</a> · <a class="tm" data-t="cover">보장률</a> · <a class="tm" data-t="tx">치료재료</a></div>
 </div>
 
+<!-- ========== 6. 수명 ========== -->
+<div class="pane" id="p6">
+<section class="sec">
+ <h2><span class="nn">1.</span>연도별 기대수명·건강수명·기대여명 추이<span class="ri" data-t="ref_life">i</span></h2>
+ <div class="cols"><div class="chart"><h3><a class="tm" data-t="life0">기대수명</a>·<a class="tm" data-t="hle">건강수명</a>(년)</h3><div id="lc1"></div><div class="lgd" id="lg1"></div></div><div class="chart"><h3>65세·75세 <a class="tm" data-t="remain">기대여명</a>(년)</h3><div id="lc2"></div><div class="lgd" id="lg2"></div></div></div>
+ <p class="note">1. 건강수명(유병기간 제외 기대수명)은 2012~2018년과 2020년 이후가 발표 시점·판이 달라 연속성에 유의함. 2025년 건강수명은 아직 공표 자료 없음<br>2. 연도 간격이 일정하지 않은 항목은 공표된 연도만 표시함</p>
+</section>
+<section class="sec">
+ <h2><span class="nn">2.</span>2025년 생명표 (2026.12.9 발표)<span class="ri" data-t="ref_life25">i</span></h2>
+ <div class="cols"><div class="chart"><h3>출생 시 기대수명(년)</h3><div id="hb10a"></div><small>남녀 격차 5.6년(역대 최소, 1985년 8.6년) · 10년 전 대비 +2.0년</small></div><div class="chart"><h3>연령별 기대여명(년, 2025)</h3><div id="hb10c"></div></div></div>
+ <div class="cols"><div class="chart"><h3>평생 사망확률(%, 2025)</h3><div id="hb10f"></div></div><div class="chart"><h3>사망원인 제거 시 기대수명 증가(년)</h3><div id="hb10g"></div><small>암 제거 시 남 +4.1년, 여 +2.5년 · 3대 원인 모두 제거 시 +6.1년</small></div></div>
+ <div class="cols"><div class="chart"><h3>생존확률(%, 2025)</h3><div id="hb10h"></div></div><div class="chart"><h3>기대수명 vs 건강수명(년, 2024)</h3><div id="hb10b"></div><small>유병기간 제외 65.5년 → 건강하지 않은 기간 약 18.2년(산출)</small></div></div>
+</section>
+<section class="sec">
+ <h2><span class="nn">3.</span>국제 비교와 60세 건강수명<span class="ri" data-t="ref_old">i</span></h2>
+ <div class="cols"><div class="chart"><h3>OECD 평균 대비 기대수명(년, 2025)</h3><div id="hb6h"></div><small>여성 OECD 2위(1위 일본 87.1) · 남성 7위(1위 스위스 82.4)</small></div><div class="chart"><h3>60세 건강수명 vs 기대여명(년, 2023)</h3><div id="hb10e"></div><small>격차 6.5년(2000년 5.2년)</small></div></div>
+</section>
+<p class="src"><b>출처 :</b> 국가데이터처 2025년 생명표(2026.12.9) · 2024년 생명표(2025.12.3) · 2026 고령자 통계(2026.10.1) · 2026 고령자 삶의 질 · e-나라지표 기대수명(idx 2758) · 한국의 사회지표. 유병기간 제외 기대수명은 국가데이터처 공식 65.5년 기준(일부 언론 66.4년은 남녀 중 여성 수치)</p>
+<div class="tlist"><b>용어</b> : <a class="tm" data-t="life0">기대수명</a> · <a class="tm" data-t="remain">기대여명</a> · <a class="tm" data-t="hle">건강수명</a> · <a class="tm" data-t="lifetable">생명표</a> · <a class="tm" data-t="subj">주관적 건강평가 기대수명</a> · <a class="tm" data-t="deathprob">사망확률</a> · <a class="tm" data-t="elim">원인제거 기대수명</a></div>
+</div>
+
+<!-- ========== 7. 인구.소득현황 ========== -->
 <div class="pane" id="p7">
 <section class="sec">
- <h2><span class="nn">1.</span>가구주 연령대별 평균소득 (2025 가계금융복지조사)<span class="ri" data-t="ref_inc">i</span></h2>
- <table>
-  <thead><tr><th class="l">가구주 연령</th><th>평균소득(연)</th><th>전년 대비 증가율</th></tr></thead>
+ <h2><span class="nn">1.</span>인구 구조와 고령화 추이<span class="ri" data-t="ref_pop">i</span></h2>
+ <div class="bar"><span style="width:10.1%;background:linear-gradient(135deg,#368f72,#3e96a4)">10.1</span><span style="width:69.2%;background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)))">15~64세 69.2%</span><span style="width:20.7%;background:var(--heart)">65+ 20.7</span></div>
+ <div class="cols"><div class="chart"><h3>65세 이상 비중(%)</h3><div id="lc3"></div><small>2025~2026 : 장래인구추계 기준 · 2036~2072 : 추계</small></div><div class="chart"><h3><a class="tm" data-t="dep">노년부양비</a>(생산연령 100명당)</h3><div id="lc4"></div><small>2066년 100.8명 : 1명이 고령자 1명 부양</small></div></div>
+ <table class="fit">
+  <thead><tr><th class="l">구분(2025 인구주택총조사)</th><th>인구</th><th>비중</th><th>전년 대비</th></tr></thead>
   <tbody>
-   <tr><td class="l">39세 이하</td><td class="r">6,758만원</td><td class="c">1.4% (30대 이하 기준)</td></tr>
-   <tr><td class="l">40대</td><td class="r">9,333만원</td><td class="c">2.7%</td></tr>
-   <tr class="hl"><td class="l">50대</td><td class="r">9,416만원</td><td class="c">5.9%</td></tr>
-   <tr><td class="l">60세 이상</td><td class="r">5,767만원</td><td class="c">4.6%</td></tr>
+   <tr><td class="l">총인구</td><td class="r">5,181.7만명</td><td class="c">100%</td><td class="c">+1.2만명(+0.02%)</td></tr>
+   <tr><td class="l">유소년(0~14세)</td><td class="r">522.5만명</td><td class="c">10.1%</td><td class="c">-19.6만명(-3.6%)</td></tr>
+   <tr><td class="l"><a class="tm" data-t="work">생산연령</a>(15~64세)</td><td class="r">3,587만명</td><td class="c">69.2%</td><td class="c">-39.3만명(-1.1%)</td></tr>
+   <tr class="hl"><td class="l">고령(65세 이상)</td><td class="r">1,072.3만명</td><td class="c">20.7%</td><td class="c">+60.1만명(+5.9%)</td></tr>
+  </tbody>
+ </table>
+ <div class="cols"><div class="chart"><h3>65세 이상 인구(만명)</h3><div id="hb7c"></div><small>2025년 1,051.4만명 = 장래인구추계, 1,072.3만명 = 인구주택총조사</small></div><div class="chart"><h3>인구 지표</h3><div id="hb7d"></div><small><a class="tm" data-t="aging">노령화지수</a> 2020년 132.5 → 2025년 205.2 · 중위연령 46.8세 · 65세 이상 1인가구 245.6만 · 2025년 출생아 254,341명(+6.7%)</small></div></div>
+</section>
+<section class="sec pagebrk">
+ <h2><span class="nn">2.</span>가구 소득 추이와 연령대별 소득 (2026 가계금융복지조사)<span class="ri" data-t="ref_inc">i</span></h2>
+ <div class="cols"><div class="chart"><h3>가구 평균소득(만원, 소득연도)</h3><div id="lc5"></div><small>2025년 7,587만원(+2.1%, 2019년 이후 최저 증가) · 처분가능소득 6,152만원 · 1억원 이상 가구 24.4%</small></div><div class="chart"><h3>가구주 연령대별 평균소득(만원, 2025)</h3><div id="hb7a"></div><small>증가율 : 50대 +4.6% · 40대 +3.1% · 60세 이상 +1.7% · 39세 이하 +1.3%</small></div></div>
+ <div class="cols"><div class="chart"><h3>소득 원천별(만원, 2025)</h3><div id="hb7e"></div><small>50대 vs 60세 이상. 60세 이상은 근로·사업소득이 급감하고 공적이전·재산소득 의존</small></div><div class="chart"><h3>중앙값 소득(만원, 2025)</h3><div id="hb7f"></div><small>50대 평균 9,852만원 대비 중앙값 7,993만원 · 60세 이상 평균 5,866만원 대비 4,013만원</small></div></div>
+</section>
+<section class="sec">
+ <h2><span class="nn">3.</span>자산·부채와 노후 준비<span class="ri" data-t="ref_inc">i</span></h2>
+ <div class="cols"><div class="chart"><h3>가구주 연령대별 순자산(만원, 2026.3월 말)</h3><div id="hb7g"></div><small>전체 평균 순자산 4억 9,799만원(+5.6%) · 29세 이하 -22.0%(1억 796만 → 8,417만원)</small></div><div class="chart"><h3>부채 보유 비율·자산 대비 부채(%)</h3><div id="hb7h"></div><small>40대 평균 부채 1억 4,294만원으로 전 연령 최고</small></div></div>
+ <table class="fit">
+  <thead><tr><th class="l">노후 지표</th><th class="l">수치</th><th class="l">기준</th></tr></thead>
+  <tbody>
+   <tr><td class="l">60세 이상 재산 중 실물자산</td><td class="l">80.7%(금융자산 평균 4,500만원, 50대 8,560만원)</td><td class="l">2026 조사</td></tr>
+   <tr><td class="l">예상 은퇴 연령 vs 실제 은퇴</td><td class="l">68.9세 vs 63.1세</td><td class="l">2026 조사</td></tr>
+   <tr><td class="l">소득 불평등</td><td class="l"><a class="tm" data-t="gini">지니계수</a> 0.327 · <a class="tm" data-t="quint">5분위 배율</a> 5.80배 · <a class="tm" data-t="relpov">상대적 빈곤율</a> 15.2%</td><td class="l">2026 조사</td></tr>
+   <tr><td class="l">은퇴연령층(66세 이상)</td><td class="l">상대적 빈곤율 37.7% · 지니계수 0.377 · 5분위 배율 6.90배</td><td class="l">2025 조사(2026 값 미확인)</td></tr>
+   <tr><td class="l">부부 월 적정 생활비</td><td class="l">341만원 · 은퇴 전 가구 83.0%</td><td class="l">2025 조사(2026 값 미확인)</td></tr>
+   <tr><td class="l">고령자 지표</td><td class="l">연금수급률 91.2% · 고용률(65세 이상) 39.5% · 고령가구 순자산 4.93억원</td><td class="l">2026 고령자 통계</td></tr>
   </tbody>
  </table>
 </section>
-<div class="cols"><div class="chart"><h3>연령대별 평균소득(만원/년)</h3><div id="hb7a"></div></div><div class="chart"><h3>66세 이상·노후 지표</h3><div id="hb7b"></div><small>빈곤율 %, 적정생활비 만원/월</small></div></div>
-<section class="sec">
- <h2><span class="nn">2.</span>은퇴연령층(66세 이상)과 노후 생활자금</h2>
- <div class="cols">
-  <table>
-   <thead><tr><th class="l">은퇴연령층 지표</th><th>수치</th></tr></thead>
-   <tbody>
-    <tr><td class="l"><a class="tm" data-t="relpov">상대적 빈곤율</a></td><td class="r">37.7% (-2.1%p)</td></tr>
-    <tr><td class="l"><a class="tm" data-t="gini">지니계수</a></td><td class="r">0.377 (-0.003)</td></tr>
-    <tr><td class="l"><a class="tm" data-t="quint">5분위 배율</a></td><td class="r">6.90배 (-0.21)</td></tr>
-   </tbody>
-  </table>
-  <table>
-   <thead><tr><th class="l">노후 준비(가구 전체)</th><th>수치</th></tr></thead>
-   <tbody>
-    <tr><td class="l">예상 은퇴 연령</td><td class="r">68.6세</td></tr>
-    <tr><td class="l">부부 월 적정 생활비</td><td class="r">341만원 (+5만원)</td></tr>
-    <tr><td class="l">은퇴 전 가구 비율</td><td class="r">83.0%</td></tr>
-   </tbody>
-  </table>
- </div>
- <p class="note">개선 요인 : 66세 이상 취업자 증가, 국민연금·기초연금 등 이전소득 및 재산소득 증가</p>
- <div class="warn">※ <b>순자산·연령대별 노후 생활자금(실제 지출) 세부</b>는 기사 원문에 없어 수록하지 않았습니다. 통계청 원자료 기준 추가 여부 확인 부탁드립니다.</div>
-</section>
-<div class="tlist"><b>용어</b> : <a class="tm" data-t="relpov">상대적 빈곤율</a> · <a class="tm" data-t="gini">지니계수</a> · <a class="tm" data-t="quint">5분위 배율</a> · <a class="tm" data-t="hfs">가계금융복지조사</a></div>
+<p class="src"><b>출처 :</b> 국가데이터처 2025년 인구주택총조사(2026.7.28) · 2026 고령자 통계(2026.10.1) · 2026년 가계금융복지조사(국가데이터처·금융감독원·한국은행, 2026.12.3) · 2025년 가계금융복지조사(2025.12.4)</p>
+<div class="tlist"><b>용어</b> : <a class="tm" data-t="work">생산연령인구</a> · <a class="tm" data-t="aging">노령화지수</a> · <a class="tm" data-t="dep">노년부양비</a> · <a class="tm" data-t="super">초고령사회</a> · <a class="tm" data-t="relpov">상대적 빈곤율</a> · <a class="tm" data-t="gini">지니계수</a> · <a class="tm" data-t="quint">5분위 배율</a> · <a class="tm" data-t="hfs">가계금융복지조사</a> · <a class="tm" data-t="netw">순자산</a> · <a class="tm" data-t="median">중앙값</a></div>
 </div>
 
+<!-- ========== 8. 보험영업 참고 ========== -->
 <div class="pane" id="p8">
 <section class="sec">
- <h2><span class="nn">1.</span>보험영업 참고 : 보장 필요성 근거 수치<span class="ri" data-t="ref_biz">i</span></h2>
- <table>
+ <h2><span class="nn">1.</span>보장 필요성 근거 수치<span class="ri" data-t="ref_biz">i</span></h2>
+ <table class="fit">
   <thead><tr><th class="l">영역</th><th class="l">핵심 수치</th><th class="l">연계 특약</th></tr></thead>
   <tbody>
    <tr><td class="l">치매 관리비</td><td class="l">1인당 연 약 2,220만원(2022), 중증(CDR 3 이상) 연 3,480만원</td><td class="l">치매·간병</td></tr>
    <tr><td class="l">치매 진료비</td><td class="l">2023년 3조 3,372억원 (10년간 +141.4%)</td><td class="l">치매진단</td></tr>
-   <tr><td class="l">치매 환자</td><td class="l">65세 이상 추정 2024년 약 105만명(중앙치매센터)</td><td class="l">치매진단</td></tr>
-   <tr><td class="l">장기요양 인정자</td><td class="l">2025년 123.5만명, 인정률 90.1%</td><td class="l">간병·장기요양</td></tr>
+   <tr><td class="l">치매 환자</td><td class="l">65세 이상 추정 2025년 약 97만명, 2026년 101만명, 2050년 226만명</td><td class="l">치매진단</td></tr>
+   <tr><td class="l">장기요양 인정자</td><td class="l">2025년 123.5만명, 인정률 90.1%, 급여비 17.7조원</td><td class="l">간병·장기요양</td></tr>
    <tr><td class="l">중입자 치료</td><td class="l">전립선암 12회 약 5,000만~5,500만원</td><td class="l">암 치료비·표적/중입자</td></tr>
    <tr><td class="l">수술 진료비</td><td class="l">스텐트 1조 33억원(+19.2%), 급여 기준</td><td class="l">수술비·심장질환</td></tr>
-   <tr><td class="l">노후 생활비</td><td class="l">부부 월 적정 341만원, 예상 은퇴 68.6세</td><td class="l">연금·노후</td></tr>
+   <tr><td class="l">노후 생활비</td><td class="l">부부 월 적정 341만원, 예상 은퇴 68.9세(2026 조사)</td><td class="l">연금·노후</td></tr>
    <tr><td class="l">사망원인</td><td class="l">50대 이후 1위 암, 80세 이상 2위 폐렴·3위 심장</td><td class="l">진단·사망보장</td></tr>
   </tbody>
  </table>
- <h2 style="font-size:14px;margin:8px 0 3px;color:var(--navy)">발병 후 예상비용 시나리오 <a class="tm" data-t="ref_lec">(강의자료 추정, 공식통계 아님)</a></h2>
- <table>
+</section>
+<section class="sec">
+ <h2><span class="nn">2.</span>발병 후 예상비용 시나리오 <a class="tm" data-t="ref_lec">(강의자료 추정, 공식통계 아님)</a></h2>
+ <table class="fit">
   <thead><tr><th class="l">구분</th><th class="l">항목</th><th class="l">금액(강의자료 가정)</th></tr></thead>
   <tbody>
    <tr><td class="l" rowspan="3">암</td><td class="l">소득상실(연봉 5천만원×60%×2~5년)</td><td class="l">6천만~1억원</td></tr>
@@ -408,74 +501,10 @@ table.sx td,table.sx th{font-size:12px;padding:2px 6px}
    <tr><td class="l">재활(연 1,000만원×10년 이상)</td><td class="l">1억원 이상</td></tr>
   </tbody>
  </table>
- <div class="cols"><div class="chart"><h3>치매 1인 연간 관리비(만원)</h3><div id="hb8a"></div></div><div class="chart"><h3>국내 중입자 치료비(만원)</h3><div id="hb8b"></div><small>해외치료는 1억~1.7억원</small></div></div>
- <p class="note">※ 위 수치는 각 탭의 출처에서 가져왔으며, 제안서 인용 시 최신 발표본을 다시 확인하십시오.</p>
+ <div class="cols"><div class="chart"><h3>치매 1인 연간 관리비(만원)</h3><div id="hb8a2"></div></div><div class="chart"><h3>국내 중입자 치료비(만원)</h3><div id="hb8b"></div><small>해외치료는 1억~1.7억원</small></div></div>
 </section>
+<p class="src"><b>출처 :</b> 각 탭의 출처와 동일. 제안서 인용 시 최신 발표본 재확인</p>
 <div class="tlist"><b>용어</b> : <a class="tm" data-t="kcd">KCD</a> · <a class="tm" data-t="noncov">급여·비급여</a> · <a class="tm" data-t="ltc">장기요양등급</a> · <a class="tm" data-t="dem">치매유병률</a></div>
-</div>
-
-<div class="pane" id="p9">
-<section class="sec">
- <h2><span class="nn">1.</span>코드군 환자 비중 <a class="tm" data-t="ref_lec">(강의자료)</a></h2>
- <div class="cols"><div class="chart"><h3>뇌혈관질환 환자 코드별 비중(%)</h3><div id="hb9c"></div><small>보건의료빅데이터(2018 심사) 누적 기준은 뇌출혈 9.7%·뇌졸중 68.5%로 산정 방식에 따라 상이</small></div><div class="chart"><h3>허혈성심장질환 내 비중(%)</h3><div id="hb9d"></div><small>심사 2018년, 입원·외래 전체 기준. 나머지는 I24·I25 등</small></div></div>
-</section>
-<section class="sec">
- <h2><span class="nn">2.</span>기타 형태 심장병(I30~I52) 환자수와 '5배 법칙' 점검</h2>
- <div class="cols" style="grid-template-columns:1.1fr 1fr"><div class="chart"><h3>2022 환자수(명)</h3><div id="hb9e"></div></div>
-  <table>
-   <thead><tr><th class="l">강의 주장</th><th class="l">수치 확인</th></tr></thead>
-   <tbody>
-    <tr><td class="l">뇌경색 ≈ 뇌출혈의 5배</td><td class="l">53.7만 vs 10.7만 → 약 5.0배</td></tr>
-    <tr><td class="l">협심증 ≈ 심근경색의 5배</td><td class="l">비중 68.3% vs 11.4% → 약 6.0배(산출)</td></tr>
-    <tr><td class="l">부정맥 ≈ 뇌출혈의 5배</td><td class="l">I47~I49 환자수 합 약 47.6만 → 약 4.4배(산출, 연도 상이)</td></tr>
-   </tbody>
-  </table></div>
- <p class="note">※ 위 '산출' 값은 강의자료 수치를 단순 나눈 것으로, 기준 연도·집계 방식이 달라 참고용입니다.</p>
-</section>
-<div class="tlist"><b>용어</b> : <a class="tm" data-t="five">5배 법칙</a> · <a class="tm" data-t="sumok">심수뇌장</a> · <a class="tm" data-t="i671">I67.1</a> · <a class="tm" data-t="i639">I63.9</a> · <a class="tm" data-t="afib">심방세동</a> · <a class="tm" data-t="golden">골든타임</a></div>
-</div>
-<div class="pane" id="p10">
-<section class="sec">
- <h2><span class="nn">1.</span>기대수명과 건강수명 (2024 생명표)<span class="ri" data-t="ref_life">i</span></h2>
-<div class="cols"><div class="chart"><h3>출생 시 기대수명(년)</h3><div id="hb10a"></div><small>남녀 차 5.8년, 10년 전 대비 +1.9년</small></div><div class="chart"><h3>기대수명 vs 건강한 기대수명(년)</h3><div id="hb10b"></div><small>유병기간 제외 65.5년 → 건강하지 않은 기간 약 18.2년(산출)</small></div></div><p class="note">※ 유병기간 제외 기대수명은 국가데이터처 공식 보도 65.5년 기준임. 일부 언론은 66.4년으로 보도하여 수치가 상이하므로 공식 수치로 표기함.</p>
-</section>
-<section class="sec">
- <h2><span class="nn">2.</span>연령별 기대여명과 건강수명 (2026 고령자 통계)<span class="ri" data-t="ref_old">i</span></h2>
-<div class="cols"><div class="chart"><h3>65세 기대여명(년)</h3><div id="hb10c"></div><small>OECD 평균 : 남 18.7, 여 21.8</small></div><div class="chart"><h3>75세 기대여명(년)</h3><div id="hb10d"></div></div></div><div class="cols"><div class="chart"><h3>60세 건강수명 vs 기대여명(년, 2023)</h3><div id="hb10e"></div><small>격차 6.5년(2000년 5.2년)</small></div><div class="chart"><h3>사망확률 : 평생 사망 원인별(%)</h3><div id="hb10f"></div><small>암 > 폐렴 > 심장 > 뇌혈관</small></div></div>
-</section>
-<section class="sec">
- <h2><span class="nn">3.</span>암·심장 제거 시 기대수명 증가와 고령사회 지표<span class="ri" data-t="ref_old">i</span></h2>
-<div class="cols"><div class="chart"><h3>원인 제거 시 기대수명 증가(년)</h3><div id="hb10g"></div><small>암 3.4년(질병관리청 자료 3.3년, 산출 차이)</small></div><div class="chart"><h3>고령자 지표</h3><div id="hb10h"></div><small>노년부양비 : 2026 31.3 → 2036 50.1 → 2066 100.8</small></div></div><div class="warn">※ 노년부양비는 인구주택총조사(2025, 3번 탭 29.9)와 고령자 통계(2026 추계 31.3)의 기준 시점이 달라 수치가 상이함.</div>
-</section>
-<div class="tlist"><b>용어</b> : <a class="tm" data-t="life0">기대수명</a> · <a class="tm" data-t="hle">건강수명</a> · <a class="tm" data-t="remain">기대여명</a></div>
-</div>
-
-<div class="pane" id="p11">
-<section class="sec">
- <h2><span class="nn">1.</span>암 발생과 유병 (2023 국가암등록통계)<span class="ri" data-t="ref_ca">i</span></h2>
-<div class="cols"><div class="chart"><h3>신규 암 환자(만명)</h3><div id="hb11a"></div><small>2023년 288,613명, 65세 이상 145,452명(50.4%)</small></div><div class="chart"><h3>암 유병자(만명)</h3><div id="hb11b"></div><small>국민 19명당 1명(5.3%), 5년 초과 생존 62.1%</small></div></div><p class="note">1. 평생 암 발생 확률 : 남 44.6%, 여 38.2%<br>2. 연령표준화 발생률 : 인구 10만명당 288.6명</p>
-</section>
-<section class="sec">
- <h2><span class="nn">2.</span>암종별 발생 비중과 5년 상대생존율<span class="ri" data-t="ref_ca">i</span></h2>
-<div class="cols"><div class="chart"><h3>암종별 발생 비중(%)</h3><div id="hb11c"></div><small>갑상선 · 폐 · 대장 순</small></div><div class="chart"><h3>암종별 5년 상대생존율(%)</h3><div id="hb11d"></div><small>전체 73.7%(2001~05년 54.2%), 갑상선 제외 69.6%</small></div></div>
-</section>
-<section class="sec">
- <h2><span class="nn">3.</span>진행 병기별 분포와 생존율<span class="ri" data-t="ref_ca">i</span></h2>
-<div class="cols"><div class="chart"><h3>병기별 분포(%)</h3><div id="hb11e"></div><small>국한 · 국소 · 원격</small></div><div class="chart"><h3>병기별 5년 상대생존율(%)</h3><div id="hb11f"></div><small>원격 전이 시 24.7%로 급감</small></div></div><p class="note">※ 췌장암은 원격 병기 비중 43.3%에 5년 생존율 2.4%, 폐암은 원격 40.7%에 13.9%로 조기 발견·진단비 보장 필요성을 보여주는 수치임.</p>
-</section>
-<div class="tlist"><b>용어</b> : <a class="tm" data-t="surv">5년 상대생존율</a> · <a class="tm" data-t="stage">요약병기</a> · <a class="tm" data-t="sanjeong">산정특례</a></div>
-</div>
-
-<div class="pane" id="p12">
-<section class="sec">
- <h2><span class="nn">1.</span>뇌졸중·심근경색 발생 (2024, 질병관리청)<span class="ri" data-t="ref_brain">i</span></h2>
-<div class="cols"><div class="chart"><h3>발생 건수(건)</h3><div id="hb12a"></div><small>2015년 대비 뇌졸중 +8.7%, 심근경색 +22.5%</small></div><div class="chart"><h3>성별 발생 건수(건)</h3><div id="hb12b"></div><small>심근경색은 남성 비중 약 75%(산출)</small></div></div><p class="note">1. 뇌졸중 발생률 : 인구 10만명당 216.4명(남 246.0)<br>2. 재발 비중 : 뇌졸중 20.0%, 심근경색 9.8%</p>
-</section>
-<section class="sec">
- <h2><span class="nn">2.</span>치명률과 고령화<span class="ri" data-t="ref_brain">i</span></h2>
-<div class="cols"><div class="chart"><h3>치명률(%)</h3><div id="hb12c"></div><small>심근경색 30일 8.4% · 1년 15.4%</small></div><div class="chart"><h3>80세 이상 발생 비중(%)</h3><div id="hb12d"></div><small>2015년 → 2024년</small></div></div><div class="cols"><div class="chart"><h3>여성 치명률 격차(1년, %)</h3><div id="hb12e"></div><small>여성이 남성보다 높음</small></div><div class="chart"><h3>80세 이상 비중 중 여성(%)</h3><div id="hb12f"></div><small>고령 여성 비중 높음</small></div></div><p class="note">※ 골든타임 내 응급실 도착률(2024) 뇌졸중 43.8%, 심근경색 36.7%(중앙심뇌혈관질환센터, 강의자료 재인용).</p>
-</section>
-<div class="tlist"><b>용어</b> : <a class="tm" data-t="fatal">치명률</a> · <a class="tm" data-t="golden">골든타임</a> · <a class="tm" data-t="kcd">KCD</a></div>
 </div>
 
   <footer class="pgft">
@@ -537,13 +566,56 @@ ref_brain:{t:'참고 : 뇌심 발생통계',d:'질병관리청 「2024 심뇌혈
 ref_ltc:{t:'참고 : 장기요양',d:'2025 노인장기요양보험 통계연보 보도 기준. 인정률 90.1%, 인정자 3·4등급 합계 약 73%.',s:[['Bravo My Life','https://bravo.etoday.co.kr/view/atc_view/19530']]},
 ref_surg:{t:'참고 : 수술 통계',d:'국민건강보험공단 「2025 주요수술 통계연보」(2026.8.31 발표, 보도 기준). 35개 수술 총 2,151,936건, 건당 496만원, 건당 진료비 심장수술 4,808만원·관상동맥우회술 4,329만원·치핵 121만원·백내장 131만원. 비급여 제외, 건강보험·의료급여 진료비.',s:[['Bravo My Life','https://bravo.etoday.co.kr/view/atc_view/19981']]},
 ref_inc:{t:'참고 : 소득',d:'2025 가계금융복지조사. 29세 이하·30대는 별도 수치를 확보하지 못해 39세 이하로 표기.',s:[['세계일보','https://www.segye.com/newsView/20251204508621']]},
-ref_biz:{t:'참고 : 보험영업 활용',d:'치매 관리비·진료비는 중앙치매센터·건강보험연구원 인용 보도, 나머지는 각 탭 출처와 동일.',s:[['한국경제(2025.2.23)','https://www.hankyung.com/article/2025022332921'],['SBS Biz','https://biz.sbs.co.kr/amp/article/20000332967']]}
+ref_biz:{t:'참고 : 보험영업 활용',d:'치매 관리비·진료비는 중앙치매센터·건강보험연구원 인용 보도, 나머지는 각 탭 출처와 동일.',s:[['한국경제(2025.2.23)','https://www.hankyung.com/article/2025022332921'],['SBS Biz','https://biz.sbs.co.kr/amp/article/20000332967']]},
+ref_life:{t:'참고 : 생명표',d:'국가데이터처 「2025년 생명표」(2026.12.9 발표) : 출생 시 기대수명 84.0년(남 81.2, 여 86.9), 평생 사망확률 암 19.4%·폐렴 10.4%·심장 9.9%·뇌혈관 6.9%·알츠하이머 5.2%. 건강수명(유병기간 제외)은 2025년 값이 아직 없어 2024년 생명표 65.5년(주관적 건강평가 73.8년)을 사용. 2012~2018년 건강수명(65.7→64.4년)은 한국경제·사회지표 보도, 2020년 66.3년·2022년 65.8년은 2023 한국의 사회지표 보도 기준으로 판이 달라 연속 비교에 유의.',s:[['e-나라지표 기대수명','https://www.index.go.kr/unity/potal/main/EachDtlPageDetail.do?idx_cd=2758'],['2024 생명표(정책브리핑)','https://www.korea.kr/briefing/policyBriefingView.do?newsId=156732935'],['2025 생명표(아이뉴스24)','https://inews24.com/view/2035466']]},
+ref_life25:{t:'참고 : 2025년 생명표',d:'기대수명 84.0년(+0.3년, 2022년 82.7년으로 첫 감소 후 3년 연속 증가). 남녀 격차 5.6년(1985년 8.6년 정점). 기대여명 남/여 : 40세 42.2/47.6, 50세 32.9/38.0, 60세 24.0/28.6, 65세 19.8/23.9, 70세 15.8/19.4, 80세 8.8/11.0. 80세 생존확률 남 65.3%·여 83.0%, 100세 남 1.4%·여 4.8%. 원인 제거 시 기대수명 증가 암 3.3년·심장 1.1년·폐렴 1.0년·뇌혈관 0.8년. OECD 평균 대비 남 +2.5년, 여 +3.1년(국가별 자료 시점 2023~2025년 혼재).',s:[['아이뉴스24','https://inews24.com/view/2035466'],['세계일보','https://www.segye.com/newsView/20261209511598'],['위키트리','https://www.wikitree.co.kr/articles/1181845']]},
+ref_old:{t:'참고 : 고령자 통계·삶의 질',d:'국가데이터처 「2026 고령자 통계」(2026.10.1) : 65세 기대여명 21.7년(2024년, 남 19.5·여 23.7), 75세 13.5년, 65세 이상 1인당 연간 진료비 537.6만원, 노년부양비 31.3, 연금수급률 91.2%, 고용률 39.5%. 「2026 고령자 삶의 질」(2026.12) : 60세 건강수명 19.4년 대비 기대여명 25.9년(격차 6.5년, 2000년 5.2년).',s:[['KDI 경제교육정보센터','https://eiec.kdi.re.kr/policy/materialView.do?num=287674'],['위키트리','https://www.wikitree.co.kr/articles/1163258']]},
+ref_death25:{t:'참고 : 2025년 사망원인통계',d:'국가데이터처 「2025년 사망원인통계」(2026.9.22). 사망자 362,968명, 조사망률 712.6명, 연령표준화 사망률 285.3명. 암 사망률 177.1명(폐 38.9·간 20.4·대장 19.1·췌장 17.0·위 13.7). 자살 14,144명(27.8명, 10대만 +7.5%), 치매 16,321명. 연령별·성별 상세 순위표는 보고서 원문(통계표)에만 있어 2024년 표를 별도 표기. 암 사망은 이 통계 기준 90,203명으로 처음 9만명 초과(MTN 보도).',s:[['정책브리핑','https://www.korea.kr/news/policyNewsView.do?newsId=156782877'],['KDI 경제교육정보센터','https://eiec.kdi.re.kr/policy/materialView.do?num=287300'],['데일리안','https://www.dailian.co.kr/news/view/1693472/'],['MTN','https://news.mtn.co.kr/news-detail/2026092310484833751/share-modal']]},
+ref_dem:{t:'참고 : 치매 현황',d:'65세 이상 추정 치매환자는 2025년 97만명, 2026년 101만명, 2050년 226만명(보건복지부·중앙치매센터 치매역학조사, 2023 조사 유병률 적용). 65세 이상 치매 상병자(진료 기준)는 2024년 104.2만명으로 2015년 47.8만명의 2.2배(고령자 삶의 질 2026). 추정치는 인구추계·조사 기준에 따라 변동.',s:[['쿠키뉴스(삶의 질 2026)','https://www.kukinews.com/article/view/kuk202612140101'],['세계일보','https://www.segye.com/view/20250312516366'],['국회예산정책처','https://www.nabo.go.kr/ko/notice/releasesView.do?idx=9552']]},
+ref_ltc:{t:'참고 : 장기요양',d:'국민건강보험공단 「2025 노인장기요양보험 통계연보」(2026.6.30) : 인정자 1,235,045명(+6.0%), 급여비용 17조 6,840억원(+9.3%), 공단부담금 16조 1,618억원(91.4%), 재가급여 10조 1,897억원, 1인당 월평균 급여비 154만원, 누적 신청자 155.1만명·인정률 90.1%.',s:[['SBS Biz','https://biz.sbs.co.kr/amp/article/20000319648'],['Bravo My Life(급여)','https://bravo.etoday.co.kr/view/atc_view/19535'],['Bravo My Life(인정자)','https://bravo.etoday.co.kr/view/atc_view/19530']]},
+ref_tier:{t:'참고 : 종별 비용',d:'종별 건강보험 진료비 2024년 : 상급종합 18조 8,011억원, 종합병원 19조 7,688억원, 의원 26조 5,147억원(2025년 종별 값은 확인된 공표 자료 없음). 보장률은 건보공단 「2024년 건강보험 환자 진료비 실태조사」(2025.12.30) : 상급종합 72.2%, 종합병원 66.7%, 병원 51.1%, 요양병원 67.3%. 비급여는 복지부 2025년 하반기 병원급 보고(2026.9.10), 치료재료는 심평원 「2025 급여 치료재료 청구현황」.',s:[['데일리메디(보장률)','https://www.dailymedi.com/news/news_view.php?wr_id=932514'],['KDI(비급여 보고)','https://eiec.kdi.re.kr/policy/materialView.do?num=286534'],['데일리메디(치료재료)','https://www.dailymedi.com/news/news_view.php?wr_id=938393']]},
+ref_nhi:{t:'참고 : 건강보험통계연보',d:'건강보험심사평가원·국민건강보험공단 「2025년 건강보험통계연보」(2026.11.30). 진료비 124조 4,588억원(+7.1%), 급여비 94조 2,497억원(75.7%), 65세 이상 진료비 57조 6,528억원(+10.5%, 46.3%), 65세 이상 1인당 연 576.1만원(전체 242.2만원의 2.4배). 진료비는 비급여 제외.',s:[['SBS Biz','https://biz.sbs.co.kr/amp/article/20000349655'],['헤럴드경제','https://www.heraldk.com/article/2026112917011142981'],['세계일보','https://www.segye.com/newsView/20261130506080']]},
+ref_surg:{t:'참고 : 수술 통계',d:'국민건강보험공단 「2025 주요수술 통계연보」(2026.8.31 발간) : 35개 수술 2,151,941건(+4.8%), 진료비 10조 6,738억원(+14.7%), 건당 496만원(+9.5%). 건강보험·의료급여 진료비이며 비급여 제외. 60대 이상 수술환자 약 103만명, 진료비 6조 9,707억원(65.3%).',s:[['데일리메디','https://www.dailymedi.com/news/news_view.php?wr_id=939978'],['Bravo My Life','https://bravo.etoday.co.kr/view/atc_view/19981'],['데일리팜','https://m.dailypharm.com/user/news/341946']]},
+ref_inc:{t:'참고 : 가계금융복지조사',d:'국가데이터처·금융감독원·한국은행 「2026년 가계금융복지조사」(2026.12.3) : 2025년 소득 기준 가구 평균소득 7,587만원, 연령대별 50대 9,852만·40대 9,619만·60세 이상 5,866만·39세 이하 6,845만원. 자산·부채는 2026.3월 말 기준. 은퇴연령층(66세 이상) 지표와 적정 생활비는 2026년 값을 확인하지 못해 2025년 조사 값을 표기. 소득연도별 평균소득은 해당 연도 발표 기준이라 개정 시 수치가 다를 수 있음.',s:[['위키트리','https://www.wikitree.co.kr/articles/1180165'],['세계일보(연령별)','https://www.segye.com/newsView/20261206506797'],['파이낸셜뉴스','https://www.fnnews.com/news/202612041916001187'],['주간경향(순자산)','https://weekly.khan.co.kr/article/202612032048001']]},
+ref_pop:{t:'참고 : 인구현황',d:'국가데이터처 「2025년 인구주택총조사(등록센서스)」(2026.7.28) : 총인구 5,181.7만명, 65세 이상 1,072.3만명(20.7%). 「2026 고령자 통계」(장래인구추계 기준, 2026.10.1) : 65세 이상 1,112.5만명(21.6%), 2036년 30.9%·2050년 40.1%·2072년 47.7%, 노년부양비 2026년 31.3·2036년 50.1·2066년 100.8. 두 통계는 기준이 달라 같은 연도라도 수치가 다름.',s:[['경향신문(총조사)','https://www.khan.co.kr/article/202607282131005'],['위키트리(고령자 통계)','https://www.wikitree.co.kr/articles/1163258'],['파이낸셜뉴스','https://www.fnnews.com/news/202610011059514009']]},
+life0:{t:'기대수명(0세 기대여명)',d:'1. 정의 : 0세 출생아가 앞으로 생존할 것으로 기대되는 평균 생존연수. 평균수명 = 기대수명 = 출생 시 기대여명임.\n2. 의미 : 현재의 연령별 사망수준이 앞으로도 유지된다고 가정한 값으로, 실제로 그 나이까지 산다는 예측이 아님.\n3. 산출 : 생명표로 작성(국가데이터처, 매년 12월 발표).\n4. 활용 : 보건·의료정책 수립, 보험료율·인명피해 보상비 산정의 기초자료, 장래인구추계, 국가 간 보건수준 비교.\n5. 2025년 84.0년(남 81.2, 여 86.9).',s:[['e-나라지표','https://www.index.go.kr/unity/potal/main/EachDtlPageDetail.do?idx_cd=2758']]},
+remain:{t:'기대여명',d:'1. 정의 : 특정 연령(x세)에 도달한 사람이 앞으로 더 살 것으로 기대되는 평균 연수.\n2. 의미 : 기대수명은 0세의 기대여명이며, 나이가 들수록 기대여명이 줄지만 \'그 나이까지 생존한 사람\' 기준이라 기대수명에서 나이를 뺀 값보다 큼.\n3. 보험 활용 : 은퇴 후 보장 기간·연금 수령 기간·간병 기간 추정의 기준.\n4. 2025년 65세 기대여명 남 19.8년·여 23.9년.',s:[['e-나라지표','https://www.index.go.kr/unity/potal/main/EachDtlPageDetail.do?idx_cd=2758']]},
+hle:{t:'건강수명(유병기간 제외 기대수명)',d:'1. 정의 : 기대수명 중 질병이나 부상으로 고통받은 기간을 제외하고 건강하게 보낸 기간.\n2. 의미 : 수치가 높을수록 건강한 삶의 기간이 길다는 뜻. 기대수명과의 차이가 \'아픈 채로 사는 기간\'이며 의료비·간병비 보장 필요 기간의 근거로 쓰임.\n3. 2024년 출생아 65.5년으로 기대수명 83.7년과 약 18.2년(산출) 차이.\n4. 건강수명은 \'유병기간 제외 기대수명\'과 \'주관적 건강평가 기대수명\' 두 가지로 작성되며 이 페이지는 앞의 것을 사용.',s:[['e-나라지표','https://www.index.go.kr/unity/potal/main/EachDtlPageDetail.do?idx_cd=2758'],['정책브리핑','https://www.korea.kr/briefing/policyBriefingView.do?newsId=156732935']]},
+subj:{t:'주관적 건강평가 기대수명',d:'기대수명 중 본인이 스스로 건강하다고 평가한 기간. 2024년 출생아 73.8년. 주관적으로 건강하지 않다고 평가한 기간은 남 7.7년, 여 12.0년(2024년 생명표).',s:[['정책브리핑','https://www.korea.kr/briefing/policyBriefingView.do?newsId=156732935']]},
+lifetable:{t:'생명표',d:'현재의 연령별 사망수준이 유지된다면 특정 연령의 사람이 앞으로 몇 세까지 살 수 있는지를 추정한 통계표. 기대수명·기대여명·생존확률·사망확률이 모두 여기서 나옴. 국가데이터처가 매년 12월 발표.',s:[['e-나라지표','https://www.index.go.kr/unity/potal/main/EachDtlPageDetail.do?idx_cd=2758']]},
+deathprob:{t:'사망확률(평생 사망확률)',d:'출생아가 일생 동안 특정 원인으로 사망할 확률. 2025년 암 19.4%(남 24.5%, 여 15.1%), 폐렴 10.4%, 심장 9.9%, 뇌혈관 6.9%, 알츠하이머 5.2%. 원인별 확률은 서로 겹치지 않는 사망 원인 기준이라 합산하면 일부 원인에 한한 총합이 됨.'},
+elim:{t:'원인제거 기대수명',d:'특정 사망원인이 모두 사라졌다고 가정할 때 늘어나는 기대수명. 2025년 암 3.3년(남 4.1, 여 2.5), 심장 1.1년, 폐렴 1.0년, 뇌혈관 0.8년, 3대 원인(암·폐렴·심장) 모두 제거 시 6.1년.'},
+rate:{t:'사망률',d:'인구 10만 명당 사망자 수. 인구 규모가 다른 집단을 비교하기 위해 사용함. 연령표준화 사망률은 연령 구조 차이를 보정한 값.'},
+crude:{t:'조사망률',d:'연령 구조를 보정하지 않은 인구 10만 명당 전체 사망자 수. 2025년 712.6명. 고령화로 사망자가 늘면 올라가므로 연령표준화 사망률(2025년 285.3명, 2005년 표준인구 기준)과 함께 봐야 함.'},
+prev:{t:'유병률·발생률',d:'유병률은 특정 시점·기간에 병을 가진 사람의 비율(이미 앓는 사람 포함), 발생률은 일정 기간 새로 생긴 환자 비율. 암 유병자는 암 진단 후 생존 중인 사람 전체.'},
+dem:{t:'치매 유병률·추정환자',d:'65세 이상 인구 중 치매 환자 비율과 추정 환자 수. 2023년 치매역학조사 유병률 약 9.2%(보도별 9.17~9.25%), 85세 이상 21.18%. 2025년 추정 97만명.'},
+cdr:{t:'CDR(임상치매평가척도)',d:'치매 중증도를 0~3점으로 평가하는 척도(0.5 의심, 1 경도, 2 중등도, 3 이상 중증). 치매 관리비는 중증(CDR 3 이상)에서 크게 올라감.'},
+home:{t:'재가급여·시설급여',d:'재가급여는 집에서 방문요양·주야간보호 등을 받는 것, 시설급여는 노인요양시설 입소. 2025년 재가급여 공단부담금 10조 1,897억원으로 가장 많음.'},
+tert:{t:'상급종합병원',d:'중증질환 중심의 최상위 요양기관 종별. 의료법 제3조의4에 따라 보건복지부장관이 지정(3년 주기). 건강보험 보장률 2024년 72.2%.',s:[['의료법','https://www.law.go.kr/법령/의료법']]},
+tier:{t:'의원·병원·종합병원',d:'의료법 제3조에 따라 의원급(의원·치과의원·한의원, 30병상 미만)과 병원급(병원·종합병원·요양병원 등, 30병상 이상)으로 나뉘며 종합병원은 100병상 이상(제3조의3). 상급종합병원은 종합병원 중 지정된 기관.',s:[['의료법','https://www.law.go.kr/법령/의료법']]},
+cover:{t:'건강보험 보장률',d:'비급여를 포함한 총 진료비 중 건강보험이 부담한 비율. 2024년 64.9%로 전년과 동일. 종별로 상급종합 72.2%, 종합병원 66.7%, 병원 51.1%, 요양병원 67.3%.',s:[['데일리메디','https://www.dailymedi.com/news/news_view.php?wr_id=932514']]},
+tx:{t:'치료재료',d:'수술·시술에 쓰이는 스텐트·인공관절·인공수정체 등 의료기기. 건강보험 급여 대상은 심평원에 등재되며 2025년 12월 기준 39,974개 품목.'},
+noncov:{t:'급여·비급여',d:'급여는 건강보험이 비용 일부를 부담하는 항목, 비급여는 전액 본인부담 항목. 건강보험 통계연보·주요수술 통계연보의 진료비는 급여(+의료급여)만 포함하며 비급여는 복지부 비급여 보고제도로 별도 집계함.'},
+sanjeong:{t:'산정특례',d:'암 등 중증질환의 본인일부부담금을 낮추는 제도(암은 본인부담 5%, 등록일로부터 5년). 급여 항목에만 적용되며 비급여는 대상이 아님. 2025년 중증질환 산정특례 진료인원 302만명(암 166만, 희귀난치 116만). 근거 : 국민건강보험법 시행령 제19조제1항 [별표 2], 세부 기준은 보건복지부 고시. 암 5%·5년 수치는 2차 자료 기준이므로 고시 원문 확인 후 인용.',s:[['국민건강보험법 시행령','https://www.law.go.kr/법령/국민건강보험법시행령'],['산정특례 기준 고시','https://www.nhis.or.kr/lm/lmxsrv/law/lawFullContent.do?SEQ=45']]},
+five:{t:'3대 5배 법칙(강의 화법)',d:'뇌경색≈뇌출혈 5배, 협심증≈심근경색 5배, 부정맥≈뇌출혈 5배라는 영업 화법. 이 페이지 뇌심질환 탭에서 강의 수치로 점검했으며 부정맥은 약 4.4배(산출)였음.'},
+dep:{t:'노년부양비',d:'생산연령인구(15~64세) 100명당 부양해야 할 65세 이상 인구. 2025년 인구주택총조사 29.9명, 고령자 통계(장래인구추계) 2025년 29.3명 → 2026년 31.3명 → 2036년 50.1명 → 2066년 100.8명.'},
+super:{t:'초고령사회',d:'65세 이상 인구 비중이 20% 이상인 사회(UN 기준). 우리나라는 2025년 20.3%(추계)·20.7%(인구주택총조사)로 진입했고 2026년 21.6%.',s:[['세계일보(2026.7.28)','https://www.segye.com/newsView/20260728507982']]},
+relpov:{t:'상대적 빈곤율',d:'중위소득의 50% 미만 소득 인구의 비율. 전체 2025년 15.2%, 66세 이상은 2025년 조사 37.7%.'},
+gini:{t:'지니계수',d:'소득 불평등 지표(0=완전 평등, 1=완전 불평등). 2025년 소득 기준 전체 0.327.'},
+quint:{t:'5분위 배율',d:'소득 상위 20% 평균소득 ÷ 하위 20% 평균소득. 2025년 소득 기준 5.80배.'},
+hfs:{t:'가계금융복지조사',d:'국가데이터처가 금융감독원·한국은행과 공동으로 가구의 자산·부채·소득을 매년 조사하는 통계. 2026년 조사(2026.12.3 발표)는 소득은 2025년, 자산·부채는 2026.3월 말 기준.'},
+netw:{t:'순자산',d:'자산(금융자산+실물자산)에서 부채를 뺀 값. 2026.3월 말 평균 4억 9,799만원, 중앙값 2억 4,260만원.'},
+median:{t:'중앙값',d:'가구를 소득(또는 자산) 순으로 줄 세웠을 때 한가운데 가구의 값. 고소득 가구의 영향을 받는 평균보다 보통 가구 수준을 잘 보여줌.'},
+work:{t:'생산연령인구',d:'만 15~64세 인구. 2025년 인구주택총조사 69.2%로 70% 아래로 내려감(2015년 73.4%).'},
+aging:{t:'노령화지수',d:'유소년(0~14세) 인구 100명당 고령(65세 이상) 인구. 2020년 132.5 → 2025년 205.2.'},
+tab_note:{t:'안내',d:'탭 이름은 순서 번호 없이 표시됩니다.'}
+
 };
 var pop=document.getElementById('pop'),pt=document.getElementById('popT'),pb=document.getElementById('popB');
 function show(k,ev){
   var g=G[k];if(!g)return;
   pt.textContent=g.t;
-  var h='<p>'+g.d+'</p>';
+  var h='<p>'+g.d.replace(/\n/g,'<br>')+'</p>';
   if(g.s)h+='<p>출처 : '+g.s.map(function(x){return '<a href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+'</a>'}).join(' · ')+'</p>';
   pb.innerHTML=h;pop.style.display='block';
   var x=Math.min(ev.clientX+12,window.innerWidth-pop.offsetWidth-8),y=Math.min(ev.clientY+12,window.innerHeight-pop.offsetHeight-8);
@@ -559,20 +631,17 @@ document.getElementById('popH').addEventListener('mousedown',function(e){dr={x:e
 document.addEventListener('mousemove',function(e){if(dr){pop.style.left=(e.clientX-dr.x)+'px';pop.style.top=(e.clientY-dr.y)+'px'}});
 document.addEventListener('mouseup',function(){dr=null});
 
-// 탭
 var tabs=document.querySelectorAll('.tabs button');
 function sel(n){
   var bt=document.querySelector('.tabs button[data-p="'+n+'"]');var h1=document.querySelector('.title h1');
-  if(bt&&h1){var em=h1.querySelector('em');h1.firstChild.nodeValue=bt.textContent.replace(/^\d+\.\s*/,'')+' ';if(em)h1.appendChild(em);document.title=bt.textContent.replace(/^\d+\.\s*/,'')+' | 건강.통계.특약정보'}
+  if(bt&&h1){var em=h1.querySelector('em');h1.firstChild.nodeValue=bt.textContent+' ';if(em)h1.appendChild(em);document.title=bt.textContent+' | 건강.통계.특약정보'}
   tabs.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-p')===n)});
   document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id==='p'+n)});
   pop.style.display='none';
-  
 }
 tabs.forEach(function(b){b.onclick=function(){sel(b.getAttribute('data-p'))}});
 sel('1');
 
-// 표
 var B='<span class="o">●</span>',X='<span class="n">–</span>',P='<span class="p">△</span>',M={O:B,X:X,P:P};
 function build(id,head,rows){
   var h='<thead><tr>'+head.map(function(t){return '<th>'+t+'</th>'}).join('')+'</tr></thead><tbody>';
@@ -597,50 +666,88 @@ build('tb2',['코드','질병명','급성<br>심근','허혈<br>심장','확대<
  {c:'I20',n:'협심증',v:'XOO',hl:1},{c:'I21',n:'급성심근경색증',v:'OOO'},{c:'I22',n:'후속심근경색증',v:'OOO'},{c:'I23',n:'심근경색 후 특정 합병증',v:'OOO'},
  {c:'I24',n:'기타 급성 허혈심장질환',v:'XOO'},{c:'I25',n:'만성 허혈심장병',v:'XOO'},{c:'I42~I43',n:'심근병증',v:'XXP'},{c:'I47~I49',n:'부정맥',v:'XXP'},{c:'I50',n:'심부전증',v:'XXP'}]);
 
-
 function hb(id,rows,max,color){var el=document.getElementById(id);if(!el)return;el.innerHTML=rows.map(function(r){return '<div class="hb"><span>'+r[0]+'</span><span class="t"><i style="width:'+(r[1]/max*100).toFixed(1)+'%;background:'+(r[3]||color)+'"></i></span><b class="v">'+r[2]+'</b></div>'}).join('')}
 var N='#1a4139',R='#C0392B',BL='#196a5a',GD='#B8860B';
-hb('hb2',[['전립선 5년 생존',95.8,'95.8',BL],['전립선 고위험 생존',95,'95',BL],['천골척삭종 국소제어',88,'88',GD],['후복막육종 국소제어',72,'72.0',GD],['골·연부 국소제어',68,'68',GD],['골·연부 생존',65,'65',BL],['췌장(절제) 생존',52,'52 (n=21)',R],['후복막육종 생존',49.4,'49.4',BL]],100,N);
-hb('hb3a',[['생산연령 2015',73.4,'73.4'],['생산연령 2025',69.2,'69.2'],['고령 2024',19.5,'19.5',R],['고령 2025',20.7,'20.7',R]],80,N);
-hb('hb3b',[['2020',132.5,'132.5'],['2025',205.2,'205.2']],220,R);
-hb('hb4a',[['40대',34.2,'34.2'],['50대',103.2,'103.2'],['60대',257.1,'257.1'],['70대',614.4,'614.4'],['80세 이상',1319.5,'1,319.5']],1400,R);
-hb('hb4b',[['10대',8.0,'8.0'],['20대',22.5,'22.5'],['30대',30.4,'30.4'],['40대',36.2,'36.2'],['50대',36.5,'36.5'],['60대',31.9,'31.9']],40,BL);
-hb('hb5a',[['1등급',55.0,'55.0'],['2등급',100.7,'100.7'],['3등급',325.7,'325.7'],['4등급',577.6,'577.6',R],['5등급',146.1,'146.1'],['인지지원',30.0,'30.0']],600,N);
-hb('hb5b',[['2020',84.0,'84.0'],['2024',105.3,'105.3'],['2030 전망',142,'142',GD],['2050 전망',315,'315',GD]],330,R);
+/* 선그래프 : cats 가 있으면 범주축(pts=[범주,값]), 없으면 숫자축(pts=[x,값]) */
+function lc(id,cats,series,ymin,ymax,xmin,xmax,fmt){
+  var el=document.getElementById(id);if(!el)return;
+  var W=440,H=210,L=38,Rm=16,T=18,Bm=26,pw=W-L-Rm,ph=H-T-Bm;
+  fmt=fmt||function(v){return String(v)};
+  function px(x){var i=cats?cats.indexOf(x):(x-xmin)/(xmax-xmin);return L+(cats?(cats.length>1?i/(cats.length-1):0.5):i)*pw}
+  function py(y){return T+(1-(y-ymin)/(ymax-ymin))*ph}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">';
+  for(var g=0;g<=4;g++){var yv=ymin+(ymax-ymin)*g/4,yy=py(yv);s+='<line x1="'+L+'" x2="'+(W-Rm)+'" y1="'+yy+'" y2="'+yy+'" stroke="#d3e4e0" stroke-width="1"/><text x="'+(L-5)+'" y="'+(yy+4)+'" font-size="12" text-anchor="end" fill="#333">'+fmt(+yv.toFixed(1))+'</text>'}
+  var xl=cats||series.reduce(function(a,se){se.pts.forEach(function(p){if(a.indexOf(p[0])<0)a.push(p[0])});return a},[]).sort(function(a,b){return a-b});
+  if(cats||xl.length<=8)xl.forEach(function(x){s+='<text x="'+px(x)+'" y="'+(H-8)+'" font-size="12" text-anchor="middle" fill="#333">'+x+'</text>'});
+  else{for(var x=xmin;x<=xmax;x+=Math.ceil((xmax-xmin)/6))s+='<text x="'+px(x)+'" y="'+(H-8)+'" font-size="12" text-anchor="middle" fill="#333">'+x+'</text>'}
+  series.forEach(function(se){
+    var pts=se.pts.map(function(p){return [px(p[0]),py(p[1]),p[1]]});
+    s+='<polyline fill="none" stroke="'+se.color+'" stroke-width="2.5" points="'+pts.map(function(p){return p[0]+','+p[1]}).join(' ')+'"/>';
+    pts.forEach(function(p){
+      var dy=se.pos==='b'?17:-8;
+      s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="'+se.color+'"/><text x="'+p[0]+'" y="'+(p[1]+dy)+'" font-size="12.5" font-weight="700" text-anchor="middle" fill="#111" stroke="#fff" stroke-width="3" paint-order="stroke">'+fmt(p[2])+'</text>'});
+  });
+  el.innerHTML=s+'</svg>';
+  var lg=document.getElementById(id.replace('lc','lg'));
+  if(lg&&id.indexOf('lc')===0)lg.innerHTML=series.map(function(se){return '<span class="lg"><i style="background:'+se.color+'"></i>'+se.name+'</span>'}).join('');
+}
+function cm(v){return String(v).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
 
-hb('hb6a',[['일반 척추',10161,'10,161'],['스텐트(PCI)',10033,'10,033',R],['백내장',9074,'9,074'],['무릎관절치환',8996,'8,996'],['내시경 담도',7894,'7,894']],10500,N);
-hb('hb6f',[['백내장',692.1,'692.1',BL],['일반 척추',199.1,'199.1'],['제왕절개',177.2,'177.2'],['치핵',151.9,'151.9'],['담낭절제',103.8,'103.8']],720,BL);
-hb('hb6g',[['심장수술',4808,'4,808',R],['관상동맥우회술',4329,'4,329',R],['줄기세포이식',2732,'2,732'],['하지정맥류',142,'142',BL],['백내장',131,'131',BL],['치핵',121,'121',BL]],5000,N);
-hb('hb10a',[['전체',83.7,'83.7'],['남',80.8,'80.8',BL],['여',86.6,'86.6',R]],90,N);
-hb('hb10b',[['기대수명',83.7,'83.7'],['주관적 건강 기대수명',73.8,'73.8',BL],['유병기간 제외',65.5,'65.5',R]],90,N);
-hb('hb10c',[['전체',21.7,'21.7'],['남',19.5,'19.5',BL],['여',23.7,'23.7',R]],26,N);
-hb('hb10d',[['전체',13.5,'13.5'],['남',11.8,'11.8',BL],['여',14.9,'14.9',R]],26,N);
-hb('hb10e',[['기대여명',25.9,'25.9'],['건강수명',19.4,'19.4',R]],28,N);
-hb('hb10f',[['암',19.5,'19.5',R],['폐렴',10.2,'10.2'],['심장질환',10.0,'10.0',BL],['뇌혈관질환',6.9,'6.9',BL]],22,N);
-hb('hb10g',[['암 제거',3.4,'3.4',R],['심장질환 제거',1.2,'1.2',BL],['폐렴 제거',1.0,'1.0']],4,N);
-hb('hb10h',[['노년부양비 2026',31.3,'31.3'],['노년부양비 2036',50.1,'50.1',GD],['노년부양비 2066',100.8,'100.8',R],['연금수급률 %',91.2,'91.2',BL],['고용률(65+) %',39.5,'39.5',BL]],110,N);
+/* 1. 암 */
+hb('hb2',[['전립선 5년 생존',95.8,'95.8',BL],['전립선 고위험 생존',95,'95',BL],['천골척삭종 국소제어',88,'88',GD],['후복막육종 국소제어',72,'72.0',GD],['골·연부 국소제어',68,'68',GD],['골·연부 생존',65,'65',BL],['췌장(절제) 생존',52,'52 (n=21)',R],['후복막육종 생존',49.4,'49.4',BL]],100,N);
 hb('hb11a',[['2021',28.0,'28.0'],['2022',28.1,'28.1'],['2023',28.9,'28.9',R]],32,N);
-hb('hb11b',[['암 유병자',273.3,'273.3',R],['5년 초과 생존',169.8,'169.8',BL]],300,N);
 hb('hb11c',[['갑상선',12.3,'12.3'],['폐',11.4,'11.4',R],['대장',11.3,'11.3'],['유방',10.3,'10.3'],['위',10.0,'10.0'],['전립선',7.8,'7.8'],['간',5.1,'5.1']],14,N);
 hb('hb11d',[['갑상선',100.2,'100.2',BL],['전립선',96.9,'96.9',BL],['유방',94.7,'94.7',BL],['위',78.6,'78.6'],['폐',42.5,'42.5',R],['간',40.4,'40.4',R]],105,N);
-hb('hb11e',[['국한',43.6,'43.6'],['국소',27.0,'27.0'],['원격',20.5,'20.5',R]],50,N);
 hb('hb11f',[['국한',90.8,'90.8',BL],['국소',68.3,'68.3'],['원격',24.7,'24.7',R]],100,N);
+hb('hb1d',[['전체 암',177.1,'177.1',R],['폐암',38.9,'38.9'],['간암',20.4,'20.4'],['대장암',19.1,'19.1'],['췌장암',17.0,'17.0'],['위암',13.7,'13.7'],['남 폐암',58.2,'58.2',BL],['여 폐암',19.8,'19.8',BL]],180,N);
+hb('hb1e',[['폐',19401,'19,401',R],['간',10432,'10,432'],['대장',9683,'9,683'],['췌장',8190,'8,190'],['위',7213,'7,213'],['담낭·담도',5641,'5,641'],['유방',2970,'2,970',BL],['전립선',2839,'2,839',BL]],20000,N);
+/* 2. 뇌심질환 */
 hb('hb12a',[['뇌졸중',110470,'110,470',R],['급성심근경색',33805,'33,805',BL]],120000,N);
 hb('hb12b',[['뇌졸중 남',62478,'62,478'],['뇌졸중 여',47992,'47,992',R],['심근경색 남',25359,'25,359'],['심근경색 여',8446,'8,446',R]],70000,N);
 hb('hb12c',[['뇌졸중 30일',7.8,'7.8'],['뇌졸중 1년',19.9,'19.9',R],['심근경색 30일',8.4,'8.4'],['심근경색 1년',15.4,'15.4',R],['뇌졸중 80+ 1년',35.4,'35.4',R]],40,N);
 hb('hb12d',[['뇌졸중 2015',22.5,'22.5'],['뇌졸중 2024',31.0,'31.0',R],['심근경색 2015',16.9,'16.9'],['심근경색 2024',20.5,'20.5',R]],35,N);
-hb('hb12e',[['심근경색 남',13.1,'13.1',BL],['심근경색 여',22.4,'22.4',R],['뇌졸중 남',18.2,'18.2',BL],['뇌졸중 여',22.0,'22.0',R]],26,N);
-hb('hb12f',[['뇌졸중 80+ 여성',43.2,'43.2',R],['뇌졸중 80+ 남성',21.7,'21.7'],['심근경색 80+ 여성',41.7,'41.7',R],['심근경색 80+ 남성',13.4,'13.4']],50,N);
-hb('hb6b',[['60대',414.1,'414.1'],['70대',408.9,'408.9'],['80세 이상',206.7,'206.7']],430,BL);
-hb('hb7a',[['39세 이하',6758,'6,758'],['40대',9333,'9,333'],['50대',9416,'9,416',GD],['60세 이상',5767,'5,767',R]],10000,N);
-hb('hb7b',[['상대빈곤율 %',37.7,'37.7',R],['부부 적정생활비',341,'341']],400,BL);
-hb('hb8a',[['평균',2220,'2,220'],['중증(CDR3+)',3480,'3,480',R]],3600,R);
-hb('hb8b',[['전립선 12회',5000,'5,000~5,500',BL]],5600,BL);
-hb('hb6c',[['뇌내출혈',103.1,'103.1',R],['뇌혈관 후유증',72.5,'72.5'],['지주막하출혈',66.4,'66.4'],['뇌경색',61.9,'61.9']],110,BL);
-hb('hb6d',[['뇌졸중',30897,'30,897',R],['심근경색증',5835,'5,835',BL]],32000,N);
 hb('hb9c',[['I63 뇌경색',40,'40'],['I67 기타',30,'30',R],['I65·66',12.5,'12.5'],['I60~62 뇌출혈',8,'8',BL]],45,N);
 hb('hb9d',[['협심증(I20)',68.3,'68.3',R],['급성심근경색',11.4,'11.4',BL]],80,N);
 hb('hb9e',[['심방세동·조동',259052,'259,052',R],['심부전',166206,'166,206'],['기타 부정맥',162360,'162,360'],['발작성 빈맥',54510,'54,510'],['심근병증',51356,'51,356'],['대동맥판 장애',40886,'40,886']],270000,N);
+hb('hb6c',[['뇌내출혈',103.1,'103.1',R],['뇌혈관 후유증',72.5,'72.5'],['지주막하출혈',66.4,'66.4'],['뇌경색',61.9,'61.9']],110,BL);
+hb('hb6d',[['뇌졸중(2023)',30897,'30,897',R],['심근경색증(2023)',5835,'5,835',BL],['스텐트 PCI(2025)',10033,'10,033',GD]],32000,N);
+hb('hb2a',[['50대 심장',24.2,'24.2',R],['50대 뇌혈관',17.1,'17.1',BL],['60대 심장',52.0,'52.0',R],['60대 뇌혈관',39.1,'39.1',BL],['70대 심장',146.4,'146.4',R],['70대 뇌혈관',126.8,'126.8',BL],['80+ 심장',853.7,'853.7',R],['80+ 뇌혈관',592.9,'592.9',BL]],900,N);
+hb('hb2b',[['암',19.4,'19.4'],['폐렴',10.4,'10.4'],['심장질환',9.9,'9.9',R],['뇌혈관질환',6.9,'6.9',BL],['알츠하이머',5.2,'5.2']],22,N);
+/* 3. 치매.장기요양 */
+hb('hb5a',[['1등급',55.0,'55.0'],['2등급',100.7,'100.7'],['3등급',325.7,'325.7'],['4등급',577.6,'577.6',R],['5등급',146.1,'146.1'],['인지지원',30.0,'30.0']],600,N);
+hb('hb3a',[['2024',116.5,'116.5'],['2025',123.5,'123.5',R]],130,N);
+hb('hb3b',[['총 급여비용',17.68,'17.68',R],['공단부담금',16.16,'16.16'],['재가급여',10.19,'10.19',BL]],18,N);
+hb('hb5b',[['2025 추정',97,'97'],['2026 추정',101,'101'],['2050 전망',226,'226',GD]],240,R);
+hb('hb3c',[['상병자 2015',47.8,'47.8'],['상병자 2024',104.2,'104.2',R],['경도인지장애 2025',298,'298',GD]],300,N);
+hb('hb3d',[['치매 사망률(전체)',32.0,'32.0',R],['여성',43.2,'43.2'],['남성',20.7,'20.7',BL]],50,N);
+hb('hb8a',[['평균',2220,'2,220'],['중증(CDR3+)',3480,'3,480',R]],3600,R);
+hb('hb8a2',[['평균',2220,'2,220'],['중증(CDR3+)',3480,'3,480',R]],3600,R);
+hb('hb8b',[['전립선 12회',5000,'5,000~5,500',BL]],5600,BL);
+var D5=[
+['1등급','95점 이상','전적으로 도움 필요','54,999'],
+['2등급','75점 이상 ~ 95점 미만','상당 부분 도움 필요','100,686'],
+['3등급','60점 이상 ~ 75점 미만','부분적 도움 필요','325,661'],
+['4등급','51점 이상 ~ 60점 미만','일정 부분 도움 필요','577,572'],
+['5등급','45점 이상 ~ 51점 미만','치매 환자','146,088'],
+['인지지원등급','45점 미만','치매 환자','30,039']];
+var D5b=[
+['2025년','추정 97만명 · 경도인지장애 약 298만명','복지부·중앙치매센터'],
+['2026·2050년 전망','101만명 · 226만명','복지부·중앙치매센터'],
+['2024년 상병자','65세 이상 104.2만명(2015년 47.8만명), 전 연령 111만명','고령자 삶의 질 2026 · 국회예산정책처'],
+['성별 비중','여성 약 65% (2030년 전망)','건강보험연구원 추계'],
+['등록·관리','치매안심센터 등록·관리율 57.1%(2025, 목표 80%)','국회예산정책처']];
+function r5(q){
+  var a=D5.filter(function(r){return !q||r.join(' ').indexOf(q)>-1});
+  var b=D5b.filter(function(r){return !q||r.join(' ').indexOf(q)>-1});
+  plain('tb5',['등급','인정점수','심신 상태','2025 인정자(명)'],a.map(function(r){return {v:r,hl:r[0]==='4등급'}}),['l','l','l','r']);
+  plain('tb5b',['시점','수치','출처'],b.map(function(r){return {v:r}}),['l','l','l']);
+  document.getElementById('c5').textContent=q?(a.length+b.length)+'건 일치':'';
+}
+r5('');
+document.getElementById('q5').addEventListener('input',function(){r5(this.value.trim())});
+/* 4. 사망원인 */
+hb('hb4a',[['40대',34.2,'34.2'],['50대',103.2,'103.2'],['60대',257.1,'257.1'],['70대',614.4,'614.4'],['80세 이상',1319.5,'1,319.5']],1400,R);
+hb('hb4b',[['10대',8.0,'8.0'],['20대',22.5,'22.5'],['30대',30.4,'30.4'],['40대',36.2,'36.2'],['50대',36.5,'36.5'],['60대',31.9,'31.9']],40,BL);
 var D4=[
 ['0세','출생전후기 특정 병태 110.6','선천 기형·염색체 이상 45.1','영아 돌연사 증후군 20.4','가해(타살) 5.2','심장 질환 3.9'],
 ['1~9세','악성신생물(암) 1.8','선천 기형·염색체 이상 1.0','가해(타살) 0.8','운수사고 0.6','심장 질환 0.5'],
@@ -664,28 +771,41 @@ function r4(q){
 r4('');
 document.getElementById('q4').addEventListener('input',function(){r4(this.value.trim())});
 
-var D5=[
-['1등급','95점 이상','전적으로 도움 필요','54,999'],
-['2등급','75점 이상 ~ 95점 미만','상당 부분 도움 필요','100,686'],
-['3등급','60점 이상 ~ 75점 미만','부분적 도움 필요','325,661'],
-['4등급','51점 이상 ~ 60점 미만','일정 부분 도움 필요','577,572'],
-['5등급','45점 이상 ~ 51점 미만','치매 환자','146,088'],
-['인지지원등급','45점 미만','치매 환자','30,039']];
-var D5b=[
-['2020','84.0만명 (유병률 10.3%)','중앙치매센터 보고서'],
-['2023','유병률 9.25% (2016년 9.50%) · 85세 이상 21.18%','2023 치매역학조사'],
-['2024','약 105.3만명 (처음 100만 초과)','중앙치매센터, 한국경제'],
-['2030·2050 전망','142만명 · 315만명','중앙치매센터 전망'],
-['성별 비중','여성 약 65% (2030년 전망)','건강보험연구원 추계']];
-function r5(q){
-  var a=D5.filter(function(r){return !q||r.join(' ').indexOf(q)>-1});
-  var b=D5b.filter(function(r){return !q||r.join(' ').indexOf(q)>-1});
-  plain('tb5',['등급','인정점수','심신 상태','2025 인정자(명)'],a.map(function(r){return {v:r,hl:r[0]==='4등급'}}),['l','l','l','r']);
-  plain('tb5b',['시점','수치','출처'],b.map(function(r){return {v:r}}),['l','l','l']);
-  document.getElementById('c5').textContent=q?(a.length+b.length)+'건 일치':'';
-}
-r5('');
-document.getElementById('q5').addEventListener('input',function(){r5(this.value.trim())});
+/* 5. 수술입원 */
+hb('hb6a',[['일반 척추',10161,'10,161'],['스텐트(PCI)',10033,'10,033',R],['백내장',9074,'9,074'],['무릎관절치환',8996,'8,996'],['내시경 담도',7894,'7,894']],10500,N);
+hb('hb6f',[['백내장',69.2,'69.2',BL],['일반 척추',19.9,'19.9'],['제왕절개',17.7,'17.7'],['치핵',15.2,'15.2'],['담낭절제',10.4,'10.4']],72,BL);
+hb('hb6g',[['심장수술',4808,'4,808',R],['관상동맥우회술',4329,'4,329',R],['줄기세포이식',2732,'2,732'],['하지정맥류',142,'142',BL],['백내장',131,'131',BL],['치핵',121,'121',BL]],5000,N);
+hb('hb6b',[['60대',41.4,'41.4만명'],['70대',40.9,'40.9만명'],['80세 이상',20.7,'20.7만명']],43,BL);
+hb('hb5c',[['상급종합',18.80,'18.80'],['종합병원',19.77,'19.77'],['의원',26.51,'26.51',BL]],28,N);
+hb('hb5d',[['상급종합',72.2,'72.2',BL],['종합병원',66.7,'66.7'],['요양병원',67.3,'67.3'],['병원',51.1,'51.1',R],['전체',64.9,'64.9',GD]],80,N);
+hb('hb5e',[['병원',3122,'3,122',R],['종합병원',1587,'1,587'],['상급종합',1084,'1,084']],3300,N);
+hb('hb5f',[['종합병원',23874,'23,874',R],['상급종합',22856,'22,856'],['병원',11548,'11,548']],25000,N);
+hb('hb5g',[['2021',95.44,'95.44'],['2024',116.24,'116.24'],['2025',124.46,'124.46',R]],130,N);
+hb('hb5h',[['65세 이상',576.1,'576.1',R],['전체',242.2,'242.2']],600,N);
+/* 6. 수명 */
+lc('lc1',null,[{name:'기대수명(출생 시)',color:'#1a4139',pos:'a',pts:[[2015,82.1],[2018,82.7],[2021,83.6],[2022,82.7],[2023,83.5],[2024,83.7],[2025,84.0]]},{name:'건강수명(유병기간 제외)',color:'#C0392B',pos:'b',pts:[[2012,65.7],[2014,65.2],[2016,64.9],[2018,64.4],[2020,66.3],[2022,65.8],[2024,65.5]]}],62,86,2011,2026);
+lc('lc2',null,[{name:'65세 기대여명',color:'#1a4139',pos:'a',pts:[[2000,16.4],[2010,19.1],[2015,20.3],[2020,21.5],[2024,21.7]]},{name:'75세 기대여명',color:'#B8860B',pos:'b',pts:[[2000,9.8],[2010,11.6],[2015,12.4],[2020,13.3],[2024,13.5]]}],8,24,1998,2026);
+hb('hb10a',[['전체',84.0,'84.0'],['남',81.2,'81.2',BL],['여',86.9,'86.9',R]],90,N);
+hb('hb10c',[['40세 남',42.2,'42.2',BL],['40세 여',47.6,'47.6',R],['60세 남',24.0,'24.0',BL],['60세 여',28.6,'28.6',R],['65세 남',19.8,'19.8',BL],['65세 여',23.9,'23.9',R],['80세 남',8.8,'8.8',BL],['80세 여',11.0,'11.0',R]],50,N);
+hb('hb10f',[['암',19.4,'19.4',R],['폐렴',10.4,'10.4'],['심장질환',9.9,'9.9',BL],['뇌혈관질환',6.9,'6.9',BL],['알츠하이머',5.2,'5.2']],22,N);
+hb('hb10g',[['암 제거',3.3,'3.3',R],['심장질환 제거',1.1,'1.1',BL],['폐렴 제거',1.0,'1.0'],['뇌혈관 제거',0.8,'0.8',BL]],4,N);
+hb('hb10h',[['80세 생존 남',65.3,'65.3',BL],['80세 생존 여',83.0,'83.0',R],['100세 생존 남',1.4,'1.4',BL],['100세 생존 여',4.8,'4.8',R]],90,N);
+hb('hb10b',[['기대수명',83.7,'83.7'],['주관적 건강 기대수명',73.8,'73.8',BL],['유병기간 제외',65.5,'65.5',R]],90,N);
+hb('hb6h',[['남 한국',81.2,'81.2',BL],['남 OECD 평균',78.7,'78.7'],['여 한국',86.9,'86.9',R],['여 OECD 평균',83.8,'83.8']],90,N);
+hb('hb10e',[['기대여명',25.9,'25.9'],['건강수명',19.4,'19.4',R]],28,N);
+/* 7. 인구.소득 */
+lc('lc3',['2025','2026','2036','2050','2072'],[{name:'65세 이상 비중',color:'#C0392B',pos:'a',pts:[['2025',20.3],['2026',21.6],['2036',30.9],['2050',40.1],['2072',47.7]]}],15,55);
+lc('lc4',['2025','2026','2036','2066'],[{name:'노년부양비',color:'#1a4139',pos:'a',pts:[['2025',29.3],['2026',31.3],['2036',50.1],['2066',100.8]]}],0,110);
+lc('lc5',['2020','2021','2022','2023','2024','2025'],[{name:'가구 평균소득',color:'#1a4139',pos:'a',pts:[['2020',6125],['2021',6414],['2022',6762],['2023',7185],['2024',7427],['2025',7587]]}],5800,7800,0,0,cm);
+hb('hb7c',[['2015',654.1,'654.1'],['2025(추계)',1051.4,'1,051.4'],['2025(총조사)',1072.3,'1,072.3',GD],['2026',1112.5,'1,112.5',R]],1150,N);
+hb('hb7d',[['노령화지수 2020',132.5,'132.5'],['노령화지수 2025',205.2,'205.2',R],['중위연령 2025(세)',46.8,'46.8',BL]],220,N);
+hb('hb7a',[['39세 이하',6845,'6,845'],['40대',9619,'9,619'],['50대',9852,'9,852',GD],['60세 이상',5866,'5,866',R]],10000,N);
+hb('hb7e',[['근로 50대',6885,'6,885'],['근로 60+',2449,'2,449',R],['사업 50대',1883,'1,883'],['사업 60+',1079,'1,079',R],['재산 50대',647,'647'],['재산 60+',862,'862',R],['공적이전 50대',384,'384'],['공적이전 60+',1314,'1,314',R]],7000,N);
+hb('hb7f',[['40대',7946,'7,946'],['50대',7993,'7,993',GD],['60세 이상',4013,'4,013',R]],8500,N);
+hb('hb7g',[['29세 이하',8417,'8,417'],['30대',15460,'15,460'],['40대',29686,'29,686'],['50대',32320,'32,320',GD],['60세 이상(약 80%·산출)',25900,'약 25,900',R]],34000,N);
+hb('hb7h',[['부채 보유 40대',73.3,'73.3',R],['부채 보유 50대',65.5,'65.5'],['자산 대비 39세 이하',31.1,'31.1',R],['자산 대비 40대',21.6,'21.6'],['자산 대비 50대',15.8,'15.8'],['자산 대비 60+',10.8,'10.8']],80,N);
+hb('hb8b',[['전립선 12회',5000,'5,000~5,500',BL]],5600,BL);
+
 })();
 </script>
 <script src="../printall.js"></script>
