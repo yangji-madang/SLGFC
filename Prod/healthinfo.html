@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>건강.통계.특약정보</title>
 <style>
+.cb{border-radius:5px;padding:3px 4px;line-height:1.25;text-align:center;font-size:11.5px;min-height:34px;display:flex;flex-direction:column;justify-content:center}
+.cb b{font-size:11.5px;word-break:keep-all}.cb span{font-size:11px;opacity:.95}
+#tb4 td{padding:2px 3px!important}
+.lgd{margin-top:4px;font-size:11.5px;display:flex;flex-wrap:wrap;gap:3px 10px}.lgd .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:3px;vertical-align:-1px}
+
 
 :root{--navy:#1a4139;--navy-b:#214a50;--gold:#B8860B;--brain:#196a5a;--brain-b:#1f7785;--heart:#C0392B;--line:#bdd4d0;--bg:#eef7f5;--ink:#1f3b35;--ink-b:#264348}
 *{box-sizing:border-box}
@@ -103,10 +108,11 @@ td.r{text-align:right;white-space:nowrap}
 .hide{display:none}
 .chart{border:1px solid var(--line);border-radius:6px;padding:5px 8px;margin-top:6px}
 .chart h3{margin:0 0 3px;font-size:13.5px;color:var(--navy)}
-.hb{display:grid;grid-template-columns:128px 1fr;gap:6px;align-items:center;font-size:12.5px;margin:2px 0}
-.hb .t{background:#e7f4f1;border-radius:3px;height:17px;position:relative}
+.hb>span:first-child{font-size:13px;color:#111}
+.hb{display:grid;grid-template-columns:128px 1fr minmax(52px,auto);gap:6px;align-items:center;font-size:12.5px;margin:2px 0}
+.hb .t{background:#e7f4f1;border-radius:3px;height:18px;position:relative}
 .hb .t i{display:block;height:100%;border-radius:3px;min-width:2px}
-.hb .t b{position:absolute;left:5px;top:0;line-height:17px;font-size:12px;color:#111;text-shadow:0 0 3px #fff,0 0 3px #fff}
+.hb .v{font-size:13.5px;font-weight:700;color:#111;text-align:right;white-space:nowrap}
 .chart small{display:block;font-size:11.5px;color:#555;margin-top:2px}
 #pop{position:fixed;z-index:50;width:340px;max-width:92vw;background:#fff;border:2px solid var(--navy);border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.3);display:none;font-size:13.5px}
 #pop .ph{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff;padding:5px 10px;cursor:move;display:flex;justify-content:space-between;align-items:center;border-radius:5px 5px 0 0;font-weight:700;user-select:none}
@@ -131,14 +137,14 @@ td.r{text-align:right;white-space:nowrap}
 .pane:not(#p1) .sec h2{font-size:14pt}
 .pane:not(#p1) .tl div{padding:7px 8px;font-size:11pt}
 .pane:not(#p1) .note,.pane:not(#p1) .warn,.pane:not(#p1) .tlist{font-size:10.5pt}
-.pane:not(#p1) .hb{font-size:10.5pt;grid-template-columns:38mm 1fr}.pane:not(#p1) .hb .t{height:5.5mm}.pane:not(#p1) .hb .t b{line-height:5.5mm;font-size:10pt}.pane:not(#p1) .chart h3{font-size:11.5pt}.pane:not(#p1) .bar{height:28px;font-size:11pt}
+.pane:not(#p1) .hb{font-size:10.5pt;grid-template-columns:38mm 1fr auto}.pane:not(#p1) .hb .t{height:5.5mm}.pane:not(#p1) .hb .v{font-size:13.5px;font-weight:700;color:#111;text-align:right;white-space:nowrap}.pane:not(#p1) .chart h3{font-size:11.5pt}.pane:not(#p1) .bar{height:28px;font-size:11pt}
 .cols{gap:4mm}
 .tl{font-size:9.5pt}
 }
 table.sx td,table.sx th{font-size:12px;padding:2px 6px}
 @media print{.oo{display:none!important}}
 </style>
-<style>@media print{.page{zoom:.97;min-height:285mm}}</style>
+<style>@media print{.page{zoom:.97;min-height:285mm}#p4 .cb{min-height:30px;padding:1px 2px;flex-direction:column}#p4 .cb b,#p4 .cb span{font-size:9px;line-height:1.15}#p4 #tb4 td{padding:1px 2px!important}#p4 #tb4 td.l{font-size:10pt}#p4 .chart{padding:3px 6px;margin-top:3px}#p4 .hb{margin:0!important}}</style>
 </head>
 <body>
 <div class="tabs"><button type="button" data-p="1">1. 뇌심질환 진단</button><button type="button" data-p="2">2. 암치료 변천사</button><button type="button" data-p="3">3. 우리나라 인구현황</button><button type="button" data-p="4">4. 사망원인 현황</button><button type="button" data-p="5">5. 치매·장기요양</button><button type="button" data-p="6">6. 수술/입원 현황</button><button type="button" data-p="7">7. 연령대별 소득수준</button><button type="button" data-p="8">8. 보험영업 참고</button><button type="button" data-p="9">9. 뇌심 보완통계</button><button type="button" data-p="10">10. 수명·기대여명</button><button type="button" data-p="11">11. 암 환자현황</button><button type="button" data-p="12">12. 뇌·심 환자현황</button></div>
@@ -285,6 +291,7 @@ table.sx td,table.sx th{font-size:12px;padding:2px 6px}
 <section class="sec">
  <h2><span class="nn">1.</span>연령별 사망원인 1~5위 (2024년 사망원인통계, 인구 10만 명당)<span class="ri" data-t="ref_death">i</span></h2>
  <table id="tb4"></table>
+ <div id="lg4" class="lgd"></div>
  <div class="cols" style="grid-template-columns:1.05fr 1fr"><div><div class="chart"><h3>악성신생물(암) 사망률 (10만 명당)</h3><div id="hb4a"></div></div>
   <div class="chart"><h3>고의적 자해(자살) 사망률 (10만 명당)</h3><div id="hb4b"></div></div></div><div class="chart"><h3>남녀별 10대 사망원인 (전 연령, 2024, 10만 명당)</h3><table class="sx"><thead><tr><th>순위</th><th class="l">남자</th><th>사망률</th><th class="l">여자</th><th>사망률</th></tr></thead><tbody><tr><td>1</td><td class="l">악성신생물(암)</td><td>215.1</td><td class="l">악성신생물(암)</td><td>133.7</td></tr><tr><td>2</td><td class="l">심장 질환</td><td>66.2</td><td class="l">심장 질환</td><td>65.3</td></tr><tr><td>3</td><td class="l">폐렴</td><td>61.5</td><td class="l">폐렴</td><td>56.5</td></tr><tr><td>4</td><td class="l">뇌혈관 질환</td><td>48.1</td><td class="l">뇌혈관 질환</td><td>48.3</td></tr><tr><td>5</td><td class="l">고의적 자해(자살)</td><td>41.8</td><td class="l">알츠하이머병</td><td>32.8</td></tr><tr><td>6</td><td class="l">당뇨병</td><td>23.2</td><td class="l">고혈압성 질환</td><td>20.5</td></tr><tr><td>7</td><td class="l">간 질환</td><td>21.8</td><td class="l">당뇨병</td><td>20.2</td></tr><tr><td>8</td><td class="l">만성 하기도 질환</td><td>16.6</td><td class="l">패혈증</td><td>18.1</td></tr><tr><td>9</td><td class="l">알츠하이머병</td><td>15.0</td><td class="l">고의적 자해(자살)</td><td>16.6</td></tr><tr><td>10</td><td class="l">패혈증</td><td>12.1</td><td class="l">간 질환</td><td>8.8</td></tr></tbody></table></div></div>
  <p class="note">※ 0세는 보고서 그림 4, 나머지는 통계표 7 기준. 사망률 = <a class="tm" data-t="rate">인구 10만 명당 사망자 수</a>. <b>전 연령 합계 1~5위</b> : 암 · 심장 · 폐렴 · 뇌혈관 · 자살 (총 사망 358,569명, 조사망률 702.6). 남녀별은 통계표 7(보고서 p.49) 기준.</p>
@@ -554,13 +561,15 @@ document.addEventListener('mouseup',function(){dr=null});
 // 탭
 var tabs=document.querySelectorAll('.tabs button');
 function sel(n){
+  var bt=document.querySelector('.tabs button[data-p="'+n+'"]');var h1=document.querySelector('.title h1');
+  if(bt&&h1){var em=h1.querySelector('em');h1.firstChild.nodeValue=bt.textContent.replace(/^\d+\.\s*/,'')+' ';if(em)h1.appendChild(em);document.title=bt.textContent.replace(/^\d+\.\s*/,'')+' | 건강.통계.특약정보'}
   tabs.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-p')===n)});
   document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id==='p'+n)});
   pop.style.display='none';
-  try{history.replaceState(null,'','#'+n)}catch(e){}
+  
 }
 tabs.forEach(function(b){b.onclick=function(){sel(b.getAttribute('data-p'))}});
-sel((location.hash||'#1').slice(1).match(/^(1[0-2]|[1-9])$/)?location.hash.slice(1):'1');
+sel('1');
 
 // 표
 var B='<span class="o">●</span>',X='<span class="n">–</span>',P='<span class="p">△</span>',M={O:B,X:X,P:P};
@@ -588,7 +597,7 @@ build('tb2',['코드','질병명','급성<br>심근','허혈<br>심장','확대<
  {c:'I24',n:'기타 급성 허혈심장질환',v:'XOO'},{c:'I25',n:'만성 허혈심장병',v:'XOO'},{c:'I42~I43',n:'심근병증',v:'XXP'},{c:'I47~I49',n:'부정맥',v:'XXP'},{c:'I50',n:'심부전증',v:'XXP'}]);
 
 
-function hb(id,rows,max,color){var el=document.getElementById(id);if(!el)return;el.innerHTML=rows.map(function(r){return '<div class="hb"><span>'+r[0]+'</span><span class="t"><i style="width:'+(r[1]/max*100).toFixed(1)+'%;background:'+(r[3]||color)+'"></i><b>'+r[2]+'</b></span></div>'}).join('')}
+function hb(id,rows,max,color){var el=document.getElementById(id);if(!el)return;el.innerHTML=rows.map(function(r){return '<div class="hb"><span>'+r[0]+'</span><span class="t"><i style="width:'+(r[1]/max*100).toFixed(1)+'%;background:'+(r[3]||color)+'"></i></span><b class="v">'+r[2]+'</b></div>'}).join('')}
 var N='#1a4139',R='#C0392B',BL='#196a5a',GD='#B8860B';
 hb('hb2',[['전립선 5년 생존',95.8,'95.8',BL],['전립선 고위험 생존',95,'95',BL],['천골척삭종 국소제어',88,'88',GD],['후복막육종 국소제어',72,'72.0',GD],['골·연부 국소제어',68,'68',GD],['골·연부 생존',65,'65',BL],['췌장(절제) 생존',52,'52 (n=21)',R],['후복막육종 생존',49.4,'49.4',BL]],100,N);
 hb('hb3a',[['생산연령 2015',73.4,'73.4'],['생산연령 2025',69.2,'69.2'],['고령 2024',19.5,'19.5',R],['고령 2025',20.7,'20.7',R]],80,N);
@@ -642,9 +651,13 @@ var D4=[
 ['60대','악성신생물(암) 257.1','심장 질환 52.0','뇌혈관 질환 39.1','고의적 자해(자살) 31.9','간 질환 26.0'],
 ['70대','악성신생물(암) 614.4','심장 질환 146.4','뇌혈관 질환 126.8','폐렴 118.1','당뇨병 61.1'],
 ['80세 이상','악성신생물(암) 1,319.5','폐렴 953.5','심장 질환 853.7','뇌혈관 질환 592.9','알츠하이머병 444.3']];
+var CC={'악성신생물(암)':['#C0392B','#fff'],'고의적 자해(자살)':['#6C3483','#fff'],'심장 질환':['#D35400','#fff'],'뇌혈관 질환':['#1F618D','#fff'],'폐렴':['#117A65','#fff'],'간 질환':['#7E5109','#fff'],'운수사고':['#566573','#fff'],'선천 기형·염색체 이상':['#C2185B','#fff'],'출생전후기 특정 병태':['#5D6D00','#fff'],'영아 돌연사 증후군':['#8E6F00','#fff'],'가해(타살)':['#212F3C','#fff'],'당뇨병':['#B7950B','#fff'],'알츠하이머병':['#283593','#fff']};
+function box4(t){var m=t.match(/^(.*?) ([\d,.]+)$/);if(!m)return t;var c=CC[m[1]]||['#555','#fff'];return '<div class="cb" style="background:'+c[0]+';color:'+c[1]+'"><b>'+m[1]+'</b><span>'+m[2]+'</span></div>'}
 function r4(q){
   var rows=D4.filter(function(r){return !q||r.join(' ').indexOf(q)>-1});
-  plain('tb4',['연령','1위','2위','3위','4위','5위'],rows.map(function(r){return {v:r,hl:r[0]==='50대'}}),['l','l','l','l','l','l']);
+  plain('tb4',['연령','1위','2위','3위','4위','5위'],rows.map(function(r){return {v:[r[0]].concat(r.slice(1).map(box4)),hl:0}}),['l','c','c','c','c','c']);
+  var lg=Object.keys(CC).map(function(k){return '<span class="lg"><i style="background:'+CC[k][0]+'"></i>'+k+'</span>'}).join('');
+  var L=document.getElementById('lg4');if(L)L.innerHTML=lg;
   document.getElementById('c4').textContent=q?rows.length+'개 연령 일치':'';
 }
 r4('');
