@@ -10,16 +10,21 @@ body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic','Apple SD Go
 .ttl{display:flex;align-items:center;gap:12px;background:linear-gradient(110deg,#64162b,#853627);color:#fff;border-bottom:3px solid var(--gold);border-radius:6px;padding:6px 12px}
 .ttl h1{font-size:19pt;font-weight:800;white-space:nowrap;line-height:1.1}
 .ttl .sub{flex:1;font-size:10pt;font-weight:600;border-left:1px solid rgba(255,255,255,.55);padding-left:12px;line-height:1.3}
-.ttl button{font:inherit;font-size:11pt;font-weight:700;padding:4px 14px;border:1px solid #ffe08a;background:var(--gold);color:#fff;border-radius:4px;cursor:pointer;white-space:nowrap}
+/* 조작 도구(담당자 선택·인쇄)는 제목 상자 밖에 두고 인쇄에서 제외 */
+.tool{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px}
+@media print{.tool{display:none!important}}
+.tool button{font:inherit;font-size:11pt;font-weight:700;padding:4px 14px;border:1px solid #ffe08a;background:var(--gold);color:#fff;border-radius:4px;cursor:pointer;white-space:nowrap}
 .tabs{display:flex;gap:4px;border-bottom:2px solid var(--navy)}
 .tabs button{font:inherit;font-size:12.5pt;font-weight:800;padding:6px 22px;border:1px solid var(--line);border-bottom:0;background:var(--soft);color:var(--navy2);border-radius:6px 6px 0 0;cursor:pointer}
 .tabs button.on{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff;border-color:var(--navy)}
 .pane{display:none}.pane.on{display:block}
 iframe{width:100%;border:0;display:block;background:transparent;min-height:60vh}
 .cp{max-width:230mm;margin:4px auto 10px;text-align:right;font-size:8pt;color:#665a7a}
+@media(max-width:600px){.wrap{padding:0 6px}.ttl{flex-wrap:wrap;gap:4px 12px}.ttl .sub{flex:1 1 100%;border-left:0;padding-left:0}}
 </style></head><body>
 <div class="wrap">
-<header class="ttl"><h1>정관컨설팅 A to Z</h1><div class="sub">정관, 법규에 맞게 갖추고 있습니까<br>: 인포그래픽 · 요약 · 상세</div><span id="ctMount"></span><button id="prtall" type="button" title="모든 탭의 문서를 한 번에 인쇄">전체인쇄</button><button id="prt" type="button">인쇄</button></header>
+<div class="tool"><span id="ctMount"></span><button id="prtall" type="button" title="모든 탭의 문서를 한 번에 인쇄">전체인쇄</button><button id="prt" type="button">인쇄</button></div>
+<header class="ttl"><h1>정관컨설팅 A to Z</h1><div class="sub">정관, 법규에 맞게 갖추고 있습니까<br>: 인포그래픽 · 요약 · 상세</div></header>
 <nav class="tabs" id="tabs"><button type="button" data-t="graph" class="on">인포그래픽</button><button type="button" data-t="sum">요약</button><button type="button" data-t="det">상세</button></nav>
 <section class="pane on" id="p-graph"><iframe id="f-graph" title="인포그래픽" data-src="aol_graph.html?embed=1"></iframe></section>
 <section class="pane" id="p-sum"><iframe id="f-sum" title="요약" data-src="aol_info.html?embed=1"></iframe></section>
