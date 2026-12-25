@@ -955,9 +955,9 @@ function amtH(d){
   if(/소득\s?무관/.test(h)){return h.replace(/소득\s?무관/g,ni);}
   return caCls(d).indexOf(' r')>0?h+'<br>'+ni:h;
 }
-/* 출처 표시 : 정부발표 1건(필수, 복수면 "~ 등") + 언론보도 1건(중앙일간지 → 기타매체 순, 복수면 "~ 등") */
+/* 출처 표시 : 정부발표 1건(필수) + 언론보도 1건(1순위 중앙일간지·방송사 → 2순위 경제지·지방언론 등), 복수면 "~ 등" */
 var SRC_GOV=/(^|\.)(go\.kr|gov\.kr|or\.kr)$/;
-var SRC_CEN=/(^|\.)(chosun\.com|joongang\.co\.kr|donga\.com|hani\.co\.kr|khan\.co\.kr|hankookilbo\.com|munhwa\.com|seoul\.co\.kr|segye\.com|kmib\.co\.kr|mk\.co\.kr|hankyung\.com|mt\.co\.kr|fnnews\.com|sedaily\.com|asiae\.co\.kr|heraldcorp\.com|heraldk\.com|etoday\.co\.kr|dt\.co\.kr)$/;
+var SRC_CEN=/(^|\.)(chosun\.com|joongang\.co\.kr|donga\.com|hani\.co\.kr|khan\.co\.kr|hankookilbo\.com|munhwa\.com|seoul\.co\.kr|segye\.com|kmib\.co\.kr|sbs\.co\.kr|kbs\.co\.kr|mbc\.co\.kr|ytn\.co\.kr|jtbc\.co\.kr|mbn\.co\.kr|tvchosun\.com|ichannela\.com)$/;
 function srcHost(u){var m=String(u).match(/^https?:\/\/(?:www\.)?([^\/]+)/);return m?m[1]:"";}
 function srcA(s,more){return '<a href="'+s[1]+'" target="_blank" rel="noopener noreferrer">'+s[0]+'</a>'+(more?' 등':'');}
 function srcPick(list){
@@ -965,7 +965,7 @@ function srcPick(list){
   (list||[]).forEach(function(s){var h=srcHost(s[1]);if(SRC_GOV.test(h)&&!/(^|\.)go\.seoul\.co\.kr$/.test(h)){g.push(s);}else if(SRC_CEN.test(h)){c.push(s);}else{o.push(s);}});
   var pr=c.length?c:o,out=[];
   if(g.length){out.push(srcA(g[0],g.length>1));}
-  if(pr.length){out.push(srcA(pr[0],pr.length>1||(c.length&&o.length>0)));}
+  if(pr.length){out.push(srcA(pr[0],c.length+o.length>1));}
   return out.join('<br>');
 }
 function row(d){
