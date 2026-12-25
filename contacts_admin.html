@@ -63,11 +63,11 @@ h1{margin:0 0 4px;font-size:21px;color:#164212}
 </div>
 <div class="sheet">
   <h1>담당자 공통 관리</h1>
-  <p class="sub">여기서 「적용」으로 고른 담당자 한 명이 SLGFC 폴더 이하 모든 페이지의 하단(조회 화면과 인쇄물)에 똑같이 표시됩니다. 「표시하지 않음」을 고르면 어느 페이지에도 표시되지 않습니다. 인쇄할 때는 각 페이지에서 「담당자정보 표시하기 / 표시하지 않기」만 고릅니다.</p>
+  <p class="sub">여기서 만든 담당자 목록이 각 조회 화면의 「담당자」 선택 칸에 나옵니다. 「기본」으로 고른 담당자는 조회 화면에서 따로 고르기 전까지 하단에 표시됩니다.</p>
   <div class="cur none" id="cur"></div>
   <div id="list"></div>
   <button type="button" class="add" id="add">＋ 담당자 추가</button>
-  <div class="prev"><b>하단 표시 미리보기 (인쇄물 왼쪽 아래에 이렇게 찍힙니다)</b><div id="pv"></div></div>
+  <div class="prev"><b>기본 담당자 미리보기 (고르기 전 화면·인쇄물 왼쪽 아래)</b><div id="pv"></div></div>
   <div class="cpe" data-pn-skip>
     <b>Copyright 문구 (하단 우측 표시) — 생성/수정</b>
     <div class="r2"><input type="text" id="cpIn" maxlength="200" placeholder="예) ⓒ{YEAR}. YOON HYUNCHUL, ALL RIGHTS RESERVED."><button type="button" id="cpDef">기본 문구</button></div>
@@ -79,9 +79,9 @@ h1{margin:0 0 4px;font-size:21px;color:#164212}
     <li>이름·직함·연락처를 한 줄로 입력합니다. 이 줄이 인쇄물 하단 왼쪽에 그대로 찍힙니다.</li>
     <li>수정 후 「GitHub에 반영」을 눌러야 다른 기기와 모든 페이지에 적용됩니다(1~2분 소요).</li>
     <li>Copyright 문구는 「GitHub 반영」 시 함께 저장되며, SLGFC 연동 페이지(copyright.js 사용) 하단 문구에 모두 적용됩니다. 연도는 {YEAR} 표시를 유지하는 한 자동으로 바뀝니다.</li>
-    <li>「적용」 선택(누가 표시되는지)도 「GitHub 반영」 때 함께 저장되며, 반영되면 모든 페이지·모든 기기에 같은 담당자가 나옵니다.</li>
-    <li>담당자를 삭제하면 「표시하지 않음」으로 돌아갑니다.</li>
-    <li>페이지별로 담당자를 따로 고르던 방식은 없어졌습니다. 인쇄 화면에서는 「담당자정보 표시하기 / 표시하지 않기」 중에서만 고릅니다.</li>
+    <li>「기본」 담당자는 「GitHub 반영」 때 함께 저장됩니다.</li>
+    <li>조회 화면에서 고른 담당자나 「표시하지 않기」는 페이지별로 그 기기의 브라우저에 기억됩니다.</li>
+    <li>기본 담당자를 삭제하면 「표시하지 않음」으로 돌아갑니다.</li>
   </ul>
 </div>
 <div class="cp" id="cp">ⓒ<span id="yr">2026</span>. YOON HYUNCHUL, ALL RIGHTS RESERVED.</div>
@@ -106,7 +106,7 @@ function newId(){return 'c'+Date.now().toString(36)+Math.floor(Math.random()*129
 function draw(){
   var h='';
   rows.forEach(function(r,i){
-    h+='<div class="row'+(act&&act===r.id?' on':'')+'" data-i="'+i+'"><label class="pick"><input type="radio" name="actR" data-a="act" value="'+i+'"'+(act&&act===r.id?' checked':'')+'>'+(act&&act===r.id?'적용 중':'적용')+'</label><span class="n">'+(i+1)+'</span><input type="text" maxlength="120" value="'+esc(r.t)+'" placeholder="예) 삼성생명 개인/기업 재무 전문가 홍길동 팀장 · 010-0000-0000">'+
+    h+='<div class="row'+(act&&act===r.id?' on':'')+'" data-i="'+i+'"><label class="pick"><input type="radio" name="actR" data-a="act" value="'+i+'"'+(act&&act===r.id?' checked':'')+'>'+(act&&act===r.id?'기본':'선택')+'</label><span class="n">'+(i+1)+'</span><input type="text" maxlength="120" value="'+esc(r.t)+'" placeholder="예) 삼성생명 개인/기업 재무 전문가 홍길동 팀장 · 010-0000-0000">'+
        '<button type="button" data-a="up" title="위로"'+(i?'':' disabled')+'>▲</button><button type="button" data-a="dn" title="아래로"'+(i<rows.length-1?'':' disabled')+'>▼</button><button type="button" class="del" data-a="del" title="삭제">✕</button></div>';
   });
   h+='<div class="row none'+(act?'':' on')+'"><label class="pick"><input type="radio" name="actR" data-a="act" value="-1"'+(act?'':' checked')+'>'+(act?'선택':'선택됨')+'</label><span class="lbl">담당자 표시하지 않음</span></div>';
@@ -118,8 +118,8 @@ function pv(){
   if(!cur&&act){act='';}
   $('pv').innerHTML=cur?'<div>'+esc(cur.t.trim())+'</div>':'<div style="color:#617d5d">(표시하지 않음 : 하단 왼쪽이 비어 있습니다)</div>';
   var c=$('cur'),ch=(act!==actOrig)?'<em>※ 저장 전입니다. 「GitHub 반영」을 눌러야 적용됩니다</em>':'';
-  if(cur){c.className='cur';c.innerHTML='<small>현재 적용 담당자 (모든 페이지 하단에 표시)</small><b>'+esc(cur.t.trim())+ch+'</b>'}
-  else{c.className='cur none';c.innerHTML='<small>현재 적용 담당자</small><b>선택하지 않음 — 모든 페이지에 담당자를 표시하지 않습니다'+ch+'</b>'}
+  if(cur){c.className='cur';c.innerHTML='<small>현재 기본 담당자 (조회 화면에서 고르기 전에 표시)</small><b>'+esc(cur.t.trim())+ch+'</b>'}
+  else{c.className='cur none';c.innerHTML='<small>현재 기본 담당자</small><b>선택하지 않음 : 조회 화면에서 고르기 전에는 표시하지 않습니다'+ch+'</b>'}
 }
 $('list').addEventListener('input',function(e){
   if(e.target.type!=='text')return;var row=e.target.closest('.row');if(!row||row.dataset.i===undefined||!rows[+row.dataset.i])return;rows[+row.dataset.i].t=e.target.value;pv();st('');
