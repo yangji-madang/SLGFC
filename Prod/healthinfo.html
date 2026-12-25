@@ -26,6 +26,7 @@ body{font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;color:var(
 .title p{margin:2px 0 0;font-size:13px;color:#c3e2dc}
 .sec{margin-top:14px}
 .sec h2{margin:0 0 6px;font-size:17px;color:var(--navy);display:flex;align-items:center;gap:8px}
+.kmsg{text-align:center;font-size:15px;font-weight:700;line-height:1.55;color:var(--navy);background:#f4f8f6;border:1px solid var(--line);border-radius:6px;padding:7px 12px;margin:6px 0 8px;word-break:keep-all}.rk{color:#C0392B;font-weight:800}.kpi{display:grid;grid-template-columns:repeat(3,auto);gap:6px;margin:4px 0 6px}.kpi div{border:2px solid #C0392B;border-radius:6px;padding:4px 8px;text-align:center;background:#fff}.kpi span{display:block;font-size:12px;color:#333}.kpi b{font-size:15px}.pane .kmsg{font-size:10.5pt!important;padding:4px 8px!important;margin:3px 0 4px!important}.pane .kpi b{font-size:11pt!important}.pane .kpi span{font-size:9pt!important}
 .sec h2.sub{font-size:14px;margin-top:8px}.pane .sec h2.sub{font-size:10.5pt!important}.sec h2 .nn{margin-right:5px;font-weight:700;color:var(--navy);flex:none}
 .sec h2 .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;color:#fff;font-size:14px;flex:none}
 .grid{display:grid;grid-template-columns:330px 1fr;gap:14px;align-items:start}
@@ -180,7 +181,7 @@ svg text{font-family:inherit}
 .pane .points{margin-top:3mm!important;padding:3px 8px!important;font-size:9.5pt!important}
 .pane .nest{min-height:0!important}
 #p2 .pagebrk,#p7 .pagebrk{break-before:page}
-#p1 .sec{zoom:.8}#p1 .pagebrk,#p1 .pagebrk~.sec{zoom:.8}#p1 .pagebrk{break-before:page}#p5{zoom:.9}#p2 .pagebrk,#p2 .pagebrk~.sec{zoom:.88}#p7 .pagebrk,#p7 .pagebrk~.sec{zoom:.92}
+#p1 .sec{zoom:.8}#p1 .pagebrk,#p1 .pagebrk~.sec{zoom:.8}#p1 .pagebrk{break-before:page}#p5{zoom:.84}#p6{zoom:.9}#p2 .pagebrk,#p2 .pagebrk~.sec{zoom:.88}#p7 .pagebrk,#p7 .pagebrk~.sec{zoom:.92}
 }
 </style>
 </head>
@@ -195,14 +196,13 @@ svg text{font-family:inherit}
 
 <!-- ========== 1. 암 ========== -->
 <div class="pane" id="p1">
+<div class="kmsg">평생 살면서 암이 발생할 확률은 <b class="rk">남자 44.6%, 여자 38.2%</b>이며, 2023년 신규 환자 28.9만명 중 65세 이상이 50.4%입니다. 5년 상대생존율은 73.7%로 높아졌지만 췌장암은 원격 병기 비중 43.3%에 5년 생존율 2.4%로 여전히 위중합니다. 치료기간이 길고 표적·면역항암제 같은 고가 치료가 늘어, 진단 이전에 보장을 준비해야 합니다.</div>
  <section class="sec">
   <h2><span class="nn">1.</span>암 발생·유병·생존 (2023 국가암등록통계)<span class="ri" data-t="ref_ca">i</span></h2>
- <div class="cols"><div class="chart"><h3>신규 암 환자(만명)</h3><div id="hb11a"></div><small>2023년 288,613명 · 65세 이상 50.4% · 유병자 273.3만명(5.3%)</small></div><div class="chart"><h3>암종별 발생 비중(%)</h3><div id="hb11c"></div></div></div>
- <div class="cols"><div class="chart"><h3>암종별 5년 <a class="tm" data-t="surv">상대생존율</a>(%)</h3><div id="hb11d"></div><small>전체 73.7%(2001~05년 54.2%)</small></div><div class="chart"><h3>병기별 5년 상대생존율(%)</h3><div id="hb11f"></div><small>진단 시 분포 : 국한 43.6% · 국소 27.0% · 원격 20.5%</small></div></div>
- <p class="note">1. 평생 암 발생 확률 : 남 44.6%, 여 38.2%<br>2. 췌장암은 원격 병기 비중 43.3%에 5년 생존율 2.4%, 폐암은 원격 40.7%에 13.9%</p>
+ <div class="kpi"><div><span>평생 암 발생 확률(기대수명 기준)</span><b class="rk">남자 44.6% (약 2명 중 1명) · 여자 38.2% (약 3명 중 1명)</b></div><div><span>암 유병자(2024.1.1 기준)</span><b class="rk">273.3만명 · 국민 19명당 1명(5.3%)</b></div><div><span>2023 신규 암 환자</span><b class="rk">288,613명 (남 151,126 · 여 137,487)</b></div></div>
  <div class="cols">
+  <div class="chart"><h3>성별 암 유병자(만명, 2024.1.1 기준)</h3><div id="hbg2"></div><small>유병자 273.3만명(남 119.4만 · 여 153.9만). 평생 암 발생 확률 <b class="rk">남 44.6% · 여 38.2%</b></small></div>
   <div class="chart"><h3>성별 신규 암 환자(만명, 2023)</h3><div id="hbg1"></div><small>남 151,126명 · 여 137,487명(전년 대비 남 +4,204, 여 +3,092)</small></div>
-  <div class="chart"><h3>성별 암 유병자(만명, 2024.1.1 기준)</h3><div id="hbg2"></div><small>유병자 273.3만명(남 119.4만 · 여 153.9만). 평생 암 발생 확률 남 44.6% · 여 38.2%</small></div>
  </div>
  <div class="cols">
   <div class="chart"><h3>연령대별 암 발생률 : 남자(10만 명당, 2023)</h3><div id="hbg3"></div><small>60대 이후 급증, 80세 이상 2,930.2명(23,296명)</small></div>
@@ -212,6 +212,10 @@ svg text{font-family:inherit}
   <div class="chart"><h3>연령대별 신규 암 환자 수(명, 2023) : 남자</h3><div id="hbg5"></div><small>60대 46,225명이 최다</small></div>
   <div class="chart"><h3>연령대별 신규 암 환자 수(명, 2023) : 여자</h3><div id="hbg6"></div><small>60대 30,084명이 최다. 65세 이상은 전체 발생의 50.4%</small></div>
  </div>
+
+ <div class="cols"><div class="chart"><h3>신규 암 환자(만명)</h3><div id="hb11a"></div><small>2023년 288,613명 · 65세 이상 50.4% · 유병자 273.3만명(5.3%)</small></div><div class="chart"><h3>암종별 발생 비중(%)</h3><div id="hb11c"></div></div></div>
+ <div class="cols"><div class="chart"><h3>암종별 5년 <a class="tm" data-t="surv">상대생존율</a>(%)</h3><div id="hb11d"></div><small>전체 73.7%(2001~05년 54.2%)</small></div><div class="chart"><h3>병기별 5년 상대생존율(%)</h3><div id="hb11f"></div><small>진단 시 분포 : 국한 43.6% · 국소 27.0% · 원격 20.5%</small></div></div>
+ <p class="note">1. 평생 암 발생 확률 : <b class="rk">남 44.6%, 여 38.2%</b><br>2. 췌장암은 원격 병기 비중 43.3%에 5년 생존율 2.4%, 폐암은 원격 40.7%에 13.9%</p>
  <p class="note">1. 성별 1위 암 : 남자 전립선암(15.0%, 22,640명) · 폐암(14.5%) · 위암(12.8%) 순, 여자 유방암 · 갑상선암 · 대장암 · 폐암 · 위암 · 췌장암 순<br>2. 연령대별 최다 발생 암(전체) : 0~9세 백혈병, 10~49세 갑상선암, 50대 유방암, 60대 이상 폐암</p>
 </section>
 <section class="sec pagebrk">
@@ -338,6 +342,7 @@ svg text{font-family:inherit}
 
 <!-- ========== 2. 뇌심질환 ========== -->
 <div class="pane" id="p2">
+<div class="kmsg">심장질환과 뇌혈관질환은 2025년 사망원인 2위·4위이며, 뇌졸중은 발생 후 1년 치명률이 19.9%에 이릅니다. 생존해도 뇌졸중의 20.0%는 재발하고 장기 입원·재활이 뒤따릅니다. 진단비의 보장범위(뇌출혈·뇌경색 vs 뇌혈관질환 전체)를 지금 점검해야 하는 이유입니다.</div>
 <section class="sec brain">
     <h2><span class="nn">1.</span>뇌질환 : 뇌출혈·뇌경색(특정 진단) vs 뇌혈관질환(전체)</h2>
     <div class="grid">
@@ -409,6 +414,7 @@ svg text{font-family:inherit}
 
 <!-- ========== 3. 치매.장기요양 ========== -->
 <div class="pane" id="p3">
+<div class="kmsg">65세 이상 치매 환자는 2025년 약 97만명에서 2050년 226만명으로 늘어날 전망이며, 장기요양 인정자는 이미 123.5만명입니다. 장기요양 급여비용은 연 17.68조원(+9.3%)으로 매년 커지고 있습니다. 가족의 간병 부담과 비용에 대비한 치매·간병 보장 준비가 필요합니다.</div>
 <div class="srch"><label for="q5"><b>검색</b></label><input id="q5" type="search" placeholder="등급(예: 3등급), 용어(예: 인지지원, 유병률)"><span class="cnt" id="c5"></span></div>
 <section class="sec">
  <h2><span class="nn">1.</span>장기요양 등급 기준과 2025년 인정자<span class="ri" data-t="ref_ltc">i</span></h2>
@@ -434,6 +440,7 @@ svg text{font-family:inherit}
 
 <!-- ========== 4. 사망원인 ========== -->
 <div class="pane" id="p4">
+<div class="kmsg">2025년 암 사망자는 처음 9만명(90,203명)을 넘었고, 암·심장질환·폐렴이 전체 사망의 42.7%를 차지합니다. 50대부터 암이 사망원인 1위이며 50대 사망자의 33.7%, 60대의 41.3%가 암입니다. 소득활동이 가장 활발한 시기에 위험이 집중되므로 사망·소득단절에 대한 대비가 필요합니다.</div>
 <div class="srch"><label for="q4"><b>검색</b></label><input id="q4" type="search" placeholder="연령(예: 50대) 또는 사망원인(예: 암, 자해, 폐렴)"><span class="cnt" id="c4"></span></div>
 <section class="sec">
  <h2><span class="nn">1.</span>2025년 사망원인통계 핵심 (2026.9.22 발표)<span class="ri" data-t="ref_death25">i</span></h2>
@@ -459,6 +466,7 @@ svg text{font-family:inherit}
 
 <!-- ========== 5. 수술입원 현황 ========== -->
 <div class="pane" id="p5">
+<div class="kmsg">2025년 주요 35개 수술 215만건 중 60대 이상이 진료비의 65.3%(6조 9,707억원)를 차지합니다. 건강보험 보장률은 64.9%(2024)로 나머지는 비급여와 본인부담이 됩니다. 입원·수술비와 상급병실료·도수치료 같은 비급여까지 함께 대비해야 합니다.</div>
 <section class="sec">
  <h2><span class="nn">1.</span>2025년 주요 35개 수술 (건강보험 주요수술 통계연보)<span class="ri" data-t="ref_surg">i</span></h2>
  <div class="cols"><table class="fit"><thead><tr><th>구분(2025)</th><th>수치</th></tr></thead><tbody><tr><td class="l">35개 수술 총 건수</td><td class="r">2,151,941건(+4.8%)</td></tr><tr><td class="l">총 진료비</td><td class="r">10조 6,738억원(+14.7%)</td></tr><tr><td class="l">건당 진료비</td><td class="r">496만원(2021년 393만)</td></tr><tr><td class="l">수술 환자</td><td class="r">1,783,270명</td></tr><tr><td class="l">내시경하 척추수술</td><td class="r">31,729건(+57.4%)</td></tr><tr><td class="l">제왕절개 진료비</td><td class="r">6,562억원(+14%)</td></tr></tbody></table>
@@ -495,6 +503,7 @@ svg text{font-family:inherit}
 
 <!-- ========== 6. 수명 ========== -->
 <div class="pane" id="p6">
+<div class="kmsg">출생 기대수명은 남 81.2세·여 86.9세이지만, 유병기간을 제외한 건강수명은 65.5세로 건강하지 않은 기간이 약 18.2년입니다. 100세까지 살 확률도 남 1.4%, 여 4.8%로 길어진 노후는 현실이 되고 있습니다. 오래 사는 위험과 아픈 기간의 의료·간병비를 함께 준비해야 합니다.</div>
 <section class="sec">
  <h2><span class="nn">1.</span>연도별 기대수명·건강수명·기대여명 추이<span class="ri" data-t="ref_life">i</span></h2>
  <div class="cols"><div class="chart"><h3><a class="tm" data-t="life0">기대수명</a>·<a class="tm" data-t="hle">건강수명</a>(년)</h3><div id="lc1"></div><div class="lgd" id="lg1"></div></div><div class="chart"><h3>65세·75세 <a class="tm" data-t="remain">기대여명</a>(년)</h3><div id="lc2"></div><div class="lgd" id="lg2"></div></div></div>
@@ -516,6 +525,7 @@ svg text{font-family:inherit}
 
 <!-- ========== 7. 인구.소득현황 ========== -->
 <div class="pane" id="p7">
+<div class="kmsg">노년부양비는 2066년 100.8명으로 생산연령인구 1명이 고령자 1명을 부양하는 구조가 전망됩니다. 가구주 60세 이상은 근로·사업소득이 급감하고 공적이전·재산소득에 의존합니다. 은퇴 후 소득 공백을 메울 노후소득 준비가 필요합니다.</div>
 <section class="sec">
  <h2><span class="nn">1.</span>인구 구조와 고령화 추이<span class="ri" data-t="ref_pop">i</span></h2>
  <div class="bar"><span style="width:10.1%;background:linear-gradient(135deg,#368f72,#3e96a4)">10.1</span><span style="width:69.2%;background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)))">15~64세 69.2%</span><span style="width:20.7%;background:var(--heart)">65+ 20.7</span></div>
