@@ -277,7 +277,7 @@ table.g th.gh{text-align:center}table.g td.mh,table.g th.mh{background:#ffe27a!i
 .ftm .tmo{max-width:194mm;margin:4px auto 0;padding:4px 10px;font-size:11px;color:#5a4a1a;background:#fbf4e1;border:1px solid #e6d3a0;border-radius:6px;box-sizing:border-box}
 @media print{.wrap:has(#p-fnd.on.tmode) .ttl,.wrap:has(#p-fnd.on.tmode) #law{display:none!important}#p-fnd.tmode .hd{display:none}.ftm .tmo{display:none}.ftm .sh2{margin:0;box-shadow:none;break-after:page;page-break-after:always;zoom:1!important}.ftm .sh2:last-of-type{break-after:auto;page-break-after:auto}.ftm .tw2{border:0}body:has(#p-fnd.on.tmode){padding-bottom:0}}
 </style>
-<script src="../reqbox.js?v=1225" data-theme="policyfund_whitepaper"></script>
+<script src="../reqbox.js?v=1225b" data-theme="policyfund_whitepaper"></script>
 </head>
 <body>
 <div class="wrap" id="wrap">
@@ -689,17 +689,17 @@ var TM_N={
  a0:{k:'a',q:'국세·지방세 체납, 휴·폐업, 금융기관 연체가 없습니까?',ay:[],y:'a1',n:null,gate:true,nm:'결격 사유에 해당하면 대부분의 정책자금 이용이 제한됩니다. 해소한 뒤 다시 검토하십시오.'},
  a1:{k:'a',q:'소상공인(상시근로자 5인 미만, 제조업 등은 10인 미만)에 해당합니까?',h:'{{소상공인 보호 및 지원에 관한 법률|제2조}}',ay:['s_gen','s_gr'],y:'a2',n:'a2'},
  a2:{k:'a',q:'소상공인 중 제조업(소공인)입니까?',ay:['s_ma'],y:'a3',n:'a3'},
- a3:{k:'a',q:'업력이 창업 후 7년 미만입니까?',ay:['k_start'],y:'a4',n:'a4'},
- a4:{k:'a',q:'소상공인이 아닌 중소기업으로 시설·운전 등 성장 투자 계획이 있습니까?',h:'{{중소기업기본법|제2조}}',ay:['k_growth'],y:null,n:null},
- b1:{k:'b',q:'재해 피해 또는 매출 급감 등 일시적 경영애로가 있습니까?',ay:['k_em','s_dis','kd_cr'],y:'b2',n:'b2'},
- b2:{k:'b',q:'재창업 또는 채무조정 후 성실상환 중입니까?',ay:['k_re','s_re'],y:'b3',n:'b3'},
+ a3:{k:'a',q:'업력 7년 미만(신산업 창업분야는 10년 이내)입니까?',ay:['k_start'],y:'a4',n:'a4'},
+ a4:{k:'a',q:'소상공인이 아닌 중소기업으로 시설·운전 등 성장 투자 계획이 있습니까?',h:'{{중소기업기본법|제2조}}',ay:['k_tech','k_growth'],y:null,n:null},
+ b1:{k:'b',q:'재해 피해 또는 매출 급감 등 일시적 경영애로가 있습니까?',ay:['k_em','k_re','s_dis','kd_cr'],y:'b2',n:'b2'},
+ b2:{k:'b',q:'재창업 또는 채무조정 후 성실상환 중입니까?',ay:['k_restart','s_re'],y:'b3',n:'b3'},
  b3:{k:'b',q:'연 7% 이상 고금리 대출을 보유한 소상공인입니까?',ay:['s_sw'],y:'b4',n:'b4'},
  b4:{k:'b',q:'신용이 취약한(중·저신용) 소상공인입니까?',ay:['s_cr'],y:null,n:null},
  c1:{k:'c',q:'특허·R&D 성과·벤처 등 기술력을 증빙할 수 있습니까?',h:'{{기술보증기금법|제2조}}',ay:['kb_tech','kb_rd','kb_conv'],y:'c2',n:'c2'},
  c2:{k:'c',q:'녹색·친환경 사업(택소노미 해당)을 영위합니까?',ay:['kb_tax'],y:'c3',n:'c3'},
  c3:{k:'c',q:'투자 유치 실적이 있습니까?',ay:['k_inv'],y:'c4',n:'c4'},
  c4:{k:'c',q:'수출실적이 있거나 해외진출 자금이 필요합니까?',ay:['k_mkt'],y:null,n:null},
- d1:{k:'d',q:'대표자가 만 39세 이하이면서 창업 3년 미만입니까?',ay:['k_youth'],y:'d2',n:'d2'},
+ d1:{k:'d',q:'대표자가 만 39세 이하이면서 업력 7년 미만입니까?',ay:['k_youth'],y:'d2',n:'d2'},
  d2:{k:'d',q:'청년 근로자를 고용(예정) 중인 소상공인입니까?',ay:['s_yj'],y:null,n:null},
  e1:{k:'e',q:'담보가 없거나 부족해 보증서를 통한 대출이 필요합니까?',ay:['kd_gen','kd_ex'],y:'e2',n:'e2'},
  e2:{k:'e',q:'청년·투자유치·수출 등 우대 요건에 해당하거나 창업 초기입니까?',ay:['kd_pref'],y:null,n:null}
