@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-25",
  "title": "Mr. Yoon's PORTAL",
  "sections": [
   {
@@ -330,8 +330,8 @@
        "pin": false
       },
       {
-       "label": "뇌심질환진단비 비교",
-       "url": "https://yangji-madang.github.io/SLGFC/Prod/healthinfo.html#1",
+       "label": "건강.통계.특약정보",
+       "url": "https://yangji-madang.github.io/SLGFC/Prod/healthinfo.html",
        "tags": [
         "뇌혈관",
         "심장",
