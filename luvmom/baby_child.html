@@ -930,6 +930,7 @@ function ok(d){
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function cv(d,f){
   var v=d[f]===undefined?"":d[f],u=window.BABY_CHILD_UPDATES;
+  return v; /* 변경 전 값(취소선) 표시 폐지 */
   if(!(typeof CFG!=="undefined"&&CFG&&CFG.showChg!==false&&u&&u.log)){return v;}
   var lim=(CFG.chgDays>0?CFG.chgDays:30)*86400000,now=Date.now(),old=[];
   u.log.forEach(function(g){
