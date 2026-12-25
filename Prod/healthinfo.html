@@ -26,7 +26,7 @@ body{font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;color:var(
 .title p{margin:2px 0 0;font-size:13px;color:#c3e2dc}
 .sec{margin-top:14px}
 .sec h2{margin:0 0 6px;font-size:17px;color:var(--navy);display:flex;align-items:center;gap:8px}
-.sec h2 .nn{margin-right:5px;font-weight:700;color:var(--navy);flex:none}
+.sec h2.sub{font-size:14px;margin-top:8px}.pane .sec h2.sub{font-size:10.5pt!important}.sec h2 .nn{margin-right:5px;font-weight:700;color:var(--navy);flex:none}
 .sec h2 .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;color:#fff;font-size:14px;flex:none}
 .grid{display:grid;grid-template-columns:330px 1fr;gap:14px;align-items:start}
 .nest{border:1px solid;border-radius:22px;padding:8px 10px 10px;display:flex;flex-direction:column;justify-content:space-between;text-align:center}
@@ -44,7 +44,7 @@ body{font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;color:var(
 .heart .l2{background:#F2A9A3;border-color:#D58A84}
 .heart .l3{background:#C0392B;border-color:#D58A84;color:#fff}
 table{border-collapse:collapse;width:100%;font-size:13.5px}
-th{background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff;padding:4px 3px;font-size:13px;line-height:1.2}
+th{text-align:center!important;background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)));color:#fff;padding:4px 3px;font-size:13px;line-height:1.2}
 td{border:1px solid var(--line);padding:3px 6px;height:28px}
 th{border:1px solid var(--line)}
 td.c{text-align:center;width:56px}
@@ -196,7 +196,45 @@ svg text{font-family:inherit}
 <!-- ========== 1. 암 ========== -->
 <div class="pane" id="p1">
  <section class="sec">
-  <h2><span class="nn">1.</span>암 치료의 변천 : 수술 → 약물 → 방사선 → 입자선<span class="ri" data-t="ref_cancer">i</span></h2>
+  <h2><span class="nn">1.</span>암 발생·유병·생존 (2023 국가암등록통계)<span class="ri" data-t="ref_ca">i</span></h2>
+ <div class="cols"><div class="chart"><h3>신규 암 환자(만명)</h3><div id="hb11a"></div><small>2023년 288,613명 · 65세 이상 50.4% · 유병자 273.3만명(5.3%)</small></div><div class="chart"><h3>암종별 발생 비중(%)</h3><div id="hb11c"></div></div></div>
+ <div class="cols"><div class="chart"><h3>암종별 5년 <a class="tm" data-t="surv">상대생존율</a>(%)</h3><div id="hb11d"></div><small>전체 73.7%(2001~05년 54.2%)</small></div><div class="chart"><h3>병기별 5년 상대생존율(%)</h3><div id="hb11f"></div><small>진단 시 분포 : 국한 43.6% · 국소 27.0% · 원격 20.5%</small></div></div>
+ <p class="note">1. 평생 암 발생 확률 : 남 44.6%, 여 38.2%<br>2. 췌장암은 원격 병기 비중 43.3%에 5년 생존율 2.4%, 폐암은 원격 40.7%에 13.9%</p>
+ <div class="cols">
+  <div class="chart"><h3>성별 신규 암 환자(만명, 2023)</h3><div id="hbg1"></div><small>남 151,126명 · 여 137,487명(전년 대비 남 +4,204, 여 +3,092)</small></div>
+  <div class="chart"><h3>성별 암 유병자(만명, 2024.1.1 기준)</h3><div id="hbg2"></div><small>유병자 273.3만명(남 119.4만 · 여 153.9만). 평생 암 발생 확률 남 44.6% · 여 38.2%</small></div>
+ </div>
+ <div class="cols">
+  <div class="chart"><h3>연령대별 암 발생률 : 남자(10만 명당, 2023)</h3><div id="hbg3"></div><small>60대 이후 급증, 80세 이상 2,930.2명(23,296명)</small></div>
+  <div class="chart"><h3>연령대별 암 발생률 : 여자(10만 명당, 2023)</h3><div id="hbg4"></div><small>20~40대는 남자보다 높고(갑상선·유방), 50대 후반부터 남자가 더 높음</small></div>
+ </div>
+ <div class="cols">
+  <div class="chart"><h3>연령대별 신규 암 환자 수(명, 2023) : 남자</h3><div id="hbg5"></div><small>60대 46,225명이 최다</small></div>
+  <div class="chart"><h3>연령대별 신규 암 환자 수(명, 2023) : 여자</h3><div id="hbg6"></div><small>60대 30,084명이 최다. 65세 이상은 전체 발생의 50.4%</small></div>
+ </div>
+ <p class="note">1. 성별 1위 암 : 남자 전립선암(15.0%, 22,640명) · 폐암(14.5%) · 위암(12.8%) 순, 여자 유방암 · 갑상선암 · 대장암 · 폐암 · 위암 · 췌장암 순<br>2. 연령대별 최다 발생 암(전체) : 0~9세 백혈병, 10~49세 갑상선암, 50대 유방암, 60대 이상 폐암</p>
+</section>
+<section class="sec pagebrk">
+ <h2><span class="nn">2.</span>암 사망 (2025 사망원인통계)<span class="ri" data-t="ref_death25">i</span></h2>
+ <div class="cols"><div class="chart"><h3>암종별 사망률(10만 명당, 2025)</h3><div id="hb1d"></div><small>전체 암 177.1(남 219.9, 여 134.7) · 사망 90,203명(전체의 24.9%)</small></div><div class="chart"><h3>암종별 사망자 수(명, 2024)</h3><div id="hb1e"></div><small>2024 사망 88,933명 중 비중. 2025 암종별 사망자 수는 확인된 공표 자료 없음</small></div></div>
+ <div class="cols">
+  <div class="chart"><h3>성별 암 사망자(명, 2025)</h3><div id="hbm1"></div><small>전체 90,203명. 남자 사망자의 28.8%, 여자 사망자의 20.4%가 암으로 사망</small></div>
+  <div class="chart"><h3>성별 암 사망률(10만 명당, 2025)</h3><div id="hbm2"></div><small>남자가 여자의 약 1.6배. 폐암 사망률 남 58.2 · 여 19.8</small></div>
+ </div>
+ <div class="cols">
+  <div class="chart"><h3>남자 암종별 사망자(명, 2025)</h3><div id="hbm3"></div><small>폐암 26.5% · 간암 13.7% · 대장암 9.9% · 위암 8.1% · 췌장암 8.1%</small></div>
+  <div class="chart"><h3>여자 암종별 사망자(명, 2025)</h3><div id="hbm4"></div><small>폐암 14.7% · 대장암 12.3% · 췌장암 12.1% · 유방암 8.7% · 간암 8.0%</small></div>
+ </div>
+ <div class="cols">
+  <div class="chart"><h3>연령대별 사망 중 암 비중(%, 2025)</h3><div id="hbm5"></div><small>10~40대 사망원인 1위는 자살, 50대부터 암이 1위. 80세 이상은 암 16.2% · 폐렴 11.9% · 심장질환 10.3%</small></div>
+  <div class="chart"><h3>연령대별 암 사망률 최고 암종(2025)</h3>
+   <table class="full dt"><thead><tr><th>연령대</th><th>암종</th></tr></thead><tbody>
+   <tr><td>10대</td><td>뇌암</td></tr><tr><td>20대·30대</td><td>백혈병</td></tr><tr><td>40대</td><td>간암·유방암(남 간암, 여 유방암)</td></tr><tr><td>50대</td><td>간암</td></tr><tr><td>60대 이상</td><td>폐암(남녀 모두)</td></tr></tbody></table>
+   <small>연령대·성별 교차 암 사망자 수·사망률 수치는 공표 자료에서 확인하지 못해 순위만 표시함</small></div>
+ </div>
+</section>
+ <section class="sec pagebrk">
+  <h2><span class="nn">3.</span>암 치료의 변천 : 수술 → 약물 → 방사선 → 입자선<span class="ri" data-t="ref_cancer">i</span></h2>
   <div class="tl">
    <div class="y">19세기 말~</div><div><b>수술(외과적 절제)</b> : 암 치료의 출발점. 이후 <a class="tm" data-t="radio">방사선치료</a>가 병행 발전</div>
    <div class="y">1940년대~</div><div><b><a class="tm" data-t="cyto">세포독성 항암화학요법</a></b> : 정상세포 일부도 손상 → 구토·탈모 등 부작용</div>
@@ -208,11 +246,10 @@ svg text{font-family:inherit}
    <div class="y g">2026.1</div><div><b>키트루다 급여 확대</b> : 위암·삼중음성유방암·두경부암 등 11개 적응증, 본인부담 5% 적용</div>
    <div class="y g">2027~31</div><div>서울대병원 부산 기장센터(2027 하반기 개원 예정) · 서울아산병원(2031 가동 목표)</div>
   </div>
- </section>
- <section class="sec">
-  <h2><span class="nn">2.</span>약물치료의 변천 : 치료별 비교<span class="ri" data-t="ref_drug">i</span></h2>
+  
+  <h2 class="sub">약물치료의 변천 : 치료별 비교<span class="ri" data-t="ref_drug">i</span></h2>
   <table class="full dt">
-   <thead><tr><th class="l">구분(시기)</th><th class="l">원리</th><th class="l">장점</th><th class="l">단점</th><th class="l">주요 약물</th><th class="l">비용·급여(국내)</th></tr></thead>
+   <thead><tr><th>구분(시기)</th><th>원리</th><th>장점</th><th>단점</th><th>주요 약물</th><th>비용·급여(국내)</th></tr></thead>
    <tbody>
     <tr><td class="l"><b><a class="tm" data-t="cyto">세포독성 항암제</a></b><br>(1940년대~)</td><td class="l">빠르게 분열하는 세포의 DNA 합성·분열을 억제함</td><td class="l">1. 다양한 암에 폭넓게 적용함<br>2. 사용 경험이 가장 많음</td><td class="l">정상 세포(점막·모발·혈액)도 손상되어 구토·탈모·백혈구 감소 등 발생함</td><td class="l">시스플라틴 · 파클리탁셀 · 5-FU 등</td><td class="l">급여 약제 다수, 암 <a class="tm" data-t="sanjeong">산정특례</a> 본인부담 5%</td></tr>
     <tr><td class="l"><b><a class="tm" data-t="target">표적항암제</a></b><br>(2000년대~)</td><td class="l">암 성장에 관여하는 특정 변이·단백질(EGFR·HER2 등)만 겨냥함</td><td class="l">1. 변이 양성 환자에 효과 높음<br>2. 세포독성 대비 부작용 적음</td><td class="l">1. 유전자 검사 필요함<br>2. 내성 발생함<br>3. 변이 없으면 효과 제한됨</td><td class="l">이레사(게피티닙) · 타쎄바(엘로티닙) · 타그리소(오시머티닙) · 렉라자(레이저티닙)</td><td class="l">일부 적응증 급여. 타그리소는 급여 전 월 600만원 초과(2021 보도)</td></tr>
@@ -224,11 +261,10 @@ svg text{font-family:inherit}
    <div class="chart"><h3>연간 투약비 : 비급여 vs 급여 본인부담(만원)</h3><div id="hbd1"></div><small>키트루다는 단독요법 기준, 엔허투는 2024.4 급여 전 비용 기준. 급여 적용 범위(적응증·병기)에 해당할 때만 본인부담 5% 적용함</small></div>
    <div class="chart"><h3>암 환자 급여 약품비(조원, 2024)</h3><div id="hbd2"></div><small>항악성종양제 청구액 3.1조원(전체 11.4%, 급여 의약품 1위) · 약품비 전체 27.66조원(+5.6%)</small></div>
   </div>
- </section>
- <section class="sec">
-  <h2><span class="nn">3.</span>방사선치료의 변천·특징 : 방식별 비교<span class="ri" data-t="ref_radio">i</span></h2>
+  
+  <h2 class="sub">방사선치료의 변천·특징 : 방식별 비교<span class="ri" data-t="ref_radio">i</span></h2>
   <table class="full dt">
-   <thead><tr><th class="l">방식(도입)</th><th class="l">특징</th><th class="l">장점</th><th class="l">단점</th><th class="l">비용·급여</th><th class="l">운영 병원</th></tr></thead>
+   <thead><tr><th>방식(도입)</th><th>특징</th><th>장점</th><th>단점</th><th>비용·급여</th><th>운영 병원</th></tr></thead>
    <tbody>
     <tr><td class="l"><b>일반 외부방사선</b><br>3D-CRT(1990)<br><a class="tm" data-t="imrt">IMRT</a>·IGRT(2000)</td><td class="l">선형가속기 X선. IMRT는 세기 조절, IGRT는 매 회 영상 확인함</td><td class="l">1. 가장 널리 보급됨<br>2. IMRT는 구강건조 등 부작용 감소</td><td class="l">종양 통과 뒤에도 선량이 전달되어 정상조직 영향 있음. 평균 25~30회 필요</td><td class="l">건강보험 적용, 산정특례 본인부담 5%</td><td class="l">전국 상급종합·종합병원 다수. IMRT 비중 2019년 44.5%로 3D-CRT(37.2%) 추월, 수도권 집중</td></tr>
     <tr><td class="l"><b>MRI 유도 방사선</b><br>(유니티 등)</td><td class="l">치료 중 MRI로 종양을 보며 계획 재수립함</td><td class="l">1. 조사 여유 1~1.5cm → 3~5mm<br>2. 간암 15회 → 3~10회 사례</td><td class="l">장비 고가, 보유 병원 제한적임</td><td class="l">급여 전 흡수선량별 최대 40만원 전액 부담 → 급여화 후 세기변조 10.9만원·정위 분할 16.3만원 수가</td><td class="l">강남세브란스병원 등</td></tr>
@@ -239,9 +275,9 @@ svg text{font-family:inherit}
   </table>
  </section>
  <section class="sec pagebrk">
-  <h2><span class="nn">4.</span>입자선 치료기 : 운영·예정 병원 현황<span class="ri" data-t="ref_particle">i</span></h2>
+  <h2><span class="nn">4.</span>중입자치료 : 입자선 치료기 운영·예정 병원 현황<span class="ri" data-t="ref_particle">i</span></h2>
   <table class="full dt">
-   <thead><tr><th class="l">병원</th><th class="l">종류·치료기</th><th class="l">상태·시기</th><th class="l">규모·투자</th></tr></thead>
+   <thead><tr><th>병원</th><th>종류·치료기</th><th>상태·시기</th><th>규모·투자</th></tr></thead>
    <tbody>
     <tr class="hl"><td class="l"><b>연세암병원(신촌)</b></td><td class="l">중입자 : 고정형 1대 + 회전형 2대(도시바)</td><td class="l"><b>운영 중</b> : 2023.4 첫 치료, 2026 회전형 2호기 본격 가동</td><td class="l">1일 40명·연 10,800명 체계, 설치비 약 3,000억원</td></tr>
     <tr><td class="l"><b>서울대병원 기장센터(부산)</b></td><td class="l">중입자 : 고정빔 + 회전 갠트리</td><td class="l">2027 하반기 개원 예정(착공 2024.2)</td><td class="l">연면적 13,657㎡, 총사업비 약 2,600억원대</td></tr>
@@ -253,11 +289,10 @@ svg text{font-family:inherit}
    </tbody>
   </table>
   <p class="note">1. 국내 중입자 운영은 연세암병원 1곳, 양성자 운영은 국립암센터·삼성서울병원 2곳임(2026.10 기준 보도). 운영 병원은 모두 수도권 소재(전국 암 환자의 50.4%는 비수도권 거주)</p>
- </section>
- <section class="sec">
-  <h2><span class="nn">5.</span>중입자치료 : 치료 가능 암종·환자·비용<span class="ri" data-t="ref_carbon">i</span></h2>
+  
+  <h2 class="sub">치료 가능 암종·환자·비용<span class="ri" data-t="ref_carbon">i</span></h2>
   <table class="full dt">
-   <thead><tr><th class="l">암종(국내 적용 시기)</th><th class="l">치료 횟수</th><th class="l">해외(일본) 치료성적</th></tr></thead>
+   <thead><tr><th>암종(국내 적용 시기)</th><th>치료 횟수</th><th>해외(일본) 치료성적</th></tr></thead>
    <tbody>
     <tr><td class="l"><b>전립선암</b> (2023.4)</td><td class="l">12회(3주). 일본 12~16회</td><td class="l">5년 생존 95.8%(QST)</td></tr>
     <tr><td class="l"><b>췌장암 · 간암 · 폐암</b> (전립선 이후 순차 확대)</td><td class="l">폐암 초기 1주 4회(국내 사례). 일본 초기 폐암 1회, 조기 간암 2회</td><td class="l">간암 2년 국소제어 92.3%(군마대), 5년 국소제어 81%(QST). 췌장암 2년 생존율 20% → 50% 사례</td></tr>
@@ -274,17 +309,7 @@ svg text{font-family:inherit}
   </div>
  </section>
  <section class="sec pagebrk">
-  <h2><span class="nn">6.</span>암 발생·유병·생존 (2023 국가암등록통계)<span class="ri" data-t="ref_ca">i</span></h2>
- <div class="cols"><div class="chart"><h3>신규 암 환자(만명)</h3><div id="hb11a"></div><small>2023년 288,613명 · 65세 이상 50.4% · 유병자 273.3만명(5.3%)</small></div><div class="chart"><h3>암종별 발생 비중(%)</h3><div id="hb11c"></div></div></div>
- <div class="cols"><div class="chart"><h3>암종별 5년 <a class="tm" data-t="surv">상대생존율</a>(%)</h3><div id="hb11d"></div><small>전체 73.7%(2001~05년 54.2%)</small></div><div class="chart"><h3>병기별 5년 상대생존율(%)</h3><div id="hb11f"></div><small>진단 시 분포 : 국한 43.6% · 국소 27.0% · 원격 20.5%</small></div></div>
- <p class="note">1. 평생 암 발생 확률 : 남 44.6%, 여 38.2%<br>2. 췌장암은 원격 병기 비중 43.3%에 5년 생존율 2.4%, 폐암은 원격 40.7%에 13.9%</p>
-</section>
-<section class="sec">
- <h2><span class="nn">7.</span>암 사망 (2025 사망원인통계)<span class="ri" data-t="ref_death25">i</span></h2>
- <div class="cols"><div class="chart"><h3>암종별 사망률(10만 명당, 2025)</h3><div id="hb1d"></div><small>전체 암 177.1(남 219.9, 여 134.7) · 사망 90,203명(전체의 24.9%)</small></div><div class="chart"><h3>암종별 사망자 수(명, 2024)</h3><div id="hb1e"></div><small>2024 사망 88,933명 중 비중. 2025 암종별 사망자 수는 확인된 공표 자료 없음</small></div></div>
-</section>
- <section class="sec pagebrk">
-  <h2><span class="nn">8.</span>수술·입원·치료비 (건강보험·심평원 통계)<span class="ri" data-t="ref_cancer_cost">i</span></h2>
+  <h2><span class="nn">5.</span>수술·입원·치료비 (건강보험·심평원 통계)<span class="ri" data-t="ref_cancer_cost">i</span></h2>
   <div class="cols">
    <div class="chart"><h3>암 진료 환자(만명)</h3><div id="hbs1"></div><small>2019 → 2023 : +18.1% (남 82.5만 · 여 112.6만명)</small></div>
    <div class="chart"><h3>암 진료비(조원)</h3><div id="hbs2"></div><small>2019 → 2023 : +37.7%. 5년 상대생존율 72.1%(2017~2021)</small></div>
@@ -307,7 +332,7 @@ svg text{font-family:inherit}
   </div>
   <p class="note">1. 강의자료 추정치(소득상실·로봇수술비 등)는 공식 통계가 아니어서 제외함<br>2. 비급여 본인부담률 : 유방암 24.1%, 중증·고액 상위 30개 질환 평균 8.8%</p>
  </section>
-<p class="src"><b>출처 :</b> 약학정보원 항암제 · 국가암정보센터 방사선치료의 이해 · 국민건강보험공단·건강보험심사평가원 2025 건강보험통계연보 및 암 진료현황(2019~2023) · 국민건강보험공단 2024 급여 의약품 지출 · 보건복지부 건정심 의결(키트루다 2026.1, 엔허투 2024.4) · 연세의료원·서울대병원·서울아산병원·삼성서울병원·국립암센터 보도 · 국가데이터처 2025년 사망원인통계(2026.9.22) · 보건복지부·중앙암등록본부 2023 국가암등록통계(2026.1.20) · 일본 QST 병원 · 삼성화재 유방암 치료비 분석 · 강의자료 추정치는 공식통계 아님</p>
+<p class="src"><b>출처 :</b> 약학정보원 항암제 · 국가암정보센터 방사선치료의 이해 · 국민건강보험공단·건강보험심사평가원 2025 건강보험통계연보 및 암 진료현황(2019~2023) · 국민건강보험공단 2024 급여 의약품 지출 · 보건복지부 건정심 의결(키트루다 2026.1, 엔허투 2024.4) · 연세의료원·서울대병원·서울아산병원·삼성서울병원·국립암센터 보도 · 국가데이터처 2025년 사망원인통계(2026.9.22) · 국가암정보센터 성별·연령군별 암발생·암사망 통계 · 보건복지부·중앙암등록본부 2023 국가암등록통계(2026.1.20) · 일본 QST 병원 · 삼성화재 유방암 치료비 분석 · 강의자료 추정치는 공식통계 아님</p>
 <div class="tlist"><b>용어</b> : <a class="tm" data-t="radio">방사선치료</a> · <a class="tm" data-t="proton">양성자</a> · <a class="tm" data-t="carbon">중입자</a> · <a class="tm" data-t="cyto">세포독성항암제</a> · <a class="tm" data-t="target">표적항암제</a> · <a class="tm" data-t="immune">면역항암제</a> · <a class="tm" data-t="adc">ADC</a> · <a class="tm" data-t="pd1">PD-1</a> · <a class="tm" data-t="imrt">IMRT</a> · <a class="tm" data-t="sbrt">SBRT</a> · <a class="tm" data-t="gamma">감마나이프</a> · <a class="tm" data-t="cyber">사이버나이프</a> · <a class="tm" data-t="bragg">브래그 피크</a> · <a class="tm" data-t="rbe">RBE</a> · <a class="tm" data-t="surv">상대생존율</a> · <a class="tm" data-t="stage">요약병기</a> · <a class="tm" data-t="sanjeong">산정특례</a> · <a class="tm" data-t="noncov">급여·비급여</a> · <a class="tm" data-t="rate">사망률</a> · <a class="tm" data-t="prev">유병률</a></div>
 </div>
 
@@ -356,7 +381,7 @@ svg text{font-family:inherit}
  <div class="cols"><div class="chart"><h3>뇌혈관질환 환자 코드별 비중(%)</h3><div id="hb9c"></div></div><div class="chart"><h3>허혈성심장질환 내 비중(%)</h3><div id="hb9d"></div><small>심사 2018년 기준. 나머지는 I24·I25 등</small></div></div>
  <div class="cols"><div class="chart"><h3>기타 형태 심장병(I30~I52) 환자수(명, 2022)</h3><div id="hb9e"></div></div>
   <table>
-   <thead><tr><th class="l"><a class="tm" data-t="five">5배 법칙</a> 점검</th><th class="l">수치</th></tr></thead>
+   <thead><tr><th><a class="tm" data-t="five">5배 법칙</a> 점검</th><th>수치</th></tr></thead>
    <tbody>
     <tr><td class="l">뇌경색 ≈ 뇌출혈 5배</td><td class="l">53.7만 vs 10.7만 → 약 5.0배</td></tr>
     <tr><td class="l">협심증 ≈ 심근경색 5배</td><td class="l">68.3% vs 11.4% → 약 6.0배(산출)</td></tr>
@@ -369,7 +394,7 @@ svg text{font-family:inherit}
  <div class="cols"><div class="chart"><h3>뇌혈관질환 평균 입원일수(일) <span class="ri" data-t="ref_lec">i</span></h3><div id="hb6c"></div><small>뇌=장기 입원, 심장=수술 많음(<a class="tm" data-t="sumok">심수뇌장</a>)</small></div><div class="chart"><h3>2023 총 진료비(억원) · 2025 스텐트</h3><div id="hb6d"></div><small>뇌졸중이 심근경색의 약 5.3배. 스텐트(<a class="tm" data-t="pci">PCI</a>) 2025년 진료비 1조 33억원(+19.2%, 급여 기준)</small></div></div>
  <div class="cols"><div class="chart"><h3>연령별 사망률(10만 명당, 2024)</h3><div id="hb2a"></div><small>2025년 사망원인 순위 : 심장 2위 · 뇌혈관 4위</small></div><div class="chart"><h3>평생 사망확률(%, 2025 생명표)</h3><div id="hb2b"></div><small>심장·뇌혈관 제거 시 기대수명 +1.1년 · +0.8년</small></div></div>
  <table>
-  <thead><tr><th class="l">뇌·심 발병 후 예상비용(강의 가정)</th><th class="l">금액</th></tr></thead>
+  <thead><tr><th>뇌·심 발병 후 예상비용(강의 가정)</th><th>금액</th></tr></thead>
   <tbody>
    <tr><td class="l">소득상실(연봉 5천만원×60%×2년)</td><td class="l">6천만원</td></tr>
    <tr><td class="l">진단·입원·수술·약제비</td><td class="l">5,000만원 내외</td></tr>
@@ -426,7 +451,7 @@ svg text{font-family:inherit}
  <table id="tb4"></table>
  <div id="lg4" class="lgd"></div>
  <div class="cols" style="grid-template-columns:1.05fr 1fr"><div><div class="chart"><h3>악성신생물(암) 사망률 (10만 명당)</h3><div id="hb4a"></div></div>
-  <div class="chart"><h3>고의적 자해(자살) 사망률 (10만 명당)</h3><div id="hb4b"></div></div></div><div class="chart"><h3>남녀별 10대 사망원인 (전 연령, 2024, 10만 명당)</h3><table class="sx"><thead><tr><th>순위</th><th class="l">남자</th><th>사망률</th><th class="l">여자</th><th>사망률</th></tr></thead><tbody><tr><td>1</td><td class="l">악성신생물(암)</td><td>215.1</td><td class="l">악성신생물(암)</td><td>133.7</td></tr><tr><td>2</td><td class="l">심장 질환</td><td>66.2</td><td class="l">심장 질환</td><td>65.3</td></tr><tr><td>3</td><td class="l">폐렴</td><td>61.5</td><td class="l">폐렴</td><td>56.5</td></tr><tr><td>4</td><td class="l">뇌혈관 질환</td><td>48.1</td><td class="l">뇌혈관 질환</td><td>48.3</td></tr><tr><td>5</td><td class="l">고의적 자해(자살)</td><td>41.8</td><td class="l">알츠하이머병</td><td>32.8</td></tr><tr><td>6</td><td class="l">당뇨병</td><td>23.2</td><td class="l">고혈압성 질환</td><td>20.5</td></tr><tr><td>7</td><td class="l">간 질환</td><td>21.8</td><td class="l">당뇨병</td><td>20.2</td></tr><tr><td>8</td><td class="l">만성 하기도 질환</td><td>16.6</td><td class="l">패혈증</td><td>18.1</td></tr><tr><td>9</td><td class="l">알츠하이머병</td><td>15.0</td><td class="l">고의적 자해(자살)</td><td>16.6</td></tr><tr><td>10</td><td class="l">패혈증</td><td>12.1</td><td class="l">간 질환</td><td>8.8</td></tr></tbody></table></div></div>
+  <div class="chart"><h3>고의적 자해(자살) 사망률 (10만 명당)</h3><div id="hb4b"></div></div></div><div class="chart"><h3>남녀별 10대 사망원인 (전 연령, 2024, 10만 명당)</h3><table class="sx"><thead><tr><th>순위</th><th>남자</th><th>사망률</th><th>여자</th><th>사망률</th></tr></thead><tbody><tr><td>1</td><td class="l">악성신생물(암)</td><td>215.1</td><td class="l">악성신생물(암)</td><td>133.7</td></tr><tr><td>2</td><td class="l">심장 질환</td><td>66.2</td><td class="l">심장 질환</td><td>65.3</td></tr><tr><td>3</td><td class="l">폐렴</td><td>61.5</td><td class="l">폐렴</td><td>56.5</td></tr><tr><td>4</td><td class="l">뇌혈관 질환</td><td>48.1</td><td class="l">뇌혈관 질환</td><td>48.3</td></tr><tr><td>5</td><td class="l">고의적 자해(자살)</td><td>41.8</td><td class="l">알츠하이머병</td><td>32.8</td></tr><tr><td>6</td><td class="l">당뇨병</td><td>23.2</td><td class="l">고혈압성 질환</td><td>20.5</td></tr><tr><td>7</td><td class="l">간 질환</td><td>21.8</td><td class="l">당뇨병</td><td>20.2</td></tr><tr><td>8</td><td class="l">만성 하기도 질환</td><td>16.6</td><td class="l">패혈증</td><td>18.1</td></tr><tr><td>9</td><td class="l">알츠하이머병</td><td>15.0</td><td class="l">고의적 자해(자살)</td><td>16.6</td></tr><tr><td>10</td><td class="l">패혈증</td><td>12.1</td><td class="l">간 질환</td><td>8.8</td></tr></tbody></table></div></div>
  <p class="note">※ 연령별·남녀별 순위는 2025년 상세 통계표를 확인하지 못해 2024년 표를 사용함(2025년은 위 1번 요약). 사망률 = <a class="tm" data-t="rate">인구 10만 명당 사망자 수</a>.</p>
 </section>
 <p class="src"><b>출처 :</b> 국가데이터처 2025년 사망원인통계(2026.9.22) · 2024년 사망원인통계 결과 보고서(통계표 7)</p>
@@ -436,14 +461,14 @@ svg text{font-family:inherit}
 <div class="pane" id="p5">
 <section class="sec">
  <h2><span class="nn">1.</span>2025년 주요 35개 수술 (건강보험 주요수술 통계연보)<span class="ri" data-t="ref_surg">i</span></h2>
- <div class="cols"><table class="fit"><thead><tr><th class="l">구분(2025)</th><th>수치</th></tr></thead><tbody><tr><td class="l">35개 수술 총 건수</td><td class="r">2,151,941건(+4.8%)</td></tr><tr><td class="l">총 진료비</td><td class="r">10조 6,738억원(+14.7%)</td></tr><tr><td class="l">건당 진료비</td><td class="r">496만원(2021년 393만)</td></tr><tr><td class="l">수술 환자</td><td class="r">1,783,270명</td></tr><tr><td class="l">내시경하 척추수술</td><td class="r">31,729건(+57.4%)</td></tr><tr><td class="l">제왕절개 진료비</td><td class="r">6,562억원(+14%)</td></tr></tbody></table>
+ <div class="cols"><table class="fit"><thead><tr><th>구분(2025)</th><th>수치</th></tr></thead><tbody><tr><td class="l">35개 수술 총 건수</td><td class="r">2,151,941건(+4.8%)</td></tr><tr><td class="l">총 진료비</td><td class="r">10조 6,738억원(+14.7%)</td></tr><tr><td class="l">건당 진료비</td><td class="r">496만원(2021년 393만)</td></tr><tr><td class="l">수술 환자</td><td class="r">1,783,270명</td></tr><tr><td class="l">내시경하 척추수술</td><td class="r">31,729건(+57.4%)</td></tr><tr><td class="l">제왕절개 진료비</td><td class="r">6,562억원(+14%)</td></tr></tbody></table>
  <div class="chart" style="margin-top:0"><h3>수술 건수 TOP5(만건)</h3><div id="hb6f"></div></div></div>
  <div class="cols"><div class="chart"><h3>수술 진료비 TOP5(억원)</h3><div id="hb6a"></div></div><div class="chart"><h3>건당 진료비(만원)</h3><div id="hb6g"></div></div></div>
 </section>
 <section class="sec">
  <h2><span class="nn">2.</span>연령대별 수술 환자<span class="ri" data-t="ref_surg">i</span></h2>
  <table class="fit">
-  <thead><tr><th class="l">연령대</th><th>환자 수</th><th class="l">상위 수술(환자 수)</th></tr></thead>
+  <thead><tr><th>연령대</th><th>환자 수</th><th>상위 수술(환자 수)</th></tr></thead>
   <tbody>
    <tr><td class="l">60대</td><td class="r">414,141명</td><td class="l">백내장 157,403 · 척추 46,433 · 무릎관절 25,972 · 스텐트 22,041</td></tr>
    <tr><td class="l">70대</td><td class="r">408,932명</td><td class="l">백내장 176,945 · 척추 52,821 · 무릎관절 42,597 · 스텐트 19,302</td></tr>
@@ -451,7 +476,7 @@ svg text{font-family:inherit}
   </tbody>
  </table>
  <div class="cols"><div class="chart"><h3>60대 이상 수술(2025)</h3><div id="hb6b"></div><small>환자 약 103만명(전체의 57.7%) · 진료비 6조 9,707억원(65.3%) · 65~69세 진료비 1조 5,068억원으로 연령대 중 최고</small></div>
- <table class="fit"><thead><tr><th class="l">연령대</th><th class="l">최다 수술</th></tr></thead><tbody><tr><td class="l">20~30대</td><td class="l">제왕절개</td></tr><tr><td class="l">40대</td><td class="l">치핵</td></tr><tr><td class="l">50대 이상</td><td class="l">백내장</td></tr></tbody></table></div>
+ <table class="fit"><thead><tr><th>연령대</th><th>최다 수술</th></tr></thead><tbody><tr><td class="l">20~30대</td><td class="l">제왕절개</td></tr><tr><td class="l">40대</td><td class="l">치핵</td></tr><tr><td class="l">50대 이상</td><td class="l">백내장</td></tr></tbody></table></div>
  <p class="note">※ 진료비는 <a class="tm" data-t="noncov">급여</a>만 포함(건강보험·의료급여, 비급여 제외).</p>
 </section>
 <section class="sec">
@@ -496,7 +521,7 @@ svg text{font-family:inherit}
  <div class="bar"><span style="width:10.1%;background:linear-gradient(135deg,#368f72,#3e96a4)">10.1</span><span style="width:69.2%;background:linear-gradient(135deg,var(--navy),var(--navy-b,var(--navy)))">15~64세 69.2%</span><span style="width:20.7%;background:var(--heart)">65+ 20.7</span></div>
  <div class="cols"><div class="chart"><h3>65세 이상 비중(%)</h3><div id="lc3"></div><small>2025~2026 : 장래인구추계 기준 · 2036~2072 : 추계</small></div><div class="chart"><h3><a class="tm" data-t="dep">노년부양비</a>(생산연령 100명당)</h3><div id="lc4"></div><small>2066년 100.8명 : 1명이 고령자 1명 부양</small></div></div>
  <table class="fit">
-  <thead><tr><th class="l">구분(2025 인구주택총조사)</th><th>인구</th><th>비중</th><th>전년 대비</th></tr></thead>
+  <thead><tr><th>구분(2025 인구주택총조사)</th><th>인구</th><th>비중</th><th>전년 대비</th></tr></thead>
   <tbody>
    <tr><td class="l">총인구</td><td class="r">5,181.7만명</td><td class="c">100%</td><td class="c">+1.2만명(+0.02%)</td></tr>
    <tr><td class="l">유소년(0~14세)</td><td class="r">522.5만명</td><td class="c">10.1%</td><td class="c">-19.6만명(-3.6%)</td></tr>
@@ -515,7 +540,7 @@ svg text{font-family:inherit}
  <h2><span class="nn">3.</span>자산·부채와 노후 준비<span class="ri" data-t="ref_inc">i</span></h2>
  <div class="cols"><div class="chart"><h3>가구주 연령대별 순자산(만원, 2026.3월 말)</h3><div id="hb7g"></div><small>전체 평균 순자산 4억 9,799만원(+5.6%) · 29세 이하 -22.0%(1억 796만 → 8,417만원)</small></div><div class="chart"><h3>부채 보유 비율·자산 대비 부채(%)</h3><div id="hb7h"></div><small>40대 평균 부채 1억 4,294만원으로 전 연령 최고</small></div></div>
  <table class="fit">
-  <thead><tr><th class="l">노후 지표</th><th class="l">수치</th><th class="l">기준</th></tr></thead>
+  <thead><tr><th>노후 지표</th><th>수치</th><th>기준</th></tr></thead>
   <tbody>
    <tr><td class="l">60세 이상 재산 중 실물자산</td><td class="l">80.7%(금융자산 평균 4,500만원, 50대 8,560만원)</td><td class="l">2026 조사</td></tr>
    <tr><td class="l">예상 은퇴 연령 vs 실제 은퇴</td><td class="l">68.9세 vs 63.1세</td><td class="l">2026 조사</td></tr>
@@ -535,7 +560,7 @@ svg text{font-family:inherit}
 <section class="sec">
  <h2><span class="nn">1.</span>보장 필요성 근거 수치<span class="ri" data-t="ref_biz">i</span></h2>
  <table class="fit">
-  <thead><tr><th class="l">영역</th><th class="l">핵심 수치</th><th class="l">연계 특약</th></tr></thead>
+  <thead><tr><th>영역</th><th>핵심 수치</th><th>연계 특약</th></tr></thead>
   <tbody>
    <tr><td class="l">치매 관리비</td><td class="l">1인당 연 약 2,220만원(2022), 중증(CDR 3 이상) 연 3,480만원</td><td class="l">치매·간병</td></tr>
    <tr><td class="l">치매 진료비</td><td class="l">2023년 3조 3,372억원 (10년간 +141.4%)</td><td class="l">치매진단</td></tr>
@@ -551,7 +576,7 @@ svg text{font-family:inherit}
 <section class="sec">
  <h2><span class="nn">2.</span>발병 후 예상비용 시나리오 <a class="tm" data-t="ref_lec">(강의자료 추정, 공식통계 아님)</a></h2>
  <table class="fit">
-  <thead><tr><th class="l">구분</th><th class="l">항목</th><th class="l">금액(강의자료 가정)</th></tr></thead>
+  <thead><tr><th>구분</th><th>항목</th><th>금액(강의자료 가정)</th></tr></thead>
   <tbody>
    <tr><td class="l" rowspan="3">암</td><td class="l">소득상실(연봉 5천만원×60%×2~5년)</td><td class="l">6천만~1억원</td></tr>
    <tr><td class="l">표적·면역항암(비급여 시)</td><td class="l">연 약 7,000만~1억원</td></tr>
@@ -791,6 +816,18 @@ hb('hb11d',[['갑상선',100.2,'100.2',BL],['전립선',96.9,'96.9',BL],['유방
 hb('hb11f',[['국한',90.8,'90.8',BL],['국소',68.3,'68.3'],['원격',24.7,'24.7',R]],100,N);
 hb('hb1d',[['전체 암',177.1,'177.1',R],['폐암',38.9,'38.9'],['간암',20.4,'20.4'],['대장암',19.1,'19.1'],['췌장암',17.0,'17.0'],['위암',13.7,'13.7'],['남 폐암',58.2,'58.2',BL],['여 폐암',19.8,'19.8',BL]],180,N);
 hb('hb1e',[['폐',19401,'19,401',R],['간',10432,'10,432'],['대장',9683,'9,683'],['췌장',8190,'8,190'],['위',7213,'7,213'],['담낭·담도',5641,'5,641'],['유방',2970,'2,970',BL],['전립선',2839,'2,839',BL]],20000,N);
+/* 암 탭 성별·연령대 */
+hb('hbg1',[['남자',15.11,'15.11',BL],['여자',13.75,'13.75',R]],17,N);
+hb('hbg2',[['남자',119.4,'119.4',BL],['여자',153.9,'153.9',R]],170,N);
+hb('hbg3',[['0~9세',16.1,'16.1'],['10대',18.2,'18.2'],['20대',51.2,'51.2'],['30대',143.4,'143.4'],['40대',243.0,'243.0'],['50대',518.5,'518.5'],['60대',1258.9,'1,258.9'],['70대',2367.7,'2,367.7'],['80세 이상',2930.2,'2,930.2',R]],3100,BL);
+hb('hbg4',[['0~9세',12.9,'12.9'],['10대',19.9,'19.9'],['20대',117.8,'117.8'],['30대',321.2,'321.2'],['40대',590.0,'590.0'],['50대',673.7,'673.7'],['60대',791.6,'791.6'],['70대',1029.7,'1,029.7'],['80세 이상',1304.5,'1,304.5',R]],3100,R);
+hb('hbg5',[['0~9세',283,'283'],['10대',438,'438'],['20대',1686,'1,686'],['30대',4886,'4,886'],['40대',9801,'9,801'],['50대',22451,'22,451'],['60대',46225,'46,225',R],['70대',42060,'42,060'],['80세 이상',23296,'23,296']],50000,BL);
+hb('hbg6',[['0~9세',216,'216'],['10대',451,'451'],['20대',3535,'3,535'],['30대',10146,'10,146'],['40대',23083,'23,083'],['50대',28686,'28,686'],['60대',30084,'30,084',R],['70대',21687,'21,687'],['80세 이상',19599,'19,599']],50000,R);
+hb('hbm1',[['남자',55719,'55,719',BL],['여자',34484,'34,484',R]],60000,N);
+hb('hbm2',[['남자',219.9,'219.9',BL],['여자',134.7,'134.7',R],['전체',177.1,'177.1']],240,N);
+hb('hbm3',[['폐',14746,'14,746',R],['간',7633,'7,633'],['대장',5507,'5,507'],['위',4529,'4,529'],['췌장',4499,'4,499'],['담낭·담도',3172,'3,172'],['전립선',2884,'2,884']],16000,BL);
+hb('hbm4',[['폐',5059,'5,059',R],['대장',4245,'4,245'],['췌장',4178,'4,178'],['유방',3002,'3,002'],['간',2750,'2,750'],['담낭·담도',2551,'2,551'],['위',2466,'2,466']],6000,R);
+hb('hbm5',[['50대',33.7,'33.7'],['60대',41.3,'41.3',R],['70대',35.9,'35.9'],['80세 이상',16.2,'16.2'],['1~9세',20.2,'20.2']],45,N);
 /* 2. 뇌심질환 */
 hb('hb12a',[['뇌졸중',110470,'110,470',R],['급성심근경색',33805,'33,805',BL]],120000,N);
 hb('hb12b',[['뇌졸중 남',62478,'62,478'],['뇌졸중 여',47992,'47,992',R],['심근경색 남',25359,'25,359'],['심근경색 여',8446,'8,446',R]],70000,N);
