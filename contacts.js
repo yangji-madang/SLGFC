@@ -9,6 +9,8 @@
   if (window.SLGCT) return;
   var cs = document.currentScript, src = cs ? cs.src : '';
   var base = src ? src.replace(/[^\/]*(\?.*)?$/, '') : '';
+  /* 본문 검색(보기 페이지 공통) 연동 */
+  if (!window.__slgFindReq) { window.__slgFindReq = 1; var fd = document.createElement('script'); fd.src = base + 'pagefind.js'; document.head.appendChild(fd); }
   /* 탭(iframe) 안의 화면은 contacts.js 를 쓰는 가장 바깥 페이지의 선택을 따른다 */
   var HOST = window;
   try {

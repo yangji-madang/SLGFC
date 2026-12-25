@@ -6,6 +6,8 @@
 (function () {
   var cs = document.currentScript, src = cs ? cs.src : '';
   var base = src ? src.replace(/[^\/]*(\?.*)?$/, '') : '';
+  /* 본문 검색(보기 페이지 공통) 연동 */
+  if (!window.__slgFindReq) { window.__slgFindReq = 1; var fd = document.createElement('script'); fd.src = base + 'pagefind.js'; document.head.appendChild(fd); }
   var RE = /^\s*(?:ⓒ|©|\(C\))\s*(?:\d{4}|\{YEAR\})\s*\.\s*YOON HYUNCHUL,\s*ALL RIGHTS?\s+RESERVED\.?\s*$/i;
   var DEF = 'ⓒ{YEAR}. YOON HYUNCHUL, ALL RIGHTS RESERVED.';
   var txt = null, busy = false;
