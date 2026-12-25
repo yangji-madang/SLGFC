@@ -48,12 +48,8 @@ window.CRM_DEFAULTS={
    "k": "건강",
    "links": [
     {
-     "t": "뇌·심장 진단비 특약 보장범위 비교",
-     "u": "../Prod/brain_heart.html"
-    },
-    {
-     "t": "각종특약 비교",
-     "u": "../Prod/rider.html"
+     "t": "건강.통계.특약정보",
+     "u": "../Prod/healthinfo.html"
     },
     {
      "t": "간편보험 인수기준 검색",
@@ -832,13 +828,9 @@ window.CRM_DEFAULTS={
        "u": "../Prod/jongsin.html"
       },
       {
-       "t": "각종특약 비교",
-       "u": "../Prod/rider.html"
+       "t": "건강.통계.특약정보",
+       "u": "../Prod/healthinfo.html"
       },
-      {
-       "t": "뇌·심장 진단비 특약 보장범위 비교",
-       "u": "../Prod/brain_heart.html"
-      }
      ],
      "laws": [],
      "help": {
