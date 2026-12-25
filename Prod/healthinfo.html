@@ -180,7 +180,7 @@ svg text{font-family:inherit}
 .pane .points{margin-top:3mm!important;padding:3px 8px!important;font-size:9.5pt!important}
 .pane .nest{min-height:0!important}
 #p2 .pagebrk,#p7 .pagebrk{break-before:page}
-#p1{zoom:.74}#p5{zoom:.9}#p2 .pagebrk,#p2 .pagebrk~.sec{zoom:.88}#p7 .pagebrk,#p7 .pagebrk~.sec{zoom:.92}
+#p1 .sec{zoom:.8}#p1 .pagebrk,#p1 .pagebrk~.sec{zoom:.8}#p1 .pagebrk{break-before:page}#p5{zoom:.9}#p2 .pagebrk,#p2 .pagebrk~.sec{zoom:.88}#p7 .pagebrk,#p7 .pagebrk~.sec{zoom:.92}
 }
 </style>
 </head>
@@ -195,59 +195,120 @@ svg text{font-family:inherit}
 
 <!-- ========== 1. 암 ========== -->
 <div class="pane" id="p1">
-<section class="sec">
- <h2><span class="nn">1.</span>암 치료의 변천 : 수술 → 약물 → 방사선 → 입자선<span class="ri" data-t="ref_cancer">i</span></h2>
- <div class="tl">
-  <div class="y">19세기 말~</div><div><b>수술(외과적 절제)</b> : 암 치료의 출발점. 이후 <a class="tm" data-t="radio">방사선치료</a>가 병행 발전</div>
-  <div class="y">1940년대~</div><div><b>세포독성 항암화학요법</b> : 정상세포 일부도 손상 → 구토·탈모 등 부작용</div>
-  <div class="y">2000년대~</div><div><b><a class="tm" data-t="target">표적항암제</a></b> : 암세포의 특정 분자만 겨냥 (정밀의료의 시작)</div>
-  <div class="y">2010년대~</div><div><b><a class="tm" data-t="immune">면역항암제</a></b> : 면역세포의 암 공격력을 되살리는 방식</div>
-  <div class="y g">2007</div><div><b><a class="tm" data-t="proton">양성자치료</a></b> 국내 첫 도입 : 국립암센터(2026 현재 국립암센터·삼성서울병원 2곳 운영)</div>
-  <div class="y g">2023.4</div><div><b><a class="tm" data-t="carbon">중입자치료</a></b> 국내 첫 가동 : 세브란스병원, 전립선암 2기 환자 12회 치료</div>
-  <div class="y g">2027~31</div><div>서울대병원 부산 기장센터(2027 개시 예정) · 서울아산병원(2031 가동 목표)</div>
- </div>
-</section>
-<section class="sec">
- <h2><span class="nn">2.</span>중입자치료 : 국내 비용과 해외 치료성적<span class="ri" data-t="ref_carbon">i</span></h2>
- <div class="cols">
-  <table>
-   <thead><tr><th class="l">구분</th><th class="l">내용</th></tr></thead>
+ <section class="sec">
+  <h2><span class="nn">1.</span>암 치료의 변천 : 수술 → 약물 → 방사선 → 입자선<span class="ri" data-t="ref_cancer">i</span></h2>
+  <div class="tl">
+   <div class="y">19세기 말~</div><div><b>수술(외과적 절제)</b> : 암 치료의 출발점. 이후 <a class="tm" data-t="radio">방사선치료</a>가 병행 발전</div>
+   <div class="y">1940년대~</div><div><b><a class="tm" data-t="cyto">세포독성 항암화학요법</a></b> : 정상세포 일부도 손상 → 구토·탈모 등 부작용</div>
+   <div class="y">2000년대~</div><div><b><a class="tm" data-t="target">표적항암제</a></b> : 암세포의 특정 분자만 겨냥 (정밀의료의 시작)</div>
+   <div class="y">2010년대~</div><div><b><a class="tm" data-t="immune">면역항암제</a></b> : 면역세포의 암 공격력을 되살리는 방식</div>
+   <div class="y">2020년대~</div><div><b><a class="tm" data-t="adc">항체약물접합체(ADC)</a></b> : 표적 항체에 독성 약물을 연결 (엔허투 2024.4 급여)</div>
+   <div class="y g">2007</div><div><b><a class="tm" data-t="proton">양성자치료</a></b> 국내 첫 도입 : 국립암센터 (2015.9 건강보험 적용 시작)</div>
+   <div class="y g">2023.4</div><div><b><a class="tm" data-t="carbon">중입자치료</a></b> 국내 첫 가동 : 세브란스병원, 전립선암 2기 환자 12회 치료</div>
+   <div class="y g">2026.1</div><div><b>키트루다 급여 확대</b> : 위암·삼중음성유방암·두경부암 등 11개 적응증, 본인부담 5% 적용</div>
+   <div class="y g">2027~31</div><div>서울대병원 부산 기장센터(2027 하반기 개원 예정) · 서울아산병원(2031 가동 목표)</div>
+  </div>
+ </section>
+ <section class="sec">
+  <h2><span class="nn">2.</span>약물치료의 변천 : 치료별 비교<span class="ri" data-t="ref_drug">i</span></h2>
+  <table class="full dt">
+   <thead><tr><th class="l">구분(시기)</th><th class="l">원리</th><th class="l">장점</th><th class="l">단점</th><th class="l">주요 약물</th><th class="l">비용·급여(국내)</th></tr></thead>
    <tbody>
-    <tr><td class="l">국내 비용</td><td class="l">전립선암 12회 환자부담 약 5,000만~5,500만원</td></tr>
-    <tr><td class="l">해외 치료(과거)</td><td class="l">1억~1억 7천만원 (일본·독일)</td></tr>
-    <tr><td class="l">치료 실적</td><td class="l">437명(전립선암 378명 포함, 보도 시점)</td></tr>
-    <tr><td class="l">확대 암종</td><td class="l">두경부·육종·재발성 직장암 등</td></tr>
-    <tr><td class="l">간·폐·췌장</td><td class="l">자료별 상이(6,000만~8,000만 이하)</td></tr>
+    <tr><td class="l"><b><a class="tm" data-t="cyto">세포독성 항암제</a></b><br>(1940년대~)</td><td class="l">빠르게 분열하는 세포의 DNA 합성·분열을 억제함</td><td class="l">1. 다양한 암에 폭넓게 적용함<br>2. 사용 경험이 가장 많음</td><td class="l">정상 세포(점막·모발·혈액)도 손상되어 구토·탈모·백혈구 감소 등 발생함</td><td class="l">시스플라틴 · 파클리탁셀 · 5-FU 등</td><td class="l">급여 약제 다수, 암 <a class="tm" data-t="sanjeong">산정특례</a> 본인부담 5%</td></tr>
+    <tr><td class="l"><b><a class="tm" data-t="target">표적항암제</a></b><br>(2000년대~)</td><td class="l">암 성장에 관여하는 특정 변이·단백질(EGFR·HER2 등)만 겨냥함</td><td class="l">1. 변이 양성 환자에 효과 높음<br>2. 세포독성 대비 부작용 적음</td><td class="l">1. 유전자 검사 필요함<br>2. 내성 발생함<br>3. 변이 없으면 효과 제한됨</td><td class="l">이레사(게피티닙) · 타쎄바(엘로티닙) · 타그리소(오시머티닙) · 렉라자(레이저티닙)</td><td class="l">일부 적응증 급여. 타그리소는 급여 전 월 600만원 초과(2021 보도)</td></tr>
+    <tr><td class="l"><b><a class="tm" data-t="immune">면역항암제</a></b><br>(2010년대~)</td><td class="l"><a class="tm" data-t="pd1">PD-1</a> 등 면역 억제 신호를 차단해 면역세포의 암 공격력을 회복시킴</td><td class="l">1. 여러 고형암에 적응증 확대됨<br>2. 일부 환자에서 장기 반응</td><td class="l">1. 반응 환자 제한됨<br>2. 면역 관련 이상반응 발생함<br>3. 고가임</td><td class="l">키트루다(펨브롤리주맙) 등 PD-1 억제제</td><td class="l">비급여 연 약 7,302만원 → 급여 시 본인부담 5% 연 약 365만원(단독요법, 2026.1~)</td></tr>
+    <tr><td class="l"><b><a class="tm" data-t="adc">항체약물접합체(ADC)</a></b><br>(2020년대~)</td><td class="l">표적 항체에 강력한 독성 약물을 연결해 암세포 안에서 방출시킴</td><td class="l">기존 치료제 대비 월등한 효과로 주목받음(보도)</td><td class="l">간질성 폐질환 등 이상반응 주의, 고가임</td><td class="l">엔허투(트라스투주맙 데룩스테칸)</td><td class="l">비급여 연 약 8,300만원 → 급여(2024.4~) 시 본인부담 5% 약 417만원(유방암 2차·위암 3차 이상)</td></tr>
    </tbody>
   </table>
-  <div class="chart" style="margin-top:0"><h3>일본 QST(구 NIRS) 5년 치료성적(%) <span class="ri" data-t="ref_cure">i</span></h3><div id="hb2"></div><small>국내 완치율 통계는 없음(2023년 개시). 병기·추적기간이 달라 암종 간 단순 비교 불가.</small></div>
- </div>
-</section>
-<section class="sec">
- <h2><span class="nn">3.</span>암 발생·유병·생존 (2023 국가암등록통계)<span class="ri" data-t="ref_ca">i</span></h2>
+  <div class="cols">
+   <div class="chart"><h3>연간 투약비 : 비급여 vs 급여 본인부담(만원)</h3><div id="hbd1"></div><small>키트루다는 단독요법 기준, 엔허투는 2024.4 급여 전 비용 기준. 급여 적용 범위(적응증·병기)에 해당할 때만 본인부담 5% 적용함</small></div>
+   <div class="chart"><h3>암 환자 급여 약품비(조원, 2024)</h3><div id="hbd2"></div><small>항악성종양제 청구액 3.1조원(전체 11.4%, 급여 의약품 1위) · 약품비 전체 27.66조원(+5.6%)</small></div>
+  </div>
+ </section>
+ <section class="sec">
+  <h2><span class="nn">3.</span>방사선치료의 변천·특징 : 방식별 비교<span class="ri" data-t="ref_radio">i</span></h2>
+  <table class="full dt">
+   <thead><tr><th class="l">방식(도입)</th><th class="l">특징</th><th class="l">장점</th><th class="l">단점</th><th class="l">비용·급여</th><th class="l">운영 병원</th></tr></thead>
+   <tbody>
+    <tr><td class="l"><b>일반 외부방사선</b><br>3D-CRT(1990)<br><a class="tm" data-t="imrt">IMRT</a>·IGRT(2000)</td><td class="l">선형가속기 X선. IMRT는 세기 조절, IGRT는 매 회 영상 확인함</td><td class="l">1. 가장 널리 보급됨<br>2. IMRT는 구강건조 등 부작용 감소</td><td class="l">종양 통과 뒤에도 선량이 전달되어 정상조직 영향 있음. 평균 25~30회 필요</td><td class="l">건강보험 적용, 산정특례 본인부담 5%</td><td class="l">전국 상급종합·종합병원 다수. IMRT 비중 2019년 44.5%로 3D-CRT(37.2%) 추월, 수도권 집중</td></tr>
+    <tr><td class="l"><b>MRI 유도 방사선</b><br>(유니티 등)</td><td class="l">치료 중 MRI로 종양을 보며 계획 재수립함</td><td class="l">1. 조사 여유 1~1.5cm → 3~5mm<br>2. 간암 15회 → 3~10회 사례</td><td class="l">장비 고가, 보유 병원 제한적임</td><td class="l">급여 전 흡수선량별 최대 40만원 전액 부담 → 급여화 후 세기변조 10.9만원·정위 분할 16.3만원 수가</td><td class="l">강남세브란스병원 등</td></tr>
+    <tr><td class="l"><b><a class="tm" data-t="sbrt">정위적 방사선</a></b><br>SRS·SBRT<br><a class="tm" data-t="gamma">감마나이프</a>(1960)<br><a class="tm" data-t="cyber">사이버나이프</a>(2000)</td><td class="l">1~5회에 고선량 집중. 감마나이프는 뇌 병변, 사이버나이프는 움직이는 장기까지 추적함</td><td class="l">1. 수술에 준하는 효과<br>2. 치료 기간 짧음</td><td class="l">병변 크기·위치 제한(감마나이프는 주로 3cm 이하)</td><td class="l">사이버나이프 전신 급여 확대(2016). 그 밖의 적용 범위는 병원별 확인 필요</td><td class="l">주요 대학병원(예 : 서울아산병원 정위체부방사선치료)</td></tr>
+    <tr><td class="l"><b><a class="tm" data-t="proton">양성자치료</a></b><br>(세계 1970년대, 국내 2007)</td><td class="l"><a class="tm" data-t="bragg">브래그 피크</a>로 종양 뒤 선량 거의 없음. 1회 20~40분(빔 약 1분)</td><td class="l">1. 정상조직 보호<br>2. 소아암에 유리</td><td class="l">장비 고가(신형 도입비 약 1,500억원)로 치료 가능 인원 연 1,500명 수준 추산</td><td class="l">급여 전 1,000만~3,000만원 → 급여 후 소아암 약 100만원. 급여 대상은 소아암 전체·성인 뇌종양·식도암·췌장암 등</td><td class="l">국립암센터(2007), 삼성서울병원(2015 말)</td></tr>
+    <tr><td class="l"><b><a class="tm" data-t="carbon">중입자치료</a></b><br>(일본 1993, 국내 2023)</td><td class="l">탄소이온을 빛의 70% 속도로 가속. 생물학적 효과 2~3배(<a class="tm" data-t="rbe">RBE</a>), 1~12회</td><td class="l">1. 방사선 저항성·난치암에 유리<br>2. 치료 횟수 적음</td><td class="l">1. 국소 고형암만 대상(전이암·혈액암 제외)<br>2. 매우 고가임</td><td class="l">건강보험 미적용(비급여), 12회 약 5,000만~5,500만원</td><td class="l">연세암병원(유일)</td></tr>
+   </tbody>
+  </table>
+ </section>
+ <section class="sec pagebrk">
+  <h2><span class="nn">4.</span>입자선 치료기 : 운영·예정 병원 현황<span class="ri" data-t="ref_particle">i</span></h2>
+  <table class="full dt">
+   <thead><tr><th class="l">병원</th><th class="l">종류·치료기</th><th class="l">상태·시기</th><th class="l">규모·투자</th></tr></thead>
+   <tbody>
+    <tr class="hl"><td class="l"><b>연세암병원(신촌)</b></td><td class="l">중입자 : 고정형 1대 + 회전형 2대(도시바)</td><td class="l"><b>운영 중</b> : 2023.4 첫 치료, 2026 회전형 2호기 본격 가동</td><td class="l">1일 40명·연 10,800명 체계, 설치비 약 3,000억원</td></tr>
+    <tr><td class="l"><b>서울대병원 기장센터(부산)</b></td><td class="l">중입자 : 고정빔 + 회전 갠트리</td><td class="l">2027 하반기 개원 예정(착공 2024.2)</td><td class="l">연면적 13,657㎡, 총사업비 약 2,600억원대</td></tr>
+    <tr><td class="l"><b>서울아산병원</b></td><td class="l">중입자 : 회전 2대 + 고정 1대(탄소·헬륨·네온·산소 이온)</td><td class="l">2031 가동 목표(2026.6.11 착공)</td><td class="l">연면적 39,502㎡</td></tr>
+    <tr class="hl"><td class="l"><b>국립암센터</b></td><td class="l">양성자 : 회전형 2대 + 고정형 1대(치료실 3개)</td><td class="l"><b>운영 중</b> : 2007~. 신형 1대 추가, 2028 하반기 치료 목표</td><td class="l">신형 도입비 약 1,500억원</td></tr>
+    <tr class="hl"><td class="l"><b>삼성서울병원</b></td><td class="l">양성자</td><td class="l"><b>운영 중</b> : 2015 말~</td><td class="l">누적 치료 8,183명(2025)</td></tr>
+    <tr><td class="l"><b>서울성모병원</b></td><td class="l">양성자(적응형, 벨기에 IBA)</td><td class="l">2025.11 도입 계약, 2029 말 1차 가동 목표</td><td class="l">2,500억원 이상 투입 계획</td></tr>
+    <tr><td class="l"><b>고려대의료원 · 계명대 동산병원<br>울산 시립암센터 · 동남권원자력의학원</b></td><td class="l">양성자</td><td class="l">1. 고려대 2029 가동 목표<br>2. 계명대 2029.5 개원 목표<br>3. 울산 2기 도입 추진<br>4. 부산 2030년까지 구축 계획</td><td class="l">1. 고려대 약 1,500억원<br>2. 부산 2,500억원(국비 등)</td></tr>
+   </tbody>
+  </table>
+  <p class="note">1. 국내 중입자 운영은 연세암병원 1곳, 양성자 운영은 국립암센터·삼성서울병원 2곳임(2026.10 기준 보도). 운영 병원은 모두 수도권 소재(전국 암 환자의 50.4%는 비수도권 거주)</p>
+ </section>
+ <section class="sec">
+  <h2><span class="nn">5.</span>중입자치료 : 치료 가능 암종·환자·비용<span class="ri" data-t="ref_carbon">i</span></h2>
+  <table class="full dt">
+   <thead><tr><th class="l">암종(국내 적용 시기)</th><th class="l">치료 횟수</th><th class="l">해외(일본) 치료성적</th></tr></thead>
+   <tbody>
+    <tr><td class="l"><b>전립선암</b> (2023.4)</td><td class="l">12회(3주). 일본 12~16회</td><td class="l">5년 생존 95.8%(QST)</td></tr>
+    <tr><td class="l"><b>췌장암 · 간암 · 폐암</b> (전립선 이후 순차 확대)</td><td class="l">폐암 초기 1주 4회(국내 사례). 일본 초기 폐암 1회, 조기 간암 2회</td><td class="l">간암 2년 국소제어 92.3%(군마대), 5년 국소제어 81%(QST). 췌장암 2년 생존율 20% → 50% 사례</td></tr>
+    <tr class="hl"><td class="l"><b>두경부암 · 육종 · 재발성 직장암</b> (2026.8 확대)</td><td class="l">두경부암 16회(4주)</td><td class="l">1. 두경부 5년 국소제어 : 선양낭성암 68%, 점막흑색종 84%, 점액표피양암 95%<br>2. 골육종 5년 국소제어 74%·생존 73%<br>3. 연부조직육종 5년 국소제어 65~69%</td></tr>
+   </tbody>
+  </table>
+  <div class="cols">
+   <div class="chart"><h3>연세 중입자 누적 치료 환자(명)</h3><div id="hbc1"></div><small>2023.6 개소식 기준 10명 · 2025년 보도 437명(전립선암 378명) · 2026.1 신년사 900명 이상</small></div>
+   <div class="chart"><h3>입자선 치료비 비교(만원)</h3><div id="hbc2"></div><small>양성자 급여 전은 1,000만~3,000만원(2015 보도, 막대는 상한), 소아암 급여 후 약 100만원(2016 보도). 일본 중입자 8만엔은 환율 약 950원 환산 보도 기준</small></div>
+  </div>
+  <div class="cols">
+   <div class="chart"><h3>일본 QST(구 NIRS) 5년 치료성적(%) <span class="ri" data-t="ref_cure">i</span></h3><div id="hb2"></div><small>국내 완치율 통계는 없음(2023년 개시). 병기·추적기간이 달라 암종 간 단순 비교 불가</small></div>
+   <div class="chart"><h3>삼성서울 양성자 치료 암종 비중(%, 2025.9 기준 7,908명)</h3><div id="hbc3"></div><small>양성자는 국내 유일 건강보험 적용 입자선. 국립암센터는 2007~2018 누적 56,347건(간암·폐암·비뇨기암·소아암 순)</small></div>
+  </div>
+ </section>
+ <section class="sec pagebrk">
+  <h2><span class="nn">6.</span>암 발생·유병·생존 (2023 국가암등록통계)<span class="ri" data-t="ref_ca">i</span></h2>
  <div class="cols"><div class="chart"><h3>신규 암 환자(만명)</h3><div id="hb11a"></div><small>2023년 288,613명 · 65세 이상 50.4% · 유병자 273.3만명(5.3%)</small></div><div class="chart"><h3>암종별 발생 비중(%)</h3><div id="hb11c"></div></div></div>
  <div class="cols"><div class="chart"><h3>암종별 5년 <a class="tm" data-t="surv">상대생존율</a>(%)</h3><div id="hb11d"></div><small>전체 73.7%(2001~05년 54.2%)</small></div><div class="chart"><h3>병기별 5년 상대생존율(%)</h3><div id="hb11f"></div><small>진단 시 분포 : 국한 43.6% · 국소 27.0% · 원격 20.5%</small></div></div>
  <p class="note">1. 평생 암 발생 확률 : 남 44.6%, 여 38.2%<br>2. 췌장암은 원격 병기 비중 43.3%에 5년 생존율 2.4%, 폐암은 원격 40.7%에 13.9%</p>
 </section>
 <section class="sec">
- <h2><span class="nn">4.</span>암 사망 (2025 사망원인통계)<span class="ri" data-t="ref_death25">i</span></h2>
+ <h2><span class="nn">7.</span>암 사망 (2025 사망원인통계)<span class="ri" data-t="ref_death25">i</span></h2>
  <div class="cols"><div class="chart"><h3>암종별 사망률(10만 명당, 2025)</h3><div id="hb1d"></div><small>전체 암 177.1(남 219.9, 여 134.7) · 사망 90,203명(전체의 24.9%)</small></div><div class="chart"><h3>암종별 사망자 수(명, 2024)</h3><div id="hb1e"></div><small>2024 사망 88,933명 중 비중. 2025 암종별 사망자 수는 확인된 공표 자료 없음</small></div></div>
 </section>
-<section class="sec">
- <h2><span class="nn">5.</span>수술·입원·치료비</h2>
- <table>
-  <thead><tr><th class="l">구분</th><th class="l">내용</th><th class="l">출처</th></tr></thead>
-  <tbody>
-   <tr><td class="l"><a class="tm" data-t="sanjeong">산정특례</a> 암 환자</td><td class="l">166만명 (중증질환 전체 302만명, 희귀난치성 116만명)</td><td class="l">2025 건강보험통계연보</td></tr>
-   <tr><td class="l">암 수술 건수 증감</td><td class="l">위암 -11% · 간암 -13.7% · 폐암 -10.8% (2024년, 전년 대비)</td><td class="l">2024 주요수술 통계연보 보도</td></tr>
-   <tr><td class="l">소득상실(강의 가정)</td><td class="l">연봉 5천만원×60%×2~5년 = 6천만~1억원</td><td class="l">강의자료 추정</td></tr>
-   <tr><td class="l">표적·면역항암(비급여)</td><td class="l">연 약 7,000만~1억원</td><td class="l">강의자료 추정</td></tr>
-   <tr><td class="l">다빈치 로봇수술(비급여)</td><td class="l">1,000만~1,500만원</td><td class="l">강의자료 추정</td></tr>
-  </tbody>
- </table>
-</section>
-<p class="src"><b>출처 :</b> 국가데이터처 2025년 사망원인통계(2026.9.22) · 국가암정보센터 암 사망 통계 · 보건복지부·중앙암등록본부 2023 국가암등록통계(2026.1.20) · 건강보험통계연보 2025 · 일본 QST 병원 · 강의자료 추정치는 공식통계 아님</p>
-<div class="tlist"><b>용어</b> : <a class="tm" data-t="radio">방사선치료</a> · <a class="tm" data-t="proton">양성자</a> · <a class="tm" data-t="carbon">중입자</a> · <a class="tm" data-t="target">표적항암제</a> · <a class="tm" data-t="immune">면역항암제</a> · <a class="tm" data-t="surv">상대생존율</a> · <a class="tm" data-t="stage">요약병기</a> · <a class="tm" data-t="sanjeong">산정특례</a> · <a class="tm" data-t="rate">사망률</a> · <a class="tm" data-t="prev">유병률</a></div>
+ <section class="sec pagebrk">
+  <h2><span class="nn">8.</span>수술·입원·치료비 (건강보험·심평원 통계)<span class="ri" data-t="ref_cancer_cost">i</span></h2>
+  <div class="cols">
+   <div class="chart"><h3>암 진료 환자(만명)</h3><div id="hbs1"></div><small>2019 → 2023 : +18.1% (남 82.5만 · 여 112.6만명)</small></div>
+   <div class="chart"><h3>암 진료비(조원)</h3><div id="hbs2"></div><small>2019 → 2023 : +37.7%. 5년 상대생존율 72.1%(2017~2021)</small></div>
+  </div>
+  <div class="cols">
+   <div class="chart"><h3>암종별 진료 환자(만명, 2023)</h3><div id="hbs3"></div><small>5년간 증가율 : 전립선암 39.6% · 피부암 36.9% · 췌장암 34.6%</small></div>
+   <div class="chart"><h3>암 산정특례 신규 등록 진료(만명, 2025)</h3><div id="hbs4"></div><small>산정특례 암 진료 인원 166만명. 서울 소재 의료기관 진료 신규 암 환자의 약 60%는 타지역 거주</small></div>
+  </div>
+  <div class="cols">
+   <div class="chart"><h3>상급종합병원 암 수술 환자(명, 주요 7대 암)</h3><div id="hbs5"></div><small>2023 → 2024 : -20.3%. 평균 수술 대기 40.2일 → 46.4일. 전체 7대 암 수술환자 25,680명(-7.3%), 31일 이상 지연 40.7% → 49.6%</small></div>
+   <div class="chart"><h3>상급종합 암 수술 감소율(%, 2024.2~7 전년 동기)</h3><div id="hbs6"></div><small>간암 2,600 → 1,999건, 위암 7,196 → 5,632건. 6대 암 수술은 2~11월 58,248 → 48,473건(-16.78%)</small></div>
+  </div>
+  <div class="cols">
+   <div class="chart"><h3>요양병원 입원환자 중 암 환자 비중(%)</h3><div id="hbs7"></div><small>2024년 요양병원 입원 암 환자 126,593명(전체 446,357명). 유방암 24.6% · 폐암 11.2% · 대장암 10.6%</small></div>
+   <div class="chart"><h3>암 환자 1인당 연간 입원일수(일, 2025)</h3><div id="hbs8"></div><small>요양·한방병원 암 입원 합계 526만일. 2021~2025 건강보험 지출 +33%, 입원일수 +10.3%</small></div>
+  </div>
+  <div class="cols">
+   <div class="chart"><h3>유방암 치료비 사례(만원)</h3><div id="hbs9"></div><small>삼성화재 실손 지급(2021 → 2025), 치료 1년 이내·초과 평균 의료비, 건강보험 1인당 연간 진료비(2021 → 2024). 직접 치료비 5,000만원 초과는 1.2%</small></div>
+   <div class="chart"><h3>35개 주요 수술 평균(참고)</h3><div id="hbs10"></div><small>건당 입원일수는 2024년 5.7일(무릎관절치환 20.4일·백내장 1.1일), 건당 진료비 2025년 496만원. 암 수술만의 건당 입원일수·진료비는 공표 자료 확인 불가</small></div>
+  </div>
+  <p class="note">1. 강의자료 추정치(소득상실·로봇수술비 등)는 공식 통계가 아니어서 제외함<br>2. 비급여 본인부담률 : 유방암 24.1%, 중증·고액 상위 30개 질환 평균 8.8%</p>
+ </section>
+<p class="src"><b>출처 :</b> 약학정보원 항암제 · 국가암정보센터 방사선치료의 이해 · 국민건강보험공단·건강보험심사평가원 2025 건강보험통계연보 및 암 진료현황(2019~2023) · 국민건강보험공단 2024 급여 의약품 지출 · 보건복지부 건정심 의결(키트루다 2026.1, 엔허투 2024.4) · 연세의료원·서울대병원·서울아산병원·삼성서울병원·국립암센터 보도 · 국가데이터처 2025년 사망원인통계(2026.9.22) · 보건복지부·중앙암등록본부 2023 국가암등록통계(2026.1.20) · 일본 QST 병원 · 삼성화재 유방암 치료비 분석 · 강의자료 추정치는 공식통계 아님</p>
+<div class="tlist"><b>용어</b> : <a class="tm" data-t="radio">방사선치료</a> · <a class="tm" data-t="proton">양성자</a> · <a class="tm" data-t="carbon">중입자</a> · <a class="tm" data-t="cyto">세포독성항암제</a> · <a class="tm" data-t="target">표적항암제</a> · <a class="tm" data-t="immune">면역항암제</a> · <a class="tm" data-t="adc">ADC</a> · <a class="tm" data-t="pd1">PD-1</a> · <a class="tm" data-t="imrt">IMRT</a> · <a class="tm" data-t="sbrt">SBRT</a> · <a class="tm" data-t="gamma">감마나이프</a> · <a class="tm" data-t="cyber">사이버나이프</a> · <a class="tm" data-t="bragg">브래그 피크</a> · <a class="tm" data-t="rbe">RBE</a> · <a class="tm" data-t="surv">상대생존율</a> · <a class="tm" data-t="stage">요약병기</a> · <a class="tm" data-t="sanjeong">산정특례</a> · <a class="tm" data-t="noncov">급여·비급여</a> · <a class="tm" data-t="rate">사망률</a> · <a class="tm" data-t="prev">유병률</a></div>
 </div>
 
 <!-- ========== 2. 뇌심질환 ========== -->
@@ -609,7 +670,20 @@ median:{t:'중앙값',d:'가구를 소득(또는 자산) 순으로 줄 세웠을
 work:{t:'생산연령인구',d:'만 15~64세 인구. 2025년 인구주택총조사 69.2%로 70% 아래로 내려감(2015년 73.4%).'},
 aging:{t:'노령화지수',d:'유소년(0~14세) 인구 100명당 고령(65세 이상) 인구. 2020년 132.5 → 2025년 205.2.'},
 tab_note:{t:'안내',d:'탭 이름은 순서 번호 없이 표시됩니다.'}
-
+,
+cyto:{t:'세포독성 항암제',d:'빠르게 분열하는 세포의 DNA 합성·분열을 막아 암세포를 죽이는 1세대 항암제. 정상 세포 중 분열이 빠른 점막·모발·혈액 세포도 영향을 받아 구토·탈모·백혈구 감소 등이 생길 수 있음.\n1. 대표 약물 : 시스플라틴, 파클리탁셀, 5-FU 등\n2. 분류 : 세포독성·표적·면역 항암제로 크게 나눔',s:[['약학정보원 항암제','https://common.health.kr/shared/healthkr/pharmreview/항암제.pdf']]},
+adc:{t:'항체약물접합체(ADC)',d:'암세포 표면 표적에 결합하는 항체에 강력한 독성 약물을 링커로 연결한 약. 항체가 암세포를 찾아가 약물을 전달함.\n1. 대표 약물 : 엔허투(트라스투주맙 데룩스테칸, HER2 표적)\n2. 국내 : 2024.4 유방암 2차·위암 3차 이상 급여 적용, 본인부담 5% 시 연 약 417만원(비급여 연 약 8,300만원)',s:[['SBS Biz(2024.3.28)','https://biz.sbs.co.kr/amp/article/20000163859']]},
+pd1:{t:'PD-1 면역관문억제제',d:'암세포가 면역세포(T세포)의 PD-1 수용체를 이용해 공격을 피하는 신호를 차단하는 면역항암제. 면역세포가 다시 암을 공격하도록 함.\n1. 대표 약물 : 키트루다(펨브롤리주맙)\n2. 2026.1.1부터 급여 확대(11개 적응증), 단독요법 본인부담 5% 시 연 약 365만원(비급여 연 약 7,302만원)',s:[['메디칼타임즈','https://medicaltimes.com/Users/News/NewsView.html?ID=1166586'],['데일리팜','https://m.dailypharm.com/user/news/335290']]},
+imrt:{t:'IMRT(세기조절방사선치료)',d:'다엽콜리메이터로 방사선 세기를 부위별로 조절해 종양에는 강하게, 주변 정상조직에는 약하게 조사하는 고정밀 방사선치료. 3D-CRT(3차원 입체조형)보다 정상조직 부담을 줄임. 국내에서 2019년 IMRT 44.5%가 3D-CRT 37.2%를 추월했고 이후 격차가 확대됨.',s:[['국가암정보센터 방사선치료의 이해','https://www.cancer.go.kr/lay1/S1T292C293/contents.do'],['메디칼타임즈','https://medicaltimes.com/Main/News/NewsView.html?ID=1140501']]},
+sbrt:{t:'정위적 방사선(SRS·SBRT)',d:'SRS(정위적 방사선수술)는 주로 뇌·두경부 병변에 1회 고선량, SBRT(정위체부방사선치료)는 폐·간·척추·췌장 등 몸 병변에 약 1~5회 고선량을 집중 조사하는 방식. 일반 방사선보다 치료 기간이 크게 짧음.',s:[['국가암정보센터 방사선치료의 이해','https://www.cancer.go.kr/lay1/S1T292C293/contents.do']]},
+gamma:{t:'감마나이프',d:'192개 코발트 선원의 감마선을 뇌 병변 한 점에 모아 쏘는 정위적 방사선수술 장비(1960년대 개발). 주로 3cm 이하 병변에 사용함.',s:[['국가암정보센터 방사선치료의 이해','https://www.cancer.go.kr/lay1/S1T292C293/contents.do']]},
+cyber:{t:'사이버나이프',d:'로봇 팔에 선형가속기를 장착해 최대 1,296개 방향에서 종양을 실시간 추적하며 조사하는 장비. 호흡으로 움직이는 장기도 치료 가능함. 국내는 전신 사이버나이프 방사선수술까지 급여 범위가 확대됨(2016).',s:[['국가암정보센터 방사선치료의 이해','https://www.cancer.go.kr/lay1/S1T292C293/contents.do'],['아이뉴스24','https://www.inews24.com/view/558652']]},
+bragg:{t:'브래그 피크',d:'양성자·중입자 같은 입자선이 몸속에서 멈추는 지점에서 에너지를 한꺼번에 방출하는 물리 특성. 종양 깊이에 맞추면 종양 뒤쪽 정상조직 선량이 거의 없음. X선은 종양을 지난 뒤에도 선량이 계속 전달됨.',s:[['서울대병원 기장 중입자치료센터','https://www.snuh.org/vom/42/sub07.html']]},
+rbe:{t:'RBE(상대생물학적 효과)',d:'같은 선량일 때 방사선이 암세포를 죽이는 능력을 X선과 비교한 값. 중입자는 약 2~3배, 양성자는 X선과 비슷함. 그래서 방사선에 잘 듣지 않는 암에도 효과를 기대함.',s:[['국가암정보센터 방사선치료의 이해','https://www.cancer.go.kr/lay1/S1T292C293/contents.do']]},
+ref_drug:{t:'참고 : 약물치료 비교',d:'세대별 구분은 약학정보원·대한약사회 자료 기준. 키트루다 연 7,302만원→365만원은 단독요법 기준 건정심 자료(2025.12.23), 엔허투 연 8,300만원→417만원은 2024.3.28 건정심 기준임. 타그리소 월 600만원은 1차 비급여 시절(2021) 보도이며 현재 급여 범위는 적응증별로 다름. 약품비는 건보공단 「2024년도 급여 의약품 지출 분석」(2026.3.23).',s:[['메디칼타임즈(키트루다)','https://medicaltimes.com/Main/News/NewsView.html?ID=1166586'],['SBS Biz(엔허투)','https://biz.sbs.co.kr/amp/article/20000163859'],['헤럴드경제(약품비)','https://www.heraldk.com/article/2026032221275637332'],['데일리팜(타그리소)','https://www.dailypharm.com/user/news/51603']]},
+ref_radio:{t:'참고 : 방사선치료 비교',d:'방식별 특징은 국가암정보센터 자료, 도입 시기는 연세대 의학강좌 자료 기준. 급여 여부는 방식·병원·암종별로 달라 병원 확인이 필요함. MRI 유도 방사선 수가는 엘렉타코리아 보도(급여 항목 신설) 기준. 운영 병원은 보도로 확인된 곳만 기재함.',s:[['국가암정보센터','https://www.cancer.go.kr/lay1/S1T292C293/contents.do'],['데일리메디(MRI 유도 급여)','https://www.dailymedi.com/news/news_view.php?wr_id=929963'],['머니투데이(MRI 유도 방사선)','https://www.mt.co.kr/thebio/2024/10/14/2024101414344766350']]},
+ref_particle:{t:'참고 : 입자선 치료기 현황',d:'연세암병원 중입자 3대·일 40명 체계는 데일리메디(2026.8.19), 서울대병원 기장센터는 서울대병원 착공식 보도(2024.2.7), 서울아산병원 2031 가동·2026.6.11 착공은 메디칼타임즈, 양성자 계획은 데일리메디(2025.7)·한국경제(2025.12)·부산시(2025.11) 보도 기준. 계획 시점·투자액은 변경될 수 있음.',s:[['데일리메디(연세)','https://dailymedi.com/news/news_view.php?wr_id=939590'],['서울대병원','https://www.snuh.org/vom/42/sub07.html'],['메디칼타임즈(서울아산)','https://medicaltimes.com/Main/News/NewsView.html?ID=1169197'],['데일리메디(양성자 경쟁)','https://www.dailymedi.com/news/news_view.php?wr_id=926030'],['한국경제','https://www.hankyung.com/article/2025121549291']]},
+ref_cancer_cost:{t:'참고 : 암 수술·입원·치료비 통계',d:'암 진료 환자·진료비는 심평원 「2019~2023 악성신생물 진료현황」(2024.3.21), 산정특례는 2025 건강보험통계연보(2026.11.30·12.13 보도), 상급종합 암 수술은 김윤 의원실(건보공단 자료, 2025.3.30)·한지아 의원실(심평원 자료), 요양·한방병원 암 입원은 심평원 분석(2026.6.21 보도), 유방암 치료비는 삼성화재 분석, 주요수술은 건보공단 2024·2025 주요수술 통계연보 기준. 암 수술만의 건당 입원일수·진료비는 공표 자료를 확인하지 못함.',s:[['코메디닷컴(심평원)','https://kormedi.com/1674060/'],['머니투데이(암 수술 감소)','https://www.mt.co.kr/thebio/2025/03/30/2025033016155941408'],['데일리메디(수술 감소율)','https://www.dailymedi.com/news/news_view.php?wr_id=916184'],['뉴스1(요양병원 암 환자)','https://www.news1.kr/amp/bio/welfare-medical/6034193'],['아이뉴스24(삼성화재)','https://www.inews24.com/view/1973147'],['데일리메디(주요수술 2024)','https://www.dailymedi.com/news/news_view.php?wr_id=931444']]}
 };
 var pop=document.getElementById('pop'),pt=document.getElementById('popT'),pb=document.getElementById('popB');
 function show(k,ev){
@@ -695,6 +769,22 @@ function cm(v){return String(v).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
 
 /* 1. 암 */
 hb('hb2',[['전립선 5년 생존',95.8,'95.8',BL],['전립선 고위험 생존',95,'95',BL],['천골척삭종 국소제어',88,'88',GD],['후복막육종 국소제어',72,'72.0',GD],['골·연부 국소제어',68,'68',GD],['골·연부 생존',65,'65',BL],['췌장(절제) 생존',52,'52 (n=21)',R],['후복막육종 생존',49.4,'49.4',BL]],100,N);
+/* 암 탭 보강 */
+hb('hbd1',[['키트루다 비급여',7302,'7,302',R],['키트루다 급여(5%)',365,'365',BL],['엔허투 비급여',8300,'8,300',R],['엔허투 급여(5%)',417,'417',BL]],8500,N);
+hb('hbd2',[['암 환자',4.3,'약 4.3',R],['희귀난치 환자',3.2,'약 3.2']],4.6,N);
+hb('hbc1',[['2023.6 개소식',10,'10'],['2025 보도',437,'437'],['2026.1 신년사',900,'900+',R]],1000,N);
+hb('hbc2',[['일본 중입자(건보)',76,'약 76',BL],['양성자 소아암(급여)',100,'약 100',BL],['양성자(급여 전)',3000,'1,000~3,000',GD],['중입자 국내(12회)',5500,'5,000~5,500',R],['해외 원정 중입자',20000,'10,000~20,000',R]],20000,N);
+hb('hbc3',[['간암',30.4,'30.4',R],['두경부암',18.5,'18.5'],['폐암',16.5,'16.5'],['뇌종양',8.5,'8.5'],['췌담도암',4.8,'4.8']],34,N);
+hb('hbs1',[['2019',165.2,'165.2'],['2023',195.1,'195.1',R]],210,N);
+hb('hbs2',[['2019',7.38,'7.38'],['2023',10.16,'10.16',R]],11,N);
+hb('hbs3',[['갑상선',40.9,'40.9'],['유방',29.1,'29.1'],['대장',18.3,'18.3'],['위',17.1,'17.1'],['전립선',13.5,'13.5',R],['폐',12.8,'12.8']],45,N);
+hb('hbs4',[['신규 등록',39.3,'39.3'],['서울 소재 병원 진료',18.1,'18.1',R],['서울 거주',7.3,'7.3',BL]],42,N);
+hb('hbs5',[['2023',21013,'21,013'],['2024',16742,'16,742',R]],23000,N);
+hb('hbs6',[['간암',23.1,'23.1',R],['위암',21.7,'21.7',R],['갑상선암',19,'약 19'],['폐암',18,'약 18'],['대장암',16,'약 16']],26,N);
+hb('hbs7',[['2020',16.4,'16.4'],['2024',28.4,'28.4',R]],32,N);
+hb('hbs8',[['요양병원',66.3,'66.3',R],['전체',59.8,'59.8'],['한방병원',43.5,'43.5',BL]],72,N);
+hb('hbs9',[['실손 지급 2021',372,'372'],['실손 지급 2025',448,'448'],['1년 이내 치료',751,'751'],['1년 초과 치료',2380,'2,380',R],['건보 진료비 2021',503,'503',BL],['건보 진료비 2024',535,'535',BL]],2600,N);
+hb('hbs10',[['평균 입원일수(일)',5.7,'5.7'],['무릎관절치환(일)',20.4,'20.4',R],['백내장(일)',1.1,'1.1',BL],['건당 진료비(백만원)',4.96,'4.96',GD]],22,N);
 hb('hb11a',[['2021',28.0,'28.0'],['2022',28.1,'28.1'],['2023',28.9,'28.9',R]],32,N);
 hb('hb11c',[['갑상선',12.3,'12.3'],['폐',11.4,'11.4',R],['대장',11.3,'11.3'],['유방',10.3,'10.3'],['위',10.0,'10.0'],['전립선',7.8,'7.8'],['간',5.1,'5.1']],14,N);
 hb('hb11d',[['갑상선',100.2,'100.2',BL],['전립선',96.9,'96.9',BL],['유방',94.7,'94.7',BL],['위',78.6,'78.6'],['폐',42.5,'42.5',R],['간',40.4,'40.4',R]],105,N);
