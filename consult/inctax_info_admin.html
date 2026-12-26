@@ -417,7 +417,7 @@ function setAsof(){var q=document.getElementById('qd');if(q)q.textContent=ASOF;v
 function boot(){linkFt();setAsof();sentenceBreak();fitContent();}
 if(document.fonts&&document.fonts.ready){document.fonts.ready.then(boot)}else{boot()}
 /* 기준일 : info_basis.json(매일 아침 점검 작업이 갱신)을 읽어 표시. 읽지 못하면 이 파일에 적힌 날짜를 그대로 씁니다. */
-try{fetch('info_basis.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.asof)return;var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(j.asof);if(!m)return;ASOF=m[1]+'.'+m[2]+'.'+m[3];setAsof();if(j.pending&&j.pending.length&&window.showPending)window.showPending(j.pending);fitContent()}).catch(function(){})}catch(e){}
+try{fetch('info_basis.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.asof)return;var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(j.asof);if(!m)return;ASOF=m[1]+'.'+m[2]+'.'+m[3];setAsof();fitContent()}).catch(function(){})}catch(e){}
 
 /*ADM{*/
 /* 글자 편집 */

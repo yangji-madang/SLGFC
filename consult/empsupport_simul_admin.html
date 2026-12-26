@@ -264,7 +264,6 @@ document.querySelectorAll('.yr').forEach(function(e){e.textContent=new Date().ge
 try{fetch('empsupport_basis.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
   if(!j||!j.asof)return;var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(j.asof);if(!m)return;
   document.querySelectorAll('.qd b').forEach(function(b){b.textContent=m[1]+'.'+m[2]+'.'+m[3]});
-  if(/_admin\.html$/i.test(location.pathname)&&j.pending&&j.pending.length){var d=document.createElement('div');d.className='pdg';d.innerHTML='<b>제도 변경 확인 필요</b><br>'+j.pending.map(function(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;')}).map(function(t,i){return (i+1)+'. '+t}).join('<br>');document.body.appendChild(d)}
 }).catch(function(){})}catch(e){}
 function fit(){var sh=document.querySelector('[data-sheet]'),main=sh.querySelector('.main'),ft=sh.querySelector('.ft');
   sh.style.zoom='';main.style.zoom='';main.style.width='';main.style.height='auto';
