@@ -7,6 +7,8 @@
   var cs = document.currentScript, src = cs ? cs.src : '';
   var base = src ? src.replace(/[^\/]*(\?.*)?$/, '') : '';
   /* 본문 검색(보기 페이지 공통) 연동 */
+  /* 휴대폰 화면 폭 맞춤 연동 */
+  if (!window.__slgFitReq) { window.__slgFitReq = 1; var mf = document.createElement('script'); mf.src = base + 'mobilefit.js'; document.head.appendChild(mf); }
   if (!window.__slgFindReq) { window.__slgFindReq = 1; var fd = document.createElement('script'); fd.src = base + 'pagefind.js'; document.head.appendChild(fd); }
   /* 정부지원제도 핵심 수치 강조 연동 */
   if (!window.__slgHlReq) { window.__slgHlReq = 1; var hl = document.createElement('script'); hl.src = base + 'hlnum.js'; document.head.appendChild(hl); }
