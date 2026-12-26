@@ -1,6 +1,7 @@
 /* SLGFC 공통 담당자 표시 : contacts.json 의 담당자 목록을 읽어, 각 조회 화면에서 골라 하단에 표시
+   - 선택 칸 이름(기본 '인쇄화면 표기')도 공통 관리에서 수정합니다.
    - 담당자 추가·수정·삭제·순서는 contacts_admin.html(담당자 공통 관리)에서 합니다.
-   - 각 페이지 상단의 「담당자」 선택 칸에서 담당자 한 명 또는 「담당자 정보 표시하지 않기」를 고릅니다(화면·인쇄 공통).
+   - 각 페이지 상단의 「인쇄화면 표기」 선택 칸에서 담당자 한 명 또는 「담당자 정보 표시하지 않기」를 고릅니다(화면·인쇄 공통).
    - 선택은 페이지마다 따로 이 브라우저에 기억합니다. 고르기 전에는 공통 관리의 '기본 담당자'를 표시합니다. 탭 안의 화면은 바깥 페이지의 선택을 따릅니다.
    - 사용법 : 푸터의 담당자 자리에 data-ct 속성을 넣고, 페이지 끝에 이 스크립트를 한 줄 넣습니다.
        <span class="l" data-ct></span> ... <script src="../contacts.js"></script>
@@ -28,6 +29,8 @@
   var KEY = 'slgfc_ct_pick:' + PK;   /* 값 : 담당자 id, 'none'(표시하지 않기), 없음(기본 담당자) */
   try { localStorage.removeItem('slgfc_ct_print'); } catch (e) {}   /* 예전 '인쇄 시 표시/숨김' 값 정리 */
   var data = { contacts: [] }, loaded = false, cbs = [];
+  var LABEL = '인쇄화면 표기';   /* 선택 칸 이름 : 공통 관리의 contacts.json 'label' 이 있으면 그 값 */
+  function labelText() { return String(data.label || '').trim() || LABEL; }
 
   function list() { return (data.contacts || []).filter(function (x) { return x && String(x.t || '').trim(); }); }
   function lsGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
@@ -89,7 +92,8 @@
     addCss();
     if (!d) {
       d = document.createElement('label'); d.id = 'ctPr'; d._slg = 1; d.className = 'slgct slgct-pr'; d.title = '화면과 인쇄물 하단에 표시할 담당자를 고릅니다';
-      d.innerHTML = '담당자 <select></select>';
+      d.innerHTML = '<span></span> <select></select>';
+      d.firstChild.textContent = labelText();
       mount(d);
       d.querySelector('select').addEventListener('change', function () { setSel(this.value); });
     }
