@@ -1,4 +1,5 @@
-/* pagefind.js - SLGFC 보기 페이지 공통 「본문 검색」
+/* pagefind.js - SLGFC 보기 페이지 공통 「상단 도구줄」(담당자 선택 · 인쇄 · 본문 검색)
+   - 담당자 선택과 인쇄 버튼은 페이지 어디에 있든 제목 상자 위의 도구줄 한 곳으로 모읍니다(프로젝트 지침 23번). 버튼 동작은 그대로입니다.
    - 페이지(제목 영역) 맨 위에 검색 줄을 넣고, 지금 보이는 화면(선택한 탭·탭 안의 화면 포함)의 글자를 찾아 표시합니다.
    - 페이지에 원래 있는 검색(제도·상품 검색 등)과는 별개이며, 화면 내용을 거르거나 바꾸지 않습니다. 인쇄에는 나오지 않습니다.
    - Enter 다음, Shift+Enter 이전, Esc 지우기. 띄어쓰기는 무시하고 찾습니다.
@@ -14,15 +15,23 @@
 
   var CSS = '::highlight(slg-find){background:#f6e3a1;color:#1d232b}::highlight(slg-find-cur){background:#e0913a;color:#111}' +
     '@media print{::highlight(slg-find),::highlight(slg-find-cur){background:transparent;color:inherit}}';
-  var UI = '#slg-find{display:block;box-sizing:border-box;width:100%;max-width:100vw;height:36px;margin:0;padding:0;flex:0 0 auto;align-self:stretch;grid-column:1/-1;position:relative;z-index:900;text-align:right}' +
-    '#slg-find .bx{display:inline-flex;align-items:center;gap:4px;box-sizing:border-box;height:32px;max-width:100%;margin:2px 6px;padding:2px 6px 2px 10px;background:#f3f5f8;border:1px solid #9fb0c6;border-radius:16px;font:13px/1.2 system-ui,-apple-system,"Malgun Gothic",sans-serif;color:#1f2f4a;white-space:nowrap;text-align:left;letter-spacing:0}' +
+  var UI = '#slg-find{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 6px;box-sizing:border-box;width:100%;max-width:100vw;min-height:40px;margin:0;padding:4px 8px;flex:0 0 auto;align-self:stretch;grid-column:1/-1;position:relative;z-index:900;text-align:right}' +
+    '#slg-find>#ctPr{display:inline-flex!important;align-items:center;gap:4px;position:static!important;margin:0!important;max-width:100%;font:700 12px/1.2 system-ui,-apple-system,"Malgun Gothic",sans-serif!important;color:#1f2f4a!important}' +
+    '#slg-find>#ctPr select{box-sizing:border-box;height:32px;min-width:0;max-width:min(520px,calc(100vw - 70px))!important;margin:0!important;padding:4px 8px!important;border:1px solid #9fb0c6!important;border-radius:16px!important;background:#fff!important;color:#1f2f4a!important;font:13px system-ui,-apple-system,"Malgun Gothic",sans-serif!important}' +
+    '#slg-find>button,#slg-find .prw>button{box-sizing:border-box;flex:0 0 auto;width:auto!important;height:32px!important;min-width:0;margin:0!important;padding:0 14px!important;border:1px solid #1f3a5f!important;border-radius:16px!important;background:#1f3a5f!important;color:#fff!important;font:700 13px/1 system-ui,-apple-system,"Malgun Gothic",sans-serif!important;box-shadow:none!important;white-space:nowrap;cursor:pointer}' +
+    '#slg-find>button.slg-all{background:#fff!important;color:#1f3a5f!important}' +
+    '@media (max-width:600px){#slg-find>#ctPr{flex:1 1 100%;justify-content:flex-end}#slg-find .bx{flex:1 1 170px;min-width:170px}#slg-find .bx input{width:40px!important;min-width:0!important;flex:1 1 40px!important}#slg-find .prw>div{left:0!important;right:auto!important}#slg-find>button,#slg-find .prw>button{padding:0 10px!important}}' +
+    '#slg-find #prm{text-align:left;width:max-content;max-width:calc(100vw - 20px)}' +
+    '#slg-find .prw{position:relative;display:inline-block;margin:0!important}' +
+    '.slg-emptied{display:none!important}' +
+    '#slg-find .bx{display:inline-flex;align-items:center;gap:4px;box-sizing:border-box;height:32px;max-width:100%;margin:0;padding:2px 6px 2px 10px;background:#f3f5f8;border:1px solid #9fb0c6;border-radius:16px;font:13px/1.2 system-ui,-apple-system,"Malgun Gothic",sans-serif;color:#1f2f4a;white-space:nowrap;text-align:left;letter-spacing:0}' +
     '#slg-find.fl .bx{position:fixed;top:6px;right:6px;margin:0;box-shadow:0 2px 10px rgba(0,0,0,.28);z-index:2147482000}' +
     '#slg-find label{font-weight:700;font-size:12px;margin:0;padding:0;width:auto;flex:0 0 auto;color:#1f2f4a}' +
     '#slg-find input{box-sizing:border-box;flex:1 1 auto;width:220px;min-width:0;height:26px;margin:0;padding:2px 8px;border:1px solid #c3cedd;border-radius:12px;background:#fff;color:#111;font:inherit;font-size:13px;box-shadow:none}' +
     '#slg-find output{flex:0 0 auto;min-width:54px;text-align:center;font-size:12px;color:#44536b}' +
-    '#slg-find button{flex:0 0 auto;width:26px;height:26px;min-width:0;margin:0;padding:0;border:1px solid #c3cedd;border-radius:50%;background:#fff;color:#1f2f4a;font:12px/1 system-ui,sans-serif;cursor:pointer;box-shadow:none}' +
+    '#slg-find .bx button{flex:0 0 auto;width:26px;height:26px;min-width:0;margin:0;padding:0;border:1px solid #c3cedd;border-radius:50%;background:#fff;color:#1f2f4a;font:12px/1 system-ui,sans-serif;cursor:pointer;box-shadow:none}' +
     '@media (max-width:480px){#slg-find label{display:none}#slg-find input{width:150px}}' +
-    '@media print{#slg-find{display:none!important}}';
+    '@media print{#slg-find{display:none!important}.pt-btn{display:none!important}}';
 
   var box, inp, out, hits = [], cur = -1, timer = 0;
 
@@ -127,6 +136,41 @@
     box.classList.toggle('fl', on);
   }
 
+  /* 담당자 선택칸·인쇄 버튼을 도구줄로 모읍니다. 비게 된 상자는 숨깁니다. */
+  var PRINT = /^(전체 ?인쇄(\(탭 전체\))?|인쇄|인쇄 \/ PDF 저장|인쇄하기|개요 인쇄|내 회사 인쇄|인포그래픽 인쇄|인쇄 ▾)$/;
+  function leftEmpty(e) {
+    while (e && e !== document.body && e !== box) {
+      var has = (e.textContent || '').replace(/담당자/g, '').trim();
+      var vis = Array.prototype.some.call(e.querySelectorAll('input,select,button,img,svg,iframe,canvas,table'), function (c) { return c.getClientRects().length > 0; });
+      if (has || vis || /^(H1|H2|HEADER|MAIN|SECTION)$/.test(e.tagName) || e.id === 'app') return;
+      var p = e.parentElement; e.classList.add('slg-emptied'); e = p;
+    }
+  }
+  function gather() {
+    var mine = box.querySelector('.bx'), moved = [];
+    Array.prototype.forEach.call(document.querySelectorAll('.pt-btn'), function (b) { b.remove(); }); /* 「제목 변경」은 관리화면 전용 */
+    var ct = document.getElementById('ctPr');
+    if (ct && ct.parentNode !== box) { moved.push(ct.parentNode); ct.classList.remove('slgct-fl'); box.insertBefore(ct, box.firstChild); }
+    Array.prototype.forEach.call(document.querySelectorAll('button'), function (b) {
+      if (box.contains(b) || !PRINT.test(b.textContent.replace(/^[^가-힣]+/, '').trim()) || b.closest('table,dialog,[role=dialog]')) return;
+      var r = b.getBoundingClientRect();
+      if (!r.width || r.top + window.scrollY > (window.innerWidth < 700 ? 520 : 260)) return; /* 화면 위쪽의 인쇄 버튼만(본문 안의 기능 버튼은 그대로) */
+      var n = b.parentElement && b.parentElement.classList.contains('prw') ? b.parentElement : b;
+      moved.push(n.parentNode);
+      box.insertBefore(n, mine);
+    });
+    moved.forEach(leftEmpty);
+    var label = { '인쇄 / PDF 저장': '인쇄', '인쇄하기': '인쇄', '전체 인쇄': '전체인쇄', '전체인쇄(탭 전체)': '전체인쇄' };
+    var all = null;
+    Array.prototype.forEach.call(box.querySelectorAll(':scope>button'), function (b) {
+      var t = b.textContent.replace(/^[^가-힣]+/, '').trim();
+      if (t === '인쇄' && !b.children.length) b.textContent = t;
+      if (label[t] && !b.children.length) { b.title = b.title || t; b.textContent = label[t]; t = label[t]; }
+      if (t === '전체인쇄') { b.classList.add('slg-all'); all = b; }
+    });
+    if (all && all.nextElementSibling !== mine) box.insertBefore(all, mine);
+  }
+
   function mount() {
     if (!document.body || document.getElementById('slg-find')) return;
     addCss(document, 'slg-find-ui', UI);
@@ -142,14 +186,7 @@
       box.style.cssText = 'position:absolute;top:0;right:0;left:auto;width:auto';
     }
     inp = box.querySelector('input'); out = box.querySelector('output');
-    /* 화면 위에 떠 있는 담당자 선택칸 등(.slgct-fl)과 겹치지 않도록 그 아래로 내립니다 */
-    function dodge() {
-      var f = document.querySelector('.slgct-fl');
-      if (!f) return;
-      f.style.top = window.scrollY < 40 ? (box.querySelector('.bx').getBoundingClientRect().bottom + window.scrollY + 4) + 'px' : ''; /* 맨 위에서만 */;
-    }
-    [0, 800, 2500].forEach(function (t) { setTimeout(dodge, t); });
-    window.addEventListener('scroll', dodge, { passive: true });
+    [0, 800, 2500].forEach(function (t) { setTimeout(gather, t); });
     var composing = false;
     inp.addEventListener('compositionstart', function () { composing = true; });
     inp.addEventListener('compositionend', function () { composing = false; });
@@ -160,6 +197,7 @@
       else if (e.key === 'Escape') { e.preventDefault(); reset(); }
     });
     box.addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('.bx')) return; /* 도구줄로 옮긴 인쇄 버튼은 페이지의 클릭 처리에 그대로 전달 */
       e.stopPropagation();
       var f = e.target.getAttribute('data-f');
       if (f === 'p') step(-1); else if (f === 'n') step(1); else if (f === 'x') reset();
