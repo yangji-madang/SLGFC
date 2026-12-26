@@ -8,6 +8,8 @@
   var base = src ? src.replace(/[^\/]*(\?.*)?$/, '') : '';
   /* 본문 검색(보기 페이지 공통) 연동 */
   if (!window.__slgFindReq) { window.__slgFindReq = 1; var fd = document.createElement('script'); fd.src = base + 'pagefind.js'; document.head.appendChild(fd); }
+  /* 정부지원제도 핵심 수치 강조 연동 */
+  if (!window.__slgHlReq) { window.__slgHlReq = 1; var hl = document.createElement('script'); hl.src = base + 'hlnum.js'; document.head.appendChild(hl); }
   var RE = /^\s*(?:ⓒ|©|\(C\))\s*(?:\d{4}|\{YEAR\})\s*\.\s*YOON HYUNCHUL,\s*ALL RIGHTS?\s+RESERVED\.?\s*$/i;
   var DEF = 'ⓒ{YEAR}. YOON HYUNCHUL, ALL RIGHTS RESERVED.';
   var txt = null, busy = false;

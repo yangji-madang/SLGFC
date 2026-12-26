@@ -11,6 +11,8 @@
   var base = src ? src.replace(/[^\/]*(\?.*)?$/, '') : '';
   /* 본문 검색(보기 페이지 공통) 연동 */
   if (!window.__slgFindReq) { window.__slgFindReq = 1; var fd = document.createElement('script'); fd.src = base + 'pagefind.js'; document.head.appendChild(fd); }
+  /* 정부지원제도 핵심 수치 강조 연동 */
+  if (!window.__slgHlReq) { window.__slgHlReq = 1; var hl = document.createElement('script'); hl.src = base + 'hlnum.js'; document.head.appendChild(hl); }
   /* 탭(iframe) 안의 화면은 contacts.js 를 쓰는 가장 바깥 페이지의 선택을 따른다 */
   var HOST = window;
   try {
