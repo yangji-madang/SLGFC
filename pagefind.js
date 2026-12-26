@@ -6,6 +6,8 @@
    - 관리(_admin) 화면, 탭 안(iframe) 화면에는 넣지 않습니다. */
 (function () {
   if (window.__slgFind) return; window.__slgFind = 1;
+  /* 항목 레벨 구조 공통 스크립트 (탭 안 화면 포함) */
+  try { var me = document.currentScript; if (me && !window.__slgLL) { var ll = document.createElement('script'); ll.src = me.src.replace(/pagefind\.js.*$/, 'listlevel.js?v=20261226'); document.head.appendChild(ll); } } catch (e) { }
   var file = location.pathname.split('/').pop() || '';
   if (/_admin(\.html)?$/i.test(file)) return;
   try { if (window.parent !== window && window.parent.document) return; } catch (e) { } /* 같은 사이트의 탭·인쇄 틀 안 */
