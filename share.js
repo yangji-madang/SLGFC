@@ -54,8 +54,8 @@
           if (p && p !== document.body && vis(p) && vis(b)) { busy = false; return; }
           var bar = null, cand = document.querySelectorAll('.bar,.tb,.tbw,.top,.admin-top,.hd,.savebar,#bar');
           for (var i = 0; i < cand.length; i++) { if (vis(cand[i])) { bar = cand[i]; break; } }
-          if (bar) { b.className = ''; if (b.parentNode !== bar || bar.firstChild !== b) bar.insertBefore(b, bar.firstChild); }
-          else { b.className = 'slg-float'; if (b.parentNode !== document.body) document.body.appendChild(b); }
+          if (bar) { if (b.className) b.className = ''; if (b.parentNode !== bar || bar.firstChild !== b) bar.insertBefore(b, bar.firstChild); }
+          else { if (b.className !== 'slg-float') b.className = 'slg-float'; if (b.parentNode !== document.body) document.body.appendChild(b); }
         } catch (e) { }
         busy = false;
       }
