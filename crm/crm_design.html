@@ -276,11 +276,14 @@ function weekRange(base){var d=pd(base),s=new Date(d.getFullYear(),d.getMonth(),
 function rToday(){
  var open=E.filter(function(e){return !e.done}),w=weekRange(TODAY),nw=weekRange(off(7));
  var td=open.filter(function(e){return e.d===TODAY}),ov=open.filter(function(e){return e.d<TODAY}),wk=open.filter(function(e){return e.d>TODAY&&e.d<=w[1]}),nx=open.filter(function(e){return e.d>=nw[0]&&e.d<=nw[1]});
+ /* 표시용 : 완료 항목도 취소선으로 남김(오늘·금주·다음주, 지난 일정은 이번주 시작일부터) */
+ var vtd=E.filter(function(e){return e.d===TODAY}),vov=E.filter(function(e){return e.d<TODAY&&(!e.done||e.d>=w[0])}),vwk=E.filter(function(e){return e.d>TODAY&&e.d<=w[1]}),vnx=E.filter(function(e){return e.d>=nw[0]&&e.d<=nw[1]});
+ var cnt=function(a){return a.filter(function(e){return !e.done}).length+'/'+a.length};
  var run=K.filter(function(k){return k.st==='진행'||k.st==='착수'}).length,iss=K.filter(function(k){return k.issue&&k.st!=='클로징'&&k.st!=='Drop'}).length;
  $('#kpis').innerHTML=[['red','지연 일정',ov.length,'cal'],['blue','오늘 일정',td.length,'cal'],['amb','금주 · 다음주',wk.length+' · '+nx.length,'cal'],['','진행·착수 컨설팅 / 이슈',run+' / '+iss,'cons']].map(function(a){return '<div class="kpi '+a[0]+'" data-t="'+a[3]+'"><b>'+a[2]+'</b><span>'+a[1]+'</span></div>'}).join('');
  $('#tdSub').textContent=fmt(TODAY);
- $('#tdList').innerHTML=(ov.length?'<div class="daygrp">지연 '+ov.length+'건</div>'+sortE(ov).map(function(e){return evRow(e,1)}).join(''):'')+(td.length?'<div class="daygrp">오늘 '+td.length+'건</div>'+sortE(td).map(function(e){return evRow(e,0)}).join(''):'<div class="mu" style="padding:8px">오늘 일정 없음</div>');
- $('#wkList').innerHTML='<div class="daygrp">금주 '+wk.length+'건</div>'+sortE(wk).map(function(e){return evRow(e,1)}).join('')+'<div class="daygrp">다음주 '+nx.length+'건</div>'+sortE(nx).map(function(e){return evRow(e,1)}).join('');
+ $('#tdList').innerHTML=(vov.length?'<div class="daygrp">지연 '+cnt(vov)+'건 <small class="mu">(미완료/전체)</small></div>'+sortE(vov).map(function(e){return evRow(e,1)}).join(''):'')+(vtd.length?'<div class="daygrp">오늘 '+cnt(vtd)+'건</div>'+sortE(vtd).map(function(e){return evRow(e,0)}).join(''):'<div class="mu" style="padding:8px">오늘 일정 없음</div>');
+ $('#wkList').innerHTML='<div class="daygrp">금주 '+cnt(vwk)+'건</div>'+sortE(vwk).map(function(e){return evRow(e,1)}).join('')+'<div class="daygrp">다음주 '+cnt(vnx)+'건</div>'+sortE(vnx).map(function(e){return evRow(e,1)}).join('');
  var need=[];C.forEach(function(c){var r=[],ks=K.filter(function(k){return k.cid===c.id&&k.issue&&k.st!=='클로징'&&k.st!=='Drop'});if(ks.length)r.push('이슈 : '+ks[0].issue);var gap=-diff(c.last);if(gap>=30&&(c.lv==='A'||c.lv==='B'))r.push(c.lv+'등급 '+gap+'일 미접촉');
   if(!open.some(function(e){return e.cid===c.id})&&K.some(function(k){return k.cid===c.id&&(k.st==='진행'||k.st==='착수')}))r.push('진행 컨설팅 있으나 예정 일정 없음');if(r.length)need.push([c,r])});
  $('#needList').innerHTML=need.length?need.map(function(n){return '<div class="ev" style="grid-template-columns:28px 1fr"><div>'+lv(n[0].lv)+'</div><div class="t">'+cname(n[0])+'<div class="m" style="display:block">'+n[1].map(function(x,i){return (i+1)+'. '+esc(x)}).join('<br>')+'</div></div></div>'}).join(''):'<div class="mu">해당 없음</div>'}
