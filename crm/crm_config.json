@@ -5,14 +5,9 @@
  },
  "grades": [
   {
-   "k": "S",
-   "desc": "핵심 고객",
-   "color": "#b08435"
-  },
-  {
    "k": "A",
    "desc": "우량 고객",
-   "color": "#113f3e"
+   "color": "#0033ff"
   },
   {
    "k": "B",
@@ -23,6 +18,11 @@
    "k": "C",
    "desc": "잠재·관리 고객",
    "color": "#6a8a88"
+  },
+  {
+   "k": "D",
+   "desc": "Drop",
+   "color": "#909292"
   }
  ],
  "productTypes": [
