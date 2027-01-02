@@ -333,9 +333,9 @@ var short=function(n){return n.replace('(예시) ','')};
 /* ---------- Activity · 계획/실행 ---------- */
 function addD(s,n){var d=pd(s);return iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()+n))}
 var TPL={'정관':['현재 정관 입수','정관 분석','분석결과 보고','개정정관 제안 및 완료','등기'],'인증·특허':['요건 진단','서류 준비','신청·접수','심사 대응','인증 취득'],'정책자금':['요건 진단','사업계획서 작성','신청·접수','심사 대응','자금 실행'],'인사노무':['현행 규정 입수','쟁점 분석','개정안 제안','시행·신고'],'세무·재무':['재무 현황 분석','시뮬레이션','대표 보고','실행'],'가업승계':['주식가치 평가','승계 구조 설계','대표·가족 협의','증여·신탁 실행'],'리스크보장':['보장 분석','설계·제안','청약·완료']};
-var OWN=['윤현철','오선미','본인','세무사','노무사','변리사','고객사 담당','기타'];
+var OWN=['윤현철','오선미'];
 function tplActs(k,s0,e0){var nm=TPL[tplKey(k.t)]||['착수','진행','완료'],n=nm.length,len=Math.max(e0-s0,n*2),step=len/n;
- return nm.map(function(x,i){return {id:k.id+'_'+i+'_'+Date.now()%1e5,nm:x,owner:i%3===0?'본인':i%3===1?'고객사 담당':(k.t==='인사노무'?'노무사':(k.t==='세무·재무'||k.t==='가업승계')?'세무사':'본인'),ps:off(Math.round(s0+step*i)),pe:off(Math.round(s0+step*(i+1))-1),as:'',ae:'',pct:0}})}
+ return nm.map(function(x,i){return {id:k.id+'_'+i+'_'+Date.now()%1e5,nm:x,owner:i%3===0?'윤현철':i%3===1?'고객사 담당':(k.t==='인사노무'?'노무사':(k.t==='세무·재무'||k.t==='가업승계')?'세무사':'윤현철'),ps:off(Math.round(s0+step*i)),pe:off(Math.round(s0+step*(i+1))-1),as:'',ae:'',pct:0}})}
 K.forEach(function(k){var s0=diff(k.start),e0=diff(k.due);k.acts=tplActs(k,s0,e0);var n=k.acts.length,done=k.st==='클로징'?n:k.st==='진행'?Math.floor(n/2):k.st==='중단'?Math.min(2,n-1):k.st==='Drop'?1:0,run=(k.st==='진행'||k.st==='착수')?done:-1;
  k.acts.forEach(function(a,i){if(i<done){a.as=addD(a.ps,i%2);a.ae=addD(a.pe,i===1?3:i===0?-1:0);a.pct=100}else if(i===run){a.as=diff(a.ps)+1<0?addD(a.ps,1):TODAY;a.pct=k.st==='착수'?30:50}})});
 function kSpan(k){var a=k.acts||[];if(!a.length)return {ps:k.start,pe:k.due,as:'',ae:'',pct:0,pp:0,n:0};
@@ -529,7 +529,7 @@ function kDlg(id){var k=kn(id),c=cn(k.cid);
   '<label class="f w2"><span>이슈</span><textarea rows="2" data-kf="issue" data-k2="'+k.id+'">'+esc(k.issue)+'</textarea></label><label class="f w2"><span>결과</span><textarea rows="2" data-kf="res" data-k2="'+k.id+'">'+esc(k.res)+'</textarea></label><label class="f w2"><span>향후 관리전략</span><textarea rows="3" data-kf="str" data-k2="'+k.id+'">'+esc(k.str)+'</textarea></label><div class="f w2"><span>계약연계 <small class="mu">날짜 선택 또는 Failed(계약 실패)</small></span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input type="date" id="kCtd" value="'+esc(k.ctd||'')+'" data-kf="ctd" data-k2="'+k.id+'"><select id="kCtf" data-kf="ctf" data-k2="'+k.id+'"><option value="">Failed 아님</option><option value="Failed"'+(k.ctf?' selected':'')+'>Failed</option></select></div></div></div>';
  h+='<div class="card" style="margin-top:8px"><h3>Activity 계획 · 실행 <small>계획일정은 수정 가능, 실행일은 실적 입력</small></h3><div class="sc"><table class="tb act"><thead><tr><th>Activity</th><th>담당자</th><th>계획 시작</th><th>계획 종료</th><th>실행 시작</th><th>실행 종료</th><th>진행률</th><th>계획 대비</th><th></th></tr></thead><tbody>';
  (k.acts||[]).forEach(function(a){var cp=actCmp(a),f=function(fl,t){return '<input type="'+(t||'text')+'" value="'+esc(a[fl])+'" data-af="'+fl+'" data-k2="'+k.id+'" data-a="'+a.id+'"'+(t==='number'?' min="0" max="100" style="width:56px"':'')+'>'};
-  h+='<tr data-aid="'+a.id+'"><td class="l">'+f('nm')+'</td><td><input list="ownL" value="'+esc(a.owner)+'" data-af="owner" data-k2="'+k.id+'" data-a="'+a.id+'"></td><td>'+f('ps','date')+'</td><td>'+f('pe','date')+'</td><td>'+f('as','date')+'</td><td>'+f('ae','date')+'</td><td>'+f('pct','number')+'</td><td class="cpc"><span class="cp '+cp[0]+'">'+cp[1]+'</span></td><td><button class="x" data-adel="'+a.id+'" data-k2="'+k.id+'" title="삭제">✕</button></td></tr><tr class="amr"><td colspan="9" class="l"><div class="amh"><b>내용</b><span class="mu">줄바꿈 가능 · 모서리를 끌어 크기 조절</span></div><textarea class="memo" rows="2" data-af="memo" data-k2="'+k.id+'" data-a="'+a.id+'" placeholder="'+esc(a.nm)+' 진행 내용·메모">'+esc(a.memo||'')+'</textarea></td></tr>'});
+  h+='<tr data-aid="'+a.id+'"><td class="l">'+f('nm')+'</td><td><select data-af="owner" data-k2="'+k.id+'" data-a="'+a.id+'">'+ownOpts(a.owner)+'</select></td><td>'+f('ps','date')+'</td><td>'+f('pe','date')+'</td><td>'+f('as','date')+'</td><td>'+f('ae','date')+'</td><td>'+f('pct','number')+'</td><td class="cpc"><span class="cp '+cp[0]+'">'+cp[1]+'</span></td><td><button class="x" data-adel="'+a.id+'" data-k2="'+k.id+'" title="삭제">✕</button></td></tr><tr class="amr"><td colspan="9" class="l"><div class="amh"><b>내용</b><span class="mu">줄바꿈 가능 · 모서리를 끌어 크기 조절</span></div><textarea class="memo" rows="2" data-af="memo" data-k2="'+k.id+'" data-a="'+a.id+'" placeholder="'+esc(a.nm)+' 진행 내용·메모">'+esc(a.memo||'')+'</textarea></td></tr>'});
  h+='</tbody></table></div><datalist id="ownL">'+OWN.map(function(o){return '<option value="'+o+'">'}).join('')+'</datalist><div class="fbar" style="margin-top:6px"><button class="btn sm" data-aadd="'+k.id+'">+ Activity 추가</button><button class="btn sm" data-atpl="'+k.id+'">'+k.t+' 표준 Activity 적용</button><span class="mu" style="font-size:12px">진행률 100% 또는 실행 종료일 입력 시 완료 처리 · 변경 즉시 반영</span></div></div></div><div class="ft"><button class="btn danger" data-ed="kdel:'+k.id+'">컨설팅 삭제</button><button class="btn" data-ed="khelp:'+k.id+'">도움말</button><span class="sp"></span><button class="btn" data-goc="'+c.id+'">고객 정보 ▸</button><button class="btn pri" data-act="close">닫기</button></div>';
  open(h,1)}
 
@@ -611,7 +611,7 @@ document.addEventListener('click',function(e){var t=e.target;
  var so=t.closest('[data-sort]');if(so){var kk0=so.dataset.sort;SORT=SORT.k===kk0?{k:kk0,d:-SORT.d}:{k:kk0,d:1};rCust();return}
  var ex=t.closest('[data-ex]');if(ex){EXP[ex.dataset.ex]=!EXP[ex.dataset.ex];rCons();return}
  var ad0=t.closest('[data-adel]');if(ad0){var k1=kn(ad0.dataset.k2);k1.acts=k1.acts.filter(function(a){return a.id!==ad0.dataset.adel});syncK(k1);kDlg(k1.id);render();return}
- var aa=t.closest('[data-aadd]');if(aa){var k2=kn(aa.dataset.aadd);k2.acts.push({id:k2.id+'_n'+Date.now()%1e6,nm:'새 Activity',owner:'본인',ps:TODAY,pe:addD(TODAY,7),as:'',ae:'',pct:0});syncK(k2);kDlg(k2.id);render();return}
+ var aa=t.closest('[data-aadd]');if(aa){var k2=kn(aa.dataset.aadd);k2.acts.push({id:k2.id+'_n'+Date.now()%1e6,nm:'새 Activity',owner:'윤현철',ps:TODAY,pe:addD(TODAY,7),as:'',ae:'',pct:0});syncK(k2);kDlg(k2.id);render();return}
  var at=t.closest('[data-atpl]');if(at){var k3=kn(at.dataset.atpl);if(confirm('기존 Activity를 지우고 "'+k3.t+'" 표준 Activity로 바꿉니다. 계속할까요?')){var s3=diff(k3.start),e3=diff(k3.due);if(e3<=s3)e3=s3+30;k3.acts=tplActs(k3,s3,e3);syncK(k3);kDlg(k3.id);render()}return}
  var kk=t.closest('[data-kk]');if(kk){kDlg(kk.dataset.kk);return}
  if(t.closest('#mExp')){var all=K.every(function(k){return EXP[k.id]});K.forEach(function(k){EXP[k.id]=!all});rCons();return}
@@ -1084,6 +1084,16 @@ applyOpt();optRender();
 var SELFC={id:'SELF',name:'Self Theme',kind:'내부',lv:'★',src:'',ct:[],ex:[],x:{},staff:0,first:'',last:'',self:true};
 var _cnSelf=cn;cn=function(id){return id==='SELF'?SELFC:_cnSelf(id)};
 var _gcSelf=goCust;goCust=function(id){if(id==='SELF'){toast('Self Theme은 실제 고객이 아닌 내부 테마관리용임');return}_gcSelf(id)};
+
+
+/* Activity 담당자 : 항상 전체 목록이 보이는 선택 목록(기본 윤현철·오선미) + 직접 입력 */
+function ownOpts(cur){var L=OWN.slice();if(cur&&L.indexOf(cur)<0)L.push(cur);
+ return L.map(function(o){return '<option'+(o===cur?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'<option value="__new">직접입력</option>'}
+document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.matches&&t.matches('select[data-af="owner"]'))t.dataset.prev=t.value},true);
+document.addEventListener('change',function(e){var t=e.target;if(!(t&&t.matches&&t.matches('select[data-af="owner"]'))||t.value!=='__new')return;
+ var n=(prompt('담당자 이름을 직접 입력하세요')||'').trim();
+ if(!n){t.value=t.dataset.prev||t.options[0].value;e.stopImmediatePropagation();return}
+ var o=document.createElement('option');o.textContent=n;t.insertBefore(o,t.lastChild);t.value=n},true);
 
 /* ===================== 조회 전용(crm.html) : 저장·수정 차단 ===================== */
 LS_SY2='crm2.sync.ro';
