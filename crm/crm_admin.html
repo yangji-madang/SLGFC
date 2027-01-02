@@ -169,6 +169,8 @@ body.ro .sy{cursor:default}
 .memo{width:100%;min-height:44px;resize:both;max-width:100%;box-sizing:border-box;font:inherit;line-height:1.4;padding:4px 6px;border:1px solid #b9c2d3;border-radius:5px}.amr td{background:#f7f9fc;padding:4px 8px 8px!important}.amh{display:flex;gap:10px;align-items:baseline;font-size:12px;margin-bottom:2px}.amemo{white-space:pre-wrap;font-size:12px;color:var(--mut);margin-top:2px}
 .crz{position:absolute;right:-3px;top:0;bottom:0;width:8px;cursor:col-resize;z-index:6;user-select:none}.crz:hover,.crz.on{background:rgba(74,143,224,.55)}table.tb td{overflow-wrap:break-word}
 @media print{.crz{display:none}}
+.mjh{display:flex;align-items:center;gap:8px;margin:2px 0 4px}.mjh b{font-size:13.5px}#mjBand{border:1px solid #d9c9a3;background:#fffaf0;border-radius:6px;padding:5px 9px;margin:0 0 8px}.mjr{font-size:13px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;padding:1px 2px;border-radius:3px}.mjr:hover{background:#fdf1d6}.mjr.mu{cursor:default}.mjr.mu:hover{background:none}.mjs{color:#b7791f;margin-right:4px}.mjn{color:var(--mut)}.cal .e.mj{background:#fdecc8;color:#7a4d00;border-left:3px solid #d99a1e}
+@media print{#mjBand{background:#fff;break-inside:avoid}.mjr{white-space:normal;overflow:visible}}
 </style>
 </head>
 <body>
@@ -989,6 +991,51 @@ new MutationObserver(newWin).observe(document.body,{childList:true,subtree:true}
  if(W.tlw)document.documentElement.style.setProperty('--tlw',W.tlw+'px');
  var q=0;function all(){q=0;[].forEach.call(document.querySelectorAll('table.tb'),enh);tl()}
  new MutationObserver(function(){if(!q)q=requestAnimationFrame(all)}).observe(document.body,{childList:true,subtree:true});all()})();
+
+/* ===================== Calendar : 월간 주요일정 (컨설팅과 무관한 일반 주요일정) ===================== */
+/* 저장 위치 : MD.MJ = [{id,t,s,e,n}] (제목·시작·종료·주요내용) → 기존 동기화에 함께 저장됨 */
+function mjList(){if(!Array.isArray(MD.MJ))MD.MJ=[];return MD.MJ}
+function mjIsRO(){return typeof RO!=='undefined'&&RO}
+function mjMD(d){var p=String(d).split('-');return (+p[1])+'/'+(+p[2])}
+function mjPer(m){var y0=TODAY.slice(0,4),a=(m.s.slice(0,4)!==y0?m.s.slice(2,4)+'.':'')+mjMD(m.s);if(!m.e||m.e===m.s)return a;return a+'~'+(m.e.slice(0,4)!==m.s.slice(0,4)?m.e.slice(2,4)+'.':'')+mjMD(m.e)}
+function mjRange(){var d=pd(cd);
+ if(cv==='month')return [iso(new Date(d.getFullYear(),d.getMonth(),1)),iso(new Date(d.getFullYear(),d.getMonth()+1,0))];
+ if(cv==='week'){var w=weekRange(cd);return [w[0],w[1]]}
+ if(cv==='day')return [cd,cd];return null}
+function mjIn(m,r){return m.s<=r[1]&&(m.e||m.s)>=r[0]}
+function mjRender(){var b=$('#mjBand');if(!b)return;var r=mjRange();
+ if(!r){b.style.display='none';return}
+ b.style.display='';
+ var L=mjList().filter(function(m){return mjIn(m,r)}).sort(function(a,c){return a.s<c.s?-1:a.s>c.s?1:(a.e||a.s)<(c.e||c.s)?-1:1});
+ b.innerHTML='<div class="mjh"><b>월간 주요일정</b>'+(mjIsRO()?'':'<button class="btn sm noprint" data-mj="new">+ 추가</button>')+'</div>'+
+  (L.length?L.map(function(m){return '<div class="mjr" data-mj="'+m.id+'" title="'+esc(m.t+' : '+mjPer(m)+(m.n?', '+m.n:''))+'"><span class="mjs">★</span><b>'+esc(m.t)+'</b> : '+mjPer(m)+(m.n?', <span class="mjn">'+esc(m.n).replace(/\n/g,' ')+'</span>':'')+'</div>'}).join(''):'<div class="mjr mu">해당 기간에 등록된 주요일정 없음</div>');
+ /* 월간 보기 : 기간 내 모든 날짜 칸에 표시 */
+ if(cv==='month')[].forEach.call(document.querySelectorAll('#calBody .cal .c[data-day]'),function(c){var k=c.dataset.day,hit=mjList().filter(function(m){return m.s<=k&&(m.e||m.s)>=k});
+  if(!hit.length)return;var n=c.querySelector('.n');
+  var h='<span class="e mj" title="'+esc(hit.map(function(m){return m.t}).join(' / '))+'">★ '+esc(hit[0].t.slice(0,7))+(hit.length>1?' +'+(hit.length-1):'')+'</span>';
+  if(n)n.insertAdjacentHTML('afterend',h)})}
+(function(){var cb=$('#calH');if(cb&&!$('#mjBand'))cb.insertAdjacentHTML('afterend','<div id="mjBand"></div>')})();
+var _rCalMj=rCal;rCal=function(){_rCalMj.apply(this,arguments);mjRender()};
+function mjDlg(id){var m=id?mjList().filter(function(x){return x.id===id})[0]:null;if(id&&!m)return;
+ var s0=m?m.s:(typeof sel!=='undefined'&&sel?sel:TODAY);
+ open('<div class="hd"><h3 style="border:0;padding:0">월간 주요일정 '+(m?'수정':'입력')+'</h3><span class="sp"></span><button class="x" data-act="close">✕</button></div><div class="bd"><div class="fg"><label class="f w2"><span>제목</span><input id="mjT" maxlength="80" placeholder="예 : 중진공 정책자금 신청" value="'+esc(m?m.t:'')+'"></label><label class="f w2"><span>일정 <small class="mu">From ~ To (하루 일정은 To 비움)</small></span><span style="display:flex;gap:6px;align-items:center"><input type="date" id="mjS" value="'+s0+'"> ~ <input type="date" id="mjE" value="'+(m&&m.e&&m.e!==m.s?m.e:'')+'"></span></label><label class="f w2"><span>주요내용</span><textarea id="mjN" rows="4" placeholder="주요내용 입력 (줄바꿈 가능)">'+esc(m?m.n:'')+'</textarea></label></div><div class="err" id="mjErr" style="color:#c0392b;font-size:12.5px;min-height:16px"></div></div><div class="ft">'+(m?'<button class="btn" style="color:#c0392b;margin-right:auto" data-mjact="del" data-id="'+m.id+'">삭제</button>':'')+'<button class="btn" data-act="close">취소</button><button class="btn pri" data-mjact="save" data-id="'+(m?m.id:'')+'">저장</button></div>');
+ setTimeout(function(){var i=$('#mjT');if(i)i.focus()},30)}
+document.addEventListener('click',function(e){var t=e.target;
+ var a=t.closest('[data-mjact]');
+ if(a){var id=a.dataset.id,L=mjList();
+  if(a.dataset.mjact==='del'){if(!confirm('이 주요일정을 삭제할까요?'))return;MD.MJ=L.filter(function(x){return x.id!==id});close();rCal();toast('삭제함');return}
+  var ti=$('#mjT').value.trim(),s=$('#mjS').value,en=$('#mjE').value||s,n=$('#mjN').value.trim(),er=$('#mjErr');
+  if(!ti){er.textContent='제목을 입력해 주세요.';return}if(!s){er.textContent='일정 시작일(From)을 선택해 주세요.';return}
+  if(en<s){er.textContent='종료일(To)은 시작일(From) 이후여야 합니다.';return}
+  var cur=id?L.filter(function(x){return x.id===id})[0]:null;
+  if(cur){cur.t=ti;cur.s=s;cur.e=en;cur.n=n}else L.push({id:'mj'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36),t:ti,s:s,e:en,n:n});
+  close();rCal();toast('저장함');return}
+ var r=t.closest('#mjBand [data-mj]');
+ if(r){if(mjIsRO()){if(r.dataset.mj!=='new')mjShow(r.dataset.mj);return}mjDlg(r.dataset.mj==='new'?'':r.dataset.mj)}
+});
+function mjShow(id){var m=mjList().filter(function(x){return x.id===id})[0];if(!m)return;
+ open('<div class="hd"><h3 style="border:0;padding:0">월간 주요일정</h3><span class="sp"></span><button class="x" data-act="close">✕</button></div><div class="bd"><div class="fg"><div class="f w2"><b>'+esc(m.t)+'</b></div><div class="f w2">'+mjPer(m)+'</div><div class="f w2" style="white-space:pre-wrap">'+esc(m.n||'')+'</div></div></div><div class="ft"><button class="btn" data-act="close">닫기</button></div>')}
+rCal();
 
 
 function open_(h){open(h)}
