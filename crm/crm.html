@@ -156,6 +156,9 @@ table.kv{border-collapse:collapse;width:100%;font-size:13px}table.kv th{width:84
 .mdbprint table{width:100%;border-collapse:collapse;font-size:9px;margin-bottom:10px}.mdbprint th,.mdbprint td{border:1px solid #9aa4b5;padding:2px 3px;text-align:left;vertical-align:top;word-break:keep-all}
 .mdbprint th{background:#e3e9f4}.mdbprint th.gex{background:#548235;color:#fff}.mdbprint th.gmy{background:#ffe600}.mdbprint td.gex{background:#eef6e8}.mdbprint td.gmy{background:#fffbd0}.mdbprint td.r{text-align:right}.mdbprint td.c{text-align:center}
 @media print{#mdbWrap{display:none!important}}
+body.ro #bSave,body.ro #kNew,body.ro #xlUp,body.ro #xlDn,body.ro #xlTpl,body.ro #colSet,body.ro #xlIn,body.ro #evAdd,body.ro #mAdd,body.ro #gSave,body.ro [data-t=set],body.ro [data-aadd],body.ro [data-adel],body.ro [data-atpl],body.ro [data-ed^=ksave],body.ro [data-ed^=save],body.ro [data-ed^=del],body.ro [data-ed^=kdel],body.ro [data-act=edit],body.ro [data-act=saveEv],body.ro .roh{display:none!important}
+body.ro .sy{cursor:default}
+.tr.th[data-kk],.cs[data-kk],.tb tr[data-kk]{cursor:pointer}
 </style>
 </head>
 <body>
@@ -164,7 +167,7 @@ table.kv{border-collapse:collapse;width:100%;font-size:13px}table.kv th{width:84
  <div class="brand">고객관리 <small>법인컨설팅 고객 Master</small></div><span id="syncChip" class="sy off" title="클릭 : 동기화 설정">잠금</span>
  <div class="tabs" id="tabs"></div><div class="sp"></div>
  <span id="ctMount"></span>
- <button class="btn" id="bSave" title="지금 저장 (GitHub 비공개 저장소 동기화)">저장</button><button class="btn" id="bAlert">오늘 알림</button><button class="btn" id="bHelp">사용안내</button><button class="btn" id="bPrint">인쇄</button><button class="btn" id="bPrintAll">전체인쇄</button><button class="btn" id="bLock">나가기</button><a class="btn" href="crm_admin.html" style="text-decoration:none">관리</a>
+ <button class="btn" id="bSave" title="지금 저장 (GitHub 비공개 저장소 동기화)">저장</button><button class="btn" id="bAlert">오늘 알림</button><button class="btn" id="bHelp">사용안내</button><button class="btn" id="bPrint">인쇄</button><button class="btn" id="bPrintAll">전체인쇄</button><button class="btn" id="bLock">나가기</button>
 </div>
 <main>
 <!-- 1. 오늘 -->
@@ -230,7 +233,7 @@ table.kv{border-collapse:collapse;width:100%;font-size:13px}table.kv th{width:84
    <div class="fbar" style="margin-top:6px"><button class="btn" id="gSave">ID 저장</button><button class="btn pri" disabled title="통합 구현 후 활성화">구글 연결</button><span class="mu" style="font-size:12px">연동이 번거로우면 : 설정 없이 자체 캘린더만 사용 가능(이 화면의 일정 입력 기능)</span></div></div>
   <div class="card"><h3>2. 기준정보 <small>드롭다운 항목 관리</small></h3>
    <div class="kv"><dt>고객등급</dt><dd>A, B, C, D</dd><dt>구분</dt><dd>개척, 지인, 소개, 기존, 기타</dd><dt>진행현황</dt><dd>검토, 착수, 진행, 클로징, 중단, Drop</dd><dt>상품종류</dt><dd>종신, 정기, 건강, 연금, 저축, 상해, 기타</dd><dt>보험사</dt><dd>삼성생명, 삼성화재, 한화생명, 교보생명, DB손보, 기타</dd><dt>컨설팅 테마</dt><dd>정관, 인증·특허, 정책자금, 인사노무, 세무·재무, 가업승계, 리스크보장</dd></div>
-   <div class="note">항목 관리는 상단 [관리](crm_admin.html)에서 함. 컨설팅 테마·재무 신호 기준 등이 이 화면에 반영됨</div></div>
+   <div class="note">항목 관리는 관리용 화면에서 함. 컨설팅 테마·재무 신호 기준 등이 이 화면에 반영됨</div></div>
   <div class="card"><h3>3. 보험나이 기준</h3><div style="font-size:13.5px">계약일 현재 만 나이에서 6개월 미만 끝수는 버리고 6개월 이상 끝수는 1년으로 계산함. 근거 : <a class="lk" href="https://www.law.go.kr/행정규칙/보험업감독업무시행세칙" target="_blank" rel="noopener">보험업감독업무시행세칙 별표 15 표준약관 제21조(보험나이 등)</a>. 상품별 가입가능나이는 <a class="lk" href="../Prod/Prod_Age.html">Prod_Age.html</a>과 연결함</div></div>
   <div class="card"><h3>4. 데이터 · 보안</h3><div style="font-size:13.5px">1. 저장 : GitHub 비공개 저장소 SLGFC-data의 crm-data.json (상단 상태표시 클릭 시 동기화 설정)<br>2. 토큰이 없으면 이 브라우저에만 저장되며, 엑셀 다운로드로 정기 백업함<br>3. 휴대폰 : 홈화면 추가(PWA) 시 앱처럼 실행함</div></div>
  </div>
@@ -244,7 +247,7 @@ table.kv{border-collapse:collapse;width:100%;font-size:13px}table.kv th{width:84
 <script src="../contacts.js"></script>
 <script src="crm_defaults.js"></script>
 <script>
-(function(){'use strict';
+(function(){'use strict';var RO=true;
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var nl=function(s){return esc(s).replace(/\n/g,'<br>')};
@@ -360,7 +363,7 @@ function rToday(){
  $('#tdSub').textContent=fmt(TODAY);
  $('#tdList').innerHTML=(vov.length?gh('지연일정',vov)+sortE(vov).map(function(e){return evRow(e,1)}).join(''):'')+(vtd.length?gh('오늘일정',vtd)+sortE(vtd).map(function(e){return evRow(e,0)}).join(''):'<div class="mu" style="padding:8px">오늘 일정 없음</div>');
  $('#wkList').innerHTML=gh('금주',vwk)+sortE(vwk).map(function(e){return evRow(e,1)}).join('')+gh('다음주',vnx)+sortE(vnx).map(function(e){return evRow(e,1)}).join('');
- var need=[];C.forEach(function(c){var r=[],ks=K.filter(function(k){return k.cid===c.id&&k.issue&&k.st!=='클로징'&&k.st!=='Drop'});if(ks.length)r.push('이슈 : '+ks[0].issue);var gap=-diff(lastC(c));if(gap>=30&&(c.lv==='A'||c.lv==='B'))r.push(c.lv+'등급 '+gap+'일 미접촉');
+ var need=[];C.forEach(function(c){var r=[],ks=K.filter(function(k){return k.cid===c.id&&k.issue&&k.st!=='클로징'&&k.st!=='Drop'});if(ks.length)r.push('이슈 : '+ks[0].issue);var gap=-diff(lastC(c));if(gap>=LONGD&&(c.lv==='A'||c.lv==='B'))r.push(c.lv+'등급 최종접촉 '+gap+'일 경과');
   if(!open.some(function(e){return e.cid===c.id})&&K.some(function(k){return k.cid===c.id&&(k.st==='진행'||k.st==='착수')}))r.push('진행 컨설팅 있으나 예정 일정 없음');if(r.length)need.push([c,r])});
  $('#needList').innerHTML=need.length?need.map(function(n){return '<div class="ev" style="grid-template-columns:28px 1fr"><div>'+lv(n[0].lv)+'</div><div class="t">'+cname(n[0])+'<div class="m" style="display:block">'+n[1].map(function(x,i){return (i+1)+'. '+esc(x)}).join('<br>')+'</div></div></div>'}).join(''):'<div class="mu">해당 없음</div>'}
 
@@ -490,20 +493,21 @@ function rCons(){
   var by={};l.forEach(function(k){(by[k.cid]=by[k.cid]||[]).push(k)});
   var rows=Object.keys(by).map(function(cid){var c=cn(cid),r='<div class="tr grp"><div class="tl2">'+lv(c.lv)+' '+cname(c)+' <span class="ty ty-'+c.kind+'">'+c.kind+'</span></div><div class="tb2">'+todayLn+'</div></div>';
    by[cid].forEach(function(k){var s=kSpan(k),ex=EXP[k.id],hold=(k.st==='중단'||k.st==='Drop'),late=!hold&&s.n&&(k.acts||[]).some(function(a){return !a.ae&&actCmp(a)[0]==='late'});
-    r+='<div class="tr th"><div class="tl2 ind"><span class="ex" data-ex="'+k.id+'">'+(ex?'▾':'▸')+'</span><span class="chip lkt s-검토" data-got="'+k.t+'" data-goc2="'+k.cid+'">'+k.t+'</span> <small class="mu">'+k.t2+'</small> '+st(k.st)+'<div class="sub">'+(s.n?kCmp(k):'Activity 미등록')+'</div></div>'+barPair(s.ps,s.pe,s.as,s.ae,late,k.id)+'</div>';
+    r+='<div class="tr th" data-kk="'+k.id+'"><div class="tl2 ind"><span class="ex" data-ex="'+k.id+'">'+(ex?'▾':'▸')+'</span><span class="chip lkt s-검토" data-got="'+k.t+'" data-goc2="'+k.cid+'">'+k.t+'</span> <small class="mu">'+k.t2+'</small> '+st(k.st)+'<div class="sub">'+(s.n?kCmp(k):'Activity 미등록')+'</div></div>'+barPair(s.ps,s.pe,s.as,s.ae,late,k.id)+'</div>';
     if(ex)(k.acts||[]).forEach(function(a){var cp=actCmp(a);r+='<div class="tr ac"><div class="tl2 ind2">'+esc(a.nm)+' <small class="mu">· '+esc(a.owner)+'</small><div class="sub"><span class="cp '+cp[0]+'">'+cp[1]+'</span></div></div>'+barPair(a.ps,a.pe,a.as,a.ae,!hold&&!a.ae&&cp[0]==='late',k.id)+'</div>'});
    });return r}).join('');
   $('#consBody').innerHTML='<div class="card"><h3>1. 컨설팅 일정표 <small>계획(점선 막대) vs 실행(색 막대) · 세로선 = 오늘 · 실행 막대 선택 시 Activity 관리</small></h3><div class="lgd"><span><i class="pb"></i>계획</span><span><i class="ab"></i>실행 중</span><span><i class="ab dn"></i>완료</span><span><i class="ab lt"></i>계획 초과·지연</span></div><div class="ttw"><div class="tr hdr"><div class="tl2">고객 · 테마 (▸ Activity)</div><div class="tb2">'+months+todayLn+'</div></div>'+rows+'</div></div>'}
- else if(mv==='board'){$('#consBody').innerHTML='<div class="board">'+STS.map(function(s){var a=l.filter(function(k){return k.st===s});return '<div class="col"><h4>'+st(s)+'<span>'+a.length+'</span></h4>'+a.map(function(k){return '<div class="bc" data-kk="'+k.id+'"><b class="lkc" data-goc="'+k.cid+'">'+esc(short(cn(k.cid).name))+'</b><span class="lkt" data-got="'+k.t+'" data-goc2="'+k.cid+'">'+k.t+'</span> · '+k.t2+'<div class="m">'+kCmp(k)+'</div></div>'}).join('')+'</div>'}).join('')+'</div>'}
- else{var h='<div class="card sc"><table class="tb"><thead><tr><th>테마</th><th>고객</th><th>진행</th><th>결과</th><th>향후 관리전략</th></tr></thead><tbody>';
-  l.slice().sort(function(a,b){return a.t<b.t?-1:1}).forEach(function(k){h+='<tr><td class="l"><span class="chip lkt s-검토" data-got="'+k.t+'">'+k.t+'</span><br>'+k.t2+'</td><td class="l">'+cname(cn(k.cid))+'</td><td>'+st(k.st)+'</td><td class="l">'+(nl(k.res)||'-')+'</td><td class="l">'+nl(k.str)+'</td></tr>'});
+ else if(mv==='board'){$('#consBody').innerHTML='<div class="board">'+STS.map(function(s){var a=l.filter(function(k){return k.st===s});return '<div class="col"><h4>'+st(s)+'<span>'+a.length+'</span></h4>'+a.map(function(k){return '<div class="bc" data-kk="'+k.id+'"><b class="lkc" data-goc="'+k.cid+'">'+esc(short(cn(k.cid).name))+'</b><span class="lkt" data-got="'+k.t+'" data-goc2="'+k.cid+'">'+k.t+'</span> · '+k.t2+'<div class="m">'+kCmp(k)+'</div><div class="m">계약연계 : '+ctTxt(k)+'</div></div>'}).join('')+'</div>'}).join('')+'</div>'}
+ else{var h='<div class="card sc"><table class="tb"><thead><tr><th>테마</th><th>고객</th><th>진행</th><th>결과</th><th>향후 관리전략</th><th>계약연계</th></tr></thead><tbody>';
+  l.slice().sort(function(a,b){return a.t<b.t?-1:1}).forEach(function(k){h+='<tr data-kk="'+k.id+'"><td class="l"><span class="chip lkt s-검토" data-got="'+k.t+'">'+k.t+'</span><br>'+k.t2+'</td><td class="l">'+cname(cn(k.cid))+'</td><td>'+st(k.st)+'</td><td class="l">'+(nl(k.res)||'-')+'</td><td class="l">'+nl(k.str)+'</td><td>'+ctTxt(k)+'</td></tr>'});
   $('#consBody').innerHTML=h+'</tbody></table></div>'}}
 function consCard(k){var ev=sortE(E.filter(function(e){return e.kid===k.id})),lk=tlink(k.t),ac=(k.acts||[]).map(function(a){var cp=actCmp(a);return '<span class="cp '+cp[0]+'">'+(a.ae?'✓':a.as?'▶':'○')+'</span> '+esc(a.nm)+' <small class="mu">('+esc(a.owner)+' · '+a.pe.slice(5)+') '+cp[1]+'</small>'}).join('<br>');
- return '<div class="cs s-'+k.st+'"><div class="hd"><b class="lkt" data-got="'+k.t+'" data-goc2="'+k.cid+'">'+k.t+'</b><b> · '+k.t2+'</b>'+st(k.st)+(lk?'<a class="lk" href="'+lk+'">컨설팅 페이지 ▸</a>':'')+'<span class="sp"></span><button class="btn sm noprint" data-kk="'+k.id+'">Activity 관리</button></div><div class="bx"><i>진척</i><span>'+(kCmp(k)||'-')+'</span><i>이슈</i><span>'+(nl(k.issue)||'-')+'</span><i>결과</i><span>'+(nl(k.res)||'-')+'</span><i>향후전략</i><span>'+nl(k.str)+'</span><i>Activity</i><span>'+(ac||'-')+'</span><i>일정</i><span>'+(ev.length?ev.map(function(e){return (e.done?'✓ ':'')+fmt(e.d)+' '+esc(e.tx)}).join('<br>'):'-')+'</span></div></div>'}
+ return '<div class="cs s-'+k.st+'" data-kk="'+k.id+'"><div class="hd"><b class="lkt" data-got="'+k.t+'" data-goc2="'+k.cid+'">'+k.t+'</b><b> · '+k.t2+'</b>'+st(k.st)+(lk?'<a class="lk" href="'+lk+'">컨설팅 페이지 ▸</a>':'')+'<span class="sp"></span><button class="btn sm noprint" data-kk="'+k.id+'">Activity 관리</button></div><div class="bx"><i>진척</i><span>'+(kCmp(k)||'-')+'</span><i>이슈</i><span>'+(nl(k.issue)||'-')+'</span><i>결과</i><span>'+(nl(k.res)||'-')+'</span><i>향후전략</i><span>'+nl(k.str)+'</span><i>Activity</i><span>'+(ac||'-')+'</span><i>계약연계</i><span>'+ctTxt(k)+'</span><i>일정</i><span>'+(ev.length?ev.map(function(e){return (e.done?'✓ ':'')+fmt(e.d)+' '+esc(e.tx)}).join('<br>'):'-')+'</span></div></div>'}
+function ctTxt(k){if(k.ctf)return '<span class="cp late">Failed</span>';if(k.ctd)return fmt(k.ctd)+(diff(k.ctd)<=0?' <span class="cp ok">연계</span>':' <span class="cp">예정</span>');return '-'}
 function kDlg(id){var k=kn(id),c=cn(k.cid);
  var h='<div class="hd">'+lv(c.lv)+'<h3 style="border:0;padding:0">'+cname(c)+' · '+k.t+' <small class="mu">'+k.t2+'</small></h3><span class="sp"></span><button class="x" data-act="close">✕</button></div><div class="bd">';
  h+='<div class="fg"><label class="f"><span>진행현황</span><select data-kf="st" data-k2="'+k.id+'">'+STS.map(function(s){return '<option'+(s===k.st?' selected':'')+'>'+s+'</option>'}).join('')+'</select></label><div class="f"><span>진척 비교</span><div id="kcmp">'+(kCmp(k)||'-')+'</div></div>'+
-  '<label class="f w2"><span>이슈</span><textarea rows="2" data-kf="issue" data-k2="'+k.id+'">'+esc(k.issue)+'</textarea></label><label class="f w2"><span>결과</span><textarea rows="2" data-kf="res" data-k2="'+k.id+'">'+esc(k.res)+'</textarea></label><label class="f w2"><span>향후 관리전략</span><textarea rows="3" data-kf="str" data-k2="'+k.id+'">'+esc(k.str)+'</textarea></label></div>';
+  '<label class="f w2"><span>이슈</span><textarea rows="2" data-kf="issue" data-k2="'+k.id+'">'+esc(k.issue)+'</textarea></label><label class="f w2"><span>결과</span><textarea rows="2" data-kf="res" data-k2="'+k.id+'">'+esc(k.res)+'</textarea></label><label class="f w2"><span>향후 관리전략</span><textarea rows="3" data-kf="str" data-k2="'+k.id+'">'+esc(k.str)+'</textarea></label><div class="f w2"><span>계약연계 <small class="mu">날짜 선택 또는 Failed(계약 실패)</small></span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input type="date" id="kCtd" value="'+esc(k.ctd||'')+'" data-kf="ctd" data-k2="'+k.id+'"><select id="kCtf" data-kf="ctf" data-k2="'+k.id+'"><option value="">Failed 아님</option><option value="Failed"'+(k.ctf?' selected':'')+'>Failed</option></select></div></div></div>';
  h+='<div class="card" style="margin-top:8px"><h3>Activity 계획 · 실행 <small>계획일정은 수정 가능, 실행일은 실적 입력</small></h3><div class="sc"><table class="tb act"><thead><tr><th>Activity</th><th>담당자</th><th>계획 시작</th><th>계획 종료</th><th>실행 시작</th><th>실행 종료</th><th>진행률</th><th>계획 대비</th><th></th></tr></thead><tbody>';
  (k.acts||[]).forEach(function(a){var cp=actCmp(a),f=function(fl,t){return '<input type="'+(t||'text')+'" value="'+esc(a[fl])+'" data-af="'+fl+'" data-k2="'+k.id+'" data-a="'+a.id+'"'+(t==='number'?' min="0" max="100" style="width:56px"':'')+'>'};
   h+='<tr data-aid="'+a.id+'"><td class="l">'+f('nm')+'</td><td><input list="ownL" value="'+esc(a.owner)+'" data-af="owner" data-k2="'+k.id+'" data-a="'+a.id+'"></td><td>'+f('ps','date')+'</td><td>'+f('pe','date')+'</td><td>'+f('as','date')+'</td><td>'+f('ae','date')+'</td><td>'+f('pct','number')+'</td><td class="cpc"><span class="cp '+cp[0]+'">'+cp[1]+'</span></td><td><button class="x" data-adel="'+a.id+'" data-k2="'+k.id+'" title="삭제">✕</button></td></tr>'});
@@ -609,7 +613,7 @@ document.addEventListener('change',function(e){var t=e.target;
  if(t.dataset&&t.dataset.af){var k=kn(t.dataset.k2),a=k.acts.filter(function(z){return z.id===t.dataset.a})[0],af=t.dataset.af,v2=t.value;a[af]=af==='pct'?Math.max(0,Math.min(100,+v2||0)):v2;
   if(af==='pct'&&a.pct>=100){a.ae=a.ae||TODAY;a.as=a.as||a.ae}if(af==='ae'&&v2){a.pct=100;a.as=a.as||v2}if(af==='ae'&&!v2&&a.pct>=100)a.pct=a.as?50:0;
   syncK(k);var row=t.closest('tr'),cp=actCmp(a);['as','ae','pct'].forEach(function(f){var i=row.querySelector('[data-af="'+f+'"]');if(i&&i!==t)i.value=a[f]});row.querySelector('.cpc').innerHTML='<span class="cp '+cp[0]+'">'+cp[1]+'</span>';$('#kcmp').innerHTML=kCmp(k)||'-';render();return}
- if(t.dataset&&t.dataset.kf){var k4=kn(t.dataset.k2);k4[t.dataset.kf]=t.value;if(t.dataset.kf==='st')$('#kcmp').innerHTML=kCmp(k4)||'-';render();return}
+ if(t.dataset&&t.dataset.kf){var k4=kn(t.dataset.k2);k4[t.dataset.kf]=t.value;if(t.dataset.kf==='ctd'&&t.value){k4.ctf='';var s5=$('#kCtf');if(s5)s5.value=''}if(t.dataset.kf==='ctf'&&t.value){k4.ctd='';var d5=$('#kCtd');if(d5)d5.value=''}if(t.dataset.kf==='st')$('#kcmp').innerHTML=kCmp(k4)||'-';render();return}
  if(t.id==='xlIn'){if(t.files[0])xlImport(t.files[0]);t.value='';return}
  if(t.dataset&&t.dataset.done){var ev=EV().filter(function(z){return z.id===t.dataset.done})[0];if(ev&&ev.act){var kk9=kn(ev.kid),a9=kk9.acts.filter(function(z){return z.id===ev.act})[0];if(a9.ae){a9.ae='';a9.pct=a9.as?50:0}else{a9.ae=TODAY;a9.as=a9.as||TODAY;a9.pct=100}}else E.forEach(function(z){if(z.id===t.dataset.done)z.done=t.checked});render();return}
 
@@ -686,7 +690,7 @@ function mig(d){var o2={C:[],K:[],E:[]},SM={'준비중':'검토','제안중':'�
  return o2}
 
 /* ---------- 저장 · 동기화 ---------- */
-var MD={};
+var MD={},LONGD=30;
 function snap(){return JSON.stringify({C:C,K:K,E:E,M:MD})}
 function setData(d){C.length=0;K.length=0;E.length=0;Object.keys(MD).forEach(function(k){delete MD[k]});Object.keys(d.M||{}).forEach(function(k){MD[k]=d.M[k]});(d.C||[]).forEach(function(c){C.push(normC(c))});(d.K||[]).forEach(function(k){k.acts=k.acts||[];K.push(k)});(d.E||[]).forEach(function(e){E.push(e)});SY.last=snap()}
 function dbEnv(){return {app:'crm',v:2,data:{C:C,K:K,E:E,M:MD},at:new Date().toISOString()}}
@@ -922,7 +926,7 @@ function rCust(){
  var w=mdbWin();
  if(all){$('#mdbWrap').style.display='none';$('#cList').className='';$('#cList').innerHTML='<div class="mdbprint">'+(w?w.MDB.printHtml():'')+'</div>';return}
  $('#cList').innerHTML='';$('#mdbWrap').style.display='';
- if(!f.getAttribute('src')){f.onload=function(){sizeMdb();var x=mdbWin();if(x)x.MDB.refresh()};f.setAttribute('src','crm_mdb.html')}
+ if(!f.getAttribute('src')){f.onload=function(){sizeMdb();var x=mdbWin();if(x)x.MDB.refresh()};f.setAttribute('src','crm_mdb.html?ro=1')}
  sizeMdb();if(w)w.MDB.refresh()}
 window.addEventListener('resize',sizeMdb);
 /* 인쇄 : Master DB 탭은 럽맘형 인쇄 창(항목 선택·용지 방향), 전체인쇄·브라우저 인쇄는 표를 본문에 풀어 인쇄 */
@@ -937,6 +941,44 @@ function mdbHooks(){
   flushSave().then(function(){toast(SY.dirty?'저장 대기 중':($('#syncChip').className.indexOf('err')>=0?'저장 실패 : 동기화 설정을 확인해야 함':'GitHub에 저장됨'),3000)},function(e){toast('저장 실패 : '+(e&&e.message||e),4500)})};
  var pb=$('#bPrint');
  pb.onclick=function(){if(cur==='cust'&&!CS&&mdbWin()){mdbWin().MDB.openPrint();return}document.body.classList.remove('all');window.print()}}
+
+/* ===================== 조회 전용(crm.html) : 저장·수정 차단 ===================== */
+LS_SY2='crm2.sync.ro';
+function ghPut(){return Promise.reject(new Error('조회 전용 화면에서는 저장할 수 없음'))}
+function markDirty(){}
+function tick(){}
+function flushSave(){return Promise.resolve()}
+function roMsg(){toast('조회 전용 화면에서는 수정할 수 없음 : 수정은 관리용 화면(crm_admin.html)에서 함')}
+function custEd(){roMsg()}
+function edSave(){roMsg()}
+function edDel(){roMsg()}
+function consAdd(){roMsg()}
+function consSave(){roMsg()}
+function consDel(){roMsg()}
+function evForm(){roMsg()}
+function xlImport(){roMsg()}
+function xlTemplate(){roMsg()}
+function xlExport(){roMsg()}
+function colDlg(){roMsg()}
+function unlock(){SY.on=true;
+ if(!SY.cfg.tok){SY.on=false;return Promise.reject(new Error('조회용 토큰을 입력해야 함'))}
+ return ghGet().then(function(rem){if(!rem){SY.on=false;throw new Error('저장소 또는 파일을 찾을 수 없음 : 저장소 이름과 토큰의 저장소 선택을 확인하세요.')}
+  SY.sha=rem.sha;setData(readEnv(rem.env));setChip('ok');return 'remote'})}
+function syDlg(){toast('조회 전용 화면 : 동기화 설정은 없음')}
+var _roShow=showLock;
+showLock=function(msg){_roShow(msg);
+ var b=$('#lkDemo');if(b)b.remove();
+ var s=$('#lock .lsub');if(s)s.textContent='조회 전용 화면임. 관리자가 알려준 조회용 토큰(읽기 전용)을 입력하면 고객 DB를 불러옴. 수정·저장은 할 수 없음.';
+ var sp=$('#lock .f span');if(sp)sp.innerHTML='조회용 토큰 <small class="mu">(Contents 읽기 전용)</small>';
+ var ft=$('#lock .lfoot');if(ft)ft.textContent='※ 고객 개인정보 포함 자료이므로 외부 유출 금지. 토큰은 타인에게 전달하지 말 것.'};
+var _roChip=setChip;
+setChip=function(st,msg){_roChip(st,st==='ok'?'조회 전용':(st==='err'?'오류':msg))};
+/* 입력창 잠금 : 필터·검색은 제외하고 자료 입력란만 읽기 전용 처리 */
+function roLock(){$$('button').forEach(function(b){if(/^\+/.test(b.textContent.trim())&&b.style.display!=='none')b.style.display='none'});$$('input[data-kf],textarea[data-kf],select[data-kf],input[data-k2],textarea[data-k2],select[data-k2],input[data-ce],select[data-ce],input[data-af],select[data-af],input[data-wf],select[data-wf],input[data-cv],input[data-num],input[data-kk],select[data-kk]').forEach(function(el){if(!el.disabled){el.disabled=true}})}
+new MutationObserver(roLock).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',function(e){var t=e.target;
+ if(t.closest('[data-aadd],[data-adel],[data-atpl],[data-ed^="ksave"],[data-ed^="save"],[data-ed^="del"],[data-ed^="kdel"],[data-act="edit"],[data-act="saveEv"],[data-act="colSave"],[data-act="colReset"],#kNew,#bSave,#xlUp,#xlDn,#xlTpl')){e.preventDefault();e.stopImmediatePropagation();roMsg()}},true);
+document.body.classList.add('ro');
 
 function open_(h){open(h)}
 function render(){({today:rToday,cal:rCal,cust:rCust,cons:rCons,dash:rDash,set:function(){}})[cur]()}

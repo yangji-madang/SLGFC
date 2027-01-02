@@ -467,6 +467,8 @@ const SRC4 = ['개척', '소개', '지인', '기타'];
 const GUIDE = {
   '업력': ['조회일 기준 자동계산', ''], '대표나이': ['조회일 기준 자동계산', ''], '보험나이': ['조회일 기준 자동계산', ''], '나이': ['조회일 기준 자동계산', ''],
   '시·군·구': ['주소기준으로 자동 추출\n- 광역시는 광역시\n  예)서울.인천.부산.대구 등\n- 기타 도는 시단위\n  예)경기 성남 → 성남시', ''],
+  '최종접촉일': ['To Do 장기 미접촉(30일 이상) 판단 기준일', ''],
+  '진행내용': ['줄바꿈 입력 가능\n열 너비를 끌어 크게 조정', ''],
   '등급': ['', 'A\nB\nC\nD'], '유형': ['', '법인\n개인사업자'], '대표유형': ['', '단독\n공동\n각자'], '접촉채널': ['', '개척\n소개\n지인\n기타'],
   '매출': ['직전년 이전의 실적을 입력하는 팝업을 만들고\n년도별 항목입력기능 및 표시', '(백만원)'],
   '연구소': ['해당사항 있으면 Y만 선택하고\n없으면 공란', 'Y'],
@@ -498,7 +500,7 @@ const COLSPEC = {
     T('대표유형', 'select', 88, { opts: ['단독', '공동', '각자'] }), T('대표이름', 'text', 96, { hl: true }), T('성별', 'select', 62, { opts: ['남', '여'] }),
     T('대표님연락처', 'phone', 124, { hl: true }), T('생년월일', 'birth', 94, { hl: true }), T('대표나이', 'age', 80, { calc: true, hl: true }), T('보험나이', 'insage', 90, { calc: true, hl: true }),
     T('주소', 'text', 270, { area: true, wrap: true, hl: true }), T('시·군·구', 'region', 104, { calc: true }),
-    T('최초접촉', 'date', 100), T('접촉채널', 'select', 90, { opts: SRC4 }),
+    T('최초접촉', 'date', 100), T('최종접촉일', 'date', 100), T('진행내용', 'text', 280, { area: true, wrap: true }), T('접촉채널', 'select', 90, { opts: SRC4 }),
     T('매출', 'fin', 96, { fi: 3 }), T('영업이익', 'fin', 96, { fi: 4 }), T('당기순이익', 'fin', 100, { fi: 5 }), T('이익잉여금', 'fin', 100, { fi: 6 }), T('가지급금', 'fin', 96, { fi: 8 }),
     T('연구소', 'select', 72, YN), T('벤처', 'select', 66, YN), T('이노비즈', 'select', 80, YN), T('메인비즈', 'select', 80, YN), T('여성기업', 'select', 80, YN), T('특허', 'select', 66, YN),
     T('기타', 'text', 140, { area: true, wrap: true }), T('대출', 'text', 120, { area: true, wrap: true }), T('보증', 'text', 120, { area: true, wrap: true }),
@@ -508,7 +510,7 @@ const COLSPEC = {
     T('등급', 'select', 62, { opts: ['A', 'B', 'C', 'D'] }), T('고객명', 'text', 150, { area: true, wrap: true, hl: true }), T('성별', 'select', 62, { opts: ['남', '여'] }),
     T('대표님연락처', 'phone', 124, { hl: true }), T('생년월일', 'birth', 94, { hl: true }), T('나이', 'age', 70, { calc: true, hl: true }), T('보험나이', 'insage', 90, { calc: true, hl: true }),
     T('주소', 'text', 270, { area: true, wrap: true, hl: true }), T('시·군·구', 'region', 104, { calc: true }),
-    T('최초접촉', 'date', 100), T('접촉채널', 'select', 90, { opts: SRC4 }), T('계약내용', 'text', 260, { area: true, wrap: true })
+    T('최초접촉', 'date', 100), T('최종접촉일', 'date', 100), T('진행내용', 'text', 280, { area: true, wrap: true }), T('접촉채널', 'select', 90, { opts: SRC4 }), T('계약내용', 'text', 260, { area: true, wrap: true })
   ].concat(EXC(), MYC(null, ['종신', '건강', '실손', '저축'], false))
 };
 const FLAGS = ['연구소', '벤처', '이노비즈', '메인비즈', '여성기업', '특허'];
@@ -555,6 +557,7 @@ const BIND = {
   '생년월일': { g: r => birthOf(r), s: (r, v) => { if (ds === 'G'){ repM(r).birth = f2b(v); PAR.syncKey(r); } else r.birth = f2b(v); } },
   '주소': { g: r => r.addr || '', s: (r, v) => { r.addr = v; const p = regionParts(v); if (v && !p.bad){ r.sido = p.sido; r.sgg = p.sgg; } } },
   '최초접촉': { g: r => r.first || '', s: (r, v) => { r.first = v; } },
+  '최종접촉일': { g: r => r.last || '', s: (r, v) => { r.last = v; } },
   '접촉채널': { g: r => r.src || '', s: (r, v) => { r.src = v; } },
   '기타': { g: r => (r.flags || {})['기타'] || '', s: (r, v) => { (r.flags || (r.flags = {}))['기타'] = v; r.cert = certText(r); } }
 };
@@ -2389,6 +2392,18 @@ gridEl.addEventListener('click', e => {
 }, true);
 $('#bSet').onclick = () => { renderDrawer(); drawer.classList.toggle('on'); };
 $('#fileX').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) readXlsx(f); };
+const RO = /[?&]ro=1/.test(location.search);
+if (RO){
+  document.body.classList.add('ro');
+  const nop = function(){}, anop = async function(){};
+  startCellEdit = nop; openPick = nop; openForm = nop; delRow = anop; moveRowBy = nop; openColMenu = nop; openColForm = nop;
+  addCol = anop; delCol = anop; editOpts = anop; editLongCell = nop; openPaste = nop; openFin = nop; ctAdd = anop; ctDel = anop; save = nop;
+  $('#bAdd').onclick = nop; $('#bUp').onclick = nop; $('#bDown').onclick = nop; $('#bTpl').onclick = nop;
+  document.addEventListener('paste', e => { e.stopImmediatePropagation(); e.preventDefault(); }, true);
+  const st = document.createElement('style');
+  st.textContent = '#bAdd,#bUp,#bDown,#bTpl,#bSet,#bFmt,#bScr,#syncChip,#drawer,td.act .ib:not([data-sa=tog]),td.act button[data-sa=cadd],td.act button[data-sa=cdel],.cm,.rg{display:none!important}td.ce,td.sel{cursor:default!important}th.act.ed{font-size:0!important}th.act.ed::after{content:\'계약\';font-size:13px}';
+  document.head.appendChild(st);
+}
 loadDs('G'); $('#asof').value = state.asOf; render(); updTabs();
 })();
 </script>
