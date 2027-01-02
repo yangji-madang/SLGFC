@@ -1114,14 +1114,22 @@ evRow=function(e,showDate){var c=cn(e.cid),x=evAct(e);
 /* ===================== 기준정보 컨설팅 테마 ↔ 기존 컨설팅 테마 맞추기 ===================== */
 function thSync(oldK){if(mjIsRO())return;var keys=Object.keys(THEMES),cnt={};
  K.forEach(function(k){if(keys.indexOf(k.t)<0)cnt[k.t]=(cnt[k.t]||0)+1});
- var orph=Object.keys(cnt);if(!orph.length){toast('기존 컨설팅 테마가 모두 기준정보와 일치함');return}
+ var orph=Object.keys(cnt);if(!orph.length){thSync2(true);return}
  function guess(o){var i=(oldK||[]).indexOf(o);if(i>-1&&oldK.length===keys.length&&keys[i])return keys[i];
   var m=keys.filter(function(n){return n.indexOf(o)>-1||o.indexOf(n)>-1});return m.length===1?m[0]:''}
  open('<div class="hd"><h3 style="border:0;padding:0">기존 컨설팅 테마를 기준정보에 맞추기</h3><span class="sp"></span><button class="x" data-act="close">✕</button></div><div class="bd"><p class="mu" style="margin:0 0 8px;font-size:12.5px">기준정보에 없는 테마로 등록된 컨설팅입니다. 바꿀 테마를 선택한 뒤 [적용]을 누르세요. 선택하지 않은 항목은 그대로 둡니다.</p><table class="tb"><thead><tr><th>기존 테마(건수)</th><th>기준정보 테마로 변경</th></tr></thead><tbody>'+orph.map(function(o,i){var g=guess(o);return '<tr><td class="l"><b>'+esc(o)+'</b> ('+cnt[o]+'건)</td><td class="l"><select data-thm="'+esc(o)+'"><option value="">변경 안 함</option>'+keys.map(function(n){return '<option'+(n===g?' selected':'')+'>'+esc(n)+'</option>'}).join('')+'</select></td></tr>'}).join('')+'</tbody></table></div><div class="ft"><button class="btn" data-act="close">닫기</button><button class="btn pri" data-thapply="1">적용</button></div>')}
 document.addEventListener('click',function(e){var t=e.target;
  if(t.closest&&t.closest('[data-thsync]')){thSync(null);return}
  if(t.closest&&t.closest('[data-thapply]')){var mp={};[].forEach.call(document.querySelectorAll('#dlg select[data-thm]'),function(s){if(s.value)mp[s.dataset.thm]=s.value});
-  var n=0;K.forEach(function(k){if(mp[k.t]){k.t=mp[k.t];n++}});close();initFilters();render();toast(n?n+'건의 컨설팅 테마를 변경함':'변경한 항목 없음')}});
+  var n=0;K.forEach(function(k){if(mp[k.t]){k.t=mp[k.t];n++}});close();initFilters();render();toast(n?n+'건의 컨설팅 테마를 변경함':'변경한 항목 없음');setTimeout(function(){thSync2(false)},80);return}
+ if(t.closest&&t.closest('[data-th2apply]')){var m2={};[].forEach.call(document.querySelectorAll('#dlg select[data-th2]'),function(s){if(s.value)m2[s.dataset.th2]=s.value});var n2=0;K.forEach(function(k){var key=k.t+'\u0001'+k.t2;if(m2[key]){k.t2=m2[key];n2++}});close();render();toast(n2?n2+'건의 세부 제목을 변경함':'변경한 항목 없음')}});
+
+/* 2단계 : 세부 제목(t2)이 기준정보의 해당 테마 세부 항목에 없는 컨설팅 */
+function thSync2(manual){var det=function(t){return (THEMES[t]||[])};var g={},c={};
+ K.forEach(function(k){var L=det(k.t);if(!L.length||L.indexOf(k.t2)>-1)return;var key=k.t+'\u0001'+k.t2;g[key]=[k.t,k.t2];c[key]=(c[key]||0)+1});
+ var ks=Object.keys(g);if(!ks.length){if(manual)toast('기존 컨설팅 테마·세부 제목이 모두 기준정보와 일치함');return}
+ function guess(t,o){var m=det(t).filter(function(n){return n.indexOf(o)>-1||o.indexOf(n)>-1});return m.length===1?m[0]:''}
+ open('<div class="hd"><h3 style="border:0;padding:0">기존 컨설팅 세부 제목을 기준정보에 맞추기</h3><span class="sp"></span><button class="x" data-act="close">✕</button></div><div class="bd"><p class="mu" style="margin:0 0 8px;font-size:12.5px">테마는 맞지만 세부 제목이 기준정보의 해당 테마 세부 항목에 없는 컨설팅입니다. 바꿀 세부 제목을 선택한 뒤 [적용]을 누르세요. 선택하지 않은 항목은 그대로 둡니다.</p><table class="tb"><thead><tr><th>테마</th><th>기존 세부 제목(건수)</th><th>기준정보 세부 항목으로 변경</th></tr></thead><tbody>'+ks.map(function(key){var t=g[key][0],o=g[key][1],s=guess(t,o);return '<tr><td class="l"><b>'+esc(t)+'</b></td><td class="l">'+esc(o||'(없음)')+' ('+c[key]+'건)</td><td class="l"><select data-th2="'+esc(key)+'"><option value="">변경 안 함</option>'+det(t).map(function(n){return '<option'+(n===s?' selected':'')+'>'+esc(n)+'</option>'}).join('')+'</select></td></tr>'}).join('')+'</tbody></table></div><div class="ft"><button class="btn" data-act="close">닫기</button><button class="btn pri" data-th2apply="1">적용</button></div>')}
 
 /* ===================== 조회 전용(crm.html) : 저장·수정 차단 ===================== */
 LS_SY2='crm2.sync.ro';
