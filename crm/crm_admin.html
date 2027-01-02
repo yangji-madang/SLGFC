@@ -529,7 +529,7 @@ function kDlg(id){var k=kn(id),c=cn(k.cid);
   '<label class="f w2"><span>이슈</span><textarea rows="2" data-kf="issue" data-k2="'+k.id+'">'+esc(k.issue)+'</textarea></label><label class="f w2"><span>결과</span><textarea rows="2" data-kf="res" data-k2="'+k.id+'">'+esc(k.res)+'</textarea></label><label class="f w2"><span>향후 관리전략</span><textarea rows="3" data-kf="str" data-k2="'+k.id+'">'+esc(k.str)+'</textarea></label><div class="f w2"><span>계약연계 <small class="mu">날짜 선택 또는 Failed(계약 실패)</small></span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input type="date" id="kCtd" value="'+esc(k.ctd||'')+'" data-kf="ctd" data-k2="'+k.id+'"><select id="kCtf" data-kf="ctf" data-k2="'+k.id+'"><option value="">Failed 아님</option><option value="Failed"'+(k.ctf?' selected':'')+'>Failed</option></select></div></div></div>';
  h+='<div class="card" style="margin-top:8px"><h3>Activity 계획 · 실행 <small>계획일정은 수정 가능, 실행일은 실적 입력</small></h3><div class="sc"><table class="tb act"><thead><tr><th>Activity</th><th>담당자</th><th>계획 시작</th><th>계획 종료</th><th>실행 시작</th><th>실행 종료</th><th>진행률</th><th>계획 대비</th><th></th></tr></thead><tbody>';
  (k.acts||[]).forEach(function(a){var cp=actCmp(a),f=function(fl,t){return '<input type="'+(t||'text')+'" value="'+esc(a[fl])+'" data-af="'+fl+'" data-k2="'+k.id+'" data-a="'+a.id+'"'+(t==='number'?' min="0" max="100" style="width:56px"':'')+'>'};
-  h+='<tr data-aid="'+a.id+'"><td class="l">'+f('nm')+'</td><td><select data-af="owner" data-k2="'+k.id+'" data-a="'+a.id+'">'+ownOpts(a.owner)+'</select></td><td>'+f('ps','date')+'</td><td>'+f('pe','date')+'</td><td>'+f('as','date')+'</td><td>'+f('ae','date')+'</td><td>'+f('pct','number')+'</td><td class="cpc"><span class="cp '+cp[0]+'">'+cp[1]+'</span></td><td><button class="x" data-adel="'+a.id+'" data-k2="'+k.id+'" title="삭제">✕</button></td></tr><tr class="amr"><td colspan="9" class="l"><div class="amh"><b>내용</b><span class="mu">줄바꿈 가능 · 모서리를 끌어 크기 조절</span></div><textarea class="memo" rows="2" data-af="memo" data-k2="'+k.id+'" data-a="'+a.id+'" placeholder="'+esc(a.nm)+' 진행 내용·메모">'+esc(a.memo||'')+'</textarea></td></tr>'});
+  h+='<tr data-aid="'+a.id+'"><td class="l">'+f('nm')+'</td><td><input list="ownL" value="'+esc(a.owner)+'" placeholder="담당자 입력" autocomplete="off" data-af="owner" data-k2="'+k.id+'" data-a="'+a.id+'"></td><td>'+f('ps','date')+'</td><td>'+f('pe','date')+'</td><td>'+f('as','date')+'</td><td>'+f('ae','date')+'</td><td>'+f('pct','number')+'</td><td class="cpc"><span class="cp '+cp[0]+'">'+cp[1]+'</span></td><td><button class="x" data-adel="'+a.id+'" data-k2="'+k.id+'" title="삭제">✕</button></td></tr><tr class="amr"><td colspan="9" class="l"><div class="amh"><b>내용</b><span class="mu">줄바꿈 가능 · 모서리를 끌어 크기 조절</span></div><textarea class="memo" rows="2" data-af="memo" data-k2="'+k.id+'" data-a="'+a.id+'" placeholder="'+esc(a.nm)+' 진행 내용·메모">'+esc(a.memo||'')+'</textarea></td></tr>'});
  h+='</tbody></table></div><datalist id="ownL">'+OWN.map(function(o){return '<option value="'+o+'">'}).join('')+'</datalist><div class="fbar" style="margin-top:6px"><button class="btn sm" data-aadd="'+k.id+'">+ Activity 추가</button><button class="btn sm" data-atpl="'+k.id+'">'+k.t+' 표준 Activity 적용</button><span class="mu" style="font-size:12px">진행률 100% 또는 실행 종료일 입력 시 완료 처리 · 변경 즉시 반영</span></div></div></div><div class="ft"><button class="btn danger" data-ed="kdel:'+k.id+'">컨설팅 삭제</button><button class="btn" data-ed="khelp:'+k.id+'">도움말</button><span class="sp"></span><button class="btn" data-goc="'+c.id+'">고객 정보 ▸</button><button class="btn pri" data-act="close">닫기</button></div>';
  open(h,1)}
 
@@ -1086,14 +1086,13 @@ var _cnSelf=cn;cn=function(id){return id==='SELF'?SELFC:_cnSelf(id)};
 var _gcSelf=goCust;goCust=function(id){if(id==='SELF'){toast('Self Theme은 실제 고객이 아닌 내부 테마관리용임');return}_gcSelf(id)};
 
 
-/* Activity 담당자 : 항상 전체 목록이 보이는 선택 목록(기본 윤현철·오선미) + 직접 입력 */
-function ownOpts(cur){var L=OWN.slice();if(cur&&L.indexOf(cur)<0)L.push(cur);
- return L.map(function(o){return '<option'+(o===cur?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'<option value="__new">직접입력</option>'}
-document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.matches&&t.matches('select[data-af="owner"]'))t.dataset.prev=t.value},true);
-document.addEventListener('change',function(e){var t=e.target;if(!(t&&t.matches&&t.matches('select[data-af="owner"]'))||t.value!=='__new')return;
- var n=(prompt('담당자 이름을 직접 입력하세요')||'').trim();
- if(!n){t.value=t.dataset.prev||t.options[0].value;e.stopImmediatePropagation();return}
- var o=document.createElement('option');o.textContent=n;t.insertBefore(o,t.lastChild);t.value=n},true);
+/* Activity 담당자 : 입력하는 글자로 기준정보(Setting 2. 담당자 목록)의 이름을 찾아 연결하고, 없으면 입력한 글자 그대로 저장 */
+/* 칸을 누르면 현재 값을 잠시 비워 전체 목록이 보이게 하고(현재 값은 흐린 글씨로 표시), 입력 없이 나가면 원래 값으로 복원 */
+document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.matches&&t.matches('input[data-af="owner"]')&&!t.disabled){t.dataset.prev=t.value;t.placeholder=t.value||'담당자 입력';t.value=''}},true);
+document.addEventListener('focusout',function(e){var t=e.target;if(t&&t.matches&&t.matches('input[data-af="owner"]')&&t.value===''&&t.dataset.prev!==undefined){t.value=t.dataset.prev}},true);
+document.addEventListener('change',function(e){var t=e.target;if(!(t&&t.matches&&t.matches('input[data-af="owner"]')))return;
+ var v=t.value.trim();t.value=v;if(!v||OWN.indexOf(v)>-1)return;
+ var m=OWN.filter(function(o){return o.indexOf(v)>-1});if(m.length===1)t.value=m[0]},true);
 
 
 function open_(h){open(h)}
