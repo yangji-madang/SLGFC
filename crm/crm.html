@@ -171,6 +171,8 @@ body.ro .sy{cursor:default}
 @media print{.crz{display:none}}
 .mjh{display:flex;align-items:center;gap:8px;margin:2px 0 4px}.mjh b{font-size:13.5px}#mjBand{border:1px solid #d9c9a3;background:#fffaf0;border-radius:6px;padding:5px 9px;margin:0 0 8px}.mjr{font-size:13px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;padding:1px 2px;border-radius:3px}.mjr:hover{background:#fdf1d6}.mjr.mu{cursor:default}.mjr.mu:hover{background:none}.mjs{color:#b7791f;margin-right:4px}.mjn{color:var(--mut)}.cal .e.mj{background:#fdecc8;color:#7a4d00;border-left:3px solid #d99a1e}
 @media print{#mjBand{background:#fff;break-inside:avoid}.mjr{white-space:normal;overflow:visible}}
+.ktt{background:#fff3b0;color:#0b3d91;font-weight:800;padding:1px 7px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.7}
+@media print{.ktt{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -508,7 +510,7 @@ function rCons(){
   var by={};l.forEach(function(k){(by[k.cid]=by[k.cid]||[]).push(k)});
   var rows=Object.keys(by).map(function(cid){var c=cn(cid),r='<div class="tr grp"><div class="tl2">'+lv(c.lv)+' <b class="lkc" data-cadd="'+c.id+'" title="컨설팅 등록">'+cname(c)+'</b> <span class="ty ty-'+c.kind+'">'+c.kind+'</span></div><div class="tb2">'+todayLn+'</div></div>';
    by[cid].forEach(function(k){var s=kSpan(k),ex=EXP[k.id],hold=(k.st==='중단'||k.st==='Drop'),late=!hold&&s.n&&(k.acts||[]).some(function(a){return !a.ae&&actCmp(a)[0]==='late'});
-    r+='<div class="tr th" data-kk="'+k.id+'"><div class="tl2 ind"><span class="ex" data-ex="'+k.id+'">'+(ex?'▾':'▸')+'</span><span class="chip s-검토">'+k.t+'</span> <small class="mu">'+k.t2+'</small> '+st(k.st)+'<div class="sub">'+(s.n?kCmp(k):'Activity 미등록')+'</div></div>'+barPair(s.ps,s.pe,s.as,s.ae,late,k.id)+'</div>';
+    r+='<div class="tr th" data-kk="'+k.id+'"><div class="tl2 ind"><span class="ex" data-ex="'+k.id+'">'+(ex?'▾':'▸')+'</span><span class="ktt">'+k.t+(k.t2?' · '+k.t2:'')+'</span> '+st(k.st)+'<div class="sub">'+(s.n?kCmp(k):'Activity 미등록')+'</div></div>'+barPair(s.ps,s.pe,s.as,s.ae,late,k.id)+'</div>';
     if(ex)(k.acts||[]).forEach(function(a){var cp=actCmp(a);r+='<div class="tr ac"><div class="tl2 ind2">'+esc(a.nm)+' <small class="mu">· '+esc(a.owner)+'</small><div class="sub"><span class="cp '+cp[0]+'">'+cp[1]+'</span>'+(a.memo?'<div class="amemo">'+nl(a.memo)+'</div>':'')+'</div></div>'+barPair(a.ps,a.pe,a.as,a.ae,!hold&&!a.ae&&cp[0]==='late',k.id)+'</div>'});
    });return r}).join('');
   $('#consBody').innerHTML='<div class="card"><h3>1. 컨설팅 일정표 <small>계획(점선 막대) vs 실행(색 막대) · 세로선 = 오늘 · 실행 막대 선택 시 Activity 관리</small></h3><div class="lgd"><span><i class="pb"></i>계획</span><span><i class="ab"></i>실행 중</span><span><i class="ab dn"></i>완료</span><span><i class="ab lt"></i>계획 초과·지연</span></div><div class="ttw'+(ppd?' tsx':'')+'"><div class="ttin" style="'+(tw?'min-width:calc(var(--tlw,250px) + '+tw+'px)':'')+'"><div class="tr hdr"><div class="tl2">고객 · 테마 (▸ Activity)</div><div class="tb2">'+months+todayLn+'</div></div>'+rows+'</div></div></div>';var tw9=$('#consBody .ttw');if(tw9&&ppd)tw9.scrollLeft=Math.max(0,250+pos(0)/100*tw-tw9.clientWidth*0.4)}
