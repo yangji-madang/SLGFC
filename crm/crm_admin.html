@@ -331,7 +331,7 @@ var short=function(n){return n.replace('(예시) ','')};
 /* ---------- Activity · 계획/실행 ---------- */
 function addD(s,n){var d=pd(s);return iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()+n))}
 var TPL={'정관':['현재 정관 입수','정관 분석','분석결과 보고','개정정관 제안 및 완료','등기'],'인증·특허':['요건 진단','서류 준비','신청·접수','심사 대응','인증 취득'],'정책자금':['요건 진단','사업계획서 작성','신청·접수','심사 대응','자금 실행'],'인사노무':['현행 규정 입수','쟁점 분석','개정안 제안','시행·신고'],'세무·재무':['재무 현황 분석','시뮬레이션','대표 보고','실행'],'가업승계':['주식가치 평가','승계 구조 설계','대표·가족 협의','증여·신탁 실행'],'리스크보장':['보장 분석','설계·제안','청약·완료']};
-var OWN=['본인','세무사','노무사','변리사','고객사 담당','기타'];
+var OWN=['윤현철','오선미','본인','세무사','노무사','변리사','고객사 담당','기타'];
 function tplActs(k,s0,e0){var nm=TPL[tplKey(k.t)]||['착수','진행','완료'],n=nm.length,len=Math.max(e0-s0,n*2),step=len/n;
  return nm.map(function(x,i){return {id:k.id+'_'+i+'_'+Date.now()%1e5,nm:x,owner:i%3===0?'본인':i%3===1?'고객사 담당':(k.t==='인사노무'?'노무사':(k.t==='세무·재무'||k.t==='가업승계')?'세무사':'본인'),ps:off(Math.round(s0+step*i)),pe:off(Math.round(s0+step*(i+1))-1),as:'',ae:'',pct:0}})}
 K.forEach(function(k){var s0=diff(k.start),e0=diff(k.due);k.acts=tplActs(k,s0,e0);var n=k.acts.length,done=k.st==='클로징'?n:k.st==='진행'?Math.floor(n/2):k.st==='중단'?Math.min(2,n-1):k.st==='Drop'?1:0,run=(k.st==='진행'||k.st==='착수')?done:-1;
