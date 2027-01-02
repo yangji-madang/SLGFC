@@ -200,7 +200,8 @@
        "label": "고객/일정관리",
        "url": "https://yangji-madang.github.io/SLGFC/crm/crm.html",
        "tags": [],
-       "pin": false
+       "pin": false,
+       "scope": "p2"
       }
      ],
      "scope": "p2"
@@ -907,6 +908,6 @@
   },
   "bg": "kms_bg_20261128083137.jpg",
   "bgY": 62,
-  "theme": "wine"
+  "theme": "brown"
  }
 }
