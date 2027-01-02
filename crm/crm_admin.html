@@ -371,15 +371,16 @@ function st(s){return s?'<span class="chip s-'+s+'">'+s+'</span>':''}
 function ddch(d){var n=diff(d);if(n===0)return '<span class="dd today">오늘</span>';if(n<0)return '<span class="dd over">D+'+(-n)+'</span>';return '<span class="dd'+(n<=3?' hot':'')+'">D-'+n+'</span>'}
 function evRow(e,showDate){var c=cn(e.cid),k=e.kid?kn(e.kid):null;
  return '<div class="ev'+(e.done?' done':'')+'"><input type="checkbox" data-done="'+e.id+'"'+(e.done?' checked':'')+(e.src==='실행'?' disabled':'')+'><div class="t">'+cname(c)+' '+esc(e.tx)+'<div class="m">'+(showDate?'<span>'+fmt(e.d)+'</span>':'')+(e.tm?'<span>'+e.tm+'</span>':'')+(k?tchip(k):'')+'<span class="src'+(e.src==='구글'?' g':'')+'">'+e.src+'</span></div></div><div>'+(e.done?'':ddch(e.d))+'</div></div>'}
+function runT(e){return e.src==='계획'&&!e.done&&e.ds&&e.ds<TODAY&&e.d>TODAY}
 function sortE(a){return a.slice().sort(function(x,y){return (x.d+(x.tm||'99'))<(y.d+(y.tm||'99'))?-1:1})}
 function weekRange(base){var d=pd(base),s=new Date(d.getFullYear(),d.getMonth(),d.getDate()-d.getDay());return [iso(s),iso(new Date(s.getFullYear(),s.getMonth(),s.getDate()+6))]}
 
 /* ---------- 오늘 ---------- */
 function rToday(){
  var open=EV().filter(function(e){return !e.done}),w=weekRange(TODAY),nw=weekRange(off(7));
- var td=open.filter(function(e){return e.d===TODAY}),ov=open.filter(function(e){return e.d<TODAY}),wk=open.filter(function(e){return e.d>TODAY&&e.d<=w[1]}),nx=open.filter(function(e){return e.d>=nw[0]&&e.d<=nw[1]});
+ var td=open.filter(function(e){return e.d===TODAY||runT(e)}),ov=open.filter(function(e){return e.d<TODAY}),wk=open.filter(function(e){return e.d>TODAY&&e.d<=w[1]&&!runT(e)}),nx=open.filter(function(e){return e.d>=nw[0]&&e.d<=nw[1]});
  /* 표시용 : 완료 항목도 취소선으로 남김(오늘·금주·다음주, 지난 일정은 이번주 시작일부터) */
- var vtd=EV().filter(function(e){return e.d===TODAY}),vov=EV().filter(function(e){return e.d<TODAY&&!e.done}),vwk=EV().filter(function(e){return e.d>TODAY&&e.d<=w[1]}),vnx=EV().filter(function(e){return e.d>=nw[0]&&e.d<=nw[1]});
+ var vtd=EV().filter(function(e){return e.d===TODAY||runT(e)}),vov=EV().filter(function(e){return e.d<TODAY&&!e.done}),vwk=EV().filter(function(e){return e.d>TODAY&&e.d<=w[1]&&!runT(e)}),vnx=EV().filter(function(e){return e.d>=nw[0]&&e.d<=nw[1]});
  var cnt=function(a){return a.filter(function(e){return !e.done}).length+'/'+a.length};
  var run=K.filter(function(k){return k.st==='진행'||k.st==='착수'}).length,iss=K.filter(function(k){return k.issue&&k.st!=='클로징'&&k.st!=='Drop'}).length;
  $('#kpis').innerHTML=[['red','지연 일정',ov.length,'cal'],['blue','오늘 일정',td.length,'cal'],['amb','금주 · 다음주',wk.length+' · '+nx.length,'cal'],['','진행·착수 컨설팅 / 이슈',run+' / '+iss,'cons']].map(function(a){return '<div class="kpi '+a[0]+'" data-t="'+a[3]+'"><b>'+a[2]+'</b><span>'+a[1]+'</span></div>'}).join('');
@@ -657,7 +658,7 @@ $('#bPrint').onclick=function(){document.body.classList.remove('all');window.pri
 $('#bPrintAll').onclick=function(){document.body.classList.add('all');var cb=cur;['today','cal','cons','cust','dash'].forEach(function(t){$('#p-'+t).classList.add('on');cur=t;render()});window.print();document.body.classList.remove('all');cur=cb;go(cb)};
 
 $('#bAlert').onclick=alertPop;
-function alertPop(){var open=EV().filter(function(e){return !e.done}),w=weekRange(TODAY),nw=weekRange(off(7)),g=function(a,b){return sortE(open.filter(function(e){return e.d>=a&&e.d<=b}))},ov=open.filter(function(e){return e.d<TODAY}),td=g(TODAY,TODAY),wk=g(off(1),w[1]),nx=g(nw[0],nw[1]);
+function alertPop(){var open=EV().filter(function(e){return !e.done}),w=weekRange(TODAY),nw=weekRange(off(7)),g=function(a,b){return sortE(open.filter(function(e){return e.d>=a&&e.d<=b}))},ov=open.filter(function(e){return e.d<TODAY}),td=sortE(open.filter(function(e){return e.d===TODAY||runT(e)})),wk=g(off(1),w[1]).filter(function(e){return !runT(e)}),nx=g(nw[0],nw[1]);
  var sec=function(t,a){return '<div class="daygrp">'+t+' <b>'+a.length+'</b></div>'+(a.map(function(e){return evRow(e,1)}).join('')||'<div class="mu" style="padding:2px 8px;font-size:12.5px">없음</div>')};
  open_('<div class="hd"><h3 style="border:0;padding:0">일정 알림 · '+fmt(TODAY)+'</h3><span class="sp"></span><button class="x" data-act="close">✕</button></div><div class="bd">'+sec('지연일정',ov)+sec('오늘일정',td)+sec('금주',wk)+sec('다음주',nx)+'</div><div class="ft"><button class="btn pri" data-act="close">확인</button></div>')}
 
