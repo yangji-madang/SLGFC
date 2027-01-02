@@ -185,6 +185,7 @@ body.ro .sy{cursor:default}
 .cal .e .co,.cal2 .e .co,.ev .t .lkc{color:#1d4ed8}.cal2 .e.pl .co,.cal2 .e.mj .co{color:#1d4ed8}
 @media print{.cal2 .mb{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .cal2 .e{display:block;font-size:11px;line-height:1.25;border-radius:3px;padding:0 3px;overflow:hidden}.cal2 .e{white-space:nowrap;text-overflow:ellipsis}.cal2 .e .tx{font-weight:400}
+.cal2 .e.mj{background:#fdecc8;color:#7a4d00;border-left:3px solid #d99a1e;font-weight:700}
 </style>
 </head>
 <body>
@@ -1153,7 +1154,7 @@ function calMonth(){var cb=$('#calBody');if(!cb)return;var d=pd(cd),first=new Da
  var h='<div class="cal2"><div class="cwh">'+WD.map(function(w){return '<div class="h">'+w+'</div>'}).join('')+'</div>';
  for(var wk=0;wk<6;wk++){var w0=iso(new Date(start.getFullYear(),start.getMonth(),start.getDate()+wk*7)),w1=iso(new Date(start.getFullYear(),start.getMonth(),start.getDate()+wk*7+6));
   var segs=[];bars.forEach(function(b){if(b.a>w1||b.b<w0)return;var a=b.a<w0?w0:b.a,z=b.b>w1?w1:b.b;segs.push({a:dcol(w0,a),b:dcol(w0,z),cl:b.a<w0,cr:b.b>w1,o:b})});
-  segs.sort(function(x,y){return (y.o.mj-x.o.mj)||(x.a-y.a)||((y.b-y.a)-(x.b-x.a))});
+  var sk=function(s){var e=s.o.e;return e?(cn(e.cid).name||'')+'|'+(e.kid||''):''};segs.sort(function(x,y){var a=sk(x),b=sk(y);return (y.o.mj-x.o.mj)||(x.a-y.a)||(a<b?-1:a>b?1:0)||((y.b-y.a)-(x.b-x.a))});
   var lanes=[];segs.forEach(function(s){var L=0;while(lanes[L]!==undefined&&lanes[L]>=s.a)L++;lanes[L]=s.b;s.l=L});
   var nl=lanes.length;
   h+='<div class="wk2" data-w0="'+w0+'">';
