@@ -1106,7 +1106,8 @@ document.addEventListener('change',function(e){var t=e.target;if(!(t&&t.matches&
    선택일 : 1행 회사명 · 컨설팅테마 · 진행상태 / 2행 Activity · 담당자 */
 function evAct(e){var k=e.kid?kn(e.kid):null;if(!k)return null;var a=e.act?(k.acts||[]).filter(function(x){return x.id===e.act})[0]:null;return a?{k:k,a:a}:null}
 function evFull(e){var x=evAct(e),c=short(cn(e.cid).name);return x?[c,x.k.t,x.a.nm,x.a.owner].filter(Boolean).join(' · ')+(e.span?' ('+mjMD(e.span[0])+'~'+mjMD(e.span[1])+')':''):c+' '+e.tx}
-function evChip(e){var x=evAct(e),c='<b class="co">'+esc(short(cn(e.cid).name))+'</b>';
+function co4(n){n=short(n).replace(/\(주\)|㈜|주식회사|\(유\)|\(사\)/g,'').trim();return Array.from(n).slice(0,4).join('')}
+function evChip(e){var x=evAct(e),c='<b class="co">'+esc(co4(cn(e.cid).name))+'</b>';
  if(!x)return c+'<span class="tx"> '+esc(e.tx)+'</span>';
  return c+'<span class="tx"> · '+[x.k.t,x.a.nm,x.a.owner].filter(Boolean).map(esc).join(' · ')+'</span>'}
 var _evRow0=evRow;
