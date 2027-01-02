@@ -348,7 +348,7 @@ function actCmp(a){var d;if(a.ae){d=diff(a.ae)-diff(a.pe);return d>0?['late','�
  if(a.as){d=0-diff(a.pe);return d>0?['late','진행 · '+d+'일 지연']:['run','진행 중 · 마감 D-'+(-d)]}
  d=0-diff(a.ps);return d>0?['late','시작 '+d+'일 지연']:['plan',d===0?'오늘 시작 예정':'예정 · 시작 D-'+(-d)]}
 function kCmp(k){var s=kSpan(k);if(!s.n)return '';var d=s.pct-s.pp,late=(k.st==='중단'||k.st==='Drop')?0:(k.acts||[]).filter(function(a){return !a.ae&&actCmp(a)[0]==='late'}).length;return '<span class="cmp">실행 '+s.pct+'% / 계획 '+s.pp+'%</span> <span class="'+(d<0?'neg':'pos')+'">'+(d>0?'+':'')+d+'%p</span>'+(late?' <span class="chip lt">지연 '+late+'</span>':'')}
-function EV(){var o=E.slice();K.forEach(function(k){if(k.st==='Drop')return;(k.acts||[]).forEach(function(a){o.push({id:'a'+a.id,d:a.pe,tm:'',cid:k.cid,kid:k.id,st:k.st,tx:'[계획] '+a.nm+' · 담당 '+a.owner,done:!!a.ae,src:'계획',act:a.id});if(a.ae)o.push({id:'r'+a.id,d:a.ae,tm:'',cid:k.cid,kid:k.id,st:k.st,tx:'[실행] '+a.nm+' 완료',done:true,src:'실행',act:a.id})})});return o}
+function EV(){var o=E.slice();K.forEach(function(k){if(k.st==='Drop')return;(k.acts||[]).forEach(function(a){o.push({id:'a'+a.id,d:a.pe,tm:'',cid:k.cid,kid:k.id,st:k.st,tx:'[계획] '+a.nm+' · 담당 '+a.owner,done:!!a.ae,src:'계획',act:a.id,ds:a.ps});if(a.ae)o.push({id:'r'+a.id,d:a.ae,tm:'',cid:k.cid,kid:k.id,st:k.st,tx:'[실행] '+a.nm+' 완료',done:true,src:'실행',act:a.id,ds:a.as||a.ae})})});return o}
 function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on')},2600)}
 function gh(l,a){var o=a.filter(function(e){return !e.done}).length,d=a.length-o;return '<div class="daygrp">'+l+' <b>'+o+'</b>'+(d?' <small class="mu">· 완료 '+d+'</small>':'')+'</div>'}
 /* ---------- 탭 ---------- */
@@ -1100,7 +1100,7 @@ document.addEventListener('change',function(e){var t=e.target;if(!(t&&t.matches&
    달력 칸 : 회사명 · 컨설팅테마 · Activity · 담당자
    선택일 : 1행 회사명 · 컨설팅테마 · 진행상태 / 2행 Activity · 담당자 */
 function evAct(e){var k=e.kid?kn(e.kid):null;if(!k)return null;var a=e.act?(k.acts||[]).filter(function(x){return x.id===e.act})[0]:null;return a?{k:k,a:a}:null}
-function evFull(e){var x=evAct(e),c=short(cn(e.cid).name);return x?[c,x.k.t,x.a.nm,x.a.owner].filter(Boolean).join(' · '):c+' '+e.tx}
+function evFull(e){var x=evAct(e),c=short(cn(e.cid).name);return x?[c,x.k.t,x.a.nm,x.a.owner].filter(Boolean).join(' · ')+(e.span?' ('+mjMD(e.span[0])+'~'+mjMD(e.span[1])+')':''):c+' '+e.tx}
 function evChip(e){var x=evAct(e),c=esc(short(cn(e.cid).name));
  if(!x)return c+'<span class="tx"> '+esc(e.tx)+'</span>';
  return c+'<span class="tx"> · '+[x.k.t,x.a.nm,x.a.owner].filter(Boolean).map(esc).join(' · ')+'</span>'}
@@ -1108,7 +1108,7 @@ var _evRow0=evRow;
 evRow=function(e,showDate){var c=cn(e.cid),x=evAct(e);
  if(!x)return _evRow0(e,showDate);
  var k=x.k,a=x.a;
- return '<div class="ev'+(e.done?' done':'')+'"><input type="checkbox" data-done="'+e.id+'"'+(e.done?' checked':'')+(e.src==='실행'?' disabled':'')+'><div class="t"><div class="evl1">'+cname(c)+' · <b class="lkt" data-got="'+esc(k.t)+'" data-goc2="'+k.cid+'" title="컨설팅 탭으로 이동">'+esc(k.t)+'</b> · '+st(k.st)+'</div><div class="evl2">'+esc(a.nm)+(a.owner?' · '+esc(a.owner):'')+(e.src==='실행'?' <span class="src">실행 완료</span>':'')+'</div>'+(showDate||e.tm?'<div class="m">'+(showDate?'<span>'+fmt(e.d)+'</span>':'')+(e.tm?'<span>'+e.tm+'</span>':'')+'</div>':'')+'</div><div>'+(e.done?'':ddch(e.d))+'</div></div>'};
+ return '<div class="ev'+(e.done?' done':'')+'"><input type="checkbox" data-done="'+e.id+'"'+(e.done?' checked':'')+(e.src==='실행'?' disabled':'')+'><div class="t"><div class="evl1">'+cname(c)+' · <b class="lkt" data-got="'+esc(k.t)+'" data-goc2="'+k.cid+'" title="컨설팅 탭으로 이동">'+esc(k.t)+'</b> · '+st(k.st)+'</div><div class="evl2">'+esc(a.nm)+(a.owner?' · '+esc(a.owner):'')+(e.span?' <span class="src">'+mjMD(e.span[0])+'~'+mjMD(e.span[1])+'</span>':'')+(e.src==='실행'?' <span class="src">실행 완료</span>':'')+'</div>'+(showDate||e.tm?'<div class="m">'+(showDate?'<span>'+fmt(e.d)+'</span>':'')+(e.tm?'<span>'+e.tm+'</span>':'')+'</div>':'')+'</div><div>'+(e.done?'':ddch(e.d))+'</div></div>'};
 
 
 /* ===================== 기준정보 컨설팅 테마 ↔ 기존 컨설팅 테마 맞추기 ===================== */
@@ -1130,6 +1130,14 @@ function thSync2(manual){var det=function(t){return (THEMES[t]||[])};var g={},c=
  var ks=Object.keys(g);if(!ks.length){if(manual)toast('기존 컨설팅 테마·세부 제목이 모두 기준정보와 일치함');return}
  function guess(t,o){var m=det(t).filter(function(n){return n.indexOf(o)>-1||o.indexOf(n)>-1});return m.length===1?m[0]:''}
  open('<div class="hd"><h3 style="border:0;padding:0">기존 컨설팅 세부 제목을 기준정보에 맞추기</h3><span class="sp"></span><button class="x" data-act="close">✕</button></div><div class="bd"><p class="mu" style="margin:0 0 8px;font-size:12.5px">테마는 맞지만 세부 제목이 기준정보의 해당 테마 세부 항목에 없는 컨설팅입니다. 바꿀 세부 제목을 선택한 뒤 [적용]을 누르세요. 선택하지 않은 항목은 그대로 둡니다.</p><table class="tb"><thead><tr><th>테마</th><th>기존 세부 제목(건수)</th><th>기준정보 세부 항목으로 변경</th></tr></thead><tbody>'+ks.map(function(key){var t=g[key][0],o=g[key][1],s=guess(t,o);return '<tr><td class="l"><b>'+esc(t)+'</b></td><td class="l">'+esc(o||'(없음)')+' ('+c[key]+'건)</td><td class="l"><select data-th2="'+esc(key)+'"><option value="">변경 안 함</option>'+det(t).map(function(n){return '<option'+(n===s?' selected':'')+'>'+esc(n)+'</option>'}).join('')+'</select></td></tr>'}).join('')+'</tbody></table></div><div class="ft"><button class="btn" data-act="close">닫기</button><button class="btn pri" data-th2apply="1">적용</button></div>')}
+
+
+/* ===================== Calendar : 기간(시작~종료)이 있는 Activity는 기간 내 모든 날짜에 표시 ===================== */
+/* 계획 = 계획 시작일~종료일, 실행 = 실행 시작일~종료일. 기간 표시가 너무 길어지지 않도록 최대 92일까지만 펼침 */
+var _fEspan=fE;fE=function(){var out=[];
+ _fEspan().forEach(function(e){var s=e.ds;if(!s||s>=e.d||diff(e.d)-diff(s)>92){out.push(e);return}
+  for(var d=s;d<=e.d;){var c=Object.assign({},e,{d:d,span:[s,e.d]});out.push(c);var p=pd(d);d=iso(new Date(p.getFullYear(),p.getMonth(),p.getDate()+1))}});
+ return out};
 
 
 function open_(h){open(h)}
