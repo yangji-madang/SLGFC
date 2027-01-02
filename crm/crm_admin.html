@@ -212,7 +212,7 @@ body.ro .sy{cursor:default}
   <select id="fC"></select><select id="fT"></select><select id="fS"></select><select id="fSrc"><option value="">출처 전체</option><option>자체</option><option>구글</option><option>계획</option><option>실행</option></select><input type="search" id="fQ" placeholder="키워드 검색 (고객·내용)">
   <button class="btn sm" id="fReset">초기화</button> <label class="chk" style="margin-left:8px;font-size:13px"><input type="checkbox" id="fDone" checked> 완료 일정 표시</label>
  </div>
- <div class="grid g2" id="calWrap" style="grid-template-columns:5fr minmax(200px,1fr)">
+ <div class="grid g2" id="calWrap" style="grid-template-columns:10fr minmax(260px,3fr)">
   <div class="card"><h3 id="calH">1. 일정 보기</h3><div id="calBody"></div></div>
   <div class="card"><h3 id="dayH">2. 선택일 일정</h3><div id="dayList"></div></div>
  </div>
@@ -412,7 +412,7 @@ function rCal(){
  }
  $('#calBody').innerHTML=h;$('#calH').textContent='1. '+{month:'월간',week:'주간',day:'일간',list:'고객별'}[cv]+' 보기';
  $('#dayH').textContent='2. 선택일 '+fmt(sel);$('#dayList').innerHTML=(by[sel]||[]).length?sortE(by[sel]).map(function(e){return evRow(e,0)}).join(''):'<div class="mu" style="padding:6px">일정 없음. 날짜 선택 후 [+ 일정 입력] 사용</div>';
- $('#calWrap').style.gridTemplateColumns=(cv==='month')?'5fr minmax(200px,1fr)':'1fr';$('#calWrap').style.display=(cv==='month')?'':'block';$('#dayH').parentNode.style.display=(cv==='month')?'':'none'}
+ $('#calWrap').style.gridTemplateColumns=(cv==='month')?'10fr minmax(260px,3fr)':'1fr';$('#calWrap').style.display=(cv==='month')?'':'block';$('#dayH').parentNode.style.display=(cv==='month')?'':'none'}
 function shift(n){var d=pd(cd);if(cv==='month')d=new Date(d.getFullYear(),d.getMonth()+n,1);else if(cv==='week')d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+7*n);else d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);cd=iso(d);rCal()}
 
 /* ---------- 이동 · 공통 조각 ---------- */
@@ -1060,7 +1060,7 @@ function optDL(){return '<datalist id="insL">'+optGet('ins').map(function(x){ret
 function optTxt(k){if(k==='th'){var t=optGet('th');return Object.keys(t).map(function(n){return n+' : '+(t[n]||[]).join(', ')}).join('\n')}return optGet(k).join('\n')}
 function optRender(){var b=$('#optBox');if(!b||b.contains(document.activeElement))return;var ro=mjIsRO();
  b.innerHTML=OPTDEF.map(function(d,i){var k=d[0],rows=Math.max(3,Math.min(9,(k==='th'?Object.keys(optGet('th')).length:optGet(k).length)+1));
-  return '<div class="opr"><div class="opl"><b>'+(i+1)+') '+d[1]+'</b></div><div class="opb"><textarea data-opk="'+k+'" rows="'+rows+'"'+(ro?' disabled':'')+'>'+esc(optTxt(k))+'</textarea><div class="mu opn">'+d[3]+'</div>'+(ro?'':'<div class="opa noprint"><button class="btn sm pri" data-opsave="'+k+'">저장</button><button class="btn sm" data-opreset="'+k+'">기본값으로</button></div>')+'</div></div>'}).join('')+
+  return '<div class="opr"><div class="opl"><b>'+(i+1)+') '+d[1]+'</b></div><div class="opb"><textarea data-opk="'+k+'" rows="'+rows+'"'+(ro?' disabled':'')+'>'+esc(optTxt(k))+'</textarea><div class="mu opn">'+d[3]+'</div>'+(ro?'':'<div class="opa noprint"><button class="btn sm pri" data-opsave="'+k+'">저장</button><button class="btn sm" data-opreset="'+k+'">기본값으로</button>'+(k==='th'?'<button class="btn sm" data-thsync="1">기존 컨설팅 테마 맞추기</button>':'')+'</div>')+'</div></div>'}).join('')+
   '<div class="note">'+(ro?'항목 변경은 관리용 화면(crm_admin.html)에서 함':'한 줄에 항목 하나씩 입력 후 [저장]. 변경 내용은 고객 DB와 함께 저장되어 조회 화면에도 반영됨')+'</div>'}
 var _renderOpt=render;render=function(){_renderOpt.apply(this,arguments);optRender()};
 var _sdOpt=setData;setData=function(d){_sdOpt.apply(this,arguments);applyOpt();try{initFilters()}catch(e){}};
@@ -1070,13 +1070,13 @@ document.addEventListener('click',function(e){var s=e.target.closest('[data-opsa
  var k=(s||r).dataset[s?'opsave':'opreset'];MD.OPT=MD.OPT||{};
  if(r){delete MD.OPT[k];applyOpt();if(k==='th'){try{applyThemes()}catch(x){}}optMdb();initFilters();render();toast('기본값으로 되돌림');return}
  var ta=document.querySelector('#optBox [data-opk="'+k+'"]'),lines=ta.value.split('\n').map(function(x){return x.trim()}).filter(Boolean),name=OPTDEF.filter(function(d){return d[0]===k})[0][1];
- if(k==='th'){var T={},bad='';lines.forEach(function(l){var p=l.split(':'),n=p[0].trim();if(!n||bad)return;if(T[n]){bad='테마 "'+n+'"이(가) 중복됨';return}T[n]=p.slice(1).join(':').split(',').map(function(x){return x.trim()}).filter(Boolean)});
+ if(k==='th'){var oldK=Object.keys(optGet('th')),T={},bad='';lines.forEach(function(l){var p=l.split(':'),n=p[0].trim();if(!n||bad)return;if(T[n]){bad='테마 "'+n+'"이(가) 중복됨';return}T[n]=p.slice(1).join(':').split(',').map(function(x){return x.trim()}).filter(Boolean)});
   if(bad){alert(bad);return}if(!Object.keys(T).length){alert('컨설팅 테마를 1개 이상 입력해 주세요.');return}MD.OPT.th=T}
  else{var seen={},dup=lines.filter(function(x){if(seen[x])return true;seen[x]=1;return false});
   if(dup.length){alert(name+' : "'+dup[0]+'" 항목이 중복됨');return}if(!lines.length){alert(name+' 항목을 1개 이상 입력해 주세요.');return}
   if(k==='sts'&&lines.indexOf('Drop')<0){alert('진행현황에는 Drop 항목이 반드시 있어야 합니다.');return}
   MD.OPT[k]=lines}
- applyOpt();optMdb();initFilters();render();toast(name+' 저장함')});
+ applyOpt();optMdb();initFilters();render();toast(name+' 저장함');if(k==='th')setTimeout(function(){thSync(oldK)},60)});
 applyOpt();optRender();
 
 
@@ -1109,6 +1109,19 @@ evRow=function(e,showDate){var c=cn(e.cid),x=evAct(e);
  if(!x)return _evRow0(e,showDate);
  var k=x.k,a=x.a;
  return '<div class="ev'+(e.done?' done':'')+'"><input type="checkbox" data-done="'+e.id+'"'+(e.done?' checked':'')+(e.src==='실행'?' disabled':'')+'><div class="t"><div class="evl1">'+cname(c)+' · <b class="lkt" data-got="'+esc(k.t)+'" data-goc2="'+k.cid+'" title="컨설팅 탭으로 이동">'+esc(k.t)+'</b> · '+st(k.st)+'</div><div class="evl2">'+esc(a.nm)+(a.owner?' · '+esc(a.owner):'')+(e.src==='실행'?' <span class="src">실행 완료</span>':'')+'</div>'+(showDate||e.tm?'<div class="m">'+(showDate?'<span>'+fmt(e.d)+'</span>':'')+(e.tm?'<span>'+e.tm+'</span>':'')+'</div>':'')+'</div><div>'+(e.done?'':ddch(e.d))+'</div></div>'};
+
+
+/* ===================== 기준정보 컨설팅 테마 ↔ 기존 컨설팅 테마 맞추기 ===================== */
+function thSync(oldK){if(mjIsRO())return;var keys=Object.keys(THEMES),cnt={};
+ K.forEach(function(k){if(keys.indexOf(k.t)<0)cnt[k.t]=(cnt[k.t]||0)+1});
+ var orph=Object.keys(cnt);if(!orph.length){toast('기존 컨설팅 테마가 모두 기준정보와 일치함');return}
+ function guess(o){var i=(oldK||[]).indexOf(o);if(i>-1&&oldK.length===keys.length&&keys[i])return keys[i];
+  var m=keys.filter(function(n){return n.indexOf(o)>-1||o.indexOf(n)>-1});return m.length===1?m[0]:''}
+ open('<div class="hd"><h3 style="border:0;padding:0">기존 컨설팅 테마를 기준정보에 맞추기</h3><span class="sp"></span><button class="x" data-act="close">✕</button></div><div class="bd"><p class="mu" style="margin:0 0 8px;font-size:12.5px">기준정보에 없는 테마로 등록된 컨설팅입니다. 바꿀 테마를 선택한 뒤 [적용]을 누르세요. 선택하지 않은 항목은 그대로 둡니다.</p><table class="tb"><thead><tr><th>기존 테마(건수)</th><th>기준정보 테마로 변경</th></tr></thead><tbody>'+orph.map(function(o,i){var g=guess(o);return '<tr><td class="l"><b>'+esc(o)+'</b> ('+cnt[o]+'건)</td><td class="l"><select data-thm="'+esc(o)+'"><option value="">변경 안 함</option>'+keys.map(function(n){return '<option'+(n===g?' selected':'')+'>'+esc(n)+'</option>'}).join('')+'</select></td></tr>'}).join('')+'</tbody></table></div><div class="ft"><button class="btn" data-act="close">닫기</button><button class="btn pri" data-thapply="1">적용</button></div>')}
+document.addEventListener('click',function(e){var t=e.target;
+ if(t.closest&&t.closest('[data-thsync]')){thSync(null);return}
+ if(t.closest&&t.closest('[data-thapply]')){var mp={};[].forEach.call(document.querySelectorAll('#dlg select[data-thm]'),function(s){if(s.value)mp[s.dataset.thm]=s.value});
+  var n=0;K.forEach(function(k){if(mp[k.t]){k.t=mp[k.t];n++}});close();initFilters();render();toast(n?n+'건의 컨설팅 테마를 변경함':'변경한 항목 없음')}});
 
 
 function open_(h){open(h)}
