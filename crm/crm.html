@@ -184,6 +184,7 @@ body.ro .sy{cursor:default}
 .wk2 .mb{z-index:2;margin:1px 2px;cursor:pointer;min-width:0}.wk2 .mb.cl{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0}.wk2 .mb.cr{border-top-right-radius:0;border-bottom-right-radius:0;margin-right:0}
 .cal .e .co,.cal2 .e .co,.ev .t .lkc{color:#1d4ed8}.cal2 .e.pl .co,.cal2 .e.mj .co{color:#1d4ed8}
 @media print{.cal2 .mb{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.cal2 .e{display:block;font-size:11px;line-height:1.25;border-radius:3px;padding:0 3px;overflow:hidden}.cal2 .e.one{white-space:nowrap;text-overflow:ellipsis}.cal2 .e .tx{font-weight:400}
 </style>
 </head>
 <body>
@@ -1158,7 +1159,7 @@ function calMonth(){var cb=$('#calBody');if(!cb)return;var d=pd(cd),first=new Da
   h+='<div class="wk2" data-w0="'+w0+'">';
   for(var c=0;c<7;c++){var x=new Date(start.getFullYear(),start.getMonth(),start.getDate()+wk*7+c),k=iso(x);
    h+='<div class="c2'+(x.getMonth()!==d.getMonth()?' o':'')+(k===TODAY?' td':'')+(k===sel?' sel':'')+'" data-day="'+k+'" style="grid-column:'+(c+1)+';grid-row:1/span '+(1+nl)+'"></div><span class="n2'+(c===0?' sun':'')+(x.getMonth()!==d.getMonth()?' o':'')+'" data-day="'+k+'" style="grid-column:'+(c+1)+';grid-row:1">'+x.getDate()+'</span>'}
-  segs.forEach(function(s){var o=s.o,st='grid-column:'+(s.a+1)+'/'+(s.b+2)+';grid-row:'+(s.l+2),cls='mb e'+(s.cl?' cl':'')+(s.cr?' cr':'');
+  segs.forEach(function(s){var o=s.o,st='grid-column:'+(s.a+1)+'/'+(s.b+2)+';grid-row:'+(s.l+2),cls='mb e'+(s.cl?' cl':'')+(s.cr?' cr':'')+(s.a===s.b&&!s.cl&&!s.cr?' one':'');
    if(o.mj){h+='<span class="'+cls+' mj" style="'+st+'" title="'+esc(o.m.t+' : '+mjPer(o.m))+'">★ '+esc(o.m.t)+'</span>';return}
    var e=o.e,kk=e.kid?kn(e.kid):null;
    h+='<span class="'+cls+' s-'+(kk?kk.st:'검토')+(e.done?' dn':'')+(e.src==='계획'?' pl'+(!e.done&&o.b<TODAY?' od':''):e.src==='실행'?' ac':'')+'" style="'+st+'" title="'+esc(evFull(e)+(o.a!==o.b?' ('+mjMD(o.a)+'~'+mjMD(o.b)+')':''))+'">'+(e.src==='계획'?(e.done?'☑ ':'☐ '):e.done?'✓ ':'')+evChip(e)+'</span>'});
