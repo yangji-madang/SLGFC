@@ -747,6 +747,7 @@ function loadDs(d){
     });
   }
   m.cols = m.cols.filter(c => c.key !== '접촉채널(2)');
+  { const O = PAR.M && PAR.M.OPT; if (O && Array.isArray(O.lv) && O.lv.length) m.cols.forEach(c => { if (c.key === '등급') c.opts = O.lv.slice(); }); }
   m.set = Object.assign({}, DEFAULT_SET, m.set || {});
   state.cols = m.cols; state.set = m.set; state.rows = rowsOf(d);
   state.sortKey = ''; state.sortDir = 1;

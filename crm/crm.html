@@ -173,6 +173,8 @@ body.ro .sy{cursor:default}
 @media print{#mjBand{background:#fff;break-inside:avoid}.mjr{white-space:normal;overflow:visible}}
 .ktt{background:#fff3b0;color:#0b3d91;font-weight:800;padding:1px 7px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.7}
 @media print{.ktt{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.opr{display:grid;grid-template-columns:110px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.opr:last-of-type{border-bottom:0}.opl{font-size:13px;padding-top:4px}.opb textarea{width:100%;box-sizing:border-box;font:inherit;font-size:13px;line-height:1.5;padding:5px 7px;border:1px solid #b9c2d3;border-radius:5px;resize:vertical}.opn{font-size:12px;margin-top:2px}.opa{margin-top:4px;display:flex;gap:6px}
+@media print{.opb textarea{border:0;resize:none;background:none;overflow:visible}}
 </style>
 </head>
 <body>
@@ -245,9 +247,7 @@ body.ro .sy{cursor:default}
    <div class="fg" style="margin-top:8px"><label class="f w2"><span>클라이언트 ID <small class="mu">비밀값이 아님 · 이 브라우저에만 저장</small></span><input id="gCid" placeholder="123456789-abc...apps.googleusercontent.com"></label>
    <label class="f"><span>표시할 캘린더(연결 후 목록에서 선택)</span><select disabled><option>고객</option></select></label><label class="f"><span>표시 방식</span><select><option>선택한 캘린더만 표시</option><option>선택한 캘린더만 제외</option></select></label></div>
    <div class="fbar" style="margin-top:6px"><button class="btn" id="gSave">ID 저장</button><button class="btn pri" disabled title="통합 구현 후 활성화">구글 연결</button><span class="mu" style="font-size:12px">연동이 번거로우면 : 설정 없이 자체 캘린더만 사용 가능(이 화면의 일정 입력 기능)</span></div></div>
-  <div class="card"><h3>2. 기준정보 <small>드롭다운 항목 관리</small></h3>
-   <div class="kv"><dt>고객등급</dt><dd>A, B, C, D</dd><dt>구분</dt><dd>개척, 지인, 소개, 기존, 기타</dd><dt>진행현황</dt><dd>검토, 착수, 진행, 클로징, 중단, Drop</dd><dt>상품종류</dt><dd>종신, 정기, 건강, 연금, 저축, 상해, 기타</dd><dt>보험사</dt><dd>삼성생명, 삼성화재, 한화생명, 교보생명, DB손보, 기타</dd><dt>컨설팅 테마</dt><dd>정관, 인증·특허, 정책자금, 인사노무, 세무·재무, 가업승계, 리스크보장</dd></div>
-   <div class="note">항목 관리는 관리용 화면에서 함. 컨설팅 테마·재무 신호 기준 등이 이 화면에 반영됨</div></div>
+  <div class="card"><h3>2. 기준정보 <small>드롭다운 항목 관리</small></h3><div id="optBox"></div></div>
   <div class="card"><h3>3. 보험나이 기준</h3><div style="font-size:13.5px">계약일 현재 만 나이에서 6개월 미만 끝수는 버리고 6개월 이상 끝수는 1년으로 계산함. 근거 : <a class="lk" href="https://www.law.go.kr/행정규칙/보험업감독업무시행세칙" target="_blank" rel="noopener">보험업감독업무시행세칙 별표 15 표준약관 제21조(보험나이 등)</a>. 상품별 가입가능나이는 <a class="lk" href="../Prod/Prod_Age.html">Prod_Age.html</a>과 연결함</div></div>
   <div class="card"><h3>4. 데이터 · 보안</h3><div style="font-size:13.5px">1. 저장 : GitHub 비공개 저장소 SLGFC-data의 crm-data.json (상단 상태표시 클릭 시 동기화 설정)<br>2. 토큰이 없으면 이 브라우저에만 저장되며, 엑셀 다운로드로 정기 백업함<br>3. 휴대폰 : 홈화면 추가(PWA) 시 앱처럼 실행함</div></div>
  </div>
@@ -886,7 +886,7 @@ function edDraw(){var c=ED,corp=c.kind!=='개인',h='<div class="hd"><h3 style="
   if(c.rep!=='단독')h+='<button class="btn sm" data-ed="addrep" style="margin-top:4px">+ 대표 추가</button>';
   var Y=finYears();
   h+='<div class="h3s" style="margin-top:10px">3. 직전 3년 주요재무 <small class="mu">단위 : 백만원</small></div><div class="sc"><table class="tb act"><thead><tr><th>항목</th>'+Y.map(function(y){return '<th>'+y+'</th>'}).join('')+'</tr></thead><tbody>'+FINL.map(function(l,i){return '<tr><th class="rh">'+l+'</th>'+Y.map(function(y){var v=(c.fin&&c.fin[y]&&c.fin[y][i]);return '<td><input type="number" data-wf="'+y+'|'+i+'" value="'+(v===''||v==null?'':v)+'" class="r"></td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'}
- h+='<div class="h3s" style="margin-top:10px">'+(corp?'4':'2')+'. 보험계약현황 <small class="mu">월보험료 단위 : 원</small></div><div class="sc"><table class="tb act"><thead><tr><th>보험사</th><th>상품명</th><th>종류</th><th>납기</th><th>월보험료</th><th>상태</th><th></th></tr></thead><tbody>'+(c.ct||[]).map(function(x,i){var p='ct.'+i+'.';return '<tr><td>'+fi(p+'co')+'</td><td>'+fi(p+'nm')+'</td><td>'+fi(p+'tp')+'</td><td>'+fi(p+'term')+'</td><td><input type="number" data-w="'+p+'pm" data-num="1" value="'+esc(x.pm)+'" class="r"></td><td>'+fs(p+'st',['제안예정','제안중','계약완료','Drop'])+'</td><td><button class="btn sm" data-ed="delct:'+i+'">×</button></td></tr>'}).join('')+'</tbody></table></div><button class="btn sm" data-ed="addct" style="margin-top:4px">+ 계약 추가</button>';
+ h+='<div class="h3s" style="margin-top:10px">'+(corp?'4':'2')+'. 보험계약현황 <small class="mu">월보험료 단위 : 원</small></div><div class="sc"><table class="tb act"><thead><tr><th>보험사</th><th>상품명</th><th>종류</th><th>납기</th><th>월보험료</th><th>상태</th><th></th></tr></thead><tbody>'+(c.ct||[]).map(function(x,i){var p='ct.'+i+'.';return '<tr><td>'+fiL(p+'co','insL')+'</td><td>'+fi(p+'nm')+'</td><td>'+fiL(p+'tp','prodL')+'</td><td>'+fi(p+'term')+'</td><td><input type="number" data-w="'+p+'pm" data-num="1" value="'+esc(x.pm)+'" class="r"></td><td>'+fs(p+'st',['제안예정','제안중','계약완료','Drop'])+'</td><td><button class="btn sm" data-ed="delct:'+i+'">×</button></td></tr>'}).join('')+'</tbody></table></div>'+optDL()+'<button class="btn sm" data-ed="addct" style="margin-top:4px">+ 계약 추가</button>';
  h+='</div><div class="ft">'+(c._new?'':'<button class="btn danger" data-ed="del">고객 삭제</button>')+'<span class="sp"></span><button class="btn" data-ed="cancel">취소</button><button class="btn pri" data-ed="save">저장</button></div>';
  open(h,1)}
 function edSave(){var c=ED;if(!String(c.name||'').trim()){alert('고객명을 입력하세요');return}if(c.kind!=='개인'&&c.est&&!/^\d{4}-\d{2}-\d{2}$/.test(c.est)){alert('개업일은 YYYYMMDD 형식의 올바른 날짜로 입력하세요 (예 : 20160801)');return}
@@ -1038,6 +1038,43 @@ document.addEventListener('click',function(e){var t=e.target;
 function mjShow(id){var m=mjList().filter(function(x){return x.id===id})[0];if(!m)return;
  open('<div class="hd"><h3 style="border:0;padding:0">월간 주요일정</h3><span class="sp"></span><button class="x" data-act="close">✕</button></div><div class="bd"><div class="fg"><div class="f w2"><b>'+esc(m.t)+'</b></div><div class="f w2">'+mjPer(m)+'</div><div class="f w2" style="white-space:pre-wrap">'+esc(m.n||'')+'</div></div></div><div class="ft"><button class="btn" data-act="close">닫기</button></div>')}
 rCal();
+
+/* ===================== Setting 2. 기준정보 : 드롭다운 항목 관리 ===================== */
+/* 저장 위치 : MD.OPT = {lv,src,sts,own,ins,prod,th} → 고객 DB와 함께 동기화됨 */
+var OPT0={lv:LVS.slice(),src:SRCS.slice(),sts:STS.slice(),own:OWN.slice(),ins:['삼성생명','삼성화재','한화생명','교보생명','DB손보','기타'],prod:['종신','정기','건강','연금','저축','상해','기타'],th:null};
+var OPTDEF=[
+ ['lv','고객등급',LVS,'고객 등급(Master DB의 등급 선택 목록에도 반영)'],
+ ['src','구분',SRCS,'고객 구분(개척·소개 등)'],
+ ['sts','진행현황',STS,'컨설팅 진행현황. Drop은 필수(계산·표시 기준). 이름을 바꾸면 기존 컨설팅의 값은 그대로 남음'],
+ ['th','컨설팅 테마',null,'한 줄에 한 테마 : "테마 : 세부1, 세부2" 형식'],
+ ['own','Activity 담당자',OWN,'Activity 담당자 입력 시 제안 목록'],
+ ['ins','보험사',null,'보험계약 입력의 보험사 제안 목록'],
+ ['prod','상품종류',null,'보험계약 입력의 종류 제안 목록']];
+function optGet(k){var O=MD.OPT||{};if(k==='th')return O.th||THEMES;return O[k]||(k==='lv'?OPT0.lv:k==='src'?OPT0.src:k==='sts'?OPT0.sts:k==='own'?OPT0.own:OPT0[k])}
+function optSet(arr,v){arr.length=0;v.forEach(function(x){arr.push(x)})}
+function applyOpt(){var O=MD.OPT||{};optSet(LVS,O.lv||OPT0.lv);optSet(SRCS,O.src||OPT0.src);optSet(STS,O.sts||OPT0.sts);optSet(OWN,O.own||OPT0.own);if(O.th&&Object.keys(O.th).length)THEMES=cloneJ(O.th)}
+function optDL(){return '<datalist id="insL">'+optGet('ins').map(function(x){return '<option value="'+esc(x)+'">'}).join('')+'</datalist><datalist id="prodL">'+optGet('prod').map(function(x){return '<option value="'+esc(x)+'">'}).join('')+'</datalist>'}
+function optTxt(k){if(k==='th'){var t=optGet('th');return Object.keys(t).map(function(n){return n+' : '+(t[n]||[]).join(', ')}).join('\n')}return optGet(k).join('\n')}
+function optRender(){var b=$('#optBox');if(!b||b.contains(document.activeElement))return;var ro=mjIsRO();
+ b.innerHTML=OPTDEF.map(function(d,i){var k=d[0],rows=Math.max(3,Math.min(9,(k==='th'?Object.keys(optGet('th')).length:optGet(k).length)+1));
+  return '<div class="opr"><div class="opl"><b>'+(i+1)+') '+d[1]+'</b></div><div class="opb"><textarea data-opk="'+k+'" rows="'+rows+'"'+(ro?' disabled':'')+'>'+esc(optTxt(k))+'</textarea><div class="mu opn">'+d[3]+'</div>'+(ro?'':'<div class="opa noprint"><button class="btn sm pri" data-opsave="'+k+'">저장</button><button class="btn sm" data-opreset="'+k+'">기본값으로</button></div>')+'</div></div>'}).join('')+
+  '<div class="note">'+(ro?'항목 변경은 관리용 화면(crm_admin.html)에서 함':'한 줄에 항목 하나씩 입력 후 [저장]. 변경 내용은 고객 DB와 함께 저장되어 조회 화면에도 반영됨')+'</div>'}
+var _renderOpt=render;render=function(){_renderOpt.apply(this,arguments);optRender()};
+var _sdOpt=setData;setData=function(d){_sdOpt.apply(this,arguments);applyOpt();try{initFilters()}catch(e){}};
+var _atOpt=applyThemes;applyThemes=function(){_atOpt.apply(this,arguments);if(MD.OPT&&MD.OPT.th&&Object.keys(MD.OPT.th).length)THEMES=cloneJ(MD.OPT.th)};
+function optMdb(){['G','P'].forEach(function(d){var m=MD[d];if(m&&Array.isArray(m.cols))m.cols.forEach(function(c){if(c.key==='등급')c.opts=optGet('lv').slice()})})}
+document.addEventListener('click',function(e){var s=e.target.closest('[data-opsave]'),r=e.target.closest('[data-opreset]');if(!s&&!r||mjIsRO())return;
+ var k=(s||r).dataset[s?'opsave':'opreset'];MD.OPT=MD.OPT||{};
+ if(r){delete MD.OPT[k];applyOpt();if(k==='th'){try{applyThemes()}catch(x){}}optMdb();initFilters();render();toast('기본값으로 되돌림');return}
+ var ta=document.querySelector('#optBox [data-opk="'+k+'"]'),lines=ta.value.split('\n').map(function(x){return x.trim()}).filter(Boolean),name=OPTDEF.filter(function(d){return d[0]===k})[0][1];
+ if(k==='th'){var T={},bad='';lines.forEach(function(l){var p=l.split(':'),n=p[0].trim();if(!n||bad)return;if(T[n]){bad='테마 "'+n+'"이(가) 중복됨';return}T[n]=p.slice(1).join(':').split(',').map(function(x){return x.trim()}).filter(Boolean)});
+  if(bad){alert(bad);return}if(!Object.keys(T).length){alert('컨설팅 테마를 1개 이상 입력해 주세요.');return}MD.OPT.th=T}
+ else{var seen={},dup=lines.filter(function(x){if(seen[x])return true;seen[x]=1;return false});
+  if(dup.length){alert(name+' : "'+dup[0]+'" 항목이 중복됨');return}if(!lines.length){alert(name+' 항목을 1개 이상 입력해 주세요.');return}
+  if(k==='sts'&&lines.indexOf('Drop')<0){alert('진행현황에는 Drop 항목이 반드시 있어야 합니다.');return}
+  MD.OPT[k]=lines}
+ applyOpt();optMdb();initFilters();render();toast(name+' 저장함')});
+applyOpt();optRender();
 
 /* ===================== 조회 전용(crm.html) : 저장·수정 차단 ===================== */
 LS_SY2='crm2.sync.ro';
