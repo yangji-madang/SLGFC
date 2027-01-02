@@ -377,7 +377,7 @@ function rToday(){
 var cv='month',cd=TODAY,sel=TODAY,F={c:'',t:'',s:'',src:'',q:''};
 function fillSel(id,first,arr){$(id).innerHTML='<option value="">'+first+'</option>'+arr.map(function(a){var v=Array.isArray(a)?a[0]:a,l=Array.isArray(a)?a[1]:a;return '<option value="'+v+'">'+l+'</option>'}).join('')}
 function initFilters(){fillSel('#fC','고객 전체',C.map(function(c){return [c.id,short(c.name)]}));fillSel('#fT','컨설팅테마 전체',Object.keys(THEMES));fillSel('#fS','진행상황 전체',STS)}
-function fE(){return EV().filter(function(e){var k=e.kid?kn(e.kid):null;if(F.c&&e.cid!==F.c)return false;if(F.t&&(!k||k.t!==F.t))return false;if(F.s&&e.st!==F.s)return false;if(F.src&&e.src!==F.src)return false;if(F.q&&(e.tx+cn(e.cid).name).indexOf(F.q)<0)return false;return true})}
+function fE(){return EV().filter(function(e){if(e.done||e.src==='실행')return false;var k=e.kid?kn(e.kid):null;if(F.c&&e.cid!==F.c)return false;if(F.t&&(!k||k.t!==F.t))return false;if(F.s&&e.st!==F.s)return false;if(F.src&&e.src!==F.src)return false;if(F.q&&(e.tx+cn(e.cid).name).indexOf(F.q)<0)return false;return true})}
 function rCal(){
  $('#gbox').innerHTML='<b>구글캘린더 연동 상태 : 시안(예시)</b> · 연동 시 \'고객\' 캘린더만 표시하고, 미연동 시 자체 일정만 사용함. <a class="lk" href="#" data-t="set">연동 방식 설정</a>';
  var ev=fE(),by={};ev.forEach(function(e){(by[e.d]=by[e.d]||[]).push(e)});
