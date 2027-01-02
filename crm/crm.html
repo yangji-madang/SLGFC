@@ -24,6 +24,7 @@ h1,h2,h3,h4{margin:0;color:var(--navy)}
 input,select,textarea{border:1px solid #bcc5d6;border-radius:6px;padding:5px 8px;background:#fff;min-width:0}
 textarea{width:100%;resize:vertical;white-space:pre-wrap}
 main{padding:12px 12px 90px;max-width:1280px;margin:0 auto}
+@media (min-width:761px){main{max-width:none;margin:0;padding-left:16px;padding-right:16px}}
 .panel{display:none}.panel.on{display:block}
 .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .card>h3,.sec>h3{font-size:15px;padding-bottom:5px;margin-bottom:8px;border-bottom:2px solid var(--gold);display:flex;align-items:center;gap:8px}
@@ -163,7 +164,7 @@ table.kv{border-collapse:collapse;width:100%;font-size:13px}table.kv th{width:84
  <div class="brand">고객관리 <small>법인컨설팅 고객 Master</small></div><span id="syncChip" class="sy off" title="클릭 : 동기화 설정">잠금</span>
  <div class="tabs" id="tabs"></div><div class="sp"></div>
  <span id="ctMount"></span>
- <button class="btn" id="bAlert">오늘 알림</button><button class="btn" id="bHelp">사용안내</button><button class="btn" id="bPrint">인쇄</button><button class="btn" id="bPrintAll">전체인쇄</button><button class="btn" id="bLock">나가기</button><a class="btn" href="crm_admin.html" style="text-decoration:none">관리</a>
+ <button class="btn" id="bSave" title="지금 저장 (GitHub 비공개 저장소 동기화)">저장</button><button class="btn" id="bAlert">오늘 알림</button><button class="btn" id="bHelp">사용안내</button><button class="btn" id="bPrint">인쇄</button><button class="btn" id="bPrintAll">전체인쇄</button><button class="btn" id="bLock">나가기</button><a class="btn" href="crm_admin.html" style="text-decoration:none">관리</a>
 </div>
 <main>
 <!-- 1. 오늘 -->
@@ -929,6 +930,11 @@ var MDB_PR=false;
 window.addEventListener('beforeprint',function(){if(cur==='cust'&&!CS&&!MDB_PR&&mdbWin()){MDB_PR=true;$('#mdbWrap').style.display='none';$('#cList').innerHTML='<div class="mdbprint">'+mdbWin().MDB.printHtml()+'</div>'}});
 window.addEventListener('afterprint',function(){if(MDB_PR){MDB_PR=false;if(cur==='cust'&&!CS)rCust()}});
 function mdbHooks(){
+ $('#bSave').onclick=function(){
+  if(DEMO_ON){toast('예시 데이터는 저장되지 않음');return}
+  if(!SY.on){toast('먼저 잠금을 해제해야 함');return}
+  if(!SY.cfg.tok){toast('토큰이 없어 이 기기에만 저장됨 : GitHub에 저장하려면 동기화 설정에 저장소와 토큰을 입력해야 함',4500);syDlg();return}
+  flushSave().then(function(){toast(SY.dirty?'저장 대기 중':($('#syncChip').className.indexOf('err')>=0?'저장 실패 : 동기화 설정을 확인해야 함':'GitHub에 저장됨'),3000)},function(e){toast('저장 실패 : '+(e&&e.message||e),4500)})};
  var pb=$('#bPrint');
  pb.onclick=function(){if(cur==='cust'&&!CS&&mdbWin()){mdbWin().MDB.openPrint();return}document.body.classList.remove('all');window.print()}}
 
