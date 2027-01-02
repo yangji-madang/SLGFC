@@ -178,6 +178,12 @@ body.ro .sy{cursor:default}
 .ty-내부{background:#e8ecf3;color:#4a5568}
 .lv-★{background:#b7791f;color:#fff}
 .ev .evl1{font-size:13px;line-height:1.4}.ev .evl1 b{font-size:13px}.ev .evl2{font-size:12.5px;color:#33415f;line-height:1.4;margin-top:1px;overflow-wrap:anywhere}
+.cal2{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--line)}.cal2 .cwh{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}.cal2 .h{background:var(--navy);color:#fff;text-align:center;font-weight:700;padding:3px 0;font-size:12px}.cal2 .h:first-child{background:#8a3a34}.cal2 .h:nth-child(7){background:#2b4a8a}
+.wk2{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;margin-top:1px;align-items:start}.wk2 .c2{background:#fff;min-height:74px;align-self:stretch;cursor:pointer}.wk2 .c2.o{background:#f6f7fa}.wk2 .c2.td{box-shadow:inset 0 0 0 2px var(--blue)}.wk2 .c2.sel{background:#fff7e3}
+.wk2 .n2{font-size:12px;font-weight:800;padding:2px 4px;cursor:pointer;z-index:1;pointer-events:auto}.wk2 .n2.sun{color:#b3261e}.wk2 .n2.o{color:#9aa5bb}
+.wk2 .mb{z-index:2;margin:1px 2px;cursor:pointer;min-width:0}.wk2 .mb.cl{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0}.wk2 .mb.cr{border-top-right-radius:0;border-bottom-right-radius:0;margin-right:0}
+.cal .e .co,.cal2 .e .co,.ev .t .lkc{color:#1d4ed8}.cal2 .e.pl .co,.cal2 .e.mj .co{color:#1d4ed8}
+@media print{.cal2 .mb{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -1014,13 +1020,9 @@ function mjRender(){var b=$('#mjBand');if(!b)return;var r=mjRange();
  var L=mjList().filter(function(m){return mjIn(m,r)}).sort(function(a,c){return a.s<c.s?-1:a.s>c.s?1:(a.e||a.s)<(c.e||c.s)?-1:1});
  b.innerHTML='<div class="mjh"><b>월간 주요일정</b>'+(mjIsRO()?'':'<button class="btn sm noprint" data-mj="new">+ 추가</button>')+'</div>'+
   (L.length?L.map(function(m){return '<div class="mjr" data-mj="'+m.id+'" title="'+esc(m.t+' : '+mjPer(m)+(m.n?', '+m.n:''))+'"><span class="mjs">★</span><b>'+esc(m.t)+'</b> : '+mjPer(m)+(m.n?', <span class="mjn">'+esc(m.n).replace(/\n/g,' ')+'</span>':'')+'</div>'}).join(''):'<div class="mjr mu">해당 기간에 등록된 주요일정 없음</div>');
- /* 월간 보기 : 기간 내 모든 날짜 칸에 표시 */
- if(cv==='month')[].forEach.call(document.querySelectorAll('#calBody .cal .c[data-day]'),function(c){var k=c.dataset.day,hit=mjList().filter(function(m){return m.s<=k&&(m.e||m.s)>=k});
-  if(!hit.length)return;var n=c.querySelector('.n');
-  var h=hit.map(function(m){return '<span class="e mj" title="'+esc(m.t+' : '+mjPer(m))+'">★ '+esc(m.t)+'</span>'}).join('');
-  if(n)n.insertAdjacentHTML('afterend',h)})}
+}
 (function(){var cb=$('#calH');if(cb&&!$('#mjBand'))cb.insertAdjacentHTML('afterend','<div id="mjBand"></div>')})();
-var _rCalMj=rCal;rCal=function(){_rCalMj.apply(this,arguments);mjRender()};
+var _rCalMj=rCal;rCal=function(){_rCalMj.apply(this,arguments);mjRender();if(cv==='month')calMonth()};
 function mjDlg(id){var m=id?mjList().filter(function(x){return x.id===id})[0]:null;if(id&&!m)return;
  var s0=m?m.s:(typeof sel!=='undefined'&&sel?sel:TODAY);
  open('<div class="hd"><h3 style="border:0;padding:0">월간 주요일정 '+(m?'수정':'입력')+'</h3><span class="sp"></span><button class="x" data-act="close">✕</button></div><div class="bd"><div class="fg"><label class="f w2"><span>제목</span><input id="mjT" maxlength="80" placeholder="예 : 중진공 정책자금 신청" value="'+esc(m?m.t:'')+'"></label><label class="f w2"><span>일정 <small class="mu">From ~ To (하루 일정은 To 비움)</small></span><span style="display:flex;gap:6px;align-items:center"><input type="date" id="mjS" value="'+s0+'"> ~ <input type="date" id="mjE" value="'+(m&&m.e&&m.e!==m.s?m.e:'')+'"></span></label><label class="f w2"><span>주요내용</span><textarea id="mjN" rows="4" placeholder="주요내용 입력 (줄바꿈 가능)">'+esc(m?m.n:'')+'</textarea></label></div><div class="err" id="mjErr" style="color:#c0392b;font-size:12.5px;min-height:16px"></div></div><div class="ft">'+(m?'<button class="btn" style="color:#c0392b;margin-right:auto" data-mjact="del" data-id="'+m.id+'">삭제</button>':'')+'<button class="btn" data-act="close">취소</button><button class="btn pri" data-mjact="save" data-id="'+(m?m.id:'')+'">저장</button></div>');
@@ -1101,7 +1103,7 @@ document.addEventListener('change',function(e){var t=e.target;if(!(t&&t.matches&
    선택일 : 1행 회사명 · 컨설팅테마 · 진행상태 / 2행 Activity · 담당자 */
 function evAct(e){var k=e.kid?kn(e.kid):null;if(!k)return null;var a=e.act?(k.acts||[]).filter(function(x){return x.id===e.act})[0]:null;return a?{k:k,a:a}:null}
 function evFull(e){var x=evAct(e),c=short(cn(e.cid).name);return x?[c,x.k.t,x.a.nm,x.a.owner].filter(Boolean).join(' · ')+(e.span?' ('+mjMD(e.span[0])+'~'+mjMD(e.span[1])+')':''):c+' '+e.tx}
-function evChip(e){var x=evAct(e),c=esc(short(cn(e.cid).name));
+function evChip(e){var x=evAct(e),c='<b class="co">'+esc(short(cn(e.cid).name))+'</b>';
  if(!x)return c+'<span class="tx"> '+esc(e.tx)+'</span>';
  return c+'<span class="tx"> · '+[x.k.t,x.a.nm,x.a.owner].filter(Boolean).map(esc).join(' · ')+'</span>'}
 var _evRow0=evRow;
@@ -1138,6 +1140,31 @@ var _fEspan=fE;fE=function(){var out=[];
  _fEspan().forEach(function(e){var s=e.ds;if(!s||s>=e.d||diff(e.d)-diff(s)>92){out.push(e);return}
   for(var d=s;d<=e.d;){var c=Object.assign({},e,{d:d,span:[s,e.d]});out.push(c);var p=pd(d);d=iso(new Date(p.getFullYear(),p.getMonth(),p.getDate()+1))}});
  return out};
+
+
+/* ===================== Calendar 월간 보기 : 기간 일정은 엑셀 셀병합처럼 이어서 표시, 숨김(+n) 없이 전부 표시 ===================== */
+function dcol(a,b){return Math.round((pd(b)-pd(a))/864e5)}
+function calMonth(){var cb=$('#calBody');if(!cb)return;var d=pd(cd),first=new Date(d.getFullYear(),d.getMonth(),1),start=new Date(d.getFullYear(),d.getMonth(),1-first.getDay());
+ var evs=fE(),grp={};evs.forEach(function(e){var k=e.id+'|'+e.src;(grp[k]=grp[k]||{e:e,ds:[]}).ds.push(e.d)});
+ var bars=[];Object.keys(grp).forEach(function(k){var g=grp[k],s=g.ds.slice().sort();bars.push({a:s[0],b:s[s.length-1],e:g.e,mj:0})});
+ mjList().forEach(function(m){bars.push({a:m.s,b:m.e||m.s,m:m,mj:1})});
+ var h='<div class="cal2"><div class="cwh">'+WD.map(function(w){return '<div class="h">'+w+'</div>'}).join('')+'</div>';
+ for(var wk=0;wk<6;wk++){var w0=iso(new Date(start.getFullYear(),start.getMonth(),start.getDate()+wk*7)),w1=iso(new Date(start.getFullYear(),start.getMonth(),start.getDate()+wk*7+6));
+  var segs=[];bars.forEach(function(b){if(b.a>w1||b.b<w0)return;var a=b.a<w0?w0:b.a,z=b.b>w1?w1:b.b;segs.push({a:dcol(w0,a),b:dcol(w0,z),cl:b.a<w0,cr:b.b>w1,o:b})});
+  segs.sort(function(x,y){return (y.o.mj-x.o.mj)||(x.a-y.a)||((y.b-y.a)-(x.b-x.a))});
+  var lanes=[];segs.forEach(function(s){var L=0;while(lanes[L]!==undefined&&lanes[L]>=s.a)L++;lanes[L]=s.b;s.l=L});
+  var nl=lanes.length;
+  h+='<div class="wk2" data-w0="'+w0+'">';
+  for(var c=0;c<7;c++){var x=new Date(start.getFullYear(),start.getMonth(),start.getDate()+wk*7+c),k=iso(x);
+   h+='<div class="c2'+(x.getMonth()!==d.getMonth()?' o':'')+(k===TODAY?' td':'')+(k===sel?' sel':'')+'" data-day="'+k+'" style="grid-column:'+(c+1)+';grid-row:1/span '+(1+nl)+'"></div><span class="n2'+(c===0?' sun':'')+(x.getMonth()!==d.getMonth()?' o':'')+'" data-day="'+k+'" style="grid-column:'+(c+1)+';grid-row:1">'+x.getDate()+'</span>'}
+  segs.forEach(function(s){var o=s.o,st='grid-column:'+(s.a+1)+'/'+(s.b+2)+';grid-row:'+(s.l+2),cls='mb e'+(s.cl?' cl':'')+(s.cr?' cr':'');
+   if(o.mj){h+='<span class="'+cls+' mj" style="'+st+'" title="'+esc(o.m.t+' : '+mjPer(o.m))+'">★ '+esc(o.m.t)+'</span>';return}
+   var e=o.e,kk=e.kid?kn(e.kid):null;
+   h+='<span class="'+cls+' s-'+(kk?kk.st:'검토')+(e.done?' dn':'')+(e.src==='계획'?' pl'+(!e.done&&o.b<TODAY?' od':''):e.src==='실행'?' ac':'')+'" style="'+st+'" title="'+esc(evFull(e)+(o.a!==o.b?' ('+mjMD(o.a)+'~'+mjMD(o.b)+')':''))+'">'+(e.src==='계획'?(e.done?'☑ ':'☐ '):e.done?'✓ ':'')+evChip(e)+'</span>'});
+  h+='</div>'}
+ cb.innerHTML=h+'</div>'}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.cal2 .mb');if(!b)return;var w=b.closest('.wk2'),r=w.getBoundingClientRect(),col=Math.max(0,Math.min(6,Math.floor((e.clientX-r.left)/r.width*7))),p=pd(w.dataset.w0);
+ sel=iso(new Date(p.getFullYear(),p.getMonth(),p.getDate()+col));e.stopPropagation();rCal()},true);
 
 /* ===================== 조회 전용(crm.html) : 저장·수정 차단 ===================== */
 LS_SY2='crm2.sync.ro';
