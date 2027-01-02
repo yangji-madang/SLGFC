@@ -1,0 +1,319 @@
+/* kms_portal.css : Portal1(kms_gate.html) · Portal2(yo_portal.html) 공통 화면 서식
+   색은 변수로 모았고, 테마는 맨 위에서 고릅니다. 수정하면 두 포털에 함께 적용됩니다. */
+/* ===== 색상 테마 =====
+   기본(와인)은 :root, 나머지는 <html data-theme="이름"> 으로 바뀝니다. 테마는 관리화면(kms_admin.html)의 화면 설정에서 포털별로 고릅니다.
+   바꾸는 항목 : 배경 바탕색·번짐, 패널, 링크 버튼, 마우스 올림색, 고정(★) 버튼, 강조색, 입력칸 테두리 */
+:root{
+  --body-bg:linear-gradient(135deg,#843932,#a73f6a); --bg-fb:#356125;
+  --glow-bg:radial-gradient(90% 80% at 12% 8%, rgba(76,13,8,0.80) 0%, rgba(97,10,46,0) 72%), linear-gradient(160deg, rgba(98,17,10,0.70) 0%, rgba(6,64,54,0.50) 55%, rgba(124,12,59,0.24) 100%);
+  --pn1:rgba(255,235,233,0.92); --pn2:rgba(95,246,221,0.88); --pn3:rgba(248,188,213,0.86);
+  --pn-bd:#245911; --pn-bt:#e7ffdf; --pn-in:rgba(56,99,40,0.22); --pn-ln:#1f4d0d; --pn-dr:rgba(11,33,3,0.55);
+  --b1:#c0566f; --b2:#8c2c47; --b3:#611a2f; --b4:#3f0f1e; --btn-bd:#3a0a18; --btn-gl:rgba(50,8,22,0.45); --btn-gl2:rgba(50,8,22,0.4);
+  --h1:#ac352a; --h2:#0e5c4f; --h3:#8f1246; --h-bd:#153d07; --h-gl:rgba(16,46,5,0.45);
+  --p1:#34a56f; --p2:#1f7a4f; --p3:#14573a; --p4:#0c3d27; --p-bd:#06301d; --p-gl:rgba(4,40,24,0.45);
+  --acc:#74223a; --acc-a:rgba(116,34,58,0.35);
+  --inp-bd:#698f5b; --inp-bd2:#3e6d2c; --sel-bg2:#cfeee9; --sub-ln:rgba(93,133,79,0.38);
+}
+html[data-theme="navy"]{
+  --body-bg:linear-gradient(135deg,#1c3c63,#2f6aa3); --bg-fb:#35597f;
+  --glow-bg:radial-gradient(90% 80% at 12% 8%, rgba(7,29,58,0.80) 0%, rgba(7,29,58,0) 72%), linear-gradient(160deg, rgba(10,36,70,0.70) 0%, rgba(6,50,64,0.45) 55%, rgba(31,79,134,0.24) 100%);
+  --pn1:rgba(226,241,255,0.94); --pn2:rgba(200,226,252,0.92); --pn3:rgba(174,208,246,0.90);
+  --pn-bd:#1f4f86; --pn-bt:#f2f9ff; --pn-in:rgba(60,90,130,0.22); --pn-ln:#1a4476; --pn-dr:rgba(3,18,45,0.55);
+  --b1:#3f7fb8; --b2:#245c94; --b3:#173f6b; --b4:#0e2a4a; --btn-bd:#0b2744; --btn-gl:rgba(8,30,60,0.45); --btn-gl2:rgba(8,30,60,0.4);
+  --h1:#c0566f; --h2:#8c2c47; --h3:#611a2f; --h-bd:#3a0a18; --h-gl:rgba(50,8,22,0.45);
+  --acc:#1f4f86; --acc-a:rgba(31,79,134,0.35);
+  --inp-bd:#6f87a3; --inp-bd2:#3f648d; --sel-bg2:#dfe9f4; --sub-ln:rgba(95,125,160,0.38);
+}
+html[data-theme="green"]{
+  --body-bg:linear-gradient(135deg,#1d4a2b,#3f8a56); --bg-fb:#356125;
+  --glow-bg:radial-gradient(90% 80% at 12% 8%, rgba(6,40,18,0.80) 0%, rgba(6,40,18,0) 72%), linear-gradient(160deg, rgba(10,50,24,0.70) 0%, rgba(6,64,54,0.45) 55%, rgba(31,107,62,0.24) 100%);
+  --pn1:rgba(232,248,236,0.94); --pn2:rgba(205,236,213,0.92); --pn3:rgba(178,222,190,0.90);
+  --pn-bd:#245911; --pn-bt:#e7ffdf; --pn-in:rgba(56,99,40,0.22); --pn-ln:#1f4d0d; --pn-dr:rgba(11,33,3,0.55);
+  --b1:#4aa36a; --b2:#2e7d4b; --b3:#1d5a35; --b4:#103a22; --btn-bd:#0a2a17; --btn-gl:rgba(6,40,20,0.45); --btn-gl2:rgba(6,40,20,0.4);
+  --h1:#d9a93a; --h2:#b07d16; --h3:#7f5408; --h-bd:#4a3204; --h-gl:rgba(60,40,5,0.45);
+  --p1:#e3b548; --p2:#c18a1c; --p3:#8f6210; --p4:#5e3f08; --p-bd:#4a3204; --p-gl:rgba(60,40,5,0.45);
+  --acc:#1f6b3e; --acc-a:rgba(31,107,62,0.35);
+}
+html[data-theme="purple"]{
+  --body-bg:linear-gradient(135deg,#4a2a6b,#7a4aa3); --bg-fb:#4b3565;
+  --glow-bg:radial-gradient(90% 80% at 12% 8%, rgba(36,14,64,0.80) 0%, rgba(36,14,64,0) 72%), linear-gradient(160deg, rgba(50,22,86,0.70) 0%, rgba(40,30,80,0.45) 55%, rgba(110,60,160,0.24) 100%);
+  --pn1:rgba(244,236,252,0.94); --pn2:rgba(226,210,245,0.92); --pn3:rgba(206,184,236,0.90);
+  --pn-bd:#5a3a86; --pn-bt:#f7f0ff; --pn-in:rgba(90,58,134,0.22); --pn-ln:#47296b; --pn-dr:rgba(26,10,45,0.55);
+  --b1:#9a6fc4; --b2:#6f3fa0; --b3:#4d2a75; --b4:#321a4f; --btn-bd:#24123a; --btn-gl:rgba(36,18,58,0.45); --btn-gl2:rgba(36,18,58,0.4);
+  --h1:#d06a86; --h2:#a03c5e; --h3:#722340; --h-bd:#3a0a18; --h-gl:rgba(50,8,22,0.45);
+  --acc:#5a3a86; --acc-a:rgba(90,58,134,0.35);
+  --inp-bd:#8a72a8; --inp-bd2:#5a3a86; --sel-bg2:#e6dcf2; --sub-ln:rgba(120,90,160,0.38);
+}
+html[data-theme="brown"]{
+  --body-bg:linear-gradient(135deg,#5a3a22,#9a6a3a); --bg-fb:#5a4230;
+  --glow-bg:radial-gradient(90% 80% at 12% 8%, rgba(50,26,8,0.80) 0%, rgba(50,26,8,0) 72%), linear-gradient(160deg, rgba(64,34,12,0.70) 0%, rgba(50,40,20,0.45) 55%, rgba(140,90,40,0.24) 100%);
+  --pn1:rgba(252,244,232,0.94); --pn2:rgba(240,224,200,0.92); --pn3:rgba(225,200,165,0.90);
+  --pn-bd:#7a5230; --pn-bt:#fff6e6; --pn-in:rgba(110,75,40,0.22); --pn-ln:#5e3c1e; --pn-dr:rgba(40,22,8,0.55);
+  --b1:#b07a48; --b2:#86522a; --b3:#5e3618; --b4:#3e2410; --btn-bd:#2a1708; --btn-gl:rgba(42,23,8,0.45); --btn-gl2:rgba(42,23,8,0.4);
+  --h1:#6a9a6a; --h2:#3f7a4f; --h3:#1f5a35; --h-bd:#0c3d27; --h-gl:rgba(6,40,20,0.45);
+  --acc:#86522a; --acc-a:rgba(134,82,42,0.35);
+  --inp-bd:#a08060; --inp-bd2:#7a5230; --sel-bg2:#f0e4d0; --sub-ln:rgba(140,100,60,0.38);
+}
+  :root{
+    --text:#18380d;--text-b:#6a193b;
+    --navy:#1a4909;--navy-b:#8f1246;
+    --chip-text:#184209;--chip-text-b:#831141;
+    --bg-pos:center center;          /* 세로 화면(휴대폰·태블릿 세로): 사진 전체 높이가 보임 */
+  }
+  @media (orientation:landscape){
+    :root{ --bg-pos:center var(--bg-y,62%); }    /* 가로 화면(컴퓨터 등): 하늘·산·나무가 함께 보이는 위치 */
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    min-height:100dvh;
+    background:var(--body-bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    font-size:12px;
+    line-height:1.35;
+  }
+
+  /* ===== 배경: 사진 원본 그대로 (흐림·색 변경 없음) =====
+     사진을 바꾸려면 같은 이름(kms_bg.jpg)으로 파일만 교체하면 됩니다. */
+  .bg{
+    position:fixed;
+    top:0;right:0;bottom:0;left:0;
+    z-index:0;
+    pointer-events:none;
+    background:var(--bg-fb) var(--bg-img,url("kms_bg.jpg")) var(--bg-pos) / cover no-repeat;
+  }
+
+  /* ===== 화면 구성 ===== */
+  .page{
+    position:relative;
+    z-index:1;
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+    min-height:100dvh;
+    max-width:760px;
+    margin:0 auto;
+    padding:14px 14px 12px;
+  }
+
+  /* 구역 묶음: 이 영역 뒤에만 가장자리가 번지는 그라데이션을 깝니다 */
+  .top{
+    position:relative;
+    z-index:0;
+    align-self:flex-start;
+    max-width:100%;
+  }
+  .top::before{
+    content:"";
+    position:absolute;
+    top:-20px;right:-28px;bottom:-20px;left:-28px;
+    z-index:-1;
+    border-radius:34px;
+    background:var(--glow-bg);
+    filter:blur(20px);
+  }
+  @media (max-width:560px){
+    .top::before{ left:-14px; right:-14px; }
+  }
+
+  /* ----- 구역: 모두 가장 넓은 박스에 맞춰 항상 같은 가로폭 ----- */
+  main{
+    display:grid;
+    grid-template-columns:fit-content(100%);
+    justify-content:start;
+    row-gap:7px;
+    max-width:100%;
+  }
+  .panel{
+    display:block;
+    margin:0;
+    padding:4px 7px 6px;
+    background:linear-gradient(180deg,var(--pn1) 0%,var(--pn2) 50%,var(--pn3) 100%);
+    -webkit-backdrop-filter:blur(2px);
+    backdrop-filter:blur(2px);
+    border:1px solid var(--pn-bd);
+    border-top-color:var(--pn-bt);
+    border-radius:6px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.9),
+               inset 0 -2px 0 var(--pn-in),
+               0 2px 0 var(--pn-ln),
+               0 6px 11px var(--pn-dr);
+  }
+  .section h2{
+    margin:0 0 4px;
+    font-size:15.2px;
+    font-weight:800;
+    letter-spacing:-0.2px;
+    color:#103005;
+    -webkit-text-stroke:0.4px #103005;
+    text-shadow:none;
+  }
+  .links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:5px;
+  }
+  .lrows{ display:flex; flex-direction:column; gap:5px; }   /* 줄바꿈으로 나뉜 링크 줄들 */
+  a.link{
+    display:inline-block;
+    padding:3px 8px;
+    border:1px solid var(--btn-bd);
+    border-radius:5px;
+    background:linear-gradient(180deg,rgba(255,255,255,0.30) 0%,rgba(255,255,255,0.08) 48%,rgba(255,255,255,0) 52%),
+               linear-gradient(115deg,var(--b1) 0%,var(--b2) 38%,var(--b3) 70%,var(--b4) 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.38),
+               inset 0 -1px 0 rgba(0,0,0,0.25),
+               0 1px 0 var(--btn-bd),
+               0 3px 5px var(--btn-gl);
+    color:#ffffff;
+    font-size:11.6px;
+    font-weight:700;
+    text-decoration:none;
+    text-shadow:0 1px 1px rgba(0,0,0,0.45);
+    white-space:nowrap;
+    transition:transform .08s ease, box-shadow .08s ease, background .12s ease;
+  }
+  a.link:hover,a.link:focus{
+    background:linear-gradient(180deg,var(--h1) 0%,var(--h2) 55%,var(--h3) 100%);
+    border-color:var(--h-bd);
+    color:#ffffff;
+    text-shadow:0 1px 1px rgba(0,0,0,0.45);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),
+               0 1px 0 var(--h-bd),
+               0 3px 6px var(--h-gl);
+    outline:none;
+  }
+  a.link:active{
+    transform:translateY(1px);
+    box-shadow:inset 0 2px 3px rgba(0,0,0,0.35),
+               0 0 0 var(--h-bd);
+  }
+
+  /* ----- 검색 영역 ----- */
+  .search{ display:grid; gap:3px; padding-top:3px; padding-bottom:4px; }
+  .search .kw{
+    width:100%;
+    min-width:0;
+    font:inherit;
+    font-size:16px;
+    line-height:1.2;
+    padding:3px 9px;
+    color:#103005;
+    background:rgba(255,255,255,0.92);
+    border:1px solid var(--inp-bd);
+    border-radius:5px;
+    box-shadow:inset 0 2px 3px rgba(18,49,6,0.22),0 1px 0 rgba(255,255,255,0.9);
+    outline:none;
+    -webkit-appearance:none;
+    appearance:none;
+  }
+  .search .kw::placeholder{ color:#59754f; }
+  .search .kw:focus{ border-color:var(--acc); box-shadow:inset 0 2px 3px rgba(18,49,6,0.22),0 0 0 2px var(--acc-a); }
+  .search .pick{ display:flex; flex-wrap:wrap; gap:3px 8px; align-items:center; }
+  .search label{ display:flex; align-items:center; gap:4px; font-size:11.6px; font-weight:800; color:#153b06; }
+  .search select{
+    font:inherit;
+    font-size:11.6px;
+    font-weight:700;
+    line-height:1.2;
+    padding:1px 4px;
+    max-width:170px;
+    color:#103005;
+    background:linear-gradient(180deg,#ffffff 0%,var(--sel-bg2) 100%);
+    border:1px solid var(--inp-bd);
+    border-bottom-color:var(--inp-bd2);
+    border-radius:5px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),0 1px 0 var(--inp-bd2),0 2px 4px rgba(20,58,6,0.28);
+    outline:none;
+  }
+  .search select:focus{ border-color:var(--acc); }
+  .search button.reset{
+    font:inherit;
+    font-size:11.6px;
+    font-weight:700;
+    padding:1px 8px;
+    color:#fff;
+    background:linear-gradient(115deg,var(--b2) 0%,var(--b3) 70%,var(--b4) 100%);
+    border:1px solid var(--btn-bd);
+    border-radius:5px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 1px 0 var(--btn-bd),0 2px 4px var(--btn-gl2);
+    text-shadow:0 1px 1px rgba(0,0,0,0.45);
+    cursor:pointer;
+  }
+  .search button.reset:active{ transform:translateY(1px); box-shadow:inset 0 2px 3px rgba(0,0,0,0.35); }
+  .search .count{ margin-left:auto; font-size:11.6px; font-weight:700; color:#153b06; }
+  .empty{ margin:0; font-size:13px; font-weight:700; color:#153b06; }
+  .hide{ display:none !important; }
+  .preview-tag{ position:fixed; left:0; right:0; bottom:0; z-index:5; margin:0; padding:3px 8px; text-align:center; font-size:11.6px; font-weight:800; color:#fff; background:#9a1030; }
+  /* 즐겨찾기(고정) 항목: 초록 버튼 — 와인색 일반 버튼, 금색 중분류 이름표와 모두 구별 */
+  a.link.pinned{
+    color:#ffffff; border-color:var(--p-bd);
+    background:linear-gradient(180deg,rgba(255,255,255,0.32) 0%,rgba(255,255,255,0.08) 48%,rgba(255,255,255,0) 52%),
+               linear-gradient(115deg,var(--p1) 0%,var(--p2) 40%,var(--p3) 75%,var(--p4) 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.4),inset 0 -1px 0 rgba(0,0,0,0.25),0 1px 0 var(--p-bd),0 3px 5px var(--p-gl);
+  }
+  a.link.pinned::before{ content:"★"; margin-right:3px; color:#ffe38a; }
+  a.link.pinned:hover,a.link.pinned:focus{ background:linear-gradient(180deg,var(--h1) 0%,var(--h2) 55%,var(--h3) 100%); border-color:var(--h-bd); }
+
+  /* ----- 하위 항목(sub): 소제목 + 버튼 묶음 ----- */
+  .sub{
+    margin:5px 0 0;
+    padding-top:5px;
+    border-top:1px solid var(--sub-ln);
+  }
+  .sub:first-of-type{ margin-top:2px; }
+  .sub h3{
+    display:inline-block;
+    margin:0 0 4px;
+    padding:1px 7px 1px 6px;
+    font-size:12.5px;
+    font-weight:800;
+    letter-spacing:-0.1px;
+    color:#153b06;
+    background:linear-gradient(180deg,#fffdf0 0%,#fff0b8 55%,#ffe38a 100%);
+    border:1px solid #c9a23c;
+    border-left:4px solid var(--acc);
+    border-radius:4px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),0 1px 0 #a98524,0 2px 3px rgba(60,40,5,0.28);
+  }
+
+  /* ----- 하단 안내문: 배경색 상자 없이, 글자 뒤에만 번지는 그라데이션 ----- */
+  .foot{
+    position:relative;
+    z-index:0;
+    align-self:flex-start;
+    max-width:100%;
+    margin-top:auto;
+    padding-top:14px;
+  }
+  .foot::before{
+    content:"";
+    position:absolute;
+    top:4px;right:-24px;bottom:-12px;left:-24px;
+    z-index:-1;
+    border-radius:28px;
+    background:rgba(4,20,14,0.64);
+    filter:blur(14px);
+  }
+  @media (max-width:560px){
+    .foot::before{ left:-14px; right:-14px; }
+  }
+  .foot .notice{
+    margin:0 0 2px;
+    font-size:11.6px;
+    font-weight:800;
+    color:#ffffff;
+    text-shadow:0 1px 3px rgba(0,0,0,0.70);
+    word-break:keep-all;
+    text-wrap:balance;
+  }
+  .foot .copyright{
+    margin:0;
+    font-size:11.6px;
+    color:#eef3ee;
+    text-shadow:0 1px 3px rgba(0,0,0,0.70);
+  }
+
+  .foot .ctline{margin:0 0 3px}.foot .ctline:empty{display:none}

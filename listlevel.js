@@ -4,7 +4,7 @@
    pagefind.js 가 자동으로 불러옴. 제외하려면 요소에 class="ll-off". */
 (function () {
   if (window.__slgLL) return; window.__slgLL = 1;
-  if (/([_-]admin\.html$)|\/crm\/|luvmom-(db|osm)|kms_gate|\/index\.html$/.test(location.pathname)) return;
+  if (/([_-]admin\.html$)|\/crm\/|luvmom-(db|osm)|kms_gate|yo_portal|\/index\.html$/.test(location.pathname)) return;
   var SKIP = 'script,style,textarea,input,select,option,button,svg,code,pre,nav,[contenteditable]:not([contenteditable="false"]),.ll-off';
   var C = '\u2460-\u2473';
   var HEAD = new RegExp('^(\\s*)([·•▪‣]\\s*|[-–]\\s+|[' + C + ']\\s*)(?=[가-힣A-Za-z0-9「『(\\[\'"“]|$)');
