@@ -160,6 +160,11 @@ body.ro #bSave,body.ro #kNew,body.ro #xlUp,body.ro #xlDn,body.ro #xlTpl,body.ro 
 body.ro .sy{cursor:default}
 .tr.th[data-kk],.cs[data-kk],.tb tr[data-kk]{cursor:pointer}
 .lkc[data-cadd]{cursor:pointer;text-decoration:underline dotted}
+.tk.mo{font-weight:800;color:var(--navy);top:2px}.tk.tk2{top:13px;font-size:10.5px;font-weight:600;color:var(--mut)}.tk.tk2 small{display:block;font-size:9.5px;font-weight:500;text-align:center;margin-left:-3px}.tk.we{color:var(--red);background:rgba(217,83,79,.06)}
+.tr.hdr .tb2.x{height:22px}.ttin .tr.hdr .tb2{height:22px}.ttw.tsx .tr.hdr .tb2{height:40px}
+.tl2{position:sticky;left:0;z-index:3;background:#fff}.tr.grp .tl2{background:#eef2f9}.tr.ac .tl2{background:#fbfcfe}.tr.hdr .tl2{background:#fff}
+@media print{.ttin{min-width:0!important}.tl2{position:static}}
+.ttw .tl2{align-self:stretch}.ttw .tr.hdr .tl2{display:flex;align-items:center}.ttw .tr.th .tl2,.ttw .tr.grp .tl2{align-self:stretch}
 </style>
 </head>
 <body>
@@ -202,7 +207,7 @@ body.ro .sy{cursor:default}
 <!-- 4. 컨설팅 -->
 <section class="panel" id="p-cons">
  <div class="fbar noprint"><div class="seg" id="mseg"><button data-m="time" class="on">Time Table</button><button data-m="board">진행현황 보드</button><button data-m="table">테마·고객 표</button></div>
- <select id="mT"></select><select id="mC"></select><button class="btn sm" id="mExp">Activity 펼치기/접기</button><span class="sp"></span><button class="btn pri" id="mAdd">+ 컨설팅 등록</button></div>
+ <select id="mT"></select><select id="mC"></select><span class="seg" id="tscale"><button data-ts="m">월간보기</button><button data-ts="w" class="on">주간보기</button><button data-ts="d">일간보기</button></span> <button class="btn sm" id="mExp">Activity 펼치기/접기</button><span class="sp"></span><button class="btn pri" id="mAdd">+ 컨설팅 등록</button></div>
  <div id="consBody"></div>
 </section>
 <!-- 3. Master DB -->
@@ -264,7 +269,7 @@ function won(n){return n==null?'-':Number(n).toLocaleString('ko-KR')}
 function ages(b){if(!b)return {man:'-',ins:'-'};var t=pd(b),n=pd(TODAY),m=(n.getFullYear()-t.getFullYear())*12+n.getMonth()-t.getMonth()-(n.getDate()<t.getDate()?1:0);return {man:Math.floor(m/12),ins:Math.floor(m/12)+((m%12)>=6?1:0)}}
 function bizYears(e){if(!e)return null;return (pd(TODAY)-pd(e))/864e5/365.25}
 
-var STS=['검토','착수','진행','클로징','중단','Drop'],LVS=['A','B','C','D'],SRCS=['개척','지인','소개','기존','기타'];
+var TS='w',STS=['검토','착수','진행','클로징','중단','Drop'],LVS=['A','B','C','D'],SRCS=['개척','지인','소개','기존','기타'];
 var THEMES={'정관':['정관 검토·개정'],'인증·특허':['벤처인증','이노비즈','ISO·특허'],'정책자금':['운전·시설자금','R&D 지원'],'인사노무':['취업규칙','퇴직금·임원보수'],'세무·재무':['가지급금 정리','이익잉여금 관리'],'가업승계':['주식 평가·증여','신탁 활용'],'리스크보장':['CEO 유고 보장','단체보험']};
 var THEMES0=JSON.parse(JSON.stringify(THEMES));var LINK={'정관':'../consult/','인증·특허':'../consult/cert_whitepaper.html','정책자금':'../consult/policyfund_whitepaper.html','인사노무':'../consult/insa_nomu.html'};
 function tlink(t){var l=LINK[t];return l&&/html$/.test(l)?l:''}
@@ -481,13 +486,16 @@ function colDlg(){open('<div class="hd"><h3 style="border:0;padding:0">항목 ·
 var EXP={};
 function rCons(){
  fillSel('#mT','테마 전체',Object.keys(THEMES));fillSel('#mC','고객 전체',C.map(function(c){return [c.id,short(c.name)]}));$('#mT').value=MF.t;$('#mC').value=MF.c;
- $$('#mseg button').forEach(function(b){b.classList.toggle('on',b.dataset.m===mv)});$('#mExp').style.display=mv==='time'?'':'none';
+ $$('#mseg button').forEach(function(b){b.classList.toggle('on',b.dataset.m===mv)});$('#mExp').style.display=mv==='time'?'':'none';$('#tscale').style.display=mv==='time'?'':'none';$$('#tscale button').forEach(function(b){b.classList.toggle('on',b.dataset.ts===TS)});
  var l=K.filter(function(k){return (!MF.t||k.t===MF.t)&&(!MF.c||k.cid===MF.c)});
  if(mv==='time'){
   if(!l.length){$('#consBody').innerHTML='<div class="mu">결과 없음</div>';return}
   var ds=[-20,20];l.forEach(function(k){(k.acts||[]).forEach(function(a){[a.ps,a.pe,a.as,a.ae].forEach(function(x){if(x)ds.push(diff(x))})});ds.push(diff(k.start),diff(k.due))});
   var mn=Math.min.apply(null,ds),mx=Math.max.apply(null,ds)+1,sp=mx-mn,pos=function(n){return (n-mn)/sp*100},bw=function(a,b){return Math.max((b-a+1)/sp*100,1.2)};
-  var months='',d0=pd(off(mn));for(var m=new Date(d0.getFullYear(),d0.getMonth()+1,1);diff(iso(m))<=mx;m=new Date(m.getFullYear(),m.getMonth()+1,1)){months+='<span class="tk" style="left:'+pos(diff(iso(m)))+'%">'+(m.getMonth()+1)+'월</span>'}
+  var ppd=TS==='d'?34:(TS==='w'?8:0),tw=ppd?Math.round(sp*ppd):0,months='',d0=pd(off(mn)),wk=['일','월','화','수','목','금','토'];
+  for(var m=new Date(d0.getFullYear(),d0.getMonth()+1,1);diff(iso(m))<=mx;m=new Date(m.getFullYear(),m.getMonth()+1,1)){months+='<span class="tk'+(ppd?' mo':'')+'" style="left:'+pos(diff(iso(m)))+'%">'+(m.getMonth()+1)+'월</span>'}
+  if(TS==='w'){for(var w=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()-((d0.getDay()+6)%7));diff(iso(w))<=mx;w=new Date(w.getFullYear(),w.getMonth(),w.getDate()+7)){if(diff(iso(w))>=mn-6)months+='<span class="tk tk2" style="left:'+pos(diff(iso(w)))+'%">'+(w.getMonth()+1)+'/'+w.getDate()+'</span>'}}
+  if(TS==='d'){for(var dd=mn;dd<=mx;dd++){var dt=pd(off(dd)),wd=dt.getDay();months+='<span class="tk tk2'+(wd===0||wd===6?' we':'')+'" style="left:'+pos(dd)+'%;width:'+(100/sp)+'%">'+dt.getDate()+'<small>'+wk[wd]+'</small></span>'}}
   var todayLn='<span class="tdl" style="left:'+pos(0)+'%"></span>';
   function barPair(ps,pe,as,ae,late,click){var h='<div class="tb2">'+todayLn;if(ps&&pe)h+='<div class="pbar" style="left:'+pos(diff(ps))+'%;width:'+bw(diff(ps),diff(pe))+'%" title="계획 '+ps+' ~ '+pe+'"></div>';
    if(as){var e2=ae?diff(ae):0;h+='<div class="abar'+(ae?' done':'')+(late?' late':'')+'" '+(click?'data-kk="'+click+'" ':'')+'style="left:'+pos(diff(as))+'%;width:'+bw(diff(as),e2)+'%" title="실행 '+as+' ~ '+(ae||'진행 중')+'"></div>'}return h+'</div>'}
@@ -497,7 +505,7 @@ function rCons(){
     r+='<div class="tr th" data-kk="'+k.id+'"><div class="tl2 ind"><span class="ex" data-ex="'+k.id+'">'+(ex?'▾':'▸')+'</span><span class="chip s-검토">'+k.t+'</span> <small class="mu">'+k.t2+'</small> '+st(k.st)+'<div class="sub">'+(s.n?kCmp(k):'Activity 미등록')+'</div></div>'+barPair(s.ps,s.pe,s.as,s.ae,late,k.id)+'</div>';
     if(ex)(k.acts||[]).forEach(function(a){var cp=actCmp(a);r+='<div class="tr ac"><div class="tl2 ind2">'+esc(a.nm)+' <small class="mu">· '+esc(a.owner)+'</small><div class="sub"><span class="cp '+cp[0]+'">'+cp[1]+'</span></div></div>'+barPair(a.ps,a.pe,a.as,a.ae,!hold&&!a.ae&&cp[0]==='late',k.id)+'</div>'});
    });return r}).join('');
-  $('#consBody').innerHTML='<div class="card"><h3>1. 컨설팅 일정표 <small>계획(점선 막대) vs 실행(색 막대) · 세로선 = 오늘 · 실행 막대 선택 시 Activity 관리</small></h3><div class="lgd"><span><i class="pb"></i>계획</span><span><i class="ab"></i>실행 중</span><span><i class="ab dn"></i>완료</span><span><i class="ab lt"></i>계획 초과·지연</span></div><div class="ttw"><div class="tr hdr"><div class="tl2">고객 · 테마 (▸ Activity)</div><div class="tb2">'+months+todayLn+'</div></div>'+rows+'</div></div>'}
+  $('#consBody').innerHTML='<div class="card"><h3>1. 컨설팅 일정표 <small>계획(점선 막대) vs 실행(색 막대) · 세로선 = 오늘 · 실행 막대 선택 시 Activity 관리</small></h3><div class="lgd"><span><i class="pb"></i>계획</span><span><i class="ab"></i>실행 중</span><span><i class="ab dn"></i>완료</span><span><i class="ab lt"></i>계획 초과·지연</span></div><div class="ttw'+(ppd?' tsx':'')+'"><div class="ttin" style="'+(tw?'min-width:'+(250+tw)+'px':'')+'"><div class="tr hdr"><div class="tl2">고객 · 테마 (▸ Activity)</div><div class="tb2">'+months+todayLn+'</div></div>'+rows+'</div></div></div>';var tw9=$('#consBody .ttw');if(tw9&&ppd)tw9.scrollLeft=Math.max(0,250+pos(0)/100*tw-tw9.clientWidth*0.4)}
  else if(mv==='board'){$('#consBody').innerHTML='<div class="board">'+STS.map(function(s){var a=l.filter(function(k){return k.st===s});return '<div class="col"><h4>'+st(s)+'<span>'+a.length+'</span></h4>'+a.map(function(k){return '<div class="bc" data-kk="'+k.id+'"><b class="lkc" data-cadd="'+k.cid+'" title="컨설팅 등록">'+esc(short(cn(k.cid).name))+'</b><span>'+k.t+'</span> · '+k.t2+'<div class="m">'+kCmp(k)+'</div><div class="m">계약연계 : '+ctTxt(k)+'</div></div>'}).join('')+'</div>'}).join('')+'</div>'}
  else{var h='<div class="card sc"><table class="tb"><thead><tr><th>테마</th><th>고객</th><th>진행</th><th>결과</th><th>향후 관리전략</th><th>계약연계</th></tr></thead><tbody>';
   l.slice().sort(function(a,b){return a.t<b.t?-1:1}).forEach(function(k){h+='<tr data-kk="'+k.id+'"><td class="l"><span class="chip s-검토">'+k.t+'</span><br>'+k.t2+'</td><td class="l"><b class="lkc" data-cadd="'+k.cid+'" title="컨설팅 등록">'+cname(cn(k.cid))+'</b></td><td>'+st(k.st)+'</td><td class="l">'+(nl(k.res)||'-')+'</td><td class="l">'+nl(k.str)+'</td><td>'+ctTxt(k)+'</td></tr>'});
@@ -607,6 +615,7 @@ document.addEventListener('click',function(e){var t=e.target;
  if(t.id==='ov'&&!ED)close();
  var sg=t.closest('#vseg button');if(sg){cv=sg.dataset.v;$$('#vseg button').forEach(function(b){b.classList.toggle('on',b===sg)});rCal()}
  sg=t.closest('#kseg button');if(sg){KF.k=sg.dataset.k;$$('#kseg button').forEach(function(b){b.classList.toggle('on',b===sg)});rCust()}
+ var tsb=t.closest('#tscale button');if(tsb){TS=tsb.dataset.ts;rCons();return}
  sg=t.closest('#mseg button');if(sg){mv=sg.dataset.m;rCons()}
  if(t.closest('[data-t]')&&t.closest('.gbox')){e.preventDefault();go('set')}
 });
@@ -639,10 +648,10 @@ function sigCard(corp){var SL={gaji:'가지급금 보유',gasu:'가수금 보유
  return '<div class="card"><h3>7. 재무 신호 <small>최근 재무 기준 · 법인·개인사업자 '+corp.length+'곳 대비</small></h3>'+bars2('재무 신호',rows,{unit:'곳',color:'#c0553a',total:corp.length})+'<div class="note">기준값은 관리페이지(crm_admin.html)의 신호 기준(부채비율·이익잉여금 비율)을 따름</div></div>'}
 function boot(){try{$('#gCid').value=localStorage.getItem('crm2.gcid')||''}catch(e){}$('#gSave').onclick=function(){try{localStorage.setItem('crm2.gcid',$('#gCid').value.trim())}catch(e){}toast('클라이언트 ID를 저장했음 (구글 연결은 다음 단계에서 활성화)')};loadSy();initFilters();initK();setChip('off');
  Promise.all([loadCfg(),loadWP()]).then(function(){applyThemes();initFilters();if(DEMO_ON||SY.on)render()});
- mdbHooks();showLock();$('#p-today').classList.add('on')}
+ mdbHooks();showLock();autoOpen();$('#p-today').classList.add('on')}
 /* ===================== 통합 : 설정 · 저장 · 잠금 · 편집 ===================== */
 var LS_DB2='crm2.db',LS_SY2='crm2.sync',LS_OLD='crm.db.v1',DEMO_ON=false;
-var SY={cfg:{repo:'yangji-madang/SLGFC-data',branch:'main',path:'crm-data.json',tok:'',remember:false},on:false,sha:'',dirty:false,timer:null,busy:false,last:''};
+var SY={cfg:{repo:'yangji-madang/SLGFC-data',branch:'main',path:'crm-data.json',tok:'',remember:true},on:false,sha:'',dirty:false,timer:null,busy:false,last:''};
 var CFG=null,CERTS=null,FUNDS=null,TD=new TextDecoder();
 var FINL=['자산','자본','부채','매출액','영업이익','당기순이익','이익잉여금','대출','가지급금','가수금'];
 function cloneJ(o){return JSON.parse(JSON.stringify(o))}
@@ -840,11 +849,16 @@ function openHelp(cat1, cat2) {
   draw(); const on = $('.hnav .on', ov); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest' });
 }
 
+/* 저장된 토큰이 있으면 잠금 화면 없이 자동으로 열기 */
+function autoOpen(){if(!(SY.cfg.remember&&SY.cfg.tok))return;var el=$('#lock'),m=$('#lkMsg'),b=$('#lockForm button[type=submit]');if(m)m.textContent='저장된 토큰으로 불러오는 중…';if(b)b.disabled=true;
+ unlock().then(function(r){el.hidden=true;el.innerHTML='';document.body.classList.remove('locked');afterOpen();toast('불러왔음')},function(err){var m2=$('#lkMsg'),b2=$('#lockForm button[type=submit]');if(m2)m2.textContent=err.message;if(b2)b2.disabled=false;SY.on=false})}
+
 /* ===================== 고객 편집 · 컨설팅 등록 · 삭제 ===================== */
 var REPT=REPT||['단독','공동','각자'];
 function wget(p){var o=ED,a=p.split('.');for(var i=0;i<a.length;i++){if(o==null)return '';o=o[a[i]]}return o==null?'':o}
 function wset(p,v){var a=p.split('.'),o=ED;for(var i=0;i<a.length-1;i++){if(o[a[i]]==null)o[a[i]]=(/^\d+$/.test(a[i+1])?[]:{});o=o[a[i]]}o[a[a.length-1]]=v}
-function fi(p,type,ph,cls){var v=wget(p);return '<input data-w="'+p+'" type="'+(type||'text')+'" value="'+esc(v)+'"'+(ph?' placeholder="'+ph+'"':'')+(cls?' class="'+cls+'"':'')+'>'}
+function ymdOk(v){var m=/^(\d{4})(\d{2})(\d{2})$/.exec(v);if(!m)return false;var d=new Date(+m[1],+m[2]-1,+m[3]);return d.getFullYear()===+m[1]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[3]}
+function fi(p,type,ph,cls){var v=wget(p);if(type==='ymd')return '<input data-w="'+p+'" data-ymd="1" type="text" inputmode="numeric" maxlength="10" placeholder="YYYYMMDD" value="'+esc(String(v||'').replace(/-/g,''))+'">';return '<input data-w="'+p+'" type="'+(type||'text')+'" value="'+esc(v)+'"'+(ph?' placeholder="'+ph+'"':'')+(cls?' class="'+cls+'"':'')+'>'}
 function fs(p,opts){var v=wget(p);return '<select data-w="'+p+'">'+opts.map(function(o){return '<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>'}
 function fl(label,inner,w){return '<label class="f'+(w?' '+w:'')+'"><span>'+label+'</span>'+inner+'</label>'}
 function finYears(){var ks={};Object.keys(ED.fin||{}).forEach(function(y){ks[y]=1});var b=NOW.getFullYear()-1;[b-2,b-1,b].forEach(function(y){ks[y]=1});return Object.keys(ks).sort().slice(-3)}
@@ -854,7 +868,7 @@ function custEd(id){var c=id?cn(id):null;
  edDraw()}
 function edDraw(){var c=ED,corp=c.kind!=='개인',h='<div class="hd"><h3 style="border:0;padding:0">'+(c._new?'고객 등록':'고객 수정')+'</h3><span class="sp"></span><button class="x" data-ed="cancel">✕</button></div><div class="bd">';
  h+='<div class="h3s">1. 기본정보</div><div class="fg">'+fl('유형',fs('kind',['법인','개인사업자','개인']))+fl('고객명',fi('name'),'w2')+fl('등급',fs('lv',LVS))+fl('구분',fs('src',SRCS))+fl('최초접촉',fi('first','date'))+fl('시·도',fs('sido',SIDO))+fl('시·군·구',fi('sgg'));
- if(corp)h+=fl('사업자번호',fi('biz'))+fl('개업일',fi('est','date'))+fl('업종',fi('ind'),'w2')+fl('직원수(명)',fi('staff','number'))+fl('인증·특허',fi('cert'),'w2');
+ if(corp)h+=fl('사업자번호',fi('biz'))+fl('개업일 <small class="mu">YYYYMMDD</small>',fi('est','ymd'))+fl('업종',fi('ind'),'w2')+fl('직원수(명)',fi('staff','number'))+fl('인증·특허',fi('cert'),'w2');
  else h+=fl('생년월일',fi('birth','date'))+fl('성별',fs('gender',['남','여']))+fl('직업',fi('job'),'w2');
  h+='</div>';
  if(corp){
@@ -866,7 +880,7 @@ function edDraw(){var c=ED,corp=c.kind!=='개인',h='<div class="hd"><h3 style="
  h+='<div class="h3s" style="margin-top:10px">'+(corp?'4':'2')+'. 보험계약현황 <small class="mu">월보험료 단위 : 원</small></div><div class="sc"><table class="tb act"><thead><tr><th>보험사</th><th>상품명</th><th>종류</th><th>납기</th><th>월보험료</th><th>상태</th><th></th></tr></thead><tbody>'+(c.ct||[]).map(function(x,i){var p='ct.'+i+'.';return '<tr><td>'+fi(p+'co')+'</td><td>'+fi(p+'nm')+'</td><td>'+fi(p+'tp')+'</td><td>'+fi(p+'term')+'</td><td><input type="number" data-w="'+p+'pm" data-num="1" value="'+esc(x.pm)+'" class="r"></td><td>'+fs(p+'st',['제안예정','제안중','계약완료','Drop'])+'</td><td><button class="btn sm" data-ed="delct:'+i+'">×</button></td></tr>'}).join('')+'</tbody></table></div><button class="btn sm" data-ed="addct" style="margin-top:4px">+ 계약 추가</button>';
  h+='</div><div class="ft">'+(c._new?'':'<button class="btn danger" data-ed="del">고객 삭제</button>')+'<span class="sp"></span><button class="btn" data-ed="cancel">취소</button><button class="btn pri" data-ed="save">저장</button></div>';
  open(h,1)}
-function edSave(){var c=ED;if(!String(c.name||'').trim()){alert('고객명을 입력하세요');return}
+function edSave(){var c=ED;if(!String(c.name||'').trim()){alert('고객명을 입력하세요');return}if(c.kind!=='개인'&&c.est&&!/^\d{4}-\d{2}-\d{2}$/.test(c.est)){alert('개업일은 YYYYMMDD 형식의 올바른 날짜로 입력하세요 (예 : 20160801)');return}
  c.name=c.name.trim();c.staff=c.staff===''?'':(+c.staff||0);
  if(c.kind==='개인'){delete c.reps;delete c.key}
  else{c.reps=(c.reps||[]).filter(function(r){return r.n||r.tel||r.birth||r.note||c.reps.length===1});if(!c.reps.length)c.reps=[newRep()]}
@@ -879,7 +893,7 @@ function edDel(){var c=ED;if(!confirm('"'+c.name+'" 고객과 연결된 컨설�
  var id=c.id;for(var i=C.length-1;i>=0;i--)if(C[i].id===id)C.splice(i,1);for(i=K.length-1;i>=0;i--)if(K[i].cid===id)K.splice(i,1);for(i=E.length-1;i>=0;i--)if(E[i].cid===id)E.splice(i,1);
  ED=null;close();CS='';toast('삭제했음');render()}
 document.addEventListener('input',function(e){var t=e.target;if(!ED)return;
- if(t.dataset.w){var v=t.value;if(t.dataset.num)v=v===''?0:+v;wset(t.dataset.w,v)}
+ if(t.dataset.w){var v=t.value;if(t.dataset.num)v=v===''?0:+v;if(t.dataset.ymd){v=v.replace(/[^0-9]/g,'');if(ymdOk(v))v=v.slice(0,4)+'-'+v.slice(4,6)+'-'+v.slice(6)}wset(t.dataset.w,v)}
  else if(t.dataset.wf){var p=t.dataset.wf.split('|'),y=p[0],i=+p[1];ED.fin=ED.fin||{};ED.fin[y]=ED.fin[y]||[];ED.fin[y][i]=t.value===''?'':+t.value}},true);
 document.addEventListener('change',function(e){var t=e.target;if(!ED||!t.dataset)return;
  if(t.dataset.w==='kind'){if(ED.kind!=='개인'&&(!ED.reps||!ED.reps.length))ED.reps=[newRep()];edDraw()}
