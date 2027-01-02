@@ -1155,7 +1155,7 @@ function calMonth(){var cb=$('#calBody');if(!cb)return;var d=pd(cd),first=new Da
  for(var wk=0;wk<6;wk++){var w0=iso(new Date(start.getFullYear(),start.getMonth(),start.getDate()+wk*7)),w1=iso(new Date(start.getFullYear(),start.getMonth(),start.getDate()+wk*7+6));
   var segs=[];bars.forEach(function(b){if(b.a>w1||b.b<w0)return;var a=b.a<w0?w0:b.a,z=b.b>w1?w1:b.b;segs.push({a:dcol(w0,a),b:dcol(w0,z),cl:b.a<w0,cr:b.b>w1,o:b})});
   var sk=function(s){var e=s.o.e;return e?(cn(e.cid).name||'')+'|'+(e.kid||''):''};segs.sort(function(x,y){var a=sk(x),b=sk(y);return (y.o.mj-x.o.mj)||(x.a-y.a)||(a<b?-1:a>b?1:0)||((y.b-y.a)-(x.b-x.a))});
-  var lanes=[];segs.forEach(function(s){var L=0;while(lanes[L]!==undefined&&lanes[L]>=s.a)L++;lanes[L]=s.b;s.l=L});
+  var lanes=[],selfs=[],isS=function(s){return s.o.e&&s.o.e.cid==='SELF'};segs.forEach(function(s){if(isS(s)){selfs.push(s);return}var L=0;while(lanes[L]!==undefined&&lanes[L]>=s.a)L++;lanes[L]=s.b;s.l=L});var base=lanes.length,ln2=[];selfs.forEach(function(s){var L=0;while(ln2[L]!==undefined&&ln2[L]>=s.a)L++;ln2[L]=s.b;s.l=base+L});lanes.length=base+ln2.length;
   var nl=lanes.length;
   h+='<div class="wk2" data-w0="'+w0+'">';
   for(var c=0;c<7;c++){var x=new Date(start.getFullYear(),start.getMonth(),start.getDate()+wk*7+c),k=iso(x);
@@ -1168,6 +1168,8 @@ function calMonth(){var cb=$('#calBody');if(!cb)return;var d=pd(cd),first=new Da
  cb.innerHTML=h+'</div>'}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.cal2 .mb');if(!b)return;var w=b.closest('.wk2'),r=w.getBoundingClientRect(),col=Math.max(0,Math.min(6,Math.floor((e.clientX-r.left)/r.width*7))),p=pd(w.dataset.w0);
  sel=iso(new Date(p.getFullYear(),p.getMonth(),p.getDate()+col));e.stopPropagation();rCal()},true);
+
+var _sortESelf=sortE;sortE=function(a){var r=_sortESelf(a),s=function(e){return e.cid==='SELF'?1:0};return r.map(function(e,i){return [e,i]}).sort(function(x,y){return (s(x[0])-s(y[0]))||(x[1]-y[1])}).map(function(x){return x[0]})};
 
 /* ===================== 조회 전용(crm.html) : 저장·수정 차단 ===================== */
 LS_SY2='crm2.sync.ro';
