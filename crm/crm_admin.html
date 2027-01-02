@@ -159,6 +159,7 @@ table.kv{border-collapse:collapse;width:100%;font-size:13px}table.kv th{width:84
 body.ro #bSave,body.ro #kNew,body.ro #xlUp,body.ro #xlDn,body.ro #xlTpl,body.ro #colSet,body.ro #xlIn,body.ro #evAdd,body.ro #mAdd,body.ro #gSave,body.ro [data-t=set],body.ro [data-aadd],body.ro [data-adel],body.ro [data-atpl],body.ro [data-ed^=ksave],body.ro [data-ed^=save],body.ro [data-ed^=del],body.ro [data-ed^=kdel],body.ro [data-act=edit],body.ro [data-act=saveEv],body.ro .roh{display:none!important}
 body.ro .sy{cursor:default}
 .tr.th[data-kk],.cs[data-kk],.tb tr[data-kk]{cursor:pointer}
+.lkc[data-cadd]{cursor:pointer;text-decoration:underline dotted}
 </style>
 </head>
 <body>
@@ -491,15 +492,15 @@ function rCons(){
   function barPair(ps,pe,as,ae,late,click){var h='<div class="tb2">'+todayLn;if(ps&&pe)h+='<div class="pbar" style="left:'+pos(diff(ps))+'%;width:'+bw(diff(ps),diff(pe))+'%" title="계획 '+ps+' ~ '+pe+'"></div>';
    if(as){var e2=ae?diff(ae):0;h+='<div class="abar'+(ae?' done':'')+(late?' late':'')+'" '+(click?'data-kk="'+click+'" ':'')+'style="left:'+pos(diff(as))+'%;width:'+bw(diff(as),e2)+'%" title="실행 '+as+' ~ '+(ae||'진행 중')+'"></div>'}return h+'</div>'}
   var by={};l.forEach(function(k){(by[k.cid]=by[k.cid]||[]).push(k)});
-  var rows=Object.keys(by).map(function(cid){var c=cn(cid),r='<div class="tr grp"><div class="tl2">'+lv(c.lv)+' '+cname(c)+' <span class="ty ty-'+c.kind+'">'+c.kind+'</span></div><div class="tb2">'+todayLn+'</div></div>';
+  var rows=Object.keys(by).map(function(cid){var c=cn(cid),r='<div class="tr grp"><div class="tl2">'+lv(c.lv)+' <b class="lkc" data-cadd="'+c.id+'" title="컨설팅 등록">'+cname(c)+'</b> <span class="ty ty-'+c.kind+'">'+c.kind+'</span></div><div class="tb2">'+todayLn+'</div></div>';
    by[cid].forEach(function(k){var s=kSpan(k),ex=EXP[k.id],hold=(k.st==='중단'||k.st==='Drop'),late=!hold&&s.n&&(k.acts||[]).some(function(a){return !a.ae&&actCmp(a)[0]==='late'});
-    r+='<div class="tr th" data-kk="'+k.id+'"><div class="tl2 ind"><span class="ex" data-ex="'+k.id+'">'+(ex?'▾':'▸')+'</span><span class="chip lkt s-검토" data-got="'+k.t+'" data-goc2="'+k.cid+'">'+k.t+'</span> <small class="mu">'+k.t2+'</small> '+st(k.st)+'<div class="sub">'+(s.n?kCmp(k):'Activity 미등록')+'</div></div>'+barPair(s.ps,s.pe,s.as,s.ae,late,k.id)+'</div>';
+    r+='<div class="tr th" data-kk="'+k.id+'"><div class="tl2 ind"><span class="ex" data-ex="'+k.id+'">'+(ex?'▾':'▸')+'</span><span class="chip s-검토">'+k.t+'</span> <small class="mu">'+k.t2+'</small> '+st(k.st)+'<div class="sub">'+(s.n?kCmp(k):'Activity 미등록')+'</div></div>'+barPair(s.ps,s.pe,s.as,s.ae,late,k.id)+'</div>';
     if(ex)(k.acts||[]).forEach(function(a){var cp=actCmp(a);r+='<div class="tr ac"><div class="tl2 ind2">'+esc(a.nm)+' <small class="mu">· '+esc(a.owner)+'</small><div class="sub"><span class="cp '+cp[0]+'">'+cp[1]+'</span></div></div>'+barPair(a.ps,a.pe,a.as,a.ae,!hold&&!a.ae&&cp[0]==='late',k.id)+'</div>'});
    });return r}).join('');
   $('#consBody').innerHTML='<div class="card"><h3>1. 컨설팅 일정표 <small>계획(점선 막대) vs 실행(색 막대) · 세로선 = 오늘 · 실행 막대 선택 시 Activity 관리</small></h3><div class="lgd"><span><i class="pb"></i>계획</span><span><i class="ab"></i>실행 중</span><span><i class="ab dn"></i>완료</span><span><i class="ab lt"></i>계획 초과·지연</span></div><div class="ttw"><div class="tr hdr"><div class="tl2">고객 · 테마 (▸ Activity)</div><div class="tb2">'+months+todayLn+'</div></div>'+rows+'</div></div>'}
- else if(mv==='board'){$('#consBody').innerHTML='<div class="board">'+STS.map(function(s){var a=l.filter(function(k){return k.st===s});return '<div class="col"><h4>'+st(s)+'<span>'+a.length+'</span></h4>'+a.map(function(k){return '<div class="bc" data-kk="'+k.id+'"><b class="lkc" data-goc="'+k.cid+'">'+esc(short(cn(k.cid).name))+'</b><span class="lkt" data-got="'+k.t+'" data-goc2="'+k.cid+'">'+k.t+'</span> · '+k.t2+'<div class="m">'+kCmp(k)+'</div><div class="m">계약연계 : '+ctTxt(k)+'</div></div>'}).join('')+'</div>'}).join('')+'</div>'}
+ else if(mv==='board'){$('#consBody').innerHTML='<div class="board">'+STS.map(function(s){var a=l.filter(function(k){return k.st===s});return '<div class="col"><h4>'+st(s)+'<span>'+a.length+'</span></h4>'+a.map(function(k){return '<div class="bc" data-kk="'+k.id+'"><b class="lkc" data-cadd="'+k.cid+'" title="컨설팅 등록">'+esc(short(cn(k.cid).name))+'</b><span>'+k.t+'</span> · '+k.t2+'<div class="m">'+kCmp(k)+'</div><div class="m">계약연계 : '+ctTxt(k)+'</div></div>'}).join('')+'</div>'}).join('')+'</div>'}
  else{var h='<div class="card sc"><table class="tb"><thead><tr><th>테마</th><th>고객</th><th>진행</th><th>결과</th><th>향후 관리전략</th><th>계약연계</th></tr></thead><tbody>';
-  l.slice().sort(function(a,b){return a.t<b.t?-1:1}).forEach(function(k){h+='<tr data-kk="'+k.id+'"><td class="l"><span class="chip lkt s-검토" data-got="'+k.t+'">'+k.t+'</span><br>'+k.t2+'</td><td class="l">'+cname(cn(k.cid))+'</td><td>'+st(k.st)+'</td><td class="l">'+(nl(k.res)||'-')+'</td><td class="l">'+nl(k.str)+'</td><td>'+ctTxt(k)+'</td></tr>'});
+  l.slice().sort(function(a,b){return a.t<b.t?-1:1}).forEach(function(k){h+='<tr data-kk="'+k.id+'"><td class="l"><span class="chip s-검토">'+k.t+'</span><br>'+k.t2+'</td><td class="l"><b class="lkc" data-cadd="'+k.cid+'" title="컨설팅 등록">'+cname(cn(k.cid))+'</b></td><td>'+st(k.st)+'</td><td class="l">'+(nl(k.res)||'-')+'</td><td class="l">'+nl(k.str)+'</td><td>'+ctTxt(k)+'</td></tr>'});
   $('#consBody').innerHTML=h+'</tbody></table></div>'}}
 function consCard(k){var ev=sortE(E.filter(function(e){return e.kid===k.id})),lk=tlink(k.t),ac=(k.acts||[]).map(function(a){var cp=actCmp(a);return '<span class="cp '+cp[0]+'">'+(a.ae?'✓':a.as?'▶':'○')+'</span> '+esc(a.nm)+' <small class="mu">('+esc(a.owner)+' · '+a.pe.slice(5)+') '+cp[1]+'</small>'}).join('<br>');
  return '<div class="cs s-'+k.st+'" data-kk="'+k.id+'"><div class="hd"><b class="lkt" data-got="'+k.t+'" data-goc2="'+k.cid+'">'+k.t+'</b><b> · '+k.t2+'</b>'+st(k.st)+(lk?'<a class="lk" href="'+lk+'">컨설팅 페이지 ▸</a>':'')+'<span class="sp"></span><button class="btn sm noprint" data-kk="'+k.id+'">Activity 관리</button></div><div class="bx"><i>진척</i><span>'+(kCmp(k)||'-')+'</span><i>이슈</i><span>'+(nl(k.issue)||'-')+'</span><i>결과</i><span>'+(nl(k.res)||'-')+'</span><i>향후전략</i><span>'+nl(k.str)+'</span><i>Activity</i><span>'+(ac||'-')+'</span><i>계약연계</i><span>'+ctTxt(k)+'</span><i>일정</i><span>'+(ev.length?ev.map(function(e){return (e.done?'✓ ':'')+fmt(e.d)+' '+esc(e.tx)}).join('<br>'):'-')+'</span></div></div>'}
@@ -584,6 +585,7 @@ function evForm(cid,date){
  $('#fmK').onchange=function(){var k=kn(this.value);if(k)$('#fmS').value=k.st};
  fk();if(cid)pick(cid);else $('#fmCq').focus()}
 document.addEventListener('click',function(e){var t=e.target;
+ var ca0=t.closest('[data-cadd]');if(ca0){consAdd(ca0.dataset.cadd);return}
  var g=t.closest('[data-got]');if(g){goCons(g.dataset.got,g.dataset.goc2||'');return}
  g=t.closest('[data-goc]');if(g){goCust(g.dataset.goc);return}
  g=t.closest('[data-dd]');if(g){ddDlg(g.dataset.dd);return}
@@ -941,6 +943,10 @@ function mdbHooks(){
   flushSave().then(function(){toast(SY.dirty?'저장 대기 중':($('#syncChip').className.indexOf('err')>=0?'저장 실패 : 동기화 설정을 확인해야 함':'GitHub에 저장됨'),3000)},function(e){toast('저장 실패 : '+(e&&e.message||e),4500)})};
  var pb=$('#bPrint');
  pb.onclick=function(){if(cur==='cust'&&!CS&&mdbWin()){mdbWin().MDB.openPrint();return}document.body.classList.remove('all');window.print()}}
+
+/* 연결(링크) 페이지는 별도 브라우저 창으로 열기 */
+function newWin(){$$('a[href]').forEach(function(a){var h=a.getAttribute('href');if(h&&h.charAt(0)!=='#'&&!/^javascript:/i.test(h)&&a.target!=='_blank'){a.target='_blank';a.rel='noopener'}})}
+new MutationObserver(newWin).observe(document.body,{childList:true,subtree:true});newWin();
 
 
 function open_(h){open(h)}
