@@ -1012,7 +1012,7 @@ function mjRender(){var b=$('#mjBand');if(!b)return;var r=mjRange();
  /* 월간 보기 : 기간 내 모든 날짜 칸에 표시 */
  if(cv==='month')[].forEach.call(document.querySelectorAll('#calBody .cal .c[data-day]'),function(c){var k=c.dataset.day,hit=mjList().filter(function(m){return m.s<=k&&(m.e||m.s)>=k});
   if(!hit.length)return;var n=c.querySelector('.n');
-  var h='<span class="e mj" title="'+esc(hit.map(function(m){return m.t}).join(' / '))+'">★ '+esc(hit[0].t.slice(0,7))+(hit.length>1?' +'+(hit.length-1):'')+'</span>';
+  var h=hit.map(function(m){return '<span class="e mj" title="'+esc(m.t+' : '+mjPer(m))+'">★ '+esc(m.t)+'</span>'}).join('');
   if(n)n.insertAdjacentHTML('afterend',h)})}
 (function(){var cb=$('#calH');if(cb&&!$('#mjBand'))cb.insertAdjacentHTML('afterend','<div id="mjBand"></div>')})();
 var _rCalMj=rCal;rCal=function(){_rCalMj.apply(this,arguments);mjRender()};
