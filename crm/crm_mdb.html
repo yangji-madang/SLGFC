@@ -1,0 +1,2534 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master DB</title>
+<style>
+:root{
+  --bg:#f3f5f9; --panel:#ffffff; --ink:#1d2433;--ink-b:#1d2433; --sub:#5b6678; --line:#d5dae4;
+  --head:#17294a;--head-b:#223a66; --thbg:#e3e9f4; --zebra:#f8fafd; --hover:#eaf0fa;
+  --pri:#17294a;--pri-b:#223a66; --pri-d:#0f1d36;--pri-d-b:#1b2f55; --amber:#f1c24b; --warn:#b42318; --warnbg:#fde8e6; --ok:#146c43;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:14px;line-height:1.4}
+button,input,select,textarea{font:inherit;color:inherit}
+
+/* 상단 */
+.top{background:linear-gradient(135deg,var(--head),var(--head-b,var(--head)));color:#fff;display:flex;align-items:center;gap:8px;padding:8px 14px;flex-wrap:wrap}
+.top h1{font-size:17px;margin:0 auto 0 0;font-weight:700}
+.top h1 small{font-weight:400;font-size:12px;opacity:.85;margin-left:8px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:600;white-space:nowrap}
+.btn:hover{background:#eef2f9}
+a.btn{text-decoration:none;display:inline-block;line-height:1.4}
+.btn.amber{background:var(--amber);border-color:var(--amber);color:#1d2433}
+.btn.amber:hover{background:#ffd462}
+.btn.pri{background:linear-gradient(135deg,var(--pri),var(--pri-b,var(--pri)));border-color:var(--pri);color:#fff}
+.btn.pri:hover{background:linear-gradient(135deg,var(--pri-d),var(--pri-d-b,var(--pri-d)))}
+.btn.danger{background:var(--warn);border-color:var(--warn);color:#fff}
+.btn.sm{padding:3px 8px;font-size:12px}
+.bar{background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:6px 14px;flex-wrap:wrap}
+.bar label{font-size:12.5px;color:var(--sub);font-weight:600;display:flex;align-items:center;gap:6px}
+.bar input[type=search],.bar input[type=date]{border:1px solid var(--line);border-radius:6px;padding:5px 8px;background:#fff}
+.bar input[type=search]{width:230px}
+.stat{margin-left:auto;font-size:12.5px;color:var(--sub)}
+.stat b{color:var(--ink)}
+
+/* 표 */
+.grid-wrap{flex:1;min-height:0;overflow:auto;background:var(--panel);position:relative}
+.cpy{flex:0 0 auto;text-align:right;font-size:11px;color:var(--sub);padding:3px 14px 4px;background:var(--panel);border-top:1px solid var(--line)}
+table{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:13.5px}
+th,td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 8px;height:34px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;vertical-align:middle}
+th{background:var(--thbg);color:#17294a;font-weight:700;user-select:none;cursor:pointer;border-bottom:2px solid #aab4c8;position:relative}
+tbody tr{background:#fff}
+tbody tr:nth-child(even){background:var(--zebra)}
+tbody tr:hover{background:var(--hover)}
+td{background:inherit}
+.wrap td{white-space:normal;word-break:break-all;padding-top:5px;padding-bottom:5px;line-height:1.35}
+th .auto{font-style:normal;font-weight:600;font-size:10.5px;background:#fff;color:var(--pri);border:1px solid var(--pri);border-radius:8px;padding:0 5px;margin-left:5px}
+th .srt{margin-left:4px;color:var(--pri)}
+th.kh{background:#ffd966;color:#3b2a00;border-bottom-color:#b8860b}
+th.dl{box-shadow:inset 4px 0 0 var(--pri)}
+th.dr{box-shadow:inset -4px 0 0 var(--pri)}
+th.fh{position:sticky;top:0;z-index:5}
+.fc{position:sticky;z-index:3}
+th.fh.fc{z-index:7}
+td.fr{position:sticky;z-index:4}
+td.fr.fc{z-index:6}
+.fc-last{border-right:2px solid #5b78b0 !important}
+td.act,th.act{text-align:center;padding:0 4px;cursor:default}
+td.sel{cursor:pointer}
+td.ce{cursor:text}
+td.ovd{color:#d00000;font-weight:700}
+td.ce:hover{outline:2px solid #c9d5ea;outline-offset:-2px}
+td.ed-on{padding:2px 3px !important;overflow:visible;outline:2px solid var(--pri);outline-offset:-2px;white-space:normal;background:#fff !important}
+td.ed-on input,td.ed-on textarea{width:100%;box-sizing:border-box;font:inherit;border:0;outline:0;background:#fff;padding:3px 4px;margin:0;resize:none;display:block;min-height:26px}
+td.ed-on textarea{overflow:hidden;line-height:1.35}
+td.ed-on .dtin{display:flex;gap:2px}
+td.ed-on .dtin input{min-width:0;font-size:12px;padding:3px 2px}
+td.ed-on .dtin input[type=date]{flex:1.5}
+td.ed-on .dtin input[type=time]{flex:1}
+td.sel:hover{outline:2px solid #b08435;outline-offset:-2px}
+.ar{float:right;color:#aab4c8;font-size:10px;margin-left:6px;line-height:inherit}
+#pickMenu{display:none;position:fixed;z-index:121;background:#fff;border:1px solid #c3cbda;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.3);min-width:170px;max-width:300px;padding:4px}
+#pickMenu.on{display:block}
+#pickMenu .cmh{padding:5px 10px;font-weight:800;color:var(--sub);border-bottom:1px solid var(--line);margin-bottom:3px}
+#pickMenu .pkl{max-height:260px;overflow:auto}
+#pickMenu button{display:block;width:100%;text-align:left;border:0;background:#fff;padding:7px 10px;border-radius:5px;cursor:pointer;font:inherit}
+#pickMenu button:hover:not(:disabled){background:#eaf0fa}
+#pickMenu button.cur{background:#dfe7f5;font-weight:800}
+#pickMenu button.clr{color:var(--sub);border-top:1px solid var(--line);margin-top:3px;border-radius:0}
+#pickMenu button.edt{color:var(--pri-d)}
+#pickMenu button:disabled{color:#c3cbda;cursor:default}
+#pickMenu small{color:var(--sub)}
+
+.cm{margin-left:5px;font-size:10px;color:#3d4f73;cursor:pointer;padding:1px 4px;border-radius:4px;background:rgba(255,255,255,.55)}
+.cm:hover{background:rgba(186,18,147,.3)}
+#colMenu{display:none;position:fixed;z-index:120;background:#fff;border:1px solid #c3cbda;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.3);min-width:230px;padding:4px}
+#colMenu.on{display:block}
+#colMenu .cmh{padding:5px 10px;font-weight:800;color:var(--sub);border-bottom:1px solid var(--line);margin-bottom:3px}
+#colMenu button{display:block;width:100%;text-align:left;border:0;background:#fff;padding:7px 10px;border-radius:5px;cursor:pointer;font:inherit}
+#colMenu button:hover:not(:disabled){background:#eaf0fa}
+#colMenu button.dng{color:var(--warn)}
+#colMenu button.dng:hover{background:var(--warnbg)}
+#colMenu button:disabled{color:#aab4c8;cursor:not-allowed}
+#colMenu small{color:var(--sub)}
+
+#fmtPanel{display:none;position:fixed;top:96px;left:14px;z-index:95;width:470px;max-width:calc(100% - 28px);background:#fff;border:1px solid #c3cbda;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#fmtPanel.on{display:block}
+#fmtPanel .fh{cursor:move;display:flex;align-items:center;padding:8px 12px;background:#eef2f9;border-radius:10px 10px 0 0;font-weight:800}
+#fmtPanel .fh .btn{margin-left:auto}
+#fmtPanel .fb{padding:10px 12px}
+#fmtPanel .fr1{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#fmtPanel select{border:1px solid #c3cbda;border-radius:6px;padding:4px 6px;background:#fff}
+#fmtPanel input[type=color]{width:34px;height:28px;padding:1px;border:1px solid #c3cbda;border-radius:6px;background:#fff;cursor:pointer}
+#fmtPanel .fbtn{min-width:30px;padding:3px 8px;font-size:14px}
+#fmtPanel .fbtn.on{background:linear-gradient(135deg,var(--pri),var(--pri-b,var(--pri)));border-color:var(--pri);color:#fff}
+#fmtPanel .fal{display:inline-flex;gap:2px}
+
+td.act.no{padding:0 2px}
+td.act:not(.fc):not(.fr){position:relative}
+th.act.ed,td.act.ed{white-space:nowrap}
+.rg{position:absolute;left:0;right:0;bottom:0;height:7px;cursor:row-resize;z-index:8;touch-action:none}
+.rg:hover,.rg.on{background:rgba(186,18,147,.45)}
+body.resizing-y,body.resizing-y *{cursor:row-resize !important;user-select:none}
+.ci{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.prgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 10px}
+.prgrid label{display:flex;gap:6px;align-items:center;font-size:13px}
+#printArea{display:none}
+@media print{
+  html,body{height:auto !important;overflow:visible !important;background:#fff !important;display:block !important}
+  body>*:not(#printArea){display:none !important}
+  #printArea{display:block}
+  #printArea table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:9pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printArea thead{display:table-header-group}
+  #printArea tr{break-inside:avoid;page-break-inside:avoid}
+  #printArea td.ovd{color:#d00000 !important;font-weight:700}
+  #printArea th,#printArea td{border:1px solid #777;padding:2px 4px;height:auto;white-space:pre-wrap;word-break:break-all;overflow:visible;vertical-align:top;text-align:left;background:#fff;color:#000;position:static;font-weight:400;cursor:default}
+  #printArea tr.ph th{background:#e3e9f4;font-weight:700;text-align:center;vertical-align:middle}
+  #printArea tr.pt th{border:none;padding:0 0 4px;background:#fff}
+  #printArea .ptt{display:flex;justify-content:space-between;align-items:baseline}
+  #printArea .ptt b{font-size:15pt}
+  #printArea .ptt span{font-size:8pt;font-weight:400;color:#333}
+  #printArea .pcp{text-align:right;font-size:8pt;margin-top:3px;color:#333}
+  #printArea td.c{text-align:center}
+  #printArea td.rs-r{background:#ffd5d5 !important}
+  #printArea td.rs-b{background:#fff6bf !important}
+}
+
+td.act .no{display:inline-block;min-width:22px;color:var(--sub);font-size:12px}
+.ib{border:1px solid var(--line);background:#fff;border-radius:4px;cursor:pointer;padding:1px 6px;font-size:12px;line-height:1.4}
+.ib:hover{background:#eaf0fa}
+.ib.del:hover{background:var(--warnbg);color:var(--warn);border-color:var(--warn)}
+td.bad{background:var(--warnbg) !important;color:#8a1c12}
+td.rs-r{background:#ffd5d5 !important}
+td.rs-b{background:#fff6bf !important}
+td.num{text-align:center}
+.ib+.ib,td.act .no+.ib{margin-left:2px}
+td.act .no{cursor:grab}
+tr.rdt td{box-shadow:inset 0 3px 0 var(--pri)}
+tr.rdb td{box-shadow:inset 0 -3px 0 var(--pri)}
+.addcol{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.addcol input,.addcol select{border:1px solid #c3cbda;border-radius:6px;padding:5px 6px;background:#fff}
+.addcol input{flex:1;min-width:110px}
+.chip{border:1px solid var(--line);background:#eef2f9;color:var(--sub);border-radius:14px;padding:3px 11px;font-size:12.5px;font-weight:700;cursor:pointer}
+.chip.ok{background:#e4f5ea;border-color:#8bcfa4;color:var(--ok)}
+.chip.busy{background:#fff4d6;border-color:#f0c85a;color:#7a5600}
+.chip.err{background:var(--warnbg);border-color:#e9a39b;color:var(--warn)}
+.chip.ro{background:#eaf0fa;border-color:#b9c4da;color:#223a66}
+.sync-help{font-size:12px;color:var(--sub);background:#f3f6fb;border:1px solid var(--line);border-radius:6px;padding:7px 9px;margin-top:8px;line-height:1.5}
+.sync-help b{color:var(--ink)}
+.rz{position:absolute;top:0;right:0;width:8px;height:100%;cursor:col-resize;z-index:9;touch-action:none}
+.rz:hover,.rz.on{background:rgba(186,18,147,.4)}
+body.resizing,body.resizing *{cursor:col-resize !important;user-select:none}
+.ib.on{background:linear-gradient(135deg,var(--pri),var(--pri-b,var(--pri)));color:#fff;border-color:var(--pri)}
+td.wc{white-space:pre-line;word-break:break-all;line-height:1.35;padding-top:5px;padding-bottom:5px}
+.dt{display:flex;gap:6px}
+.note-l{font-size:12px;color:var(--warn);margin-top:2px;line-height:1.35}
+.dt input{flex:1;min-width:0}
+.form select{border:1px solid #c3cbda;border-radius:6px;padding:6px 8px;background:#fff;width:100%}
+.pv{overflow:auto;max-height:280px;border:1px solid var(--line);border-radius:6px;margin-top:8px}
+.pv table{table-layout:auto;width:max-content;min-width:100%;font-size:12.5px}
+.pv th,.pv td{height:auto;padding:3px 6px;max-width:210px;cursor:default;position:static}
+.pv th{background:#eef2f9;font-weight:600}
+.pv select{max-width:170px;font-size:12px;padding:2px 3px;border:1px solid #c3cbda;border-radius:4px;background:#fff}
+.pv td.ig{color:#aab4c8}
+.pastebox{width:100%;border:1px solid #c3cbda;border-radius:6px;padding:6px 8px;font-size:13px;min-height:90px;resize:vertical;white-space:pre;overflow:auto}
+.empty{padding:60px 20px;text-align:center;color:var(--sub);font-size:15px}
+.empty .btn{margin:10px 4px 0}
+
+/* 모달 */
+
+/* 스크립트 · 리플렛 */
+.dlg.scr{max-width:920px;height:88vh}
+.scr-tabs{display:flex;gap:4px;padding:8px 16px 0;border-bottom:1px solid var(--line);background:#f8fafd}
+.scr-tabs .st{border:1px solid var(--line);border-bottom:none;background:#eef2f9;padding:7px 16px;border-radius:8px 8px 0 0;font-weight:700;cursor:pointer;color:var(--sub)}
+.scr-tabs .st.on{background:#fff;color:var(--pri-d);box-shadow:inset 0 3px 0 var(--pri)}
+.scr-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.scr-bar select{border:1px solid #c3cbda;border-radius:6px;padding:5px 8px;background:#fff;min-width:170px;font-weight:700}
+.scr-bar label{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--sub)}
+.scr-empty{padding:26px 10px;text-align:center;color:var(--sub);background:#f8fafd;border:1px dashed #c3cbda;border-radius:8px}
+.scr-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.scr-card{border:1px solid var(--line);border-left:4px solid var(--pri);border-radius:8px;padding:9px 12px;background:#fff}
+.scr-card.ed{display:flex;flex-direction:column;gap:6px;background:#f8fafd}
+.scr-t{font-weight:800;margin-bottom:4px;color:var(--pri-d)}
+.scr-x{white-space:pre-wrap;word-break:break-word;line-height:1.55;font-size:14px}
+.scr-act{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}
+.scr-new{display:flex;flex-direction:column;gap:6px;border-top:2px solid var(--line);padding-top:10px}
+.scr-card input,.scr-new input,.scr-new textarea,.scr-card textarea{border:1px solid #c3cbda;border-radius:6px;padding:6px 8px;background:#fff;width:100%;font:inherit;line-height:1.5}
+.scr-new textarea,.scr-card textarea{resize:vertical}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.th{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;cursor:pointer;display:flex;flex-direction:column}
+.th:hover{box-shadow:0 3px 10px rgba(0,0,0,.18);border-color:var(--pri)}
+.th img{width:100%;height:190px;object-fit:cover;object-position:top;background:#eef2f9;display:block}
+.th .tt{font-weight:800;padding:6px 9px 0;font-size:13.5px}
+.th .tc{padding:2px 9px 8px;font-size:12px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.lv{display:flex;gap:14px;flex-wrap:wrap}
+.lv-img{flex:1 1 300px;text-align:center;background:#eef2f9;border-radius:8px;padding:6px}
+.lv-img img{max-width:100%;max-height:62vh}
+.lv-body{flex:1 1 260px}
+.ov{position:fixed;inset:0;background:rgba(60,16,50,.5);z-index:100;display:flex;align-items:center;justify-content:center;padding:14px}
+.dlg{background:#fff;border-radius:10px;width:100%;max-width:780px;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.dlg.narrow{max-width:520px}
+.dlg h2{margin:0;padding:12px 16px;font-size:16px;border-bottom:1px solid var(--line);background:#eef2f9;border-radius:10px 10px 0 0}
+.dlg .bd{padding:12px 16px;overflow:auto}
+.dlg .ft{padding:10px 16px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.form .f{display:flex;flex-direction:column;gap:3px}
+.form .f.wide{grid-column:1/-1}
+.form label{font-size:12px;font-weight:700;color:var(--sub)}
+.form input,.form textarea{border:1px solid #c3cbda;border-radius:6px;padding:6px 8px;background:#fff;width:100%}
+.form textarea{resize:vertical;min-height:52px}
+.form input:focus,.form textarea:focus,.bar input:focus,select:focus{outline:2px solid #b08435;outline-offset:0}
+.calcbox{grid-column:1/-1;background:#eaf0fa;border:1px solid #c9d5ea;border-radius:6px;padding:7px 10px;font-size:13px}
+.calcbox b{color:var(--pri-d)}
+.err{color:var(--warn);font-weight:600;font-size:12.5px;grid-column:1/-1;min-height:16px}
+.opt{display:flex;gap:8px;align-items:flex-start;padding:7px 9px;border:1px solid var(--line);border-radius:6px;margin:6px 0;cursor:pointer}
+.opt input{margin-top:3px}
+.opt small{display:block;color:var(--sub)}
+.kv{background:#f3f6fb;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:13px}
+.kv div{margin:2px 0}
+
+/* 설정 패널 */
+#drawer{position:fixed;top:0;right:0;bottom:0;width:410px;max-width:100%;background:#fff;z-index:90;box-shadow:-8px 0 24px rgba(0,0,0,.25);
+  display:none;flex-direction:column}
+#drawer.on{display:flex}
+#drawer .dh{display:flex;align-items:center;padding:10px 14px;background:linear-gradient(135deg,var(--head),var(--head-b,var(--head)));color:#fff;font-weight:700;font-size:15px}
+#drawer .dh .btn{margin-left:auto}
+#drawer .db{overflow:auto;padding:10px 14px 16px}
+#drawer h3{font-size:13.5px;margin:12px 0 6px;padding-bottom:3px;border-bottom:2px solid var(--thbg)}
+#drawer h3:first-child{margin-top:2px}
+.clist{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:6px}
+.clist li{display:flex;align-items:center;gap:6px;padding:4px 8px;border-bottom:1px solid #e6ebf3;background:#fff}
+.clist li:last-child{border-bottom:0}
+.clist li.dl{box-shadow:inset 0 3px 0 var(--pri)}
+.clist li.dr{box-shadow:inset 0 -3px 0 var(--pri)}
+.clist .hd{cursor:grab;color:#5b6678;font-size:16px;line-height:1}
+.clist .nm{flex:1;font-weight:600}
+.clist .nm i{font-style:normal;font-size:10.5px;color:var(--pri);border:1px solid var(--pri);border-radius:8px;padding:0 5px;margin-left:5px}
+.clist .nm.off{color:#8b95a8;text-decoration:line-through}
+.clist .idx{width:22px;color:var(--sub);font-size:12px;text-align:right}
+.row2{display:flex;align-items:center;gap:8px;margin:5px 0}
+.row2 label{width:92px;font-size:12.5px;font-weight:600;color:var(--sub)}
+.row2 select{flex:1;border:1px solid #c3cbda;border-radius:6px;padding:5px 6px;background:#fff}
+.note{font-size:12px;color:var(--sub);margin:4px 0}
+.note b{color:var(--ink)}
+.radios{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0}
+.radios label{display:flex;gap:5px;align-items:center;font-size:13px;cursor:pointer}
+
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:linear-gradient(135deg,#17294a,#1d2433);color:#fff;padding:9px 16px;border-radius:8px;
+  z-index:300;font-size:13.5px;display:none;max-width:90vw;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#toast.on{display:block}
+@media (max-width:640px){.form{grid-template-columns:1fr}.bar input[type=search]{width:150px}.stat{margin-left:0}}
+
+.cpy{display:flex;align-items:flex-end;gap:10px}.cpy .cpr{margin-left:auto}.cpy .ctl{margin-right:auto;text-align:left}
+#printArea .pcp{display:flex;justify-content:space-between;gap:8px}
+
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:#fff}
+.seg button{border:0;background:#fff;padding:6px 14px;cursor:pointer;font-weight:700;color:var(--sub);border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}.seg button small{font-weight:500;font-size:11px}
+.seg button.on{background:var(--head);color:#fff}.seg .cnt{display:inline-block;min-width:20px;padding:0 5px;margin-left:3px;border-radius:9px;background:rgba(0,0,0,.09);font-size:11px;text-align:center}
+.seg button.on .cnt{background:rgba(255,255,255,.22)}
+.bar.tb1{background:#fff;border-bottom:1px solid var(--line);padding:6px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+td.fn{cursor:pointer}td.fn:hover{background:var(--hover)}
+.fintb{width:100%;border-collapse:collapse;font-size:13px}.fintb th,.fintb td{border:1px solid var(--line);padding:3px 5px}
+.fintb thead th{background:var(--thbg);text-align:center}.fintb tbody th{background:#f3f6fb;text-align:left;white-space:nowrap}
+.fintb td input{width:100%;min-width:84px;border:0;text-align:right;padding:4px;background:transparent}.fintb td input:focus{outline:2px solid #5b78b0;background:#fff}
+.fintb tr.hit th,.fintb tr.hit td{background:#fff6dd}
+.fintb .ib{width:18px;height:18px;font-size:10px;padding:0}
+.ftg{display:flex;gap:6px}
+tr.grp th{position:sticky;top:0;z-index:6;height:22px;padding:0 4px;text-align:center;font-size:12px;font-weight:800;pointer-events:none;cursor:default;border-bottom:1px solid #aab4c8;border-left:1px solid #aab4c8}
+tr.grp th.gb0{background:#eef2f9}
+tr.grp th.gex,th.gex{background:#548235;color:#fff;border-bottom-color:#3b5e25}
+tr.grp th.gmy,th.gmy{background:#ffe600;color:#17294a;border-bottom-color:#b39b00}
+.hasgrp thead th{height:46px}.hasgrp thead th.act{vertical-align:middle}.ctb{position:relative;min-width:26px}.ctb.on{background:#17294a;color:#fff}.ctb sup{font-size:9px;margin-left:1px}
+tr.sub td{background:#fafcff}tr.sub td.subx{background:#eef1f7;border-color:#dde3ee}tr.sub td.gex{background:#eef6e8}tr.sub td.gmy{background:#fffbd0}
+tr.sub .ib.sa,tr.sub .ib.sd{width:auto;padding:0 6px;font-size:11px;font-weight:700;margin-right:3px}tr.sub .ib.sd{color:#b00020}
+#bCt.on{background:#17294a;color:#fff}
+.gt{display:block;font-size:10.5px;font-weight:800;line-height:1.1;margin-bottom:1px;opacity:.95}
+th.gex .auto,th.gmy .auto{background:#fff;color:#17294a;border-color:#17294a}
+td.gex{background:#eef6e8}td.gmy{background:#fffbd0}
+tbody tr:hover td.gex{background:#dcebd2}tbody tr:hover td.gmy{background:#fff3a0}
+td.ed-on.gex,td.ed-on.gmy{background:#fff !important}
+</style>
+</head>
+<body>
+<div class="bar tb1">
+  <div class="seg" id="dsTabs"><button data-ds="G">단체</button><button data-ds="P">개인</button></div>
+  <button class="btn amber" id="bAdd">+ 고객 추가</button>
+  <button class="btn" id="bUp">엑셀 업로드</button>
+  <button class="btn" id="bDown">엑셀 다운로드</button>
+  <button class="btn" id="bTpl">업로드 양식</button>
+  <button class="btn" id="bSet">항목·틀고정 설정</button>
+  <button class="btn" id="bPrint">인쇄</button>
+  <button class="btn sm" id="bCt" title="계약이 여러 건인 고객을 한꺼번에 펼치거나 닫습니다">계약 펼치기</button>
+  <button class="btn sm" id="bFmt" title="글꼴·크기·굵게·색·정렬">글꼴 서식</button>
+</div>
+<div class="bar">
+  <label>검색 <input type="search" id="q" placeholder="고객명·대표·연락처·주소 검색"></label>
+  <label>조회일 <input type="date" id="asof"> <button class="btn sm" id="bToday">오늘</button></label>
+  <div class="stat" id="stat"></div>
+</div>
+<main class="grid-wrap" id="wrap"><table id="grid"></table></main>
+<aside id="drawer"></aside>
+<div id="fmtPanel"></div>
+<div id="colMenu"></div><div id="pickMenu"></div>
+<div id="printArea"></div><style id="pgStyle"></style>
+<div id="modal-root"></div>
+<div id="toast"></div>
+<input type="file" id="fileX" accept=".xlsx" hidden>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script>
+(function(){
+'use strict';
+try { window.__par = window.parent && window.parent.__mdb; } catch (e) {}
+if (!window.__par){ document.body.innerHTML = '<div style="padding:30px;font:14px sans-serif;line-height:1.6">이 화면은 <b>고객관리(crm.html)</b>의 Master DB 탭에서 열립니다.<br><a href="crm.html">crm.html 로 이동</a></div>'; return; }
+/* ───────── 유틸 ───────── */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const ymd = (y, m, d) => y + '-' + pad(m) + '-' + pad(d);
+const clone = o => JSON.parse(JSON.stringify(o));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const dim = (y, m) => new Date(y, m, 0).getDate();
+function todayStr(){ const d = new Date(); return ymd(d.getFullYear(), d.getMonth() + 1, d.getDate()); }
+let toastT;
+function toast(msg, ms){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2600);
+}
+
+/* ───────── 날짜·나이·지역 ───────── */
+function parseYMD(v){
+  if (v == null || v === '') return null;
+  let y, m, d;
+  if (v instanceof Date){ y = v.getUTCFullYear(); m = v.getUTCMonth() + 1; d = v.getUTCDate(); }
+  else {
+    if (typeof v === 'number' && v > 20000 && v < 80000){
+      const t = new Date(Math.round((v - 25569) * 864e5));
+      y = t.getUTCFullYear(); m = t.getUTCMonth() + 1; d = t.getUTCDate();
+    } else {
+      const s = String(v).trim();
+      let k = s.match(/^(\d{4})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일?$/) || s.match(/^(\d{4})[-./\s]*(\d{1,2})[-./\s]*(\d{1,2})\.?$/);
+      if (!k) return null;
+      y = +k[1]; m = +k[2]; d = +k[3];
+    }
+  }
+  if (y < 1900 || y > 2100 || m < 1 || m > 12 || d < 1 || d > dim(y, m)) return null;
+  return [y, m, d];
+}
+function normDate(v){ const p = parseYMD(v); return p ? ymd(p[0], p[1], p[2]) : String(v == null ? '' : v).trim(); }
+function normBirth(v){ const p = parseYMD(v); return p ? p[0] + pad(p[1]) + pad(p[2]) : String(v == null ? '' : v).trim(); }
+function normDT(v){
+  if (v == null || v === '') return '';
+  if (v instanceof Date){
+    const y = v.getUTCFullYear(), mo = v.getUTCMonth() + 1, d = v.getUTCDate(), h = v.getUTCHours(), mi = v.getUTCMinutes();
+    return ymd(y, mo, d) + ((h || mi) ? ' ' + pad(h) + ':' + pad(mi) : '');
+  }
+  let s = String(v).trim();
+  s = s.replace(/(오전|오후)\s*(\d{1,2}):(\d{2})/, (m, ap, h, mi) => pad((+h % 12) + (ap === '오후' ? 12 : 0)) + ':' + mi)
+       .replace(/(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)/i, (m, h, mi, ap) => pad((+h % 12) + (/pm/i.test(ap) ? 12 : 0)) + ':' + mi);
+  const k = s.match(/^(\d{4})[-./]\s*(\d{1,2})[-./]\s*(\d{1,2})\.?(?:[\sT]+(\d{1,2}):(\d{2})(?::\d{2})?)?$/);
+  if (k){
+    const y = +k[1], mo = +k[2], d = +k[3];
+    if (mo >= 1 && mo <= 12 && d >= 1 && d <= dim(y, mo)){
+      if (k[4] === undefined) return ymd(y, mo, d);
+      if (+k[4] <= 23 && +k[5] <= 59) return ymd(y, mo, d) + ' ' + pad(+k[4]) + ':' + k[5];
+    }
+  }
+  return normDate(v);
+}
+function normPhone(v){
+  const s = String(v == null ? '' : v).trim(); if (!s) return '';
+  let x = s.replace(/\D/g, '');
+  if (/^10\d{8,9}$/.test(x)) x = '0' + x;
+  if (/^01\d{9}$/.test(x)) return x.slice(0, 3) + '-' + x.slice(3, 7) + '-' + x.slice(7);
+  if (/^01\d{8}$/.test(x)) return x.slice(0, 3) + '-' + x.slice(3, 6) + '-' + x.slice(6);
+  return s;
+}
+
+/* 나이: 'man'=만 나이 / 'ins'=보험나이(6개월 이상 올림) */
+function calcAge(birth, ref, mode){
+  const b = parseYMD(birth), r = parseYMD(ref);
+  if (!b || !r) return '';
+  const rn = r[0] * 10000 + r[1] * 100 + r[2];
+  if (rn < b[0] * 10000 + b[1] * 100 + b[2]) return '';
+  let age = r[0] - b[0] - ((r[1] < b[1] || (r[1] === b[1] && r[2] < b[2])) ? 1 : 0);
+  if (mode === 'ins'){
+    let yy = b[0] + age, mm = b[1] + 6;
+    if (mm > 12){ mm -= 12; yy++; }
+    const six = yy * 10000 + mm * 100 + Math.min(b[2], dim(yy, mm));
+    if (rn >= six) age++;
+  }
+  return age;
+}
+
+const SIDO = {};
+[['서울',['서울특별시','서울시','서울']],['부산',['부산광역시','부산']],['대구',['대구광역시','대구']],
+ ['인천',['인천광역시','인천']],['광주',['광주광역시','광주']],['대전',['대전광역시','대전']],['울산',['울산광역시','울산']],
+ ['세종',['세종특별자치시','세종시','세종']],['경기',['경기도','경기']],['강원',['강원특별자치도','강원도','강원']],
+ ['충북',['충청북도','충북']],['충남',['충청남도','충남']],['전북',['전북특별자치도','전라북도','전북']],
+ ['전남',['전라남도','전남']],['경북',['경상북도','경북']],['경남',['경상남도','경남']],
+ ['제주',['제주특별자치도','제주도','제주']]
+].forEach(([s, arr]) => arr.forEach(a => SIDO[a] = s));
+const METRO = new Set(['서울','부산','대구','인천','광주','대전','울산']);
+
+function stripSfx(tok, keep){
+  if (keep) return tok;
+  const s = tok.slice(0, -1);
+  return s.length >= 2 ? s : tok;      // 중구·서구 등 한 글자 지명은 접미사 유지
+}
+/* 주소 → 지역. 서울·광역시는 구(군), 그 외는 시(군) */
+function regionOf(addr, keepSfx){
+  const t = String(addr == null ? '' : addr).trim().replace(/^\(?\d{5}\)?\s*/, '').split(/\s+/).filter(Boolean);
+  if (!t.length) return { text: '', bad: false };
+  const sido = SIDO[t[0]];
+  if (!sido){
+    if (/^.{1,}(구|시|군)$/.test(t[0])) return { text: stripSfx(t[0], keepSfx), bad: false };
+    return { text: '확인필요', bad: true };
+  }
+  if (sido === '세종') return { text: '세종', bad: false };
+  const rest = t.slice(1);
+  const pick = METRO.has(sido) ? /^.+(구|군)$/ : /^.+(시|군)$/;
+  const hit = rest.find(x => pick.test(x));
+  if (!hit) return { text: sido + ' (확인필요)', bad: true };
+  return { text: sido + ' ' + stripSfx(hit, keepSfx), bad: false };
+}
+
+
+const NUMT = c => ['age', 'insage', 'tenure', 'num', 'fin', 'elap', 'paid'].indexOf(c.type) >= 0;
+const LS_KEY = 'crm.mdb.v1';
+const visCols = () => state.cols.filter(c => c.visible);
+/* ───────── CRM 연동 · 상태 (Master DB) ───────── */
+const PAR = window.__par;
+const C = PAR.C;
+const SLGCT_P = (function(){ try { return window.parent.SLGCT; } catch (e) { return null; } })();
+if (SLGCT_P) window.SLGCT = SLGCT_P;
+
+const DSN = { G: '단체', P: '개인' };
+const ALLSIDO = ['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주'];
+let ds = 'G';
+const state = { open: new Set(), cols: [], rows: [], set: {}, q: '', sortKey: '', sortDir: 1, asOf: todayStr(), dragKey: '', dragRow: '', justResized: false };
+let DEFAULT_COLS = [], DEFAULT_KEYS = new Set();
+const DEFAULT_SET = { freezeCols: 3, freezeRows: 1, suffix: true, wrap: false, noW: 46, editW: 200, rowMax: 96 };
+const KEYCOLS = new Set(['고객명', '대표이름', '대표님연락처', '생년월일', '대표나이', '보험나이', '주소', '나이']);
+const isOverCell = () => false;
+const resTone = () => '';
+const sqz = s => String(s).replace(/\s/g, '');
+const FINL = ['자산', '자본', '부채', '매출액', '영업이익', '당기순이익', '이익잉여금', '대출', '가지급금', '가수금'];
+
+/* 항목 정의 — 양식(업로드양식.xlsx)의 '단체'·'개인' 탭 순서 · '기준'·'유형' 줄 기준 */
+function T(key, type, w, ex){ return Object.assign({ key: key, label: key, type: type, w: w, visible: true }, ex || {}); }
+const YN = { opts: ['Y'] };
+const SRC4 = ['개척', '소개', '지인', '기타'];
+const GUIDE = {
+  '업력': ['조회일 기준 자동계산', ''], '대표나이': ['조회일 기준 자동계산', ''], '보험나이': ['조회일 기준 자동계산', ''], '나이': ['조회일 기준 자동계산', ''],
+  '시·군·구': ['주소기준으로 자동 추출\n- 광역시는 광역시\n  예)서울.인천.부산.대구 등\n- 기타 도는 시단위\n  예)경기 성남 → 성남시', ''],
+  '등급': ['', 'A\nB\nC\nD'], '유형': ['', '법인\n개인사업자'], '대표유형': ['', '단독\n공동\n각자'], '접촉채널': ['', '개척\n소개\n지인\n기타'],
+  '매출': ['직전년 이전의 실적을 입력하는 팝업을 만들고\n년도별 항목입력기능 및 표시', '(백만원)'],
+  '연구소': ['해당사항 있으면 Y만 선택하고\n없으면 공란', 'Y'],
+  '단체보험': ['Y 선택시 Y표기\n무선택시 공란', 'Y'], '법인명의': ['', 'Y'], '퇴직은겸': ['', 'Y'],
+  '_납기': ["완납월의 내용에 따라 아래와 같이 계산\n1.날짜가 있는 경우\n계약일로부터 몇개월인지 표기\n표기방법은 년으로 하되,\n딱 떨어지지 않는 경우 X년X개월로 표기\n2. '완납'으로 입력하면 '완납'으로 표기", ''],
+  '_경과월': ['조회일 기준\n계약월 이후 경과월', ''], '_기납보험료': ['월초X경과월로 계산', ''], '벤처': ['', 'Y'], '이노비즈': ['', 'Y'], '메인비즈': ['', 'Y'], '여성기업': ['', 'Y'], '특허': ['', 'Y']
+};
+const GRPN = { ex: '기존 거래내역', my: '내 계약' };
+function GC(g, hd, type, w, ex){ const pre = g === 'my' ? '내 ' : '기존 '; return T(pre + hd, type, w, Object.assign({ grp: g, hd: hd }, ex || {})); }
+/* 내 계약 : 고객의 '계약완료' 첫 계약(ct) · 기존 거래내역(개인) : r.ex[0] */
+function MYC(who, tps, withWho){
+  const a = [];
+  if (withWho) a.push(GC('my', '계약자', 'select', 80, { opts: who, fld: 'who' }));
+  a.push(GC('my', '유형', 'select', 72, { opts: tps, fld: 'tp' }), GC('my', '계약일', 'date', 100, { fld: 'dt' }), GC('my', '상품명', 'text', 170, { area: true, wrap: true, fld: 'nm' }),
+    GC('my', '완납월', 'paym', 92, { fld: 'pay' }), GC('my', '납기', 'term', 98, { calc: true }), GC('my', '월초', 'num', 90, { money: true, fld: 'pm' }),
+    GC('my', '환산(원)', 'num', 100, { money: true, fld: 'cv' }), GC('my', '경과월', 'elap', 106, { calc: true }), GC('my', '기납보험료', 'paid', 134, { calc: true }));
+  return a;
+}
+function EXC(){
+  return [GC('ex', '유형', 'select', 72, { opts: ['종신', '건강', '실손', '저축'], fld: 'tp' }), GC('ex', '보험사', 'text', 100, { fld: 'co' }), GC('ex', '계약일', 'date', 100, { fld: 'dt' }),
+    GC('ex', '상품명', 'text', 170, { area: true, wrap: true, fld: 'nm' }), GC('ex', '완납월', 'paym', 92, { fld: 'pay' }), GC('ex', '납기', 'term', 98, { calc: true }),
+    GC('ex', '월초', 'num', 90, { money: true, fld: 'pm' }), GC('ex', '경과월', 'elap', 106, { calc: true }), GC('ex', '기납보험료', 'paid', 134, { calc: true })];
+}
+const COLSPEC = {
+  G: [
+    T('등급', 'select', 62, { opts: ['A', 'B', 'C', 'D'] }), T('유형', 'select', 96, { opts: ['법인', '개인사업자'] }),
+    T('고객명', 'text', 180, { area: true, wrap: true, hl: true }), T('사업자번호', 'text', 122), T('단체코드', 'text', 100),
+    T('업종', 'text', 150, { area: true, wrap: true }), T('개업일', 'date', 100), T('업력', 'tenure', 70, { calc: true }), T('직원수', 'num', 72),
+    T('대표유형', 'select', 88, { opts: ['단독', '공동', '각자'] }), T('대표이름', 'text', 96, { hl: true }), T('성별', 'select', 62, { opts: ['남', '여'] }),
+    T('대표님연락처', 'phone', 124, { hl: true }), T('생년월일', 'birth', 94, { hl: true }), T('대표나이', 'age', 80, { calc: true, hl: true }), T('보험나이', 'insage', 90, { calc: true, hl: true }),
+    T('주소', 'text', 270, { area: true, wrap: true, hl: true }), T('시·군·구', 'region', 104, { calc: true }),
+    T('최초접촉', 'date', 100), T('접촉채널', 'select', 90, { opts: SRC4 }),
+    T('매출', 'fin', 96, { fi: 3 }), T('영업이익', 'fin', 96, { fi: 4 }), T('당기순이익', 'fin', 100, { fi: 5 }), T('이익잉여금', 'fin', 100, { fi: 6 }), T('가지급금', 'fin', 96, { fi: 8 }),
+    T('연구소', 'select', 72, YN), T('벤처', 'select', 66, YN), T('이노비즈', 'select', 80, YN), T('메인비즈', 'select', 80, YN), T('여성기업', 'select', 80, YN), T('특허', 'select', 66, YN),
+    T('기타', 'text', 140, { area: true, wrap: true }), T('대출', 'text', 120, { area: true, wrap: true }), T('보증', 'text', 120, { area: true, wrap: true }),
+    T('단체보험', 'select', 80, { opts: ['Y'], grp: 'ex' }), T('법인명의', 'select', 80, { opts: ['Y'], grp: 'ex' }), T('퇴직은겸', 'select', 80, { opts: ['Y'], grp: 'ex' })
+  ].concat(MYC(['법인', '개인'], ['종신', '건강'], true)),
+  P: [
+    T('등급', 'select', 62, { opts: ['A', 'B', 'C', 'D'] }), T('고객명', 'text', 150, { area: true, wrap: true, hl: true }), T('성별', 'select', 62, { opts: ['남', '여'] }),
+    T('대표님연락처', 'phone', 124, { hl: true }), T('생년월일', 'birth', 94, { hl: true }), T('나이', 'age', 70, { calc: true, hl: true }), T('보험나이', 'insage', 90, { calc: true, hl: true }),
+    T('주소', 'text', 270, { area: true, wrap: true, hl: true }), T('시·군·구', 'region', 104, { calc: true }),
+    T('최초접촉', 'date', 100), T('접촉채널', 'select', 90, { opts: SRC4 }), T('계약내용', 'text', 260, { area: true, wrap: true })
+  ].concat(EXC(), MYC(null, ['종신', '건강', '실손', '저축'], false))
+};
+const FLAGS = ['연구소', '벤처', '이노비즈', '메인비즈', '여성기업', '특허'];
+const XKEYS = ['대출', '보증', '계약내용'];
+
+/* ───────── 값 읽기·쓰기 (화면 항목 ↔ 고객 DB) ───────── */
+const X = r => r.x || (r.x = {});
+const b2f = d => String(d || '').replace(/-/g, '');
+const f2b = s => { s = String(s || ''); return /^\d{8}$/.test(s) ? s.slice(0, 4) + '-' + s.slice(4, 6) + '-' + s.slice(6) : s; };
+function repM(r){ if (!r.reps || !r.reps.length) r.reps = [PAR.newRep()]; return PAR.mainRep(r); }
+function birthOf(r){ return ds === 'G' ? b2f(repM(r).birth) : b2f(r.birth); }
+function baseYear(){ const p = parseYMD(state.asOf); return (p ? p[0] : new Date().getFullYear()) - 1; }
+function finYears(r){ return Object.keys(r.fin || {}).filter(y => (r.fin[y] || []).some(v => v !== '' && v != null)).sort(); }
+function finLatest(r){ const ys = finYears(r); return ys.length ? ys[ys.length - 1] : ''; }
+function regionParts(addr){
+  const t = String(addr == null ? '' : addr).trim().replace(/^\(?\d{5}\)?\s*/, '').split(/\s+/).filter(Boolean);
+  if (!t.length) return { sido: '', sgg: '', text: '', bad: false };
+  const sido = SIDO[t[0]];
+  if (!sido) return { sido: '', sgg: '', text: '확인필요', bad: true };
+  if (sido === '세종') return { sido: '세종', sgg: '', text: '세종', bad: false };
+  const hit = t.slice(1).find(x => (METRO.has(sido) ? /^.+(구|군)$/ : /^.+(시|군)$/).test(x));
+  if (METRO.has(sido)) return { sido: sido, sgg: hit || '', text: sido, bad: false };
+  return hit ? { sido: sido, sgg: hit, text: hit, bad: false } : { sido: sido, sgg: '', text: sido + ' (확인필요)', bad: true };
+}
+function regionVal(r){
+  if (r.addr) return regionParts(r.addr).text;
+  if (!r.sido) return '';
+  return (METRO.has(r.sido) || r.sido === '세종') ? r.sido : (r.sgg || r.sido);
+}
+function certText(r){ const f = r.flags || {}; return FLAGS.filter(k => f[k] === 'Y').concat(f['기타'] ? [f['기타']] : []).join(', '); }
+const BIND = {
+  '등급': { g: r => r.lv || '', s: (r, v) => { r.lv = v; } },
+  '유형': { g: r => r.kind || '', s: (r, v) => { r.kind = v; } },
+  '고객명': { g: r => r.name || '', s: (r, v) => { r.name = v; } },
+  '사업자번호': { g: r => r.biz || '', s: (r, v) => { r.biz = v; } },
+  '단체코드': { g: r => r.gcode || '', s: (r, v) => { r.gcode = v; } },
+  '업종': { g: r => r.ind || '', s: (r, v) => { r.ind = v; } },
+  '개업일': { g: r => r.est || '', s: (r, v) => { r.est = v; } },
+  '직원수': { g: r => (r.staff === '' || r.staff == null) ? '' : r.staff, s: (r, v) => { r.staff = v === '' ? '' : (+v || 0); } },
+  '대표유형': { g: r => r.rep || '', s: (r, v) => { r.rep = v || '단독'; PAR.normC(r); } },
+  '대표이름': { g: r => repM(r).n || '', s: (r, v) => { repM(r).n = v; PAR.syncKey(r); } },
+  '성별': { g: r => ds === 'G' ? (repM(r).g || '') : (r.gender || ''), s: (r, v) => { if (ds === 'G') repM(r).g = v; else r.gender = v; } },
+  '대표님연락처': { g: r => ds === 'G' ? (repM(r).tel || '') : (r.tel || ''), s: (r, v) => { if (ds === 'G') repM(r).tel = v; else r.tel = v; } },
+  '생년월일': { g: r => birthOf(r), s: (r, v) => { if (ds === 'G'){ repM(r).birth = f2b(v); PAR.syncKey(r); } else r.birth = f2b(v); } },
+  '주소': { g: r => r.addr || '', s: (r, v) => { r.addr = v; const p = regionParts(v); if (v && !p.bad){ r.sido = p.sido; r.sgg = p.sgg; } } },
+  '최초접촉': { g: r => r.first || '', s: (r, v) => { r.first = v; } },
+  '접촉채널': { g: r => r.src || '', s: (r, v) => { r.src = v; } },
+  '기타': { g: r => (r.flags || {})['기타'] || '', s: (r, v) => { (r.flags || (r.flags = {}))['기타'] = v; r.cert = certText(r); } }
+};
+['단체보험', '법인명의', '퇴직은겸'].forEach(k => { BIND[k] = { g: r => (r.flags || {})[k] || ((X(r)[k] != null && X(r)[k] !== '') ? 'Y' : ''), s: (r, v) => { (r.flags || (r.flags = {}))[k] = v; delete X(r)[k]; } }; });
+FLAGS.forEach(k => { BIND[k] = { g: r => (r.flags || {})[k] || '', s: (r, v) => { (r.flags || (r.flags = {}))[k] = v; r.cert = certText(r); } }; });
+/* ── 계약 항목(내 계약·기존 거래내역) 계산 ── */
+function ymParse(s){ const m = String(s == null ? '' : s).trim().match(/^(\d{4})[-./]?(\d{1,2})(?:[-./]?(\d{1,2}))?$/); if (!m) return null; const mo = +m[2]; return (mo >= 1 && mo <= 12) ? [+m[1], mo] : null; }
+const mdiff = (a, b) => (b[0] - a[0]) * 12 + (b[1] - a[1]);
+function termOf(o){
+  if (!o) return '';
+  if (String(o.pay || '').trim() === '완납') return '완납';
+  const a = ymParse(o.dt), b = ymParse(o.pay);
+  if (a && b){ const n = mdiff(a, b); if (n > 0){ const y = Math.floor(n / 12), m = n % 12; return y && m ? y + '년' + m + '개월' : (y ? y + '년' : m + '개월'); } }
+  return o.term || '';
+}
+function elapOf(o){ if (!o) return ''; const a = ymParse(o.dt), p = parseYMD(state.asOf); if (!a || !p) return ''; const n = mdiff(a, [p[0], p[1]]); return n < 0 ? '' : n; }
+function paidOf(o){ const e = elapOf(o), m = +(o && o.pm); return (e === '' || !m) ? '' : m * e; }
+const FORCE = {};
+const cmpDt = (a, b) => String(b.dt || '') < String(a.dt || '') ? -1 : (String(b.dt || '') > String(a.dt || '') ? 1 : 0);
+function grpList(R, g){
+  const src = g === 'my' ? (R.ct || []).filter(x => x.st === '계약완료') : (R.ex || []);
+  return src.map((o, i) => ({ o: o, i: i })).sort((a, b) => cmpDt(a.o, b.o) || a.i - b.i).map(x => x.o);
+}
+function subRow(r, k){ const p = Object.create(r); p.id = r.id + '~' + k; p._real = r; p._ci = k; return p; }
+function rowById(id){
+  const s = String(id), i = s.indexOf('~');
+  if (i < 0) return state.rows.find(r => r.id === s);
+  const r = state.rows.find(x => x.id === s.slice(0, i)); return r ? subRow(r, +s.slice(i + 1)) : null;
+}
+function grpObj(r, c, make){
+  const R = r._real || r, k = r._ci || 0;
+  if (FORCE[c.grp]) return FORCE[c.grp];
+  const o = grpList(R, c.grp)[k]; if (o || !make) return o || null;
+  if (c.grp === 'my'){ const n = { co: '삼성생명', nm: '', tp: '', term: '', pm: 0, st: '계약완료' }; (R.ct || (R.ct = [])).push(n); return n; }
+  const n = {}; (R.ex || (R.ex = [])).push(n); return n;
+}
+function grpClean(r, c){
+  const R = r._real || r, o = grpObj(r, c, false); if (!o || FORCE[c.grp]) return;
+  if (c.grp === 'my'){ if (!o.nm && !o.tp && !o.dt && !o.pm && !o.pay && !o.who && !o.cv) R.ct.splice(R.ct.indexOf(o), 1); }
+  else if (!['tp', 'co', 'dt', 'nm', 'pay', 'pm'].some(k => o[k])) R.ex.splice(R.ex.indexOf(o), 1);
+}
+const colOf = k => typeof k === 'string' ? (state.cols.find(c => c.key === k) || { key: k, type: 'text' }) : k;
+function gv(r, k){
+  const c = colOf(k);
+  if (c.type === 'age') return calcAge(birthOf(r), state.asOf, 'man');
+  if (c.type === 'insage') return calcAge(birthOf(r), state.asOf, 'ins');
+  if (c.type === 'region') return regionVal(r);
+  if (c.type === 'term') return termOf(grpObj(r, c, false));
+  if (c.type === 'elap') return elapOf(grpObj(r, c, false));
+  if (c.type === 'paid') return paidOf(grpObj(r, c, false));
+  if (c.fld){ const o = grpObj(r, c, false); const v = o ? o[c.fld] : ''; return (v === 0 || v == null) ? '' : v; }
+  if (c.type === 'tenure'){ const a = parseYMD(r.est), b = parseYMD(state.asOf); if (!a || !b) return ''; const n = b[0] - a[0] - ((b[1] < a[1] || (b[1] === a[1] && b[2] < a[2])) ? 1 : 0); return n < 0 ? '' : n; }
+  if (c.type === 'fin'){ const y = finLatest(r); if (!y) return ''; const v = r.fin[y][c.fi]; return (v === '' || v == null) ? '' : v; }
+  if (c.key === '계약내용' && ds === 'P'){ const t = X(r)['계약내용']; if (t != null && t !== '') return t; return (r.ct || []).map(x => [x.co, x.nm].filter(Boolean).join(' ')).filter(Boolean).join(', '); }
+  if (BIND[c.key] && DEFAULT_KEYS.has(c.key)) return BIND[c.key].g(r);
+  const v = X(r)[c.key]; return v == null ? '' : v;
+}
+function sv(r, k, v){
+  const c = colOf(k);
+  if (c.calc) return;
+  if (c.fld){
+    const o = grpObj(r, c, v !== '' && v != null); if (!o) return;
+    if (c.money){ const n = parseFloat(String(v).replace(/,/g, '')); o[c.fld] = isNaN(n) ? (c.fld === 'pm' ? 0 : '') : n; }
+    else if (v === '' || v == null) delete o[c.fld]; else o[c.fld] = v;
+    if (c.fld === 'nm' || c.fld === 'tp' || c.fld === 'pm') { if (o.pm == null) o.pm = 0; }
+    grpClean(r, c); return;
+  }
+  if (c.type === 'fin'){
+    const ys = finYears(r), y = String(Math.max(baseYear(), ys.length ? +ys[ys.length - 1] : 0));
+    r.fin = r.fin || {}; const a = r.fin[y] = (r.fin[y] || []).slice(); while (a.length < FINL.length) a.push('');
+    const n = parseFloat(String(v).replace(/,/g, '')); a[c.fi] = isNaN(n) ? '' : n; r.fin[y] = a; return;
+  }
+  if (BIND[c.key] && DEFAULT_KEYS.has(c.key)){ BIND[c.key].s(r, v); return; }
+  if (v === '' || v == null) delete X(r)[c.key]; else X(r)[c.key] = v;
+}
+const nameKey = o => sqz(o && o.name !== undefined && !('고객명' in o) ? o.name : (o['고객명'] || ''));
+const isOverTxt = () => false;
+function cellVal(r, c){ const v = gv(r, c); return v == null ? '' : v; }
+function dispVal(c, v){
+  if ((c.type === 'fin' || c.money || c.type === 'paid') && v !== '' && v != null && !isNaN(Number(v))) return Number(v).toLocaleString('ko-KR');
+  return v;
+}
+function cellTitle(r, c, v){
+  if (c.grp === 'my' && (c.fld || c.calc)){ const n = (r.ct || []).filter(x => x.st === '계약완료').length; if (n > 1) return dispVal(c, v) + ' (가장 최근 계약 · 계약완료 ' + n + '건 · 수정 칸의 ▾로 펼치기)'; }
+  if (c.grp === 'ex' && c.fld && (r.ex || []).length > 1) return dispVal(c, v) + ' (가장 최근 거래 · ' + r.ex.length + '건 · 수정 칸의 ▾로 펼치기)';
+  if (c.type === 'fin'){ const y = finLatest(r); return y && v !== '' ? y + '년 기준 · 백만원 (클릭: 연도별 입력)' : '클릭: 연도별 실적 입력'; }
+  return dispVal(c, v);
+}
+function isBad(r, c){
+  const v = gv(r, c);
+  if (c.type === 'date') return !!v && !/^\d{4}-\d{2}-\d{2}$/.test(v);
+  if (c.type === 'birth') return !!v && !(/^\d{8}$/.test(v) && parseYMD(v));
+  if (c.type === 'select') return !!v && !(c.opts || []).includes(v);
+  if (c.type === 'paym') return !!v && v !== '완납' && !ymParse(v);
+  if (c.type === 'age' || c.type === 'insage') return !!birthOf(r) && cellVal(r, c) === '';
+  if (c.type === 'region') return !!r.addr && regionParts(r.addr).bad;
+  return false;
+}
+function normByType(c, v){
+  if (c.type === 'datetime') return normDT(v);
+  if (c.type === 'date') return normDate(v);
+  if (c.type === 'birth') return normBirth(v);
+  if (c.type === 'phone') return normPhone(v);
+  if (c.type === 'paym'){ if (v instanceof Date) return ymd(v.getUTCFullYear(), v.getUTCMonth() + 1, v.getUTCDate()); const s0 = String(v == null ? '' : v).trim(); if (s0 === '완납') return s0; const m = s0.match(/^(\d{4})[-./]?(\d{1,2})(?:[-./]?(\d{1,2}))?$/); return m ? m[1] + '-' + pad(+m[2]) + (m[3] ? '-' + pad(+m[3]) : '') : s0; }
+  if (c.type === 'num' || c.type === 'fin'){ if (v instanceof Date) return ''; const s = String(v == null ? '' : v).replace(/,/g, '').trim(); return /^-?\d+(\.\d+)?$/.test(s) ? String(+s) : s; }
+  let s = String(v == null ? '' : v).trim();
+  if (c.type === 'select'){
+    if (c.key === '성별') s = /^(남|남자|male|m)$/i.test(s) ? '남' : (/^(여|여자|female|f)$/i.test(s) ? '여' : s);
+    else if (c.opts && c.opts.length === 1 && c.opts[0] === 'Y') s = /^(y|yes|o|○|예|해당)$/i.test(s) ? 'Y' : s;
+    else if (c.key === '등급') s = s.toUpperCase();
+    else if (c.opts && c.opts.indexOf(s) < 0){ const h = c.opts.find(o => o.toLowerCase() === s.toLowerCase()); if (h) s = h; }
+  }
+  return s;
+}
+const impNorm = (c, v) => normByType(c, v);
+const dupKey = r => nameKey(r);
+
+/* ───────── 데이터셋(단체·개인) 전환 · 저장 ───────── */
+function cntOf(r, g){ return grpList(r, g).length; }
+function subRowsHtml(r, vis, fc, left, actSticky, NO){
+  if (!state.open.has(r.id)) return '';
+  const my = cntOf(r, 'my'), ex = ds === 'P' ? cntOf(r, 'ex') : 0, n = Math.max(my, ex, 1);
+  const stick = (cls, lf) => ' class="' + cls + (actSticky ? ' fc' : '') + '"' + (actSticky ? ' style="left:' + lf + 'px"' : '');
+  let h = '';
+  for (let k = 1; k < n; k++){
+    const p = subRow(r, k);
+    h += '<tr class="sub" data-id="' + esc(p.id) + '"><td' + stick('act no subx', 0) + '></td><td' + stick('act ed subx', NO) + '>' +
+      (k < my ? '<button class="ib sd" data-sa="cdel" data-g="my" data-k="' + k + '" title="이 내 계약 삭제">내✕</button>' : '') +
+      (k < ex ? '<button class="ib sd" data-sa="cdel" data-g="ex" data-k="' + k + '" title="이 기존 거래 삭제">기존✕</button>' : '') + '</td>';
+    vis.forEach((c, j) => {
+      const fz = j < fc ? ' fc' + (j === fc - 1 ? ' fc-last' : '') : '', st = j < fc ? ' style="left:' + left[j] + 'px"' : '';
+      if (!c.grp){ h += '<td class="subx' + fz + '"' + st + '></td>'; return; }
+      const v = cellVal(p, c), isSel = c.type === 'select';
+      const cls = ['g' + c.grp, (isBad(p, c) ? 'bad' : ''), (NUMT(c) ? 'num' : ''), (c.wrap ? 'wc' : ''), ((!c.calc && !isSel) ? 'ce' : ''), (isSel ? 'sel' : '')].filter(Boolean).join(' ') + fz;
+      h += '<td class="' + cls + '"' + (!c.calc ? ' data-ck="' + esc(c.key) + '"' : '') + st + ' title="' + esc(dispVal(c, v)) + '">' + (isSel ? '<span class="ar">▾</span>' : '') + esc(dispVal(c, v)) + '</td>';
+    });
+    h += '</tr>';
+  }
+  const addMy = my >= 1, addEx = ex >= 1;
+  if (addMy || addEx) h += '<tr class="sub subadd" data-id="' + esc(r.id) + '"><td' + stick('act no subx', 0) + '></td><td' + stick('act ed subx', NO) + '>' +
+    (addMy ? '<button class="ib sa" data-sa="cadd" data-g="my" title="내 계약 한 건 추가">＋내 계약</button>' : '') +
+    (addEx ? '<button class="ib sa" data-sa="cadd" data-g="ex" title="기존 거래 한 건 추가">＋기존</button>' : '') + '</td><td class="subx" colspan="' + vis.length + '"></td></tr>';
+  return h;
+}
+function ctButton(r){
+  const n = Math.max(cntOf(r, 'my'), ds === 'P' ? cntOf(r, 'ex') : 0), on = state.open.has(r.id);
+  return '<button class="ib ctb' + (on ? ' on' : '') + '" data-sa="tog" title="계약·거래 ' + n + '건 — ' + (on ? '닫기' : '펼치기') + '">' + (on ? '▴' : '▾') + (n > 1 ? '<sup>' + n + '</sup>' : '') + '</button>';
+}
+function toggleOpen(id){ if (state.open.has(id)) state.open.delete(id); else state.open.add(id); render(); updCtBtn(); }
+function toggleAll(){
+  if (state.open.size){ state.open.clear(); }
+  else state.rows.forEach(r => { if (cntOf(r, 'my') > 1 || (ds === 'P' && cntOf(r, 'ex') > 1)) state.open.add(r.id); });
+  render(); updCtBtn();
+}
+function updCtBtn(){ const b = $('#bCt'); if (b){ b.textContent = state.open.size ? '계약 모두 닫기' : '계약 펼치기'; b.classList.toggle('on', state.open.size > 0); } }
+async function ctAdd(id, g){
+  const r = state.rows.find(x => x.id === id); if (!r) return;
+  if (g === 'my') (r.ct || (r.ct = [])).push({ co: '삼성생명', nm: '', tp: '', term: '', pm: 0, st: '계약완료' }); else (r.ex || (r.ex = [])).push({});
+  state.open.add(id); save(); render();
+}
+async function ctDel(id, g, k){
+  const r = state.rows.find(x => x.id === id); if (!r) return;
+  const o = grpList(r, g)[k]; if (!o) return;
+  if (!(await askConfirm((g === 'my' ? '내 계약' : '기존 거래내역') + ' 한 건을 삭제하시겠습니까?<br>삭제 후 되돌릴 수 없습니다.'))) return;
+  const a = g === 'my' ? r.ct : r.ex; a.splice(a.indexOf(o), 1); save(); render(); updCtBtn();
+}
+function bandRow(vis){
+  if (!vis.some(c => c.grp)) return '';
+  let h = '<tr class="grp"><th class="gb0" colspan="2"></th>';
+  for (let i = 0; i < vis.length;){ const g = vis[i].grp || ''; let j = i; while (j < vis.length && (vis[j].grp || '') === g) j++; h += '<th class="gb' + (g ? ' g' + g : '') + '" colspan="' + (j - i) + '">' + (g ? GRPN[g] : '') + '</th>'; i = j; }
+  return h + '</tr>';
+}
+function rowsOf(d){ return C.filter(c => d === 'G' ? c.kind !== '개인' : c.kind === '개인'); }
+function loadDs(d){
+  ds = d;
+  const M = PAR.M, m = M[d] || (M[d] = {});
+  DEFAULT_COLS = clone(COLSPEC[d]); DEFAULT_KEYS = new Set(DEFAULT_COLS.map(c => c.key));
+  if (!Array.isArray(m.cols) || !m.cols.length) m.cols = clone(DEFAULT_COLS);
+  else {
+    let prev = -1;
+    DEFAULT_COLS.forEach(dc => {
+      let i = m.cols.findIndex(c => c.key === dc.key);
+      if (i < 0){ m.cols.splice(prev + 1, 0, clone(dc)); i = prev + 1; }
+      else { const ex = m.cols[i]; ex.type = dc.type; ex.fi = dc.fi; ['grp', 'hd', 'fld', 'money'].forEach(q => { if (dc[q]) ex[q] = dc[q]; else delete ex[q]; }); if (dc.calc) ex.calc = true; else delete ex.calc; if (!ex.opts && dc.opts) ex.opts = dc.opts.slice(); if (!ex.label) ex.label = dc.label; }
+      prev = i;
+    });
+  }
+  m.cols = m.cols.filter(c => c.key !== '접촉채널(2)');
+  m.set = Object.assign({}, DEFAULT_SET, m.set || {});
+  state.cols = m.cols; state.set = m.set; state.rows = rowsOf(d);
+  state.sortKey = ''; state.sortDir = 1;
+}
+function save(){
+  try { PAR.M[ds].cols = state.cols; PAR.M[ds].set = state.set; } catch (e) {}
+  const mine = new Set(state.rows), slot = [];
+  C.forEach((c, i) => { if (mine.has(c)) slot.push(i); });
+  if (slot.length === state.rows.length) state.rows.forEach((r, k) => { C[slot[k]] = r; });
+  PAR.changed();
+}
+function newRow(){
+  const c = { id: 'n' + uid(), kind: ds === 'G' ? '법인' : '개인', name: '', lv: 'C', src: '개척', sido: '', sgg: '', first: todayStr(), biz: '', est: '', ind: '', staff: '', rep: '단독', cert: '', ct: [], note: '' };
+  if (ds === 'G'){ c.reps = [PAR.newRep()]; c.fin = {}; } else { c.birth = ''; c.gender = ''; c.job = ''; }
+  return PAR.normC(c);
+}
+function insertRow(nr, afterId){
+  const k = afterId ? state.rows.findIndex(r => r.id === afterId) : -1;
+  if (k >= 0){ state.rows.splice(k + 1, 0, nr); const ci = C.findIndex(x => x.id === afterId); C.splice(ci + 1, 0, nr); }
+  else { state.rows.unshift(nr); C.unshift(nr); }
+}
+function openFin(id, key){
+  const row = state.rows.find(r => r.id === id); if (!row || ds !== 'G') return;
+  const fc = state.cols.find(c => c.key === key), fi = fc ? fc.fi : 3;
+  const fin = clone(row.fin || {});
+  const yrs = new Set(Object.keys(fin).map(Number)); [0, 1, 2].forEach(k => yrs.add(baseYear() - k));
+  let years = Array.from(yrs).sort((a, b) => b - a);
+  const ov = openModal('', false); const dlg = ov.querySelector('.dlg');
+  function draw(){
+    const val = (y, i) => { const a = fin[y]; return a && a[i] !== '' && a[i] != null ? a[i] : ''; };
+    dlg.innerHTML = '<h2>재무 실적 <small style="font-weight:400;color:var(--sub)">· ' + esc(row.name || '(이름 없음)') + ' · 단위 : 백만원</small></h2><div class="bd"><div class="note" style="margin:0 0 6px">맨 왼쪽이 직전년입니다. 표에서는 입력된 가장 최근 연도 값이 표시됩니다.</div>' +
+      '<div class="pv"><table class="fintb"><thead><tr><th>항목</th>' + years.map(y => '<th>' + y + '년' + (years.length > 1 ? ' <button class="ib" data-dy="' + y + '" title="이 연도 열 삭제">✕</button>' : '') + '</th>').join('') + '</tr></thead><tbody>' +
+      FINL.map((l, i) => '<tr' + (i === fi ? ' class="hit"' : '') + '><th>' + l + '</th>' + years.map(y => '<td><input type="text" inputmode="decimal" data-y="' + y + '" data-i="' + i + '" value="' + esc(val(y, i)) + '"></td>').join('') + '</tr>').join('') +
+      '</tbody></table></div><div style="margin-top:8px;display:flex;gap:6px;align-items:center"><input id="fyN" type="number" placeholder="연도" style="width:90px;border:1px solid var(--line);border-radius:6px;padding:5px 7px"><button class="btn sm" data-a="addy">＋ 연도 추가</button>' +
+      '<span class="note" style="margin:0 0 0 auto">숫자만 입력 (음수 가능)</span></div><div class="err" id="fyE"></div></div><div class="ft"><button class="btn" data-a="cancel">취소</button><button class="btn pri" data-a="ok">저장</button></div>';
+    const f = dlg.querySelector('input[data-i="' + fi + '"]'); if (f) f.focus();
+  }
+  function grab(){ dlg.querySelectorAll('input[data-y]').forEach(inp => { const y = inp.dataset.y, i = +inp.dataset.i; const a = fin[y] = fin[y] || []; while (a.length < FINL.length) a.push(''); const n = parseFloat(inp.value.replace(/,/g, '')); a[i] = inp.value.trim() === '' ? '' : (isNaN(n) ? '' : n); }); }
+  draw();
+  ov.addEventListener('click', e => {
+    const d = e.target.closest('[data-dy]'); if (d){ grab(); delete fin[d.dataset.dy]; years = years.filter(y => String(y) !== d.dataset.dy); draw(); return; }
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    const a = b.dataset.a;
+    if (a === 'cancel'){ closeModal(); return; }
+    if (a === 'addy'){ grab(); const y = Math.round(+dlg.querySelector('#fyN').value); if (!(y >= 1990 && y <= 2100)){ dlg.querySelector('#fyE').textContent = '연도를 4자리로 입력해 주세요.'; return; } if (years.indexOf(y) < 0){ years.push(y); years.sort((p, q) => q - p); } draw(); return; }
+    if (a === 'ok'){
+      grab();
+      const out = {};
+      Object.keys(fin).forEach(y => { const arr = fin[y] || []; if (arr.some(v => v !== '' && v != null)){ while (arr.length < FINL.length) arr.push(''); out[y] = arr; } });
+      row.fin = out; save(); render(); closeModal(); toast('재무 실적을 저장했습니다.');
+    }
+  });
+}
+
+/* ───────── 표 렌더링 ───────── */
+function viewRows(){
+  let list = state.rows.slice();
+  const toks = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (toks.length){
+    list = list.filter(r => {
+      const hay = state.cols.map(c => String(cellVal(r, c))).join('\u0001').toLowerCase();
+      return toks.every(t => hay.includes(t));
+    });
+  }
+  if (state.sortKey){
+    const c = state.cols.find(x => x.key === state.sortKey);
+    if (c){
+      list.sort((a, b) => {
+        const x = cellVal(a, c), y = cellVal(b, c);
+        if (x === '' && y === '') return 0;
+        if (x === '') return 1;
+        if (y === '') return -1;
+        const r = (typeof x === 'number' && typeof y === 'number') ? x - y : String(x).localeCompare(String(y), 'ko');
+        return r * state.sortDir;
+      });
+    }
+  }
+  return list;
+}
+const actW = () => state.set.noW + state.set.editW;
+let cellEd = null;
+function render(){
+  cellEd = null;
+  applyFmt();
+  const grid = $('#grid'), S = state.set, vis = visCols();
+  const fc = Math.min(S.freezeCols, vis.length), fr = S.freezeRows;
+  const actSticky = fc > 0;
+  const NO = S.noW, ED = S.editW, left = []; let x = actSticky ? NO + ED : 0;
+  vis.forEach((c, i) => { left[i] = x; x += c.w; });
+  const total = vis.reduce((a, c) => a + c.w, NO + ED);
+  const rows = viewRows();
+  grid.className = (S.wrap ? 'wrap' : '') + (vis.some(c => c.grp) ? ' hasgrp' : '');
+  grid.style.width = total + 'px';
+
+  let h = '<colgroup><col data-key="__no" style="width:' + NO + 'px"><col data-key="__ed" style="width:' + ED + 'px">' + vis.map(c => '<col data-key="' + esc(c.key) + '" style="width:' + c.w + 'px">').join('') + '</colgroup>';
+  h += '<thead><tr>';
+  h += '<th class="act no' + (fr >= 1 ? ' fh' : '') + (actSticky ? ' fc' : '') + '"' + (actSticky ? ' style="left:0"' : '') + '>No.<span class="rz" data-rz="__no"></span></th>';
+  h += '<th class="act ed' + (fr >= 1 ? ' fh' : '') + (actSticky ? ' fc' : '') + '"' + (actSticky ? ' style="left:' + NO + 'px"' : '') + '>수정<span class="rz" data-rz="__ed"></span></th>';
+  vis.forEach((c, i) => {
+    const cls = [(fr >= 1 ? 'fh' : ''), (i < fc ? 'fc' : ''), (i === fc - 1 ? 'fc-last' : ''), (c.hl ? 'kh' : ''), (c.grp ? 'g' + c.grp : '')].filter(Boolean).join(' ');
+    const arrow = state.sortKey === c.key ? '<span class="srt">' + (state.sortDir > 0 ? '▲' : '▼') + '</span>' : '';
+    h += '<th draggable="true" data-key="' + esc(c.key) + '" class="' + cls + '"' + (i < fc ? ' style="left:' + left[i] + 'px"' : '') +
+         ' title="클릭: 정렬 / 끌어서 놓기: 항목 순서 변경 / 오른쪽 가장자리 끌기: 너비 조정 (더블클릭: 내용에 맞춤)">' + (c.grp ? '<span class="gt">' + GRPN[c.grp] + '</span>' : '') + esc(c.hd || c.label) + (c.calc ? '<i class="auto">자동</i>' : (c.type === 'fin' ? '<i class="auto">백만원</i>' : '')) + arrow + '<span class="cm" data-cm="' + esc(c.key) + '" title="열 추가·삭제 메뉴 (마우스 오른쪽 클릭도 가능)">▾</span>' +
+         '<span class="rz" data-rz="' + esc(c.key) + '"></span></th>';
+  });
+  h += '</tr></thead><tbody>';
+  rows.forEach((r, i) => {
+    const frozen = i < fr - 1;
+    const cap = r._h || S.rowMax || 0, N = cap ? Math.max(1, Math.floor((cap - 10) / rowLH())) : 0;
+    h += '<tr data-id="' + r.id + '"' + (r._h ? ' style="height:' + r._h + 'px"' : '') + '>';
+    h += '<td class="act no' + (frozen ? ' fr' : '') + (actSticky ? ' fc' : '') + '"' + (actSticky ? ' style="left:0"' : '') + '>' +
+         '<span class="no" draggable="true" title="끌어서 행 위치 이동">' + (i + 1) + '</span><div class="rg" title="아래쪽 가장자리를 끌어 이 줄의 높이 조절 (더블클릭: 기본 높이)"></div></td>';
+    h += '<td class="act ed' + (frozen ? ' fr' : '') + (actSticky ? ' fc' : '') + '"' + (actSticky ? ' style="left:' + NO + 'px"' : '') + '>' +
+         (vis.some(c => c.grp) ? ctButton(r) : '') + '<button class="ib" data-act="edit" title="수정">✎</button><button class="ib" data-act="detail" title="고객 상세 (컨설팅·재무신호)">▤</button><button class="ib" data-act="up" title="한 칸 위로">▲</button><button class="ib" data-act="dn" title="한 칸 아래로">▼</button>' +
+         '<button class="ib" data-act="ins" title="이 행 아래에 새 고객 삽입">＋</button><button class="ib del" data-act="del" title="삭제">✕</button></td>';
+    vis.forEach((c, k) => {
+      const v = cellVal(r, c);
+      const cls = [(frozen ? 'fr' : ''), (k < fc ? 'fc' : ''), (k === fc - 1 ? 'fc-last' : ''), (isBad(r, c) ? 'bad' : ''), (NUMT(c) ? 'num' : ''), (c.wrap ? 'wc' : ''), ((!c.calc && c.type !== 'select' && c.type !== 'fin') ? 'ce' : ''), (c.type === 'fin' ? 'fn' : ''), (c.grp ? 'g' + c.grp : ''), (isOverCell(c, r) ? 'ovd' : ''), (resTone(c, v) ? 'rs-' + resTone(c, v) : '')].filter(Boolean).join(' ');
+      const isSel = c.type === 'select', ar = isSel ? '<span class="ar">▾</span>' : '', cls2 = cls + (isSel ? ' sel' : '');
+      h += '<td class="' + cls2 + '"' + (!c.calc ? ' data-ck="' + esc(c.key) + '"' : '') + (k < fc ? ' style="left:' + left[k] + 'px"' : '') + ' title="' + esc(cellTitle(r, c, v)) + '">' + ((c.wrap || S.wrap) ? '<div class="ci"' + (N ? ' style="-webkit-line-clamp:' + N + '"' : '') + '>' + ar + esc(dispVal(c, v, r)) + '</div>' : ar + esc(dispVal(c, v, r))) + '</td>';
+    });
+    h += '</tr>' + subRowsHtml(r, vis, fc, left, actSticky, NO);
+  });
+  h += '</tbody>';
+  grid.innerHTML = h;
+
+  /* 고정 행 높이 측정 */
+  if (fr >= 1){
+    let top = grid.tHead.offsetHeight;
+    const trs = grid.tBodies[0].rows;
+    for (let i = 0; i < fr - 1 && i < trs.length; i++){
+      Array.prototype.forEach.call(trs[i].cells, td => { td.style.top = top + 'px'; });
+      top += trs[i].offsetHeight;
+    }
+  }
+  const empty = $('#wrap').querySelector('.empty'); if (empty) empty.remove();
+  if (!state.rows.length){
+    const d = document.createElement('div'); d.className = 'empty';
+    d.innerHTML = '등록된 고객이 없습니다.<br>엑셀 파일을 올리거나 고객을 직접 추가해 주세요.<br>' +
+      '<button class="btn pri" data-go="up">엑셀 업로드</button><button class="btn amber" data-go="add">+ 고객 추가</button>';
+    $('#wrap').appendChild(d);
+  }
+  const fcl = fc > 0 ? colLetter(fc + 1) : 'A', fro = fr > 0 ? fr + 1 : 1;
+  const fz = (fc === 0 && fr === 0) ? '없음' : fcl + fro;
+  $('#stat').innerHTML = '전체 <b>' + state.rows.length + '</b>명 · 표시 <b>' + rows.length + '</b>명 · 틀고정 <b>' + fz + '</b>';
+}
+function colLetter(n){ let s = ''; while (n > 0){ const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; }
+
+/* ───────── 열 이동 ───────── */
+function moveCol(src, tgt, after){
+  if (src === tgt) return;
+  const arr = state.cols, i = arr.findIndex(c => c.key === src);
+  if (i < 0) return;
+  const [it] = arr.splice(i, 1);
+  let j = arr.findIndex(c => c.key === tgt); if (j < 0) j = arr.length;
+  arr.splice(after ? j + 1 : j, 0, it);
+  save(); render(); if ($('#drawer').classList.contains('on')) renderDrawer();
+}
+const gridEl = $('#grid');
+function clearDrop(){ gridEl.querySelectorAll('th.dl,th.dr,tr.rdt,tr.rdb').forEach(t => t.classList.remove('dl', 'dr', 'rdt', 'rdb')); }
+function moveRowTo(src, tgt, after){
+  if (src === tgt) return;
+  const a = state.rows, i = a.findIndex(r => r.id === src); if (i < 0) return;
+  const it = a.splice(i, 1)[0];
+  let j = a.findIndex(r => r.id === tgt); if (j < 0) j = a.length;
+  a.splice(after ? j + 1 : j, 0, it); save(); render();
+}
+function moveRowBy(id, dir){
+  if (state.sortKey){ toast('정렬 중에는 행을 옮길 수 없습니다. 제목 칸을 눌러 정렬을 해제해 주세요.', 3500); return; }
+  const list = viewRows(), i = list.findIndex(r => r.id === id), n = list[i + dir];
+  if (!n){ toast(dir < 0 ? '이미 맨 위입니다.' : '이미 맨 아래입니다.'); return; }
+  moveRowTo(id, n.id, dir > 0);
+}
+gridEl.addEventListener('dragstart', e => {
+  const rs = e.target.closest('span.no');
+  if (rs){
+    if (state.sortKey){ e.preventDefault(); toast('정렬 중에는 행을 옮길 수 없습니다. 제목 칸을 눌러 정렬을 해제해 주세요.', 3500); return; }
+    state.dragRow = rs.closest('tr').dataset.id; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', state.dragRow); return;
+  }
+  const th = e.target.closest('th[data-key]'); if (!th) return;
+  state.dragKey = th.dataset.key; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', th.dataset.key);
+});
+gridEl.addEventListener('dragover', e => {
+  if (state.dragRow){
+    const tr = e.target.closest('tbody tr'); if (!tr) return;
+    e.preventDefault(); clearDrop(); const q = tr.getBoundingClientRect(); tr.classList.add(e.clientY < q.top + q.height / 2 ? 'rdt' : 'rdb'); return;
+  }
+  const th = e.target.closest('th[data-key]'); if (!th || !state.dragKey) return;
+  e.preventDefault(); clearDrop();
+  const r = th.getBoundingClientRect(); th.classList.add(e.clientX < r.left + r.width / 2 ? 'dl' : 'dr');
+});
+gridEl.addEventListener('drop', e => {
+  if (state.dragRow){
+    const tr = e.target.closest('tbody tr'); if (!tr) return;
+    e.preventDefault(); const q = tr.getBoundingClientRect(); const after = e.clientY >= q.top + q.height / 2;
+    const s0 = state.dragRow; state.dragRow = ''; clearDrop(); moveRowTo(s0, tr.dataset.id, after); return;
+  }
+  const th = e.target.closest('th[data-key]'); if (!th || !state.dragKey) return;
+  e.preventDefault();
+  const r = th.getBoundingClientRect(); const after = e.clientX >= r.left + r.width / 2;
+  const s = state.dragKey; state.dragKey = ''; clearDrop(); moveCol(s, th.dataset.key, after);
+});
+gridEl.addEventListener('dragend', () => { state.dragKey = ''; state.dragRow = ''; clearDrop(); });
+gridEl.addEventListener('click', e => {
+  if (e.target.closest('.rz') || state.justResized) return;
+  const seltd = e.target.closest('td.sel');
+  if (seltd && !e.target.closest('button')){ closeColMenu(); openPick(seltd); return; }
+  const fntd = e.target.closest('td.fn');
+  if (fntd && !e.target.closest('button')){ closeColMenu(); openFin(fntd.closest('tr').dataset.id, fntd.dataset.ck); return; }
+  const cetd = e.target.closest('td.ce');
+  if (cetd && !e.target.closest('button') && !e.target.closest('.rg')){ if (!(cellEd && cellEd.td === cetd)) startCellEdit(cetd.closest('tr').dataset.id, cetd.dataset.ck); return; }
+  const cmb = e.target.closest('.cm');
+  if (cmb){ const r = cmb.getBoundingClientRect(); openColMenu(cmb.dataset.cm, r.left, r.bottom + 4); return; }
+  const b = e.target.closest('button[data-act]');
+  if (b){
+    const id = b.closest('tr').dataset.id;
+    const a = b.dataset.act;
+    if (a === 'detail') PAR.detail(id); else if (a === 'edit') openForm(id); else if (a === 'del') delRow(id);
+    else if (a === 'up') moveRowBy(id, -1); else if (a === 'dn') moveRowBy(id, 1); else if (a === 'ins') openForm(null, id);
+    return;
+  }
+  const th = e.target.closest('th[data-key]');
+  if (th){
+    const k = th.dataset.key;
+    if (state.sortKey === k){ if (state.sortDir === 1) state.sortDir = -1; else { state.sortKey = ''; state.sortDir = 1; } }
+    else { state.sortKey = k; state.sortDir = 1; }
+    render();
+  }
+});
+$('#wrap').addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (!g) return;
+  if (g.dataset.go === 'up') $('#fileX').click(); else openForm();
+});
+
+gridEl.addEventListener('dblclick', e => {
+  const tr = e.target.closest('tbody tr'); if (!tr || e.target.closest('button') || e.target.closest('.rg') || e.target.closest('.rz')) return;
+  if (cellEd) endCellEdit(true, 'dbl');
+  openForm(tr.dataset.id);
+});
+
+/* ───────── 열 너비 조정 ───────── */
+const W_MIN = 40, W_MAX = 900;
+let rzs = null, rzRaf = 0;
+function applyWidth(key, w){
+  const S = state.set;
+  if (key === '__no') S.noW = w; else if (key === '__ed') S.editW = w;
+  else { const c = state.cols.find(x => x.key === key); if (!c) return; c.w = w; }
+  const col = Array.prototype.find.call(gridEl.querySelectorAll('col'), x => x.dataset.key === key); if (col) col.style.width = w + 'px';
+  const vis = visCols(); gridEl.style.width = vis.reduce((a, x) => a + x.w, actW()) + 'px';
+  const fc = Math.min(S.freezeCols, vis.length); if (fc <= 0) return;
+  const rows = gridEl.rows;
+  for (let r = 0; r < rows.length; r++){
+    const cs = rows[r].cells; if (cs[1]) cs[1].style.left = S.noW + 'px';
+    let x = S.noW + S.editW;
+    for (let k = 0; k < fc; k++){ if (cs[k + 2]) cs[k + 2].style.left = x + 'px'; x += vis[k].w; }
+  }
+}
+gridEl.addEventListener('pointerdown', e => {
+  const h = e.target.closest('.rz'); if (!h) return;
+  const rk = h.dataset.rz, isNo = rk === '__no', isEd = rk === '__ed';
+  const c = isNo ? { key: rk, w: state.set.noW } : isEd ? { key: rk, w: state.set.editW } : state.cols.find(x => x.key === rk); if (!c) return;
+  e.preventDefault(); e.stopPropagation();
+  const th = h.closest('th'); th.setAttribute('draggable', 'false');
+  rzs = { key: c.key, th: th, h: h, x0: e.clientX, w0: c.w, moved: false, w: c.w, min: isNo ? 34 : (isEd ? 60 : (c.calc ? 80 : W_MIN)) };
+  h.classList.add('on'); document.body.classList.add('resizing');
+});
+document.addEventListener('pointermove', e => {
+  if (!rzs) return;
+  const dx = e.clientX - rzs.x0; if (Math.abs(dx) > 2) rzs.moved = true;
+  rzs.w = Math.max(rzs.min, Math.min(W_MAX, Math.round(rzs.w0 + dx)));
+  if (!rzRaf) rzRaf = requestAnimationFrame(() => { rzRaf = 0; if (rzs) applyWidth(rzs.key, rzs.w); });
+});
+function endResize(){
+  if (!rzs) return;
+  const r = rzs; rzs = null; cancelAnimationFrame(rzRaf); rzRaf = 0;
+  r.th.setAttribute('draggable', 'true'); r.h.classList.remove('on'); document.body.classList.remove('resizing');
+  if (r.moved){
+    applyWidth(r.key, r.w); save(); render();
+    state.justResized = true; setTimeout(() => { state.justResized = false; }, 80);
+  }
+}
+document.addEventListener('pointerup', endResize);
+document.addEventListener('pointercancel', endResize);
+function autoFit(key){
+  if (key === '__no' || key === '__ed'){ if (key === '__no') state.set.noW = DEFAULT_SET.noW; else state.set.editW = DEFAULT_SET.editW; save(); render(); return; }
+  const c = state.cols.find(x => x.key === key); if (!c) return;
+  const ctx = document.createElement('canvas').getContext('2d'), cs = getComputedStyle(gridEl);
+  ctx.font = '700 ' + cs.fontSize + ' ' + cs.fontFamily;
+  let m = ctx.measureText(c.label).width + (c.calc ? 44 : 14);
+  ctx.font = cs.fontSize + ' ' + cs.fontFamily;
+  viewRows().slice(0, 1000).forEach(r => { const w = ctx.measureText(String(dispVal(c, cellVal(r, c), r))).width; if (w > m) m = w; });
+  c.w = Math.max(c.calc ? 80 : 50, Math.min(600, Math.ceil(m) + 22)); save(); render();
+}
+gridEl.addEventListener('dblclick', e => { const h = e.target.closest('.rz'); if (h){ e.preventDefault(); autoFit(h.dataset.rz); } });
+
+/* ───────── 글꼴 서식 ───────── */
+const FONT_LIST = [
+  ['', '기본 글꼴'], ['맑은 고딕', "'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif"],
+  ['나눔고딕', "'NanumGothic','Nanum Gothic','나눔고딕','Apple SD Gothic Neo','Malgun Gothic',sans-serif"],
+  ['돋움', "Dotum,'돋움','Apple SD Gothic Neo','Malgun Gothic',sans-serif"], ['굴림', "Gulim,'굴림','Apple SD Gothic Neo','Malgun Gothic',sans-serif"],
+  ['바탕', "Batang,'바탕','AppleMyungjo','Noto Serif KR',serif"], ['궁서', "Gungsuh,'궁서','AppleMyungjo',serif"],
+  ['Arial', 'Arial,Helvetica,sans-serif'], ['Times New Roman', "'Times New Roman',Times,serif"], ['Courier New', "'Courier New',monospace"]
+];
+const FONT_SIZES = [9, 10, 11, 12, 13, 13.5, 14, 15, 16, 18, 20, 22, 24];
+function getFmt(){ const S = state.set; if (!S.fmt || typeof S.fmt !== 'object') S.fmt = {}; S.fmt.head = S.fmt.head || {}; S.fmt.cell = S.fmt.cell || {}; return S.fmt; }
+const rowLH = () => (getFmt().cell.size || 13.5) * 1.35;
+function fmtRule(sel, f, skipColor){
+  let s = '';
+  const fam = f.family && FONT_LIST.find(x => x[0] === f.family);
+  if (fam && fam[1]) s += 'font-family:' + fam[1] + ' !important;';
+  if (f.size) s += 'font-size:' + f.size + 'px !important;';
+  if (f.bold != null) s += 'font-weight:' + (f.bold ? 700 : 400) + ' !important;';
+  if (f.align) s += 'text-align:' + f.align + ' !important;';
+  return (s ? sel + '{' + s + '}' : '') + (f.color && !skipColor ? sel + '{color:' + f.color + ' !important}' : '');
+}
+function applyFmt(){
+  const F = getFmt(); let el = $('#fmtStyle');
+  if (!el){ el = document.createElement('style'); el.id = 'fmtStyle'; document.head.appendChild(el); }
+  el.textContent = fmtRule('#grid th:not(.act)', F.head) + fmtRule('#grid td:not(.act)', F.cell, true) +
+    (F.cell.color ? '#grid td:not(.act):not(.bad):not(.ovd){color:' + F.cell.color + ' !important}' : '');
+}
+let fmtTarget = 'all';
+function renderFmt(){
+  const F = getFmt(), f = fmtTarget === 'head' ? F.head : F.cell;
+  const eb = fmtTarget === 'head' ? (f.bold != null ? f.bold : true) : !!f.bold;
+  $('#fmtPanel').innerHTML = '<div class="fh" title="제목줄을 끌어 위치를 옮길 수 있습니다">글꼴 서식<button class="btn sm" data-f="close">닫기</button></div><div class="fb">' +
+    '<div class="radios" style="margin:0 0 8px">' + [['all', '전체 적용'], ['head', '제목만 적용'], ['cell', '셀 내용 적용']].map(t => '<label><input type="radio" name="ft" value="' + t[0] + '"' + (fmtTarget === t[0] ? ' checked' : '') + '>' + t[1] + '</label>').join('') + '</div>' +
+    '<div class="fr1"><select id="fFam" title="글꼴">' + FONT_LIST.map(x => '<option value="' + esc(x[0]) + '"' + ((f.family || '') === x[0] ? ' selected' : '') + '>' + esc(x[1].length < 14 ? x[0] || x[1] : x[0]) + '</option>').join('') + '</select>' +
+    '<select id="fSize" title="크기"><option value="">기본</option>' + FONT_SIZES.map(z => '<option value="' + z + '"' + (f.size === z ? ' selected' : '') + '>' + z + '</option>').join('') + '</select>' +
+    '<button class="ib fbtn' + (eb ? ' on' : '') + '" data-f="bold" title="굵게" style="font-weight:800">B</button>' +
+    '<input type="color" id="fCol" value="' + (f.color || (fmtTarget === 'head' ? '#530f43' : '#351b2e')) + '" title="글자색">' +
+    '<span class="fal">' + [['left', '왼쪽', '☰'], ['center', '가운데', '≡'], ['right', '오른쪽', '☷']].map(a => '<button class="ib fbtn' + (f.align === a[0] ? ' on' : '') + '" data-f="al" data-v="' + a[0] + '" title="' + a[1] + ' 정렬">' + a[2] + '</button>').join('') + '</span>' +
+    '<button class="btn sm" data-f="reset" title="선택한 대상의 서식을 기본값으로">서식 초기화</button></div>' +
+    '<div class="note" style="margin-top:6px">바로 화면에 반영·저장됩니다. 글꼴은 사용 중인 기기에 설치된 글꼴만 적용됩니다. 상담결과·오류 칸의 배경/글자색 표시는 유지됩니다.</div></div>';
+}
+function setFmt(patch){
+  const F = getFmt(), tg = fmtTarget === 'all' ? ['head', 'cell'] : [fmtTarget];
+  tg.forEach(t => { Object.keys(patch).forEach(k => { if (patch[k] == null || patch[k] === '') delete F[t][k]; else F[t][k] = patch[k]; }); });
+  save(); render(); renderFmt();
+}
+$('#bFmt').onclick = () => { const p = $('#fmtPanel'); if (p.classList.toggle('on')) renderFmt(); };
+$('#fmtPanel').addEventListener('click', e => {
+  const b = e.target.closest('[data-f]'); if (!b) return; const a = b.dataset.f, f = (fmtTarget === 'head' ? getFmt().head : getFmt().cell);
+  if (a === 'close') $('#fmtPanel').classList.remove('on');
+  else if (a === 'bold'){ const cur = fmtTarget === 'head' ? (f.bold != null ? f.bold : true) : !!f.bold; setFmt({ bold: !cur }); }
+  else if (a === 'al') setFmt({ align: f.align === b.dataset.v ? '' : b.dataset.v });
+  else if (a === 'reset'){ const F = getFmt(); (fmtTarget === 'all' ? ['head', 'cell'] : [fmtTarget]).forEach(t => { F[t] = {}; }); save(); render(); renderFmt(); }
+});
+let fmtDrag = null;
+$('#fmtPanel').addEventListener('pointerdown', e => {
+  const h = e.target.closest('.fh'); if (!h || e.target.closest('button')) return;
+  const p = $('#fmtPanel'), r = p.getBoundingClientRect(); fmtDrag = { dx: e.clientX - r.left, dy: e.clientY - r.top }; h.setPointerCapture(e.pointerId); e.preventDefault();
+});
+document.addEventListener('pointermove', e => { if (!fmtDrag) return; const p = $('#fmtPanel'); p.style.left = Math.max(0, Math.min(innerWidth - 120, e.clientX - fmtDrag.dx)) + 'px'; p.style.top = Math.max(0, Math.min(innerHeight - 60, e.clientY - fmtDrag.dy)) + 'px'; });
+document.addEventListener('pointerup', () => { fmtDrag = null; });
+$('#fmtPanel').addEventListener('change', e => {
+  const t = e.target;
+  if (t.name === 'ft'){ fmtTarget = t.value; renderFmt(); }
+  else if (t.id === 'fFam') setFmt({ family: t.value });
+  else if (t.id === 'fSize') setFmt({ size: t.value ? +t.value : '' });
+  else if (t.id === 'fCol') setFmt({ color: t.value });
+});
+
+/* ───────── 열 추가·삭제 (표 제목 메뉴) ───────── */
+function parseOpts(t){
+  const seen = new Set(), out = [];
+  String(t || '').split(/[\n,，;]+/).forEach(x => { x = x.trim(); if (x && !seen.has(x) && out.length < 40){ seen.add(x); out.push(x); } });
+  return out;
+}
+async function editOpts(key){
+  const c = state.cols.find(k => k.key === key); if (!c || (c.type !== 'select' && c.type !== 'text')) return;
+  const toSel = c.type === 'text';
+  let pre = (c.opts || []).join('\n');
+  if (toSel){
+    const cnt = new Map(); state.rows.forEach(r => { const v = String(gv(r, c) == null ? '' : gv(r, c)).trim(); if (v && v.indexOf('\n') < 0 && v.length <= 30) cnt.set(v, (cnt.get(v) || 0) + 1); });
+    pre = Array.from(cnt.entries()).sort((a, b) => b[1] - a[1]).slice(0, 40).map(x => x[0]).join('\n');
+  }
+  const v = await askText(toSel ? "'" + c.label + "' 선택 목록으로 설정" : "'" + c.label + "' 선택 항목 편집",
+    '선택 항목 (한 줄에 하나씩, 또는 쉼표로 구분)' + (toSel ? ' — 이미 입력된 값이 미리 채워져 있습니다' : ''), pre, true);
+  if (v === null) return;
+  const o = parseOpts(v); if (!o.length){ toast('선택 항목을 1개 이상 입력해 주세요.'); return; }
+  c.opts = o;
+  if (toSel){ c.type = 'select'; delete c.area; c.wrap = false; c.w = Math.max(c.w || 0, 110); }
+  save(); render(); if (drawer.classList.contains('on')) renderDrawer();
+  toast(toSel ? "'" + c.label + "' 열을 선택 목록으로 바꿨습니다. 칸을 클릭하면 목록에서 고를 수 있습니다." : '선택 항목을 저장했습니다. (이미 입력된 값은 그대로 유지됩니다)', 3500);
+}
+let cmKey = '';
+function closeColMenu(){ const m = $('#colMenu'); if (m) m.classList.remove('on'); }
+function openColMenu(key, x, y){
+  const c = state.cols.find(k => k.key === key); if (!c) return;
+  cmKey = key;
+  const locked = c.calc || DEFAULT_KEYS.has(c.key), m = $('#colMenu');
+  m.innerHTML = '<div class="cmh">' + esc(c.label) + ' 열</div>' +
+    '<button data-cm="before">＋ 이 열 <b>앞</b>에 열 추가</button><button data-cm="after">＋ 이 열 <b>뒤</b>에 열 추가</button>' +
+    (c.type === 'select' ? '<button data-cm="opts">☰ 선택 항목 편집</button>' : ((c.type === 'text' && !locked) ? '<button data-cm="opts">☰ 선택 목록으로 설정…</button>' : '')) + '<button data-cm="hl">★ 제목 노란 바탕 ' + (c.hl ? '<b>해제</b>' : '<b>지정</b> <small>(주요 항목)</small>') + '</button><button data-cm="hide">👁 이 열 숨기기 <small>(데이터는 유지)</small></button>' +
+    (locked ? '<button disabled title="다른 기능의 기준이 되는 항목이라 삭제할 수 없습니다">✕ 이 열 삭제 불가 <small>(기준 항목 · 숨기기만 가능)</small></button>' : '<button class="dng" data-cm="del">✕ 이 열 삭제</button>');
+  m.classList.add('on');
+  const w = m.offsetWidth, h = m.offsetHeight;
+  m.style.left = Math.max(4, Math.min(innerWidth - w - 6, x)) + 'px'; m.style.top = Math.max(4, Math.min(innerHeight - h - 6, y)) + 'px';
+}
+function openColForm(key, where){
+  const ref = state.cols.find(k => k.key === key); if (!ref) return;
+  const ov = openModal('<h2>열 추가</h2><div class="bd form"><div class="f wide kv" style="margin:0">위치: <b>' + esc(ref.label) + '</b> 열 ' + (where === 'before' ? '앞' : '뒤') + '</div>' +
+    '<div class="f"><label>새 항목명 *</label><input id="ncN" maxlength="20" autocomplete="off"></div>' +
+    '<div class="f"><label>입력 형식</label><select id="ncT" style="border:1px solid #caadc3;border-radius:6px;padding:6px 8px"><option value="text">텍스트 (여러 줄 입력 가능)</option><option value="date">날짜</option><option value="datetime">날짜·시간</option><option value="select">선택 목록 (미리 입력한 항목 중 선택)</option></select></div>' +
+    '<div class="f wide" id="ncOw" style="display:none"><label>선택 항목 * (한 줄에 하나씩, 또는 쉼표로 구분)</label><textarea id="ncO" rows="5" placeholder="예)\n신규\n진행중\n완료"></textarea></div>' +
+    '<div class="err" id="ncE"></div></div><div class="ft"><button class="btn" data-a="cancel">취소</button><button class="btn pri" data-a="ok">추가</button></div>', true);
+  const inp = ov.querySelector('#ncN'); inp.focus();
+  ov.querySelector('#ncT').addEventListener('change', e => { ov.querySelector('#ncOw').style.display = e.target.value === 'select' ? '' : 'none'; });
+  const go = () => {
+    const name = inp.value.trim(), type = ov.querySelector('#ncT').value, er = m => { ov.querySelector('#ncE').textContent = m; };
+    if (!name) return er('새 항목명을 입력해 주세요.');
+    if (state.cols.some(c => sqz(c.label) === sqz(name))) return er('이미 있는 항목명입니다.');
+    const nc = { key: (name === 'id' ? 'id_' : name), label: name, type: type, w: type === 'date' ? 100 : (type === 'datetime' ? 172 : (type === 'select' ? 120 : 200)), visible: true };
+    if (type === 'text'){ nc.area = true; nc.wrap = true; }
+    if (type === 'select'){ nc.opts = parseOpts(ov.querySelector('#ncO').value); if (!nc.opts.length) return er('선택 항목을 1개 이상 입력해 주세요.'); }
+    const i = state.cols.findIndex(c => c.key === key);
+    state.cols.splice(where === 'before' ? i : i + 1, 0, nc);
+    save(); render(); if (drawer.classList.contains('on')) renderDrawer(); closeModal(); toast("'" + name + "' 열을 추가했습니다.");
+  };
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); go(); } });
+  ov.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; if (b.dataset.a === 'cancel') closeModal(); else go(); });
+}
+$('#colMenu').addEventListener('click', e => {
+  const b = e.target.closest('button[data-cm]'); if (!b) return; const a = b.dataset.cm, key = cmKey; closeColMenu();
+  if (a === 'before' || a === 'after') openColForm(key, a);
+  else if (a === 'hide'){ const c = state.cols.find(k => k.key === key); if (c){ c.visible = false; save(); render(); if (drawer.classList.contains('on')) renderDrawer(); toast("'" + c.label + "' 열을 숨겼습니다. (설정에서 다시 표시)"); } }
+  else if (a === 'del') delCol(key);
+  else if (a === 'opts') editOpts(key);
+  else if (a === 'hl'){ const c = state.cols.find(k => k.key === key); if (c){ c.hl = !c.hl; save(); render(); if (drawer.classList.contains('on')) renderDrawer(); } }
+});
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#colMenu') && !e.target.closest('.cm')) closeColMenu(); });
+gridEl.addEventListener('contextmenu', e => { const th = e.target.closest('th[data-key]'); if (!th) return; e.preventDefault(); openColMenu(th.dataset.key, e.clientX, e.clientY); });
+$('#grid').parentElement.addEventListener('scroll', closeColMenu);
+
+/* ───────── 셀 클릭 선택 (선택 목록 열) ───────── */
+let pkCtx = null;
+function closePick(){ const m = $('#pickMenu'); if (m) m.classList.remove('on'); pkCtx = null; }
+function openPick(td){
+  const tr = td.closest('tr'), key = td.dataset.ck, c = state.cols.find(k => k.key === key), row = rowById(tr.dataset.id);
+  if (!c || !row) return;
+  if (pkCtx && pkCtx.id === row.id && pkCtx.key === key){ closePick(); return; }
+  pkCtx = { id: row.id, key: key };
+  const cur = gv(row, c) || '', ops = (c.opts || []).slice(); if (cur && ops.indexOf(cur) < 0) ops.push(cur);
+  const m = $('#pickMenu');
+  m.innerHTML = '<div class="cmh">' + esc(c.label) + ' 선택</div><div class="pkl">' +
+    ops.map(o => '<button data-pv="' + esc(o) + '" class="' + (o === cur ? 'cur' : '') + '">' + (o === cur ? '✔ ' : '') + esc(o) + ((c.opts || []).indexOf(o) < 0 ? ' <small>(목록에 없음)</small>' : '') + '</button>').join('') +
+    '</div><button class="clr" data-pv="" ' + (cur ? '' : 'disabled') + '>⌫ 비우기</button><button class="edt" data-pe="1">✎ 선택 항목 편집…</button>';
+  m.classList.add('on');
+  const r = td.getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight;
+  m.style.left = Math.max(4, Math.min(innerWidth - w - 6, r.left)) + 'px';
+  m.style.top = Math.max(4, (r.bottom + h + 8 > innerHeight) ? Math.max(4, r.top - h - 4) : r.bottom + 2) + 'px';
+}
+$('#pickMenu').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled || !pkCtx) return;
+  const ctx = pkCtx;
+  if (b.dataset.pe){ closePick(); editOpts(ctx.key); return; }
+  const row = rowById(ctx.id); if (!row) { closePick(); return; }
+  const v = b.dataset.pv, cc = state.cols.find(k => k.key === ctx.key), er = cc ? cellErr(cc, v, row) : '';
+  if (er){ closePick(); toast(er, 3500); return; }
+  if (cc) sv(row, cc, v || '');
+  closePick(); save(); render();
+});
+document.addEventListener('pointerdown', e => { if (pkCtx && !e.target.closest('#pickMenu') && !e.target.closest('td.sel')) closePick(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && pkCtx) closePick(); });
+$('#grid').parentElement.addEventListener('scroll', closePick);
+
+/* ───────── 셀 직접 수정 (셀 클릭 → 그 칸만 수정) ───────── */
+let cellRdPend = false, cellPtr = false;
+document.addEventListener('pointerdown', () => { cellPtr = true; setTimeout(() => { cellPtr = false; }, 600); }, true);
+function flushCellRender(){ if (cellEd) return; if (cellRdPend){ cellRdPend = false; render(); } }
+function laterCellRender(){
+  cellRdPend = true;
+  if (cellPtr){ document.addEventListener('click', () => setTimeout(flushCellRender, 0), { once: true }); setTimeout(flushCellRender, 700); }
+  else flushCellRender();
+}
+const isLongCell = (c, v) => c.type === 'text' && c.area && (c.w >= 200 || /\n/.test(String(v || '')));
+function cellErr(c, v){
+  if (c.key === '고객명' && !v) return '고객명은 비울 수 없습니다.';
+  if (c.key === '생년월일' && v && !(/^\d{8}$/.test(v) && parseYMD(v))) return '생년월일 형식을 확인해 주세요. (예: 19920414)';
+  return '';
+}
+function applyCell(row, c, v){
+  const changed = String(row[c.key] || '') !== v;
+  if (changed){ row[c.key] = v; save(); }
+  return changed;
+}
+function startCellEdit(rowId, key){
+  const td = gridEl.querySelector('tr[data-id="' + rowId + '"] td[data-ck="' + key + '"]');
+  const row = rowById(rowId), c = state.cols.find(k => k.key === key);
+  if (!td || !row || !c || c.calc || c.type === 'select' || c.type === 'fin') return;
+  if (cellEd && cellEd.td === td) return;
+  if (cellEd) endCellEdit(true, 'switch');
+  const td2 = gridEl.querySelector('tr[data-id="' + rowId + '"] td[data-ck="' + key + '"]'); if (!td2) return;
+  const v0 = String(gv(row, c) == null ? '' : gv(row, c));
+  closePick();
+  const ed = cellEd = { td: td2, id: rowId, c: c, html: td2.innerHTML, v0: v0, long: isLongCell(c, v0) };
+  td2.classList.add('ed-on');
+  let el;
+  if (c.type === 'datetime'){
+    const m = v0.match(/^(\d{4}-\d{2}-\d{2})(?: (\d{2}:\d{2}))?$/);
+    td2.innerHTML = '<div class="dtin"><input type="date" data-p="d" value="' + (m ? m[1] : '') + '"><input type="time" data-p="t" value="' + (m && m[2] ? m[2] : '') + '"></div>';
+    el = td2.querySelector('[data-p="d"]');
+  } else if (c.type === 'date'){
+    td2.innerHTML = '<input type="date" value="' + esc(v0) + '">'; el = td2.firstChild;
+  } else if (c.area){
+    td2.innerHTML = '<textarea rows="1">' + esc(v0) + '</textarea>'; el = td2.firstChild;
+    const fit = () => { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 200) + 'px'; };
+    el.addEventListener('input', fit); fit();
+  } else {
+    td2.innerHTML = '<input type="' + (c.type === 'phone' ? 'tel' : 'text') + '"' + (c.type === 'birth' ? ' inputmode="numeric" maxlength="10" placeholder="YYYYMMDD"' : '') + ' value="' + esc(v0) + '">';
+    el = td2.firstChild;
+  }
+  ed.el = el;
+  td2.addEventListener('keydown', e => {
+    if (!cellEd || cellEd.td !== td2) return;
+    if (e.key === 'Escape'){ e.preventDefault(); endCellEdit(false, 'esc'); }
+    else if (e.key === 'Enter' && !e.isComposing && (cellEd.long ? (e.ctrlKey || e.metaKey) : !e.shiftKey)){ e.preventDefault(); endCellEdit(true, 'enter'); }
+    else if (e.key === 'Tab' && !e.isComposing){ e.preventDefault(); endCellEdit(true, e.shiftKey ? 'prev' : 'next'); }
+  });
+  td2.addEventListener('focusout', e => {
+    if (td2.contains(e.relatedTarget)) return;
+    setTimeout(() => { if (cellEd && cellEd.td === td2 && !td2.contains(document.activeElement)) endCellEdit(true, 'blur'); }, 0);
+  });
+  el.focus();
+  if (c.type !== 'date' && c.type !== 'datetime' && el.setSelectionRange) { try { el.setSelectionRange(el.value.length, el.value.length); } catch (x) {} }
+}
+function readCellEd(ed){
+  const c = ed.c, td = ed.td;
+  if (c.type === 'datetime'){
+    const d = td.querySelector('[data-p="d"]').value, t = td.querySelector('[data-p="t"]').value;
+    const legacy = ed.v0 && !/^\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?$/.test(ed.v0);
+    return d ? (t ? d + ' ' + t : d) : (legacy ? ed.v0 : '');
+  }
+  return normByType(c, td.querySelector('input,textarea').value);
+}
+function endCellEdit(commit, why){
+  const ed = cellEd; if (!ed) return;
+  const row = rowById(ed.id);
+  let changed = false;
+  if (commit && row){
+    const v = readCellEd(ed), msg = cellErr(ed.c, v, row);
+    if (msg){
+      toast(msg, 2800);
+      if (why === 'enter' || why === 'next' || why === 'prev'){ ed.el.focus(); return; }
+      commit = false;
+    } else changed = applyCell(row, ed.c, v);
+  }
+  cellEd = null;
+  ed.td.classList.remove('ed-on');
+  if (changed || cellRdPend){ if (why === 'blur' || why === 'switch') laterCellRender(); else { cellRdPend = false; render(); } }
+  else ed.td.innerHTML = ed.html;
+  if (why === 'next' || why === 'prev'){
+    const keys = visCols().filter(k => !k.calc && k.type !== 'select').map(k => k.key), i = keys.indexOf(ed.c.key), j = i + (why === 'next' ? 1 : -1);
+    if (j >= 0 && j < keys.length) startCellEdit(ed.id, keys[j]);
+  }
+}
+function editLongCell(row, c){
+  closePick();
+  const ov = openModal('<h2>' + esc(c.label) + ' <small style="font-weight:400;color:var(--sub)">· ' + esc(row.name || '(이름 없음)') + '</small></h2><div class="bd form"><div class="f wide"><textarea id="lcIn" rows="12" style="min-height:230px"></textarea></div>' +
+    '<div class="note-l">줄바꿈은 Enter · 저장은 Ctrl+Enter(또는 아래 저장 버튼) · 취소는 Esc</div></div>' +
+    '<div class="ft"><button class="btn" data-a="cancel">취소</button><button class="btn pri" data-a="save">저장</button></div>', false);
+  const ta = ov.querySelector('#lcIn'); ta.value = gv(row, c) || ''; ta.focus(); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (x) {}
+  const done = ok => {
+    if (ok){ const v = normByType(c, ta.value); if (applyCell(row, c, v)) render(); }
+    closeModal();
+  };
+  ta.addEventListener('keydown', e => { if (e.key === 'Escape'){ e.preventDefault(); done(false); } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); done(true); } });
+  ov.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) done(b.dataset.a === 'save'); });
+}
+
+/* ───────── 행 높이 조절 ───────── */
+let rgs = null;
+gridEl.addEventListener('pointerdown', e => {
+  const g = e.target.closest('.rg'); if (!g) return;
+  e.preventDefault(); e.stopPropagation();
+  const tr = g.closest('tr');
+  rgs = { tr: tr, g: g, id: tr.dataset.id, y0: e.clientY, h0: tr.offsetHeight, h: tr.offsetHeight, moved: false };
+  g.classList.add('on'); document.body.classList.add('resizing-y');
+});
+document.addEventListener('pointermove', e => {
+  if (!rgs) return;
+  const dy = e.clientY - rgs.y0; if (Math.abs(dy) > 2) rgs.moved = true;
+  rgs.h = Math.max(34, Math.min(1000, Math.round(rgs.h0 + dy)));
+  rgs.tr.style.height = rgs.h + 'px';
+  const n = Math.max(1, Math.floor((rgs.h - 10) / rowLH()));
+  rgs.tr.querySelectorAll('.ci').forEach(el => { el.style.webkitLineClamp = String(n); });
+});
+function endRowResize(){
+  if (!rgs) return;
+  const r = rgs; rgs = null; r.g.classList.remove('on'); document.body.classList.remove('resizing-y');
+  if (r.moved){ const row = state.rows.find(x => x.id === r.id); if (row){ row._h = r.h; save(); } }
+}
+document.addEventListener('pointerup', endRowResize);
+document.addEventListener('pointercancel', endRowResize);
+gridEl.addEventListener('dblclick', e => {
+  const g = e.target.closest('.rg'); if (!g) return;
+  e.preventDefault(); e.stopPropagation();
+  const row = state.rows.find(x => x.id === g.closest('tr').dataset.id); if (row && row._h){ delete row._h; save(); render(); }
+});
+
+/* ───────── 인쇄 ───────── */
+const PRINT_KEY = LS_KEY + '.print';
+function openPrint(){
+  let sv = {}; try { sv = JSON.parse(localStorage.getItem(PRINT_KEY) || '{}') || {}; } catch (e) {}
+  const vis = visCols(), off = new Set(sv.off || []), n = viewRows().length;
+  const ov = openModal('<h2>인쇄</h2><div class="bd">' +
+    '<div class="kv">인쇄 대상: 현재 화면에 표시된 고객 <b>' + n + '명</b> (검색·정렬 결과 반영)<br>제목 행은 모든 인쇄 페이지 맨 위에 반복해서 표시됩니다.</div>' +
+    '<div style="margin-top:10px;font-weight:700">인쇄 범위</div>' +
+    '<label class="opt"><input type="radio" name="pr" value="all"' + (sv.mode === 'sel' ? '' : ' checked') + '><span><b>전체 인쇄</b><small>화면에 표시된 모든 항목을 인쇄합니다.</small></span></label>' +
+    '<label class="opt"><input type="radio" name="pr" value="sel"' + (sv.mode === 'sel' ? ' checked' : '') + '><span><b>항목 선택 인쇄</b><small>아래에서 체크한 항목은 <b>인쇄하지 않습니다</b>.</small></span></label>' +
+    '<div id="prCols" style="margin:4px 0 0;padding:8px;border:1px solid var(--line);border-radius:6px;background:#fdf9fc">' +
+    '<div style="display:flex;gap:6px;margin-bottom:6px"><b style="flex:1">인쇄에서 제외할 항목 체크</b><button class="btn sm" data-a="none">모두 해제</button><button class="btn sm" data-a="allx">모두 제외</button></div>' +
+    '<div class="prgrid">' + vis.map(c => '<label><input type="checkbox" data-k="' + esc(c.key) + '"' + (off.has(c.key) ? ' checked' : '') + '>' + esc(c.label) + '</label>').join('') + '</div></div>' +
+    '<div style="margin-top:10px;font-weight:700">용지 방향 · 옵션</div>' +
+    '<div class="radios"><label><input type="radio" name="ld" value="1"' + (sv.land === false ? '' : ' checked') + '>가로 (A4)</label><label><input type="radio" name="ld" value="0"' + (sv.land === false ? ' checked' : '') + '>세로 (A4)</label>' +
+    '<label><input type="checkbox" id="prNo"' + (sv.noNo ? '' : ' checked') + '>번호(No.) 열 포함</label></div>' +
+    '</div><div class="ft"><button class="btn" data-a="cancel">취소</button><button class="btn pri" data-a="go">인쇄</button></div>', false);
+  const sync2 = () => { const sel = ov.querySelector('input[name=pr]:checked').value === 'sel'; const box = ov.querySelector('#prCols'); box.style.opacity = sel ? 1 : .45; box.querySelectorAll('input,button').forEach(x => { x.disabled = !sel; }); };
+  sync2(); ov.addEventListener('change', e => { if (e.target.name === 'pr') sync2(); });
+  ov.addEventListener('click', e => {
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    const a = b.dataset.a;
+    if (a === 'cancel'){ closeModal(); return; }
+    if (a === 'none'){ ov.querySelectorAll('#prCols input').forEach(x => { x.checked = false; }); return; }
+    if (a === 'allx'){ ov.querySelectorAll('#prCols input').forEach(x => { x.checked = true; }); return; }
+    if (a === 'go'){
+      const mode = ov.querySelector('input[name=pr]:checked').value, land = ov.querySelector('input[name=ld]:checked').value === '1', withNo = ov.querySelector('#prNo').checked;
+      const offKeys = mode === 'sel' ? Array.prototype.map.call(ov.querySelectorAll('#prCols input:checked'), x => x.dataset.k) : [];
+      const cols = vis.filter(c => offKeys.indexOf(c.key) < 0);
+      if (!cols.length){ toast('인쇄할 항목이 없습니다. 제외 체크를 줄여 주세요.', 3000); return; }
+      try { localStorage.setItem(PRINT_KEY, JSON.stringify({ mode: mode, off: ov.querySelector('input[name=pr]:checked').value === 'sel' ? offKeys : (sv.off || []), land: land, noNo: !withNo })); } catch (er) {}
+      closeModal(); doPrint(cols, land, withNo);
+    }
+  });
+}
+function doPrint(cols, land, withNo){
+  const rows = viewRows(), d = new Date();
+  const ts = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  const NOW = 36, tw = cols.reduce((a, c) => a + c.w, 0) + (withNo ? NOW : 0), pc = w => (w * 100 / tw).toFixed(3) + '%', nc = cols.length + (withNo ? 1 : 0);
+  let h = '<table><colgroup>' + (withNo ? '<col style="width:' + pc(NOW) + '">' : '') + cols.map(c => '<col style="width:' + pc(c.w) + '">').join('') + '</colgroup>';
+  h += '<thead><tr class="pt"><th colspan="' + nc + '"><div class="ptt"><b>Master DB · ' + DSN[ds] + '</b><span>인쇄 일시 : ' + ts + '</span></div></th></tr><tr class="ph">' +
+    (withNo ? '<th>No.</th>' : '') + cols.map(c => '<th>' + esc(c.label) + '</th>').join('') + '</tr></thead><tbody>';
+  rows.forEach((r, i) => {
+    h += '<tr>' + (withNo ? '<td class="c">' + (i + 1) + '</td>' : '') + cols.map(c => {
+      const v = cellVal(r, c), t = resTone(c, v);
+      return '<td class="' + [(NUMT(c) ? 'c' : ''), (t ? 'rs-' + t : ''), (isOverCell(c, r) ? 'ovd' : '')].filter(Boolean).join(' ') + '">' + esc(dispVal(c, v, r)) + '</td>';
+    }).join('') + '</tr>';
+  });
+  h += '</tbody></table><div class="pcp"><span>' + esc((window.SLGCT && SLGCT.printMode() !== 'hide') ? SLGCT.text() : '') + '</span><span>ⓒ' + d.getFullYear() + '. YOON HYUNCHUL, ALL RIGHTS RESERVED.</span></div>';
+  $('#printArea').innerHTML = h;
+  $('#pgStyle').textContent = '@page{size:A4 ' + (land ? 'landscape' : 'portrait') + ';margin:10mm}';
+  setTimeout(() => window.print(), 60);
+}
+window.addEventListener('afterprint', () => { $('#printArea').innerHTML = ''; });
+$('#bPrint').onclick = openPrint;
+
+/* ───────── 모달 공통 ───────── */
+function openModal(html, narrow){
+  closeModal();
+  const ov = document.createElement('div'); ov.className = 'ov'; ov.id = 'ov';
+  ov.innerHTML = '<div class="dlg' + (narrow ? ' narrow' : '') + '" role="dialog" aria-modal="true">' + html + '</div>';
+  $('#modal-root').appendChild(ov); return ov;
+}
+function closeModal(){ $('#modal-root').innerHTML = ''; }
+function askConfirm(msg, okLabel, danger){
+  return new Promise(res => {
+    const ov = document.createElement('div'); ov.className = 'ov'; ov.style.zIndex = 200;
+    ov.innerHTML = '<div class="dlg narrow"><div class="bd" style="padding:18px 16px;font-size:14.5px;line-height:1.55">' + msg +
+      '</div><div class="ft"><button class="btn" data-r="0">취소</button><button class="btn ' + (danger ? 'danger' : 'pri') + '" data-r="1">' + esc(okLabel || '확인') + '</button></div></div>';
+    document.body.appendChild(ov);
+    ov.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b){ ov.remove(); res(b.dataset.r === '1'); } });
+  });
+}
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const extra = document.querySelectorAll('body > .ov'); if (extra.length){ extra[extra.length - 1].querySelector('[data-r="0"]').click(); return; }
+  if ($('#ov')) closeModal(); else $('#drawer').classList.remove('on');
+});
+
+/* ───────── 고객 추가·수정 ───────── */
+function openForm(id, afterId){
+  closePick();
+  const editing = id ? state.rows.find(r => r.id === id) : null;
+  const rec = editing ? Object.assign({}, editing) : { '입수일': todayStr() };
+  const fields = state.cols.filter(c => !c.calc);
+  let f = '';
+  fields.forEach(c => {
+    const wide = c.wide || c.area;
+    const val = esc(rec[c.key] || '');
+    let inp;
+    if (c.area) inp = '<textarea data-k="' + esc(c.key) + '" rows="' + (c.wrap ? 4 : 2) + '">' + val + '</textarea>';
+    else if (c.type === 'select'){
+      const ops = (c.opts || []).slice(); if (rec[c.key] && !ops.includes(rec[c.key])) ops.push(rec[c.key]);
+      inp = '<select data-k="' + esc(c.key) + '"><option value="">선택</option>' + ops.map(o => '<option value="' + esc(o) + '"' + (o === rec[c.key] ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>';
+    }
+    else if (c.type === 'datetime'){
+      const m = String(rec[c.key] || '').match(/^(\d{4}-\d{2}-\d{2})(?: (\d{2}:\d{2}))?$/);
+      inp = '<div class="dt"><input type="date" data-dtd="' + fields.indexOf(c) + '" value="' + (m ? m[1] : '') + '"><input type="time" data-dtt="' + fields.indexOf(c) + '" value="' + (m && m[2] ? m[2] : '') + '">' +
+        '<button type="button" class="btn sm" data-now="' + fields.indexOf(c) + '">현재</button></div>' +
+        ((!m && rec[c.key]) ? '<div class="note-l">기존 입력값 "' + esc(rec[c.key]) + '" — 날짜·시간을 선택하면 새 값으로 바뀌고, 선택하지 않으면 그대로 유지됩니다.</div>' : '');
+    }
+    else if (c.type === 'date') inp = '<input type="date" data-k="' + esc(c.key) + '" value="' + val + '">';
+    else if (c.type === 'birth') inp = '<input type="text" inputmode="numeric" maxlength="10" data-k="' + esc(c.key) + '" value="' + val + '" placeholder="YYYYMMDD">';
+    else if (c.type === 'phone') inp = '<input type="tel" data-k="' + esc(c.key) + '" value="' + val + '" placeholder="010-0000-0000">';
+    else inp = '<input type="text" data-k="' + esc(c.key) + '" value="' + val + '">';
+    f += '<div class="f' + (wide ? ' wide' : '') + '"><label>' + esc(c.label) + (c.key === '고객명' ? ' *' : '') + '</label>' + inp + '</div>';
+  });
+  const ov = openModal('<h2>' + (editing ? '고객 정보 수정' : afterId ? '고객 추가 (선택한 행 아래에 삽입)' : '고객 추가') + '</h2><div class="bd"><div class="form">' + f +
+    '<div class="calcbox" id="calc"></div><div class="err" id="err"></div></div></div>' +
+    '<div class="ft"><button class="btn" data-a="cancel">취소</button>' +
+    (editing ? '' : '<button class="btn" data-a="paste" style="margin-right:auto" title="엑셀에서 복사한 여러 명을 한 번에 추가">엑셀에서 붙여넣기</button><button class="btn" data-a="more">저장 후 계속 추가</button>') +
+    '<button class="btn pri" data-a="save">저장</button></div>');
+  const q = k => ov.querySelector('[data-k="' + k + '"]');
+  const upd = () => {
+    const b = normBirth(q('생년월일') ? q('생년월일').value : ''), a = q('주소') ? q('주소').value : '';
+    const age = calcAge(b, state.asOf, 'man'), ins = calcAge(b, state.asOf, 'ins'), rg = regionOf(a, state.set.suffix);
+    $('#calc').innerHTML = '자동 계산 (' + esc(state.asOf) + ' 기준) · 나이: <b>' + (age === '' ? '-' : age + '세') + '</b> · 보험나이: <b>' + (ins === '' ? '-' : ins + '세') + '</b> · 지역: <b>' + esc(rg.text || '-') + '</b>';
+  };
+  ov.addEventListener('input', upd); upd();
+  const collect = () => {
+    const o = {}; fields.forEach((c, i) => {
+      if (c.type === 'datetime'){
+        const d = ov.querySelector('[data-dtd="' + i + '"]').value, t = ov.querySelector('[data-dtt="' + i + '"]').value;
+        const raw = String(rec[c.key] || ''), legacy = raw && !/^\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?$/.test(raw);
+        o[c.key] = d ? (t ? d + ' ' + t : d) : (legacy ? raw : '');
+      } else o[c.key] = normByType(c, ov.querySelector('[data-k="' + c.key + '"]').value);
+    });
+    return o;
+  };
+  const validate = o => {
+    if (state.cols.some(c => c.key === '고객명') && !o['고객명']) return '고객명을 입력해 주세요.';
+    if (o['생년월일'] && !(/^\d{8}$/.test(o['생년월일']) && parseYMD(o['생년월일']))) return '생년월일 형식을 확인해 주세요. (예: 19920414)';
+    return '';
+  };
+  ov.addEventListener('click', async e => {
+    const nw = e.target.closest('[data-now]');
+    if (nw){ const i = nw.dataset.now, d = new Date(); ov.querySelector('[data-dtd="' + i + '"]').value = ymd(d.getFullYear(), d.getMonth() + 1, d.getDate()); ov.querySelector('[data-dtt="' + i + '"]').value = pad(d.getHours()) + ':' + pad(d.getMinutes()); return; }
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    if (b.dataset.a === 'cancel'){ closeModal(); return; }
+    if (b.dataset.a === 'paste'){ closeModal(); openPaste(''); return; }
+    const o = collect(), msg = validate(o); let added = null;
+    if (msg){ $('#err').textContent = msg; return; }
+    if (editing){
+      Object.assign(editing, o);
+    } else {
+      const dk = dupKey(o);
+      if (state.rows.some(r => dupKey(r) === dk) && !(await askConfirm('같은 이름·연락처의 고객이 이미 등록되어 있습니다.<br>그래도 추가하시겠습니까?', '추가'))) return;
+      added = Object.assign({ id: uid() }, o);
+      const k = afterId ? state.rows.findIndex(r => r.id === afterId) : -1;
+      if (k >= 0) state.rows.splice(k + 1, 0, added); else state.rows.unshift(added);
+    }
+    save(); render();
+    if (b.dataset.a === 'more'){ toast('저장되었습니다. 이어서 입력해 주세요.'); openForm(null, afterId ? added.id : undefined); }
+    else { closeModal(); toast(editing ? '수정되었습니다.' : '고객이 추가되었습니다.'); }
+  });
+  const first = ov.querySelector('[data-k="고객명"]') || ov.querySelector('input'); if (first) first.focus();
+}
+async function delRow(id){
+  const r = state.rows.find(x => x.id === id); if (!r) return;
+  if (!(await askConfirm('<b>' + esc(r['고객명'] || '(이름 없음)') + '</b> 고객을 삭제하시겠습니까?<br>삭제 후에는 되돌릴 수 없습니다.', '삭제', true))) return;
+  state.rows = state.rows.filter(x => x.id !== id); save(); render(); toast('삭제되었습니다.');
+}
+
+/* ───────── 엑셀 업로드 ───────── */
+function xv(v){
+  if (v == null) return '';
+  if (v instanceof Date) return v;
+  if (typeof v === 'object'){
+    if (v.richText) return v.richText.map(t => t.text).join('');
+    if (v.result !== undefined) return xv(v.result);
+    if (v.text !== undefined) return xv(v.text);
+    if (v.error) return '';
+    return String(v);
+  }
+  return v;
+}
+async function readXlsx(file){
+  if (typeof ExcelJS === 'undefined'){ toast('엑셀 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.', 4000); return; }
+  try {
+    const wb = new ExcelJS.Workbook(); await wb.xlsx.load(await file.arrayBuffer());
+    const ws = wb.getWorksheet('DB명단') || wb.worksheets[0];
+    if (!ws){ toast('시트를 찾을 수 없습니다.'); return; }
+    const hdr = []; ws.getRow(1).eachCell({ includeEmpty: false }, (cell, n) => { const t = String(xv(cell.value)).trim(); if (t) hdr.push({ n, t }); });
+    if (!hdr.length){ toast('1행에서 항목명을 찾을 수 없습니다.'); return; }
+    const colMap = {}, newCols = [], ignored = [];
+    hdr.forEach(h => {
+      let c = state.cols.find(x => sqz(x.label) === sqz(h.t));
+      if (c){ if (c.calc) ignored.push(c.label); else colMap[h.n] = c; return; }
+      let nc = newCols.find(x => sqz(x.label) === sqz(h.t));
+      if (!nc){ nc = { key: (h.t === 'id' ? 'id_' : h.t), label: h.t, type: 'text', w: 200, area: true, wrap: true, visible: true }; newCols.push(nc); }
+      colMap[h.n] = nc;
+    });
+    const recs = [];
+    ws.eachRow({ includeEmpty: false }, (row, rn) => {
+      if (rn === 1) return;
+      const o = {}; let any = false;
+      Object.keys(colMap).forEach(n => {
+        const c = colMap[n], raw = xv(row.getCell(+n).value);
+        const v = impNorm(c, raw); o[c.key] = v; if (v !== '') any = true;
+      });
+      if (any) recs.push(o);
+    });
+    showImport(file.name, recs, newCols, ignored);
+  } catch (err) { console.error(err); toast('엑셀 파일을 읽지 못했습니다. .xlsx 형식인지 확인해 주세요.', 4000); }
+}
+function applyImport(recs, mode, newCols){
+  newCols.forEach(c => { if (!state.cols.some(x => x.key === c.key)) state.cols.push(c); });
+  let add = 0, upd = 0, skip = 0;
+  if (mode === 'replace'){
+    const old = new Map(state.rows.map(r => [dupKey(r), r]));
+    state.rows = recs.map(r => {
+      const o = old.get(dupKey(r)), n = Object.assign({ id: o ? o.id : uid() }, r);
+      if (o){ if (o._h) n._h = o._h; if (!n['임신주수'] && o['임신주수']) n['임신주수'] = o['임신주수']; }
+      return n;
+    });
+    add = recs.length;
+  } else {
+    const map = new Map(state.rows.map(r => [dupKey(r), r])), fresh = [];
+    recs.forEach(r => {
+      const k = dupKey(r), ex = map.get(k);
+      if (ex){
+        if (mode === 'merge'){ Object.keys(r).forEach(kk => { if (r[kk] !== '') ex[kk] = r[kk]; }); upd++; } else skip++;
+      } else { const nr = Object.assign({ id: uid() }, r); map.set(k, nr); fresh.push(nr); add++; }
+    });
+    state.rows = fresh.concat(state.rows);
+  }
+  save(); render();
+  toast('신규 ' + add + '명 추가' + (upd ? ', ' + upd + '명 갱신' : '') + (skip ? ', 중복 ' + skip + '명 건너뜀' : '') + ' 완료', 3800);
+}
+function showImport(name, recs, newCols, ignored){
+  const seen = new Set(state.rows.map(dupKey));
+  let nNew = 0, nDup = 0;
+  recs.forEach(r => { const k = dupKey(r); if (seen.has(k)) nDup++; else { nNew++; seen.add(k); } });
+  const ov = openModal('<h2>엑셀 업로드</h2><div class="bd"><div class="kv"><div>파일: <b>' + esc(name) + '</b></div>' +
+    '<div>읽은 고객: <b>' + recs.length + '</b>명 → 신규 <b>' + nNew + '</b>명 · 중복(이름+연락처 동일) <b>' + nDup + '</b>명</div>' +
+    (newCols.length ? '<div>새 항목 자동 추가: <b>' + newCols.map(c => esc(c.label)).join(', ') + '</b></div>' : '') +
+    (ignored.length ? '<div>자동계산 항목(' + ignored.map(esc).join(', ') + ')은 파일 값을 무시하고 다시 계산합니다.</div>' : '') +
+    '</div><div style="margin-top:8px;font-weight:700">반영 방식</div>' +
+    '<label class="opt"><input type="radio" name="md" value="add" checked><span><b>신규만 추가</b><small>중복 고객은 건너뜁니다. (기본)</small></span></label>' +
+    '<label class="opt"><input type="radio" name="md" value="merge"><span><b>신규 추가 + 중복 고객 갱신</b><small>엑셀에 값이 있는 칸만 덮어쓰고, 빈 칸은 기존 값을 유지합니다.</small></span></label>' +
+    '<label class="opt"><input type="radio" name="md" value="replace"><span><b>전체 교체</b><small>현재 등록된 ' + state.rows.length + '명을 모두 지우고 파일 내용으로 대체합니다.</small></span></label>' +
+    '</div><div class="ft"><button class="btn" data-a="cancel">취소</button><button class="btn pri" data-a="ok"' + (recs.length ? '' : ' disabled') + '>반영</button></div>', true);
+  ov.addEventListener('click', async e => {
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    if (b.dataset.a === 'cancel'){ closeModal(); return; }
+    const mode = ov.querySelector('input[name=md]:checked').value;
+    if (mode === 'replace' && !(await askConfirm('현재 ' + state.rows.length + '명의 고객 정보가 모두 삭제되고 파일 내용으로 교체됩니다.<br>계속하시겠습니까?', '전체 교체', true))) return;
+    applyImport(recs, mode, newCols); closeModal();
+  });
+}
+
+
+/* ───────── 엑셀에서 복사·붙여넣기로 추가 ───────── */
+function parseTSV(t){
+  const rows = []; let row = [], f = '', q = false;
+  t = String(t).replace(/\r\n?/g, '\n');
+  for (let i = 0; i < t.length; i++){
+    const ch = t[i];
+    if (q){ if (ch === '"'){ if (t[i + 1] === '"'){ f += '"'; i++; } else q = false; } else f += ch; }
+    else if (ch === '"' && f === '') q = true;
+    else if (ch === '\t'){ row.push(f); f = ''; }
+    else if (ch === '\n'){ row.push(f); rows.push(row); row = []; f = ''; }
+    else f += ch;
+  }
+  if (f !== '' || row.length){ row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(c => String(c).trim() !== ''));
+}
+function openPaste(initial){
+  const sq = x => String(x).replace(/\s/g, '');
+  const ov = openModal('<h2>엑셀에서 복사한 내용으로 고객 추가</h2><div class="bd">' +
+    '<div class="note" style="margin:0 0 6px">엑셀에서 추가할 행(항목명 줄 포함 가능)을 드래그해 복사(Ctrl+C)한 뒤, 아래 칸을 클릭하고 붙여넣기(Ctrl+V)하세요.</div>' +
+    '<textarea class="pastebox" id="pbTxt" placeholder="여기에 붙여넣기 (Ctrl+V)" spellcheck="false"></textarea>' +
+    '<div id="pbInfo" style="margin-top:6px"></div><div id="pbPv"></div>' +
+    '<div id="pbOpt" style="display:none"><div style="margin-top:8px;font-weight:700">반영 방식</div>' +
+    '<label class="opt"><input type="radio" name="pm" value="add" checked><span><b>신규만 추가</b><small>이름·연락처가 같은 고객은 건너뜁니다. (기본)</small></span></label>' +
+    '<label class="opt"><input type="radio" name="pm" value="merge"><span><b>신규 추가 + 중복 고객 갱신</b><small>붙여넣은 값이 있는 칸만 덮어씁니다.</small></span></label></div>' +
+    '</div><div class="ft"><button class="btn" data-a="cancel">취소</button><button class="btn pri" data-a="ok" disabled>추가</button></div>', false);
+  const ta = ov.querySelector('#pbTxt'), info = ov.querySelector('#pbInfo'), pv = ov.querySelector('#pbPv'), okb = ov.querySelector('[data-a=ok]');
+  let rows = [], maxc = 0;
+  const fields = () => state.cols.filter(c => !c.calc);
+  function mapped(){ return Array.prototype.map.call(pv.querySelectorAll('select[data-j]'), s => s.value); }
+  function build(){
+    const hasH = ov.querySelector('#pbHdr') ? ov.querySelector('#pbHdr').checked : false;
+    const map = mapped(), hdr = hasH ? rows[0] : [], body = hasH ? rows.slice(1) : rows;
+    const newCols = [], recs = []; let noName = 0;
+    const nameCol = state.cols.some(c => c.key === '고객명');
+    body.forEach(r => {
+      const o = {}; let any = false;
+      map.forEach((m, j) => {
+        if (!m) return;
+        let c;
+        if (m === '__new__'){
+          const nm = String(hdr[j] || '').trim(); if (!nm) return;
+          c = state.cols.find(x => sq(x.label) === sq(nm)) || newCols.find(x => sq(x.label) === sq(nm));
+          if (!c){ c = { key: nm === 'id' ? 'id_' : nm, label: nm, type: 'text', w: 200, area: true, wrap: true, visible: true }; newCols.push(c); }
+        } else c = state.cols.find(x => x.key === m);
+        if (!c) return;
+        const v = impNorm(c, r[j] == null ? '' : r[j]); o[c.key] = v; if (v !== '') any = true;
+      });
+      if (!any) return;
+      if (nameCol && !o['고객명']){ noName++; return; }
+      recs.push(o);
+    });
+    return { recs, newCols, noName };
+  }
+  function summary(){
+    const nameMapped = !state.cols.some(c => c.key === '고객명') || mapped().indexOf('고객명') >= 0;
+    const { recs, newCols, noName } = build();
+    const seen = new Set(state.rows.map(dupKey)); let nNew = 0, nDup = 0;
+    recs.forEach(r => { const k = dupKey(r); if (seen.has(k)) nDup++; else { nNew++; seen.add(k); } });
+    info.innerHTML = nameMapped
+      ? '추가 대상 <b>' + recs.length + '</b>명 → 신규 <b>' + nNew + '</b>명 · 중복 <b>' + nDup + '</b>명' + (noName ? ' · 고객명 없는 행 ' + noName + '건 제외' : '') +
+        (newCols.length ? '<br>새 항목 자동 추가: <b>' + newCols.map(c => esc(c.label)).join(', ') + '</b>' : '')
+      : '<span style="color:var(--warn);font-weight:700">고객명에 해당하는 열을 지정해 주세요. (아래 항목 선택에서 지정)</span>';
+    okb.disabled = !(nameMapped && recs.length);
+  }
+  function parse(){
+    rows = parseTSV(ta.value); pv.innerHTML = ''; ov.querySelector('#pbOpt').style.display = 'none';
+    if (!rows.length){ info.textContent = ''; okb.disabled = true; return; }
+    maxc = Math.max.apply(null, rows.map(r => r.length));
+    const labels = new Map(state.cols.map(c => [sq(c.label), c]));
+    const hits = rows[0].filter(x => labels.has(sq(x))).length;
+    const hasH = hits >= Math.min(2, rows[0].length);
+    const vis = visCols(), fl = fields();
+    const visX = vis.filter(c => c.type !== 'insage' && c.type !== 'dday'); /* 제목 없는 붙여넣기: 엑셀 원본 양식(보험나이·남은날 없음) 순서 기준 */
+    const defMap = [];
+    for (let j = 0; j < maxc; j++){
+      let m = '';
+      if (hasH){
+        const nm = String(rows[0][j] || '').trim(), c = labels.get(sq(nm));
+        m = c ? (c.calc ? '' : c.key) : (nm ? '__new__' : '');
+      } else { const c = visX[j]; m = (c && !c.calc) ? c.key : ''; }
+      defMap.push(m);
+    }
+    let h = '<div style="margin-top:6px"><label style="font-size:13px;display:flex;gap:6px;align-items:center"><input type="checkbox" id="pbHdr"' + (hasH ? ' checked' : '') + '>첫 줄은 항목명(제목)입니다</label></div>';
+    h += '<div class="pv"><table><thead><tr>';
+    for (let j = 0; j < maxc; j++){
+      const nm = hasH ? String(rows[0][j] || '').trim() : '';
+      h += '<th><select data-j="' + j + '"><option value="">(사용 안 함)</option>' +
+        fl.map(c => '<option value="' + esc(c.key) + '"' + (defMap[j] === c.key ? ' selected' : '') + '>' + esc(c.label) + '</option>').join('') +
+        (hasH && nm && !labels.has(sq(nm)) ? '<option value="__new__"' + (defMap[j] === '__new__' ? ' selected' : '') + '>새 항목: ' + esc(nm) + '</option>' : '') +
+        '</select></th>';
+    }
+    h += '</tr></thead><tbody>';
+    rows.slice(0, 6).forEach((r, i) => { h += '<tr' + (hasH && i === 0 ? ' style="background:#fbf5fa;font-weight:600"' : '') + '>'; for (let j = 0; j < maxc; j++) h += '<td>' + esc(r[j] == null ? '' : r[j]) + '</td>'; h += '</tr>'; });
+    h += '</tbody></table></div>' + (rows.length > 6 ? '<div class="note">미리보기는 6줄까지만 표시됩니다. (전체 ' + rows.length + '줄)</div>' : '');
+    pv.innerHTML = h; ov.querySelector('#pbOpt').style.display = 'block'; summary();
+    pv.querySelector('#pbHdr').addEventListener('change', () => { const cur = pv.querySelector('#pbHdr').checked; ta.dataset.h = cur ? '1' : '0'; summary(); });
+  }
+  ta.addEventListener('input', parse);
+  pv.addEventListener('change', e => { if (e.target.matches('select[data-j]')) summary(); });
+  ta.value = initial || ''; if (initial) parse(); else ta.focus();
+  ov.addEventListener('click', e => {
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    if (b.dataset.a === 'cancel'){ closeModal(); return; }
+    if (b.dataset.a === 'ok'){
+      const { recs, newCols } = build(); if (!recs.length) return;
+      applyImport(recs, ov.querySelector('input[name=pm]:checked').value, newCols); closeModal();
+    }
+  });
+}
+document.addEventListener('paste', e => {
+  if ($('#ov') || document.querySelector('body > .ov')) return;
+  const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+  const txt = (e.clipboardData || window.clipboardData).getData('text');
+  if (!txt || !/[\t\n]/.test(txt.trim())) return;
+  e.preventDefault(); openPaste(txt);
+});
+
+/* ───────── 엑셀 다운로드 ───────── */
+async function exportXlsx(){
+  if (typeof ExcelJS === 'undefined'){ toast('엑셀 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.', 4000); return; }
+  const vis = visCols(), S = state.set, rows = viewRows();
+  if (!vis.length){ toast('표시할 항목이 없습니다.'); return; }
+  const fc = Math.min(S.freezeCols, vis.length), fr = S.freezeRows;
+  const wb = new ExcelJS.Workbook();
+  const opt = {}; if (fc > 0 || fr > 0) opt.views = [{ state: 'frozen', xSplit: fc, ySplit: fr }];
+  const ws = wb.addWorksheet('DB명단', opt);
+  ws.columns = vis.map(c => ({ header: c.label, key: c.key, width: Math.max(8, Math.round(c.w / 7)) }));
+  const border = { style: 'thin', color: { argb: 'FFBFC9D6' } };
+  const bd = { top: border, left: border, bottom: border, right: border };
+  const hr = ws.getRow(1); hr.height = 24;
+  hr.eachCell(cell => {
+    cell.font = { name: '맑은 고딕', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
+    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1B3558' } };
+    cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true }; cell.border = bd;
+  });
+  rows.forEach(r => {
+    const row = ws.addRow(vis.map(c => {
+      const v = cellVal(r, c);
+      if (c.type === 'date'){ const p = parseYMD(v); if (p) return new Date(Date.UTC(p[0], p[1] - 1, p[2])); }
+      if (c.type === 'datetime'){ const m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}):(\d{2}))?$/); if (m) return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0))); }
+      if (c.type === 'dday') return dispVal(c, v);
+      if (c.label.replace(/\s/g, '') === '임신주수'){ const ow = overWeeks(r); if (ow) return ow; }
+      return v;
+    }));
+    row.eachCell({ includeEmpty: true }, (cell, n) => {
+      const c = vis[n - 1];
+      cell.font = { name: '맑은 고딕', size: 10 }; cell.border = bd;
+      cell.alignment = { vertical: 'middle', horizontal: (NUMT(c) ? 'center' : 'left'), wrapText: !!(c.area || c.wrap) };
+      if (isOverCell(c, r)) cell.font = { name: '맑은 고딕', size: 10, bold: true, color: { argb: 'FFD00000' } };
+      { const tn = resTone(c, String(cellVal(r, c))); if (tn) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: tn === 'r' ? 'FFFFD5D5' : 'FFFFF6BF' } }; }
+      if (c.type === 'date') cell.numFmt = 'yyyy-mm-dd';
+      if (c.type === 'datetime') cell.numFmt = / \d{2}:\d{2}$/.test(String(cellVal(r, c))) ? 'yyyy-mm-dd(ddd) hh:mm' : 'yyyy-mm-dd(ddd)';
+      if (c.type === 'birth' || c.type === 'phone') cell.numFmt = '@';
+    });
+  });
+  ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: vis.length } };
+  const buf = await wb.xlsx.writeBuffer();
+  const t = todayStr().replace(/-/g, '').slice(2);
+  download(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'DB-' + t + '.xlsx');
+  toast('엑셀 다운로드: 화면에 표시된 ' + rows.length + '명, ' + vis.length + '개 항목 (DB-' + t + '.xlsx)', 3800);
+}
+function download(blob, name){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+/* ───────── 설정 패널 ───────── */
+function renderDrawer(){
+  const S = state.set, vis = visCols(), fc = Math.min(S.freezeCols, vis.length);
+  const fcOpt = '<option value="0"' + (fc === 0 ? ' selected' : '') + '>고정 안 함</option>' +
+    vis.map((c, i) => '<option value="' + (i + 1) + '"' + (fc === i + 1 ? ' selected' : '') + '>' + (i + 1) + '열 · ' + esc(c.label) + ' 까지</option>').join('');
+  const frLab = ['고정 안 함', '헤더행(1행)만', '헤더 + 데이터 1행 (2행까지)', '헤더 + 데이터 2행 (3행까지)', '헤더 + 데이터 3행 (4행까지)', '헤더 + 데이터 4행 (5행까지)', '헤더 + 데이터 5행 (6행까지)'];
+  const frOpt = frLab.map((t, i) => '<option value="' + i + '"' + (S.freezeRows === i ? ' selected' : '') + '>' + t + '</option>').join('');
+  const cell = (fc === 0 && S.freezeRows === 0) ? '없음' : (fc > 0 ? colLetter(fc + 1) : 'A') + (S.freezeRows > 0 ? S.freezeRows + 1 : 1);
+  const list = state.cols.map((c, i) =>
+    '<li draggable="true" data-key="' + esc(c.key) + '"><span class="hd" title="끌어서 순서 변경">≡</span><span class="idx">' + (i + 1) + '</span>' +
+    '<input type="checkbox" data-vis="' + esc(c.key) + '"' + (c.visible ? ' checked' : '') + ' title="표시 여부">' +
+    '<span class="nm' + (c.visible ? '' : ' off') + '">' + esc(c.label) + (c.calc ? '<i>자동</i>' : '') + '</span>' +
+    '<button class="ib' + (c.hl ? ' on' : '') + '" data-hl="' + esc(c.key) + '" title="제목 노란 바탕(주요 항목) 지정/해제">★</button>' +
+    '<button class="ib' + (c.wrap ? ' on' : '') + '" data-wr="' + esc(c.key) + '" title="셀 내용 줄바꿈 표시">↵</button>' +
+    '<button class="ib" data-mv="up" data-k="' + esc(c.key) + '"' + (i === 0 ? ' disabled' : '') + '>▲</button>' +
+    '<button class="ib" data-mv="dn" data-k="' + esc(c.key) + '"' + (i === state.cols.length - 1 ? ' disabled' : '') + '>▼</button>' +
+    ((c.calc || DEFAULT_KEYS.has(c.key)) ? '<span style="width:26px"></span>' : '<button class="ib del" data-dc="' + esc(c.key) + '" title="항목 삭제">✕</button>') + '</li>').join('');
+  const posOpt = '<option value="">맨 앞에</option>' + state.cols.map((c, i) => '<option value="' + esc(c.key) + '"' + (i === state.cols.length - 1 ? ' selected' : '') + '>' + esc(c.label) + ' 뒤에</option>').join('');
+  $('#drawer').innerHTML =
+    '<div class="dh">항목·틀고정 설정<button class="btn sm" data-d="close">닫기</button></div><div class="db">' +
+    '<h3>1. 항목 순서 · 표시 · 추가 · 삭제</h3><div class="note">≡ 끌어서 놓기 또는 ▲▼ 버튼으로 순서를 바꿉니다. 표의 제목 칸을 직접 끌어도 됩니다. 제목 칸 오른쪽 가장자리를 끌면 열 너비를 조정할 수 있습니다. 체크 해제 시 화면·엑셀에서 숨김(데이터는 유지)됩니다.</div>' +
+    '<div class="note" style="margin-top:4px">★ 버튼: 제목 칸을 <b style="background:#ffd966;padding:0 4px">노란 바탕</b>(주요 항목)으로 표시합니다. ↵ 버튼: 셀 내용 줄바꿈 표시.</div>' +
+    '<div style="display:flex;gap:6px;margin:4px 0"><button class="btn sm" data-d="hlreset">노란 바탕 기본 항목으로</button><button class="btn sm" data-d="hlnone">노란 바탕 모두 해제</button></div>' +
+    '<ul class="clist" id="clist">' + list + '</ul>' +
+    '<div class="note" style="margin-top:8px"><b>항목 추가</b> — 추가한 항목은 고객 입력 칸과 엑셀에도 함께 반영됩니다.</div>' +
+    '<div class="addcol"><input id="ncName" maxlength="20" placeholder="새 항목명"><select id="ncType"><option value="text">텍스트</option><option value="date">날짜</option><option value="datetime">날짜·시간</option><option value="select">선택 목록</option></select>' +
+    '<select id="ncPos">' + posOpt + '</select><button class="btn sm pri" data-d="addcol">추가</button></div>' +
+    '<div class="note">기본 항목은 고객 DB의 기준 항목이라 삭제할 수 없고, 체크 해제로 숨기기만 가능합니다. 새로 추가한 항목만 삭제할 수 있습니다.</div>' +
+    '<h3>2. 틀고정 위치</h3>' +
+    '<div class="row2"><label>열 고정</label><select id="selFc">' + fcOpt + '</select></div>' +
+    '<div class="row2"><label>행 고정</label><select id="selFr">' + frOpt + '</select></div>' +
+    '<div class="note">엑셀 기준 틀고정 셀: <b>' + cell + '</b> (엑셀 다운로드 파일에도 동일하게 적용됩니다)</div>' +
+    '<h3>3. 표시 옵션</h3>' +
+    '<div class="note"><b>나이·대표나이</b>는 만 나이, <b>보험나이</b>는 생일 후 6개월 이상 지나면 +1세로 각각 별도 열에 표시됩니다. (조회일 기준 자동계산)</div>' +
+    '<div class="note"><b>행 높이</b> — 긴 내용이 있는 줄의 기본 최대 높이(px)입니다. 0이면 제한 없이 모두 표시합니다. 각 줄 번호 칸의 아래쪽 가장자리를 끌면 그 줄만 조절됩니다. (더블클릭: 기본 높이로)</div>' +
+    '<div class="row2"><label>최대 높이</label><input type="number" id="inRowMax" min="0" max="800" step="10" value="' + (S.rowMax || 0) + '" style="width:90px"><button class="btn sm" data-d="rh" style="margin-left:8px">개별 행 높이 초기화</button></div>' +
+    '<div class="radios"><label><input type="checkbox" id="ckWrap"' + (S.wrap ? ' checked' : '') + '>긴 내용 줄바꿈하여 모두 표시</label></div>' +
+    '<h3>4. 초기화</h3>' +
+    '<div class="note">이 설정(' + DSN[ds] + ' 탭)은 고객 DB와 함께 저장되어 다른 기기에서도 같은 화면으로 열립니다.</div>' +
+    '<div class="radios"><button class="btn sm" data-d="rw">열 너비 기본값으로</button><button class="btn sm" data-d="reset">항목 순서·틀고정 기본값으로</button></div></div>';
+}
+async function addCol(){
+  const name = $('#ncName').value.trim(), type = $('#ncType').value, pos = $('#ncPos').value;
+  if (!name){ toast('새 항목명을 입력해 주세요.'); return; }
+  if (state.cols.some(c => sqz(c.label) === sqz(name))){ toast('이미 있는 항목명입니다.'); return; }
+  const nc = { key: (name === 'id' ? 'id_' : name), label: name, type: type, w: type === 'date' ? 100 : (type === 'datetime' ? 172 : (type === 'select' ? 120 : 200)), visible: true };
+  if (type === 'text'){ nc.area = true; nc.wrap = true; }
+  if (type === 'select'){
+    const v = await askText("'" + name + "' 선택 항목 입력", '선택 항목 (한 줄에 하나씩, 또는 쉼표로 구분)', '', true); if (v === null) return;
+    nc.opts = parseOpts(v); if (!nc.opts.length){ toast('선택 항목을 1개 이상 입력해 주세요.'); return; }
+  }
+  const at = pos ? state.cols.findIndex(c => c.key === pos) + 1 : 0;
+  state.cols.splice(at, 0, nc); save(); render(); renderDrawer(); toast("'" + name + "' 항목을 추가했습니다.");
+}
+async function delCol(key){
+  const c = state.cols.find(x => x.key === key); if (!c) return;
+  const n = state.rows.filter(r => r[key] != null && r[key] !== '').length;
+  if (!(await askConfirm("'<b>" + esc(c.label) + "</b>' 항목을 삭제하시겠습니까?<br>입력된 데이터(" + n + "건)도 함께 삭제되며 되돌릴 수 없습니다.<br>삭제 대신 체크 해제하면 숨기기만 됩니다.", '삭제', true))) return;
+  state.cols = state.cols.filter(x => x.key !== key); state.rows.forEach(r => { delete r[key]; });
+  if (state.sortKey === key){ state.sortKey = ''; state.sortDir = 1; }
+  save(); render(); renderDrawer(); toast("'" + c.label + "' 항목을 삭제했습니다.");
+}
+const drawer = $('#drawer');
+drawer.addEventListener('click', e => {
+  const d = e.target.closest('[data-d]');
+  if (d){
+    const a = d.dataset.d;
+    if (a === 'close') drawer.classList.remove('on');
+    if (a === 'addcol') addCol();
+    if (a === 'rw'){
+      state.cols.forEach(c => { const d = DEFAULT_COLS.find(x => x.key === c.key); c.w = d ? d.w : (c.type === 'date' ? 100 : (c.type === 'datetime' ? 150 : 140)); });
+      state.set.noW = DEFAULT_SET.noW; state.set.editW = DEFAULT_SET.editW;
+      save(); render(); toast('열 너비를 기본값으로 되돌렸습니다.');
+    }
+    if (a === 'hlreset'){ state.cols.forEach(c => { c.hl = KEYCOLS.has(c.label.replace(/\s/g, '')); }); save(); render(); renderDrawer(); }
+    if (a === 'hlnone'){ state.cols.forEach(c => { c.hl = false; }); save(); render(); renderDrawer(); }
+    if (a === 'rh'){ state.rows.forEach(r => { delete r._h; }); save(); render(); toast('개별 행 높이를 모두 초기화했습니다.'); }
+    if (a === 'reset'){
+      const customs = state.cols.filter(c => !DEFAULT_KEYS.has(c.key)).map(c => Object.assign({}, c, { visible: true }));
+      state.cols = clone(DEFAULT_COLS).concat(customs); state.set.freezeCols = DEFAULT_SET.freezeCols; state.set.freezeRows = DEFAULT_SET.freezeRows;
+      save(); render(); renderDrawer(); toast('항목 순서·틀고정을 기본값으로 되돌렸습니다.');
+    }
+    return;
+  }
+  const hlb = e.target.closest('[data-hl]');
+  if (hlb){ const c = state.cols.find(x => x.key === hlb.dataset.hl); if (c){ c.hl = !c.hl; save(); render(); renderDrawer(); } return; }
+  const wr = e.target.closest('[data-wr]');
+  if (wr){ const c = state.cols.find(x => x.key === wr.dataset.wr); if (c){ c.wrap = !c.wrap; save(); render(); renderDrawer(); } return; }
+  const dc = e.target.closest('[data-dc]');
+  if (dc){ delCol(dc.dataset.dc); return; }
+  const mv = e.target.closest('[data-mv]');
+  if (mv){
+    const i = state.cols.findIndex(c => c.key === mv.dataset.k), j = mv.dataset.mv === 'up' ? i - 1 : i + 1;
+    if (j < 0 || j >= state.cols.length) return;
+    const t = state.cols[i]; state.cols[i] = state.cols[j]; state.cols[j] = t; save(); render(); renderDrawer();
+  }
+});
+drawer.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.vis !== undefined){ const c = state.cols.find(x => x.key === t.dataset.vis); c.visible = t.checked; save(); render(); renderDrawer(); return; }
+  if (t.id === 'selFc'){ state.set.freezeCols = +t.value; }
+  else if (t.id === 'selFr'){ state.set.freezeRows = +t.value; }
+  else if (t.name === 'am'){ state.set.ageMode = t.value; }
+  else if (t.name === 'sf'){ state.set.suffix = t.value === '1'; }
+  else if (t.id === 'ckWrap'){ state.set.wrap = t.checked; }
+  else if (t.id === 'inRowMax'){ const v = Math.round(+t.value) || 0; state.set.rowMax = v <= 0 ? 0 : Math.max(34, Math.min(800, v)); }
+  else return;
+  save(); render(); renderDrawer();
+});
+/* 설정 목록 드래그 */
+let dKey = '';
+function clrList(){ drawer.querySelectorAll('li.dl,li.dr').forEach(l => l.classList.remove('dl', 'dr')); }
+drawer.addEventListener('dragstart', e => { const li = e.target.closest('li[data-key]'); if (li){ dKey = li.dataset.key; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dKey); } });
+drawer.addEventListener('dragover', e => {
+  const li = e.target.closest('li[data-key]'); if (!li || !dKey) return;
+  e.preventDefault(); clrList(); const r = li.getBoundingClientRect(); li.classList.add(e.clientY < r.top + r.height / 2 ? 'dl' : 'dr');
+});
+drawer.addEventListener('drop', e => {
+  const li = e.target.closest('li[data-key]'); if (!li || !dKey) return;
+  e.preventDefault(); const r = li.getBoundingClientRect(); const after = e.clientY >= r.top + r.height / 2;
+  const s = dKey; dKey = ''; clrList(); moveCol(s, li.dataset.key, after);
+});
+drawer.addEventListener('dragend', () => { dKey = ''; clrList(); });
+
+
+function askText(title, label, value, multi){
+  return new Promise(res => {
+    const ov = document.createElement('div'); ov.className = 'ov'; ov.style.zIndex = 250;
+    ov.innerHTML = '<div class="dlg narrow"><h2>' + esc(title) + '</h2><div class="bd form"><div class="f wide"><label>' + esc(label) + '</label>' +
+      (multi ? '<textarea id="atIn" rows="3"></textarea>' : '<input id="atIn" maxlength="30">') + '</div></div><div class="ft"><button class="btn" data-r="0">취소</button><button class="btn pri" data-r="1">확인</button></div></div>';
+    document.body.appendChild(ov);
+    const inp = ov.querySelector('#atIn'); inp.value = value || ''; inp.focus(); inp.select();
+    const done = v => { ov.remove(); res(v); };
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !multi){ e.preventDefault(); done(inp.value.trim()); } if (e.key === 'Escape') done(null); });
+    ov.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) done(b.dataset.r === '1' ? inp.value.trim() : null); });
+  });
+}
+async function copyText(t){
+  try { await navigator.clipboard.writeText(t); toast('복사했습니다.'); return; } catch (e) {}
+  const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0;top:0'; document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove();
+  toast(ok ? '복사했습니다.' : '복사하지 못했습니다. 직접 드래그해 복사해 주세요.', 2500);
+}
+
+let qT;
+$('#q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { state.q = e.target.value; render(); }, 120); });
+$('#asof').addEventListener('change', e => { const p = parseYMD(e.target.value); state.asOf = p ? ymd(p[0], p[1], p[2]) : todayStr(); if (!p) e.target.value = state.asOf; render(); });
+$('#bToday').onclick = () => { state.asOf = todayStr(); $('#asof').value = state.asOf; render(); };
+
+
+
+/* ───────── 고객 추가·수정 (화면 항목 전체) ───────── */
+function openForm(id, afterId){
+  closePick();
+  const editing = id ? state.rows.find(r => r.id === id) : null;
+  const fields = state.cols.filter(c => !c.calc && c.type !== 'fin');
+  const DEF = { '등급': 'C', '유형': '법인', '접촉채널': '개척', '최초접촉': todayStr() };
+  const recv = c => editing ? gv(editing, c) : (DEF[c.key] || '');
+  let f = '';
+  fields.forEach(c => {
+    const wide = c.wide || c.area, cur = recv(c), val = esc(cur);
+    let inp;
+    if (c.area) inp = '<textarea data-k="' + esc(c.key) + '" rows="' + (c.wrap ? 3 : 2) + '">' + val + '</textarea>';
+    else if (c.type === 'select'){
+      const ops = (c.opts || []).slice(); if (cur && !ops.includes(cur)) ops.push(cur);
+      inp = '<select data-k="' + esc(c.key) + '"><option value="">선택</option>' + ops.map(o => '<option value="' + esc(o) + '"' + (o === cur ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>';
+    }
+    else if (c.type === 'date') inp = '<input type="date" data-k="' + esc(c.key) + '" value="' + val + '">';
+    else if (c.type === 'birth') inp = '<input type="text" inputmode="numeric" maxlength="10" data-k="' + esc(c.key) + '" value="' + val + '" placeholder="YYYYMMDD">';
+    else if (c.type === 'phone') inp = '<input type="tel" data-k="' + esc(c.key) + '" value="' + val + '" placeholder="010-0000-0000">';
+    else if (c.type === 'num') inp = '<input type="text" inputmode="numeric" data-k="' + esc(c.key) + '" value="' + val + '">';
+    else inp = '<input type="text" data-k="' + esc(c.key) + '" value="' + val + '">';
+    f += '<div class="f' + (wide ? ' wide' : '') + '"><label>' + esc(c.label) + (c.key === '고객명' ? ' *' : '') + '</label>' + inp + '</div>';
+  });
+  const deep = editing && ds === 'G';
+  const ov = openModal('<h2>' + (editing ? '고객 정보 수정' : afterId ? '고객 추가 (선택한 행 아래에 삽입)' : '고객 추가') + ' <small style="font-weight:400;color:var(--sub)">· ' + DSN[ds] + '</small></h2><div class="bd"><div class="form">' + f +
+    '<div class="calcbox" id="calc"></div><div class="err" id="err"></div></div></div>' +
+    '<div class="ft">' + (editing ? (ds === 'G' ? '<button class="btn" data-a="fin" style="margin-right:auto" title="연도별 재무 실적 입력">재무 실적</button><button class="btn" data-a="deep" title="공동대표·주대표 지정, 보험계약 편집">대표·계약 상세</button>' : '<button class="btn" data-a="deep" style="margin-right:auto" title="보험계약 편집">계약 상세</button>') :
+      '<button class="btn" data-a="paste" style="margin-right:auto" title="엑셀에서 복사한 여러 명을 한 번에 추가">엑셀에서 붙여넣기</button><button class="btn" data-a="more">저장 후 계속 추가</button>') +
+    '<button class="btn" data-a="cancel">취소</button><button class="btn pri" data-a="save">저장</button></div>');
+  const q = k => ov.querySelector('[data-k="' + k + '"]');
+  const upd = () => {
+    const b = normBirth(q('생년월일') ? q('생년월일').value : ''), a = q('주소') ? q('주소').value : '';
+    const age = calcAge(b, state.asOf, 'man'), ins = calcAge(b, state.asOf, 'ins'), rg = regionParts(a);
+    $('#calc').innerHTML = '자동 계산 (' + esc(state.asOf) + ' 기준) · 나이: <b>' + (age === '' ? '-' : age + '세') + '</b> · 보험나이: <b>' + (ins === '' ? '-' : ins + '세') + '</b> · 시·군·구: <b>' + esc(rg.text || '-') + '</b>';
+  };
+  ov.addEventListener('input', upd); upd();
+  const collect = () => { const o = {}; fields.forEach(c => { o[c.key] = normByType(c, ov.querySelector('[data-k="' + c.key + '"]').value); }); return o; };
+  const validate = o => {
+    if (!o['고객명']) return '고객명을 입력해 주세요.';
+    if (o['생년월일'] && !(/^\d{8}$/.test(o['생년월일']) && parseYMD(o['생년월일']))) return '생년월일 형식을 확인해 주세요. (예: 19920414)';
+    return '';
+  };
+  ov.addEventListener('click', async e => {
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    const a = b.dataset.a;
+    if (a === 'cancel'){ closeModal(); return; }
+    if (a === 'paste'){ closeModal(); openPaste(''); return; }
+    if (a === 'fin'){ closeModal(); openFin(id, '매출'); return; }
+    if (a === 'deep'){ closeModal(); PAR.deep(id); return; }
+    const o = collect(), msg = validate(o); let added = null;
+    if (msg){ $('#err').textContent = msg; return; }
+    if (editing){
+      for (const c of fields){ if (String(gv(editing, c) == null ? '' : gv(editing, c)) !== o[c.key]){ const er = cellErr(c, o[c.key], editing); if (er){ $('#err').textContent = er; return; } } }
+      fields.forEach(c => { if (String(gv(editing, c) == null ? '' : gv(editing, c)) !== o[c.key]) sv(editing, c, o[c.key]); });
+    } else {
+      const dk = nameKey(o);
+      if (state.rows.some(r => nameKey(r) === dk) && !(await askConfirm('같은 고객명이 이미 등록되어 있습니다.<br>그래도 추가하시겠습니까?', '추가'))) return;
+      added = newRow(); fields.forEach(c => { if (o[c.key] !== '') sv(added, c, o[c.key]); });
+      PAR.normC(added); insertRow(added, afterId);
+    }
+    save(); render();
+    if (a === 'more'){ toast('저장되었습니다. 이어서 입력해 주세요.'); openForm(null, afterId ? added.id : undefined); }
+    else { closeModal(); toast(editing ? '수정되었습니다.' : '고객이 추가되었습니다.'); }
+  });
+  const first = ov.querySelector('[data-k="고객명"]') || ov.querySelector('input'); if (first) first.focus();
+}
+async function delRow(id){
+  const r = state.rows.find(x => x.id === id); if (!r) return;
+  const nk = PAR.K.filter(k => k.cid === id).length, ne = PAR.E.filter(e => e.cid === id).length;
+  if (!(await askConfirm('<b>' + esc(r.name || '(이름 없음)') + '</b> 고객을 삭제하시겠습니까?' + ((nk || ne) ? '<br>연결된 컨설팅 <b>' + nk + '</b>건 · 일정 <b>' + ne + '</b>건도 함께 삭제됩니다.' : '') + '<br>삭제 후에는 되돌릴 수 없습니다.', '삭제', true))) return;
+  PAR.delCust(id); state.rows = state.rows.filter(x => x.id !== id); save(); render(); toast('삭제되었습니다.');
+}
+async function delCol(key){
+  const c = state.cols.find(x => x.key === key); if (!c) return;
+  if (DEFAULT_KEYS.has(key)){ toast('기본 항목은 삭제할 수 없고 숨기기만 가능합니다.', 3000); return; }
+  const n = state.rows.filter(r => { const v = X(r)[key]; return v != null && v !== ''; }).length;
+  if (!(await askConfirm("'<b>" + esc(c.label) + "</b>' 항목을 삭제하시겠습니까?<br>입력된 데이터(" + n + "건)도 함께 삭제되며 되돌릴 수 없습니다.<br>삭제 대신 체크 해제하면 숨기기만 됩니다.", '삭제', true))) return;
+  state.cols = state.cols.filter(x => x.key !== key); state.rows.forEach(r => { if (r.x) delete r.x[key]; });
+  if (state.sortKey === key){ state.sortKey = ''; state.sortDir = 1; }
+  save(); render(); renderDrawer(); toast("'" + c.label + "' 항목을 삭제했습니다.");
+}
+
+/* ───────── 엑셀 (업로드양식 : 단체·개인·안내 시트) ───────── */
+const ANNOUNCE = [['항목', '입력 기준'], ['유형', '법인 / 개인사업자 / 개인'], ['등급', 'A / B / C / D'], ['구분', '개척 / 지인 / 소개 / 기존 / 기타'],
+  ['시·도', '서울 / 인천 / 경기 / 강원 / 충남 / 세종 / 충북 / 경북 / 전북 / 대전 / 대구 / 울산 / 광주 / 전남 / 경남 / 부산 / 제주'],
+  ['대표유형', '단독 / 공동 / 각자'], ['날짜', 'YYYY-MM-DD 형식'], ['업데이트 방식', '고객명이 같으면 덮어쓰고(빈칸은 유지), 없으면 새로 추가함'],
+  ['(예시)로 시작하는 행', '업로드에서 제외됨'], ['재무 항목(매출~가지급금)', '직전년 실적을 백만원 단위로 입력 (연도별 입력은 화면의 해당 칸 클릭)'],
+  ['대표유형이 공동·각자인 경우', '대표이름~생년월일 칸은 주대표 기준 (공동대표 추가 입력은 화면의 [대표·계약 상세])']];
+const EXAMPLES = {
+  G: [
+    { '단체보험': 'Y', '내 계약자': '법인', '내 유형': '종신', '내 계약일': '2023-06-15', '내 상품명': '(예시)CEO보장종신', '내 완납월': '2043-06', '내 월초': 850000, '내 환산(원)': 700000, '등급': 'B', '유형': '법인', '고객명': '(예시) 가나다정밀(주)', '사업자번호': '123-45-67890', '단체코드': 'G-001', '업종': '금속가공 제조업', '개업일': '2008-05-20', '직원수': 42, '대표유형': '단독', '대표이름': '홍길동', '성별': '남', '대표님연락처': '010-1234-5678', '생년월일': '19700315', '주소': '경기도 성남시 분당구 판교로 1', '최초접촉': '2026-01-15', '접촉채널': '소개', '매출': 12000, '영업이익': 900, '당기순이익': 700, '이익잉여금': 3500, '가지급금': 450, '연구소': 'Y', '벤처': 'Y', '특허': 'Y' },
+    { '등급': 'A', '유형': '개인사업자', '고객명': '(예시) 미소치과의원', '업종': '치과의원', '개업일': '2016-08-01', '직원수': 9, '대표유형': '단독', '대표이름': '이미소', '성별': '여', '대표님연락처': '010-2222-3333', '생년월일': '19750909', '주소': '서울특별시 서초구 서초대로 100', '최초접촉': '2025-11-05', '접촉채널': '지인' }
+  ],
+  P: [
+    { '내 유형': '종신', '내 계약일': '2024-03-05', '내 상품명': '(예시)종신보험', '내 완납월': '2044-03', '내 월초': 300000, '내 환산(원)': 250000, '기존 유형': '건강', '기존 보험사': '예시생명', '기존 계약일': '2019-07-01', '기존 상품명': '(예시)건강보험', '기존 완납월': '완납', '기존 월초': 80000,
+      '등급': 'B', '고객명': '(예시) 김철수', '성별': '남', '대표님연락처': '010-1111-2222', '생년월일': '19800101', '주소': '서울특별시 강남구 테헤란로 1', '최초접촉': '2026-02-10', '접촉채널': '개척', '계약내용': '종신보험 가입 중' }
+  ]
+};
+function keepView(fn){
+  const o = { ds: ds, q: state.q, sk: state.sortKey, sd: state.sortDir };
+  try { return fn(); } finally { loadDs(o.ds); state.q = o.q; state.sortKey = o.sk; state.sortDir = o.sd; }
+}
+function cellForXlsx(r, c){
+  const v = gv(r, c);
+  if (c.type === 'date'){ const p = parseYMD(v); if (p) return new Date(Date.UTC(p[0], p[1] - 1, p[2])); }
+  if (c.type === 'fin' || c.type === 'num'){ const n = parseFloat(v); return isNaN(n) ? '' : n; }
+  return v;
+}
+function fillSheet(wb, d, rowsOverride){
+  loadDs(d);
+  const vis = visCols(), ws = wb.addWorksheet(DSN[d]);
+  const fc = Math.min(state.set.freezeCols, vis.length);
+  ws.views = [{ state: 'frozen', xSplit: fc + 1, ySplit: 3 }];
+  ws.getColumn(1).width = 9;
+  vis.forEach((c, i) => { ws.getColumn(i + 2).width = Math.max(8, Math.round(c.w / 7)); });
+  const border = { style: 'thin', color: { argb: 'FFBFC9D6' } }, bd = { top: border, left: border, bottom: border, right: border };
+  const hr = ws.getRow(3); hr.height = 24;
+  const GFILL = { ex: 'FF548235', my: 'FFFFFF00' }, GFONT = { ex: 'FFFFFFFF', my: 'FF17294A' };
+  vis.forEach((c, i) => {
+    const cell = hr.getCell(i + 2); cell.value = c.hd || c.label;
+    cell.font = { name: '맑은 고딕', size: 11, bold: true, color: { argb: c.grp ? GFONT[c.grp] : 'FFFFFFFF' } };
+    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: c.grp ? GFILL[c.grp] : 'FF17294A' } };
+    cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true }; cell.border = bd;
+  });
+  for (let i = 0; i < vis.length;){
+    const g = vis[i].grp || ''; let j = i; while (j < vis.length && (vis[j].grp || '') === g) j++;
+    if (g){
+      if (j - i > 1) ws.mergeCells(2, i + 2, 2, j + 1);
+      const cell = ws.getCell(2, i + 2); cell.value = GRPN[g];
+      cell.font = { name: '맑은 고딕', size: 11, bold: true, color: { argb: GFONT[g] } };
+      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: GFILL[g] } };
+      cell.alignment = { vertical: 'middle', horizontal: 'center' };
+      for (let k = i; k < j; k++) ws.getCell(2, k + 2).border = bd;
+    }
+    i = j;
+  }
+  ws.getCell('A4').value = '기준'; ws.getCell('A5').value = '유형';
+  let gmax = 0;
+  vis.forEach((c, i) => {
+    const g = GUIDE[(c.grp && ['납기', '경과월', '기납보험료'].includes(c.hd)) ? '_' + c.hd : c.label] || ['', ''];
+    const basis = c.note || g[0], typ = (c.type === 'select' && c.opts && c.opts.length) ? c.opts.join('\n') : g[1];
+    const a = ws.getCell(4, i + 2), b = ws.getCell(5, i + 2);
+    a.value = basis || null; b.value = typ || null;
+    [a, b].forEach(x => { x.font = { name: '맑은 고딕', size: 10, color: { argb: 'FF5B6678' } }; x.alignment = { vertical: 'top', wrapText: true }; });
+    gmax = Math.max(gmax, String(typ || '').split('\n').length, String(basis || '').split('\n').length);
+  });
+  ws.getRow(4).height = 66; ws.getRow(5).height = Math.max(34, Math.min(120, 16 * Math.max(1, gmax)));
+  const idx = k => vis.findIndex(c => c.key === k);
+  const fins = vis.map((c, i) => c.type === 'fin' ? i : -1).filter(i => i >= 0);
+  if (fins.length > 1 && fins[fins.length - 1] - fins[0] === fins.length - 1) ws.mergeCells(4, fins[0] + 2, 4, fins[fins.length - 1] + 2);
+  if (d === 'G' && idx('연구소') >= 0 && idx('특허') > idx('연구소')) ws.mergeCells(4, idx('연구소') + 2, 4, idx('특허') + 2);
+  if (d === 'G' && idx('단체보험') >= 0 && idx('퇴직은겸') - idx('단체보험') === 2) ws.mergeCells(4, idx('단체보험') + 2, 4, idx('퇴직은겸') + 2);
+  const rows = rowsOverride || state.rows;
+  let rn = 6;
+  const emit = (r, extra) => {
+    const row = ws.getRow(rn++);
+    vis.forEach((c, i) => {
+      const cell = row.getCell(i + 2);
+      if (extra && !c.grp){ cell.value = null; } else cell.value = rowsOverride ? (r[c.label] === undefined ? null : (c.type === 'date' && r[c.label] ? (() => { const p = parseYMD(r[c.label]); return p ? new Date(Date.UTC(p[0], p[1] - 1, p[2])) : r[c.label]; })() : r[c.label])) : cellForXlsx(extra ? subRow(r, extra) : r, c);
+      cell.font = { name: '맑은 고딕', size: 10 }; cell.border = bd;
+      cell.alignment = { vertical: 'middle', horizontal: (['age', 'insage', 'tenure', 'num', 'fin', 'elap', 'paid'].indexOf(c.type) >= 0) ? 'right' : 'left', wrapText: !!(c.area || c.wrap) };
+      if (c.type === 'date') cell.numFmt = 'yyyy-mm-dd';
+      if (c.type === 'birth' || c.type === 'phone') cell.numFmt = '@';
+      if (c.type === 'fin' || c.type === 'num' || c.type === 'paid') cell.numFmt = '#,##0';
+    });
+  };
+  rows.forEach(r => {
+    emit(r, 0);
+    if (!rowsOverride){ const n = Math.max(cntOf(r, 'my'), ds === 'P' ? cntOf(r, 'ex') : 0); for (let k = 1; k < n; k++) emit(r, k); }
+  });
+}
+async function makeXlsx(template){
+  if (typeof ExcelJS === 'undefined'){ toast('엑셀 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.', 4000); return null; }
+  const wb = new ExcelJS.Workbook();
+  keepView(() => { state.q = ''; fillSheet(wb, 'G', template ? EXAMPLES.G : null); fillSheet(wb, 'P', template ? EXAMPLES.P : null); });
+  const an = wb.addWorksheet('안내'); an.getColumn(1).width = 28; an.getColumn(2).width = 86;
+  ANNOUNCE.forEach((a, i) => { const r = an.addRow(a); r.eachCell(c => { c.font = { name: '맑은 고딕', size: 11, bold: i === 0 }; c.alignment = { vertical: 'top', wrapText: true }; }); });
+  return wb;
+}
+async function exportXlsx(){
+  const wb = await makeXlsx(false); if (!wb) return;
+  const buf = await wb.xlsx.writeBuffer(), t = todayStr().replace(/-/g, '').slice(2);
+  download(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'MasterDB-' + t + '.xlsx');
+  toast('엑셀 다운로드: 단체 ' + rowsOf('G').length + '명 · 개인 ' + rowsOf('P').length + '명 (MasterDB-' + t + '.xlsx)', 3800);
+}
+async function templateXlsx(){
+  const wb = await makeXlsx(true); if (!wb) return;
+  const buf = await wb.xlsx.writeBuffer();
+  download(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'MasterDB_업로드양식.xlsx');
+  toast('업로드 양식을 내려받았습니다. (예시 행은 업로드에서 제외됩니다)', 3500);
+}
+function download(blob, name){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function xv(v){
+  if (v == null) return '';
+  if (v instanceof Date) return v;
+  if (typeof v === 'object'){
+    if (v.richText) return v.richText.map(t => t.text).join('');
+    if (v.result !== undefined) return xv(v.result);
+    if (v.text !== undefined) return xv(v.text);
+    if (v.error) return '';
+    return String(v);
+  }
+  return v;
+}
+function readSheet(ws, d){
+  loadDs(d);
+  let hr = 0;
+  for (let r = 1; r <= Math.min(ws.rowCount, 15) && !hr; r++) ws.getRow(r).eachCell({ includeEmpty: false }, cell => { if (sqz(String(xv(cell.value))) === '고객명') hr = r; });
+  if (!hr) return null;
+  const hdr = []; ws.getRow(hr).eachCell({ includeEmpty: false }, (cell, n) => { const t = String(xv(cell.value)).trim(); if (t) hdr.push({ n: n, t: t }); });
+  const colMap = {}, newCols = [], ignored = [], seen = {};
+  const grpOf = n => { if (hr < 2) return ''; const g = sqz(String(xv(ws.getCell(hr - 1, n).value))); return /기존/.test(g) ? 'ex' : (/내계약/.test(g) ? 'my' : ''); };
+  hdr.forEach(h => {
+    const k = sqz(h.t), hk = k.replace(/\(원\)$/, ''), gp = grpOf(h.n);
+    let gc = gp ? state.cols.find(x => x.grp === gp && sqz(x.hd || x.label).replace(/\(원\)$/, '') === hk) : null;
+    if (!gc && !gp){ const cand = state.cols.filter(x => x.grp && sqz(x.hd).replace(/\(원\)$/, '') === hk && !state.cols.some(y => !y.grp && sqz(y.label) === k)); if (cand.length === 1) gc = cand[0]; }
+    if (gc){ if (gc.calc) ignored.push(gc.label); else colMap[h.n] = gc; return; }
+    seen[k] = (seen[k] || 0) + 1;
+    if (k === '접촉채널' && seen[k] > 1) return;
+    let c = seen[k] === 1 ? state.cols.find(x => sqz(x.label) === k) : state.cols.find(x => sqz(x.label) === k + '(' + seen[k] + ')');
+    if (!c && seen[k] === 1) c = state.cols.find(x => sqz(x.label).replace(/\(\d\)$/, '') === k && !x.calc);
+    if (c){ if (c.calc) ignored.push(c.label); else colMap[h.n] = c; return; }
+    let nc = newCols.find(x => sqz(x.label) === k);
+    if (!nc){ nc = { key: h.t, label: h.t, type: 'text', w: 200, area: true, wrap: true, visible: true }; newCols.push(nc); }
+    colMap[h.n] = nc;
+  });
+  const recs = []; let skipEx = 0, noName = 0;
+  for (let r = hr + 1; r <= ws.rowCount; r++){
+    const row = ws.getRow(r), a = sqz(String(xv(row.getCell(1).value)));
+    if (a === '기준' || a === '유형') continue;
+    const o = {}; let any = false;
+    Object.keys(colMap).forEach(n => { const c = colMap[n], v = impNorm(c, xv(row.getCell(+n).value)); if (v !== '' && v != null){ o[c.key] = v; any = true; } });
+    if (!any) continue;
+    const nm = String(o['고객명'] || '');
+    if (!nm){ noName++; continue; }
+    if (/^\(예시\)/.test(nm)){ skipEx++; continue; }
+    recs.push(o);
+  }
+  return { recs: recs, newCols: newCols, ignored: ignored, skipEx: skipEx, noName: noName };
+}
+async function readXlsx(file){
+  if (typeof ExcelJS === 'undefined'){ toast('엑셀 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.', 4000); return; }
+  try {
+    const wb = new ExcelJS.Workbook(); await wb.xlsx.load(await file.arrayBuffer());
+    const plan = {}; let found = 0;
+    keepView(() => {
+      ['G', 'P'].forEach(d => {
+        const ws = wb.getWorksheet(DSN[d]) || (wb.worksheets.length === 1 && d === ds ? wb.worksheets[0] : null);
+        if (!ws) return; const p = readSheet(ws, d); if (p){ plan[d] = p; found++; }
+      });
+    });
+    if (!found){ toast("'단체'·'개인' 시트에서 '고객명' 항목을 찾지 못했습니다. 업로드 양식을 사용해 주세요.", 4500); return; }
+    showImport(file.name, plan);
+  } catch (err) { console.error(err); toast('엑셀 파일을 읽지 못했습니다. .xlsx 형식인지 확인해 주세요.', 4000); }
+}
+function applyImport(recs, mode, newCols){
+  newCols.forEach(c => { if (!state.cols.some(x => x.key === c.key)) state.cols.push(c); });
+  const map = new Map(state.rows.map(r => [nameKey(r), r])), fresh = [];
+  let add = 0, upd = 0, skip = 0;
+  const put = (row, o) => {
+    ['my', 'ex'].forEach(g => {
+      FORCE[g] = null;
+      const dc = state.cols.find(c => c.grp === g && c.fld === 'dt'), inc = dc ? o[dc.key] : '';
+      if (!inc) return;
+      const list = grpList(row, g), hit = list.find(x => x.dt === inc);
+      if (hit) FORCE[g] = hit;
+      else if (list.length && list[0].dt){ const n = g === 'my' ? { co: '삼성생명', nm: '', tp: '', term: '', pm: 0, st: '계약완료' } : {}; (g === 'my' ? (row.ct || (row.ct = [])) : (row.ex || (row.ex = []))).push(n); FORCE[g] = n; }
+    });
+    try { state.cols.forEach(c => { if (c.calc) return; const v = o[c.key]; if (v !== undefined && v !== '') sv(row, c, v); }); } finally { FORCE.my = FORCE.ex = null; }
+  };
+  recs.forEach(o => {
+    const k = nameKey(o), ex = map.get(k);
+    if (ex){ if (mode === 'merge'){ put(ex, o); PAR.normC(ex); upd++; } else skip++; }
+    else { const nr = newRow(); put(nr, o); PAR.normC(nr); map.set(k, nr); fresh.push(nr); add++; }
+  });
+  fresh.slice().reverse().forEach(nr => { state.rows.unshift(nr); C.unshift(nr); });
+  save(); render();
+  return { add: add, upd: upd, skip: skip };
+}
+function showImport(name, plan){
+  const sum = {}; let tot = 0, totNew = 0;
+  ['G', 'P'].forEach(d => {
+    if (!plan[d]) return;
+    const seen = new Set(rowsOf(d).map(nameKey)); let nNew = 0, nDup = 0;
+    plan[d].recs.forEach(r => { const k = nameKey(r); if (seen.has(k)) nDup++; else { nNew++; seen.add(k); } });
+    sum[d] = { nNew: nNew, nDup: nDup }; tot += plan[d].recs.length; totNew += nNew;
+  });
+  const lines = ['G', 'P'].filter(d => plan[d]).map(d => '<div><b>' + DSN[d] + '</b> 시트: 읽은 고객 <b>' + plan[d].recs.length + '</b>명 → 신규 <b>' + sum[d].nNew + '</b>명 · 기존 고객명과 동일 <b>' + sum[d].nDup + '</b>명' +
+    (plan[d].skipEx ? ' · (예시) 행 ' + plan[d].skipEx + '건 제외' : '') + (plan[d].noName ? ' · 고객명 없는 행 ' + plan[d].noName + '건 제외' : '') +
+    (plan[d].newCols.length ? '<br>새 항목 자동 추가: <b>' + plan[d].newCols.map(c => esc(c.label)).join(', ') + '</b>' : '') +
+    (plan[d].ignored.length ? '<br>자동계산 항목(' + plan[d].ignored.map(esc).join(', ') + ')은 파일 값을 무시하고 다시 계산합니다.' : '') + '</div>').join('');
+  const ov = openModal('<h2>엑셀 업로드</h2><div class="bd"><div class="kv"><div>파일: <b>' + esc(name) + '</b></div>' + lines + '</div>' +
+    '<div style="margin-top:8px;font-weight:700">반영 방식</div>' +
+    '<label class="opt"><input type="radio" name="md" value="merge" checked><span><b>신규 추가 + 같은 고객명 갱신</b><small>엑셀에 값이 있는 칸만 덮어쓰고, 빈 칸은 기존 값을 유지합니다. (기본)</small></span></label>' +
+    '<label class="opt"><input type="radio" name="md" value="add"><span><b>신규만 추가</b><small>이미 있는 고객명은 건너뜁니다.</small></span></label>' +
+    '</div><div class="ft"><button class="btn" data-a="cancel">취소</button><button class="btn pri" data-a="ok"' + (tot ? '' : ' disabled') + '>반영</button></div>', true);
+  ov.addEventListener('click', e => {
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    if (b.dataset.a === 'cancel'){ closeModal(); return; }
+    const mode = ov.querySelector('input[name=md]:checked').value, res = [];
+    const o = { ds: ds };
+    ['G', 'P'].forEach(d => { if (!plan[d]) return; loadDs(d); const r = applyImport(plan[d].recs, mode, plan[d].newCols); res.push(DSN[d] + ' 신규 ' + r.add + (r.upd ? '·갱신 ' + r.upd : '') + (r.skip ? '·건너뜀 ' + r.skip : '')); });
+    loadDs(o.ds); closeModal(); render(); toast('업로드 완료 — ' + res.join(' / '), 4500);
+  });
+}
+
+/* ───────── 엑셀에서 복사·붙여넣기로 추가 ───────── */
+function parseTSV(t){
+  const rows = []; let row = [], f = '', q = false;
+  t = String(t).replace(/\r\n?/g, '\n');
+  for (let i = 0; i < t.length; i++){
+    const ch = t[i];
+    if (q){ if (ch === '"'){ if (t[i + 1] === '"'){ f += '"'; i++; } else q = false; } else f += ch; }
+    else if (ch === '"' && f === '') q = true;
+    else if (ch === '\t'){ row.push(f); f = ''; }
+    else if (ch === '\n'){ row.push(f); rows.push(row); row = []; f = ''; }
+    else f += ch;
+  }
+  if (f !== '' || row.length){ row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(c => String(c).trim() !== ''));
+}
+function openPaste(initial){
+  const ov = openModal('<h2>엑셀에서 복사한 내용으로 고객 추가 <small style="font-weight:400;color:var(--sub)">· ' + DSN[ds] + '</small></h2><div class="bd">' +
+    '<div class="note" style="margin:0 0 6px">엑셀에서 추가할 행(항목명 줄 포함 가능)을 드래그해 복사(Ctrl+C)한 뒤, 아래 칸을 클릭하고 붙여넣기(Ctrl+V)하세요.</div>' +
+    '<textarea class="pastebox" id="pbTxt" placeholder="여기에 붙여넣기 (Ctrl+V)" spellcheck="false"></textarea>' +
+    '<div id="pbInfo" style="margin-top:6px"></div><div id="pbPv"></div>' +
+    '<div id="pbOpt" style="display:none"><div style="margin-top:8px;font-weight:700">반영 방식</div>' +
+    '<label class="opt"><input type="radio" name="pm" value="merge" checked><span><b>신규 추가 + 같은 고객명 갱신</b><small>붙여넣은 값이 있는 칸만 덮어씁니다. (기본)</small></span></label>' +
+    '<label class="opt"><input type="radio" name="pm" value="add"><span><b>신규만 추가</b><small>같은 고객명은 건너뜁니다.</small></span></label></div>' +
+    '</div><div class="ft"><button class="btn" data-a="cancel">취소</button><button class="btn pri" data-a="ok" disabled>추가</button></div>', false);
+  const ta = ov.querySelector('#pbTxt'), info = ov.querySelector('#pbInfo'), pv = ov.querySelector('#pbPv'), okb = ov.querySelector('[data-a=ok]');
+  let rows = [], maxc = 0;
+  const fields = () => state.cols.filter(c => !c.calc);
+  const mapped = () => Array.prototype.map.call(pv.querySelectorAll('select[data-j]'), s => s.value);
+  function build(){
+    const hasH = ov.querySelector('#pbHdr') ? ov.querySelector('#pbHdr').checked : false;
+    const map = mapped(), hdr = hasH ? rows[0] : [], body = hasH ? rows.slice(1) : rows;
+    const newCols = [], recs = []; let noName = 0;
+    body.forEach(r => {
+      const o = {}; let any = false;
+      map.forEach((m, j) => {
+        if (!m) return;
+        let c;
+        if (m === '__new__'){
+          const nm = String(hdr[j] || '').trim(); if (!nm) return;
+          c = state.cols.find(x => sqz(x.label) === sqz(nm)) || newCols.find(x => sqz(x.label) === sqz(nm));
+          if (!c){ c = { key: nm, label: nm, type: 'text', w: 200, area: true, wrap: true, visible: true }; newCols.push(c); }
+        } else c = state.cols.find(x => x.key === m);
+        if (!c) return;
+        const v = impNorm(c, r[j] == null ? '' : r[j]); if (v !== ''){ o[c.key] = v; any = true; }
+      });
+      if (!any) return;
+      if (!o['고객명']){ noName++; return; }
+      recs.push(o);
+    });
+    return { recs, newCols, noName };
+  }
+  function summary(){
+    const nameMapped = mapped().indexOf('고객명') >= 0;
+    const { recs, newCols, noName } = build();
+    const seen = new Set(state.rows.map(nameKey)); let nNew = 0, nDup = 0;
+    recs.forEach(r => { const k = nameKey(r); if (seen.has(k)) nDup++; else { nNew++; seen.add(k); } });
+    info.innerHTML = nameMapped
+      ? '추가 대상 <b>' + recs.length + '</b>명 → 신규 <b>' + nNew + '</b>명 · 중복 <b>' + nDup + '</b>명' + (noName ? ' · 고객명 없는 행 ' + noName + '건 제외' : '') + (newCols.length ? '<br>새 항목 자동 추가: <b>' + newCols.map(c => esc(c.label)).join(', ') + '</b>' : '')
+      : '<span style="color:var(--warn);font-weight:700">고객명에 해당하는 열을 지정해 주세요. (아래 항목 선택에서 지정)</span>';
+    okb.disabled = !(nameMapped && recs.length);
+  }
+  function parse(){
+    rows = parseTSV(ta.value); pv.innerHTML = ''; ov.querySelector('#pbOpt').style.display = 'none';
+    if (!rows.length){ info.textContent = ''; okb.disabled = true; return; }
+    maxc = Math.max.apply(null, rows.map(r => r.length));
+    const labels = new Map(state.cols.map(c => [sqz(c.label), c]));
+    const hasH = rows[0].filter(x => labels.has(sqz(x))).length >= Math.min(2, rows[0].length);
+    const vis = visCols(), fl = fields(), defMap = [];
+    for (let j = 0; j < maxc; j++){
+      let m = '';
+      if (hasH){ const nm = String(rows[0][j] || '').trim(), c = labels.get(sqz(nm)); m = c ? (c.calc ? '' : c.key) : (nm ? '__new__' : ''); }
+      else { const c = vis[j]; m = (c && !c.calc) ? c.key : ''; }
+      defMap.push(m);
+    }
+    let h = '<div style="margin-top:6px"><label style="font-size:13px;display:flex;gap:6px;align-items:center"><input type="checkbox" id="pbHdr"' + (hasH ? ' checked' : '') + '>첫 줄은 항목명(제목)입니다</label></div>';
+    h += '<div class="pv"><table><thead><tr>';
+    for (let j = 0; j < maxc; j++){
+      const nm = hasH ? String(rows[0][j] || '').trim() : '';
+      h += '<th><select data-j="' + j + '"><option value="">(사용 안 함)</option>' + fl.map(c => '<option value="' + esc(c.key) + '"' + (defMap[j] === c.key ? ' selected' : '') + '>' + esc(c.label) + '</option>').join('') +
+        (hasH && nm && !labels.has(sqz(nm)) ? '<option value="__new__"' + (defMap[j] === '__new__' ? ' selected' : '') + '>새 항목: ' + esc(nm) + '</option>' : '') + '</select></th>';
+    }
+    h += '</tr></thead><tbody>';
+    rows.slice(0, 6).forEach((r, i) => { h += '<tr' + (hasH && i === 0 ? ' style="background:#eef2f9;font-weight:600"' : '') + '>'; for (let j = 0; j < maxc; j++) h += '<td>' + esc(r[j] == null ? '' : r[j]) + '</td>'; h += '</tr>'; });
+    h += '</tbody></table></div>' + (rows.length > 6 ? '<div class="note">미리보기는 6줄까지만 표시됩니다. (전체 ' + rows.length + '줄)</div>' : '');
+    pv.innerHTML = h; ov.querySelector('#pbOpt').style.display = 'block'; summary();
+    pv.querySelector('#pbHdr').addEventListener('change', summary);
+  }
+  ta.addEventListener('input', parse);
+  pv.addEventListener('change', e => { if (e.target.matches('select[data-j]')) summary(); });
+  ta.value = initial || ''; if (initial) parse(); else ta.focus();
+  ov.addEventListener('click', e => {
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    if (b.dataset.a === 'cancel'){ closeModal(); return; }
+    if (b.dataset.a === 'ok'){
+      const { recs, newCols } = build(); if (!recs.length) return;
+      const r = applyImport(recs, ov.querySelector('input[name=pm]:checked').value, newCols); closeModal();
+      toast('신규 ' + r.add + '명 추가' + (r.upd ? ', ' + r.upd + '명 갱신' : '') + (r.skip ? ', 중복 ' + r.skip + '명 건너뜀' : '') + ' 완료', 3800);
+    }
+  });
+}
+document.addEventListener('paste', e => {
+  if ($('#ov') || document.querySelector('body > .ov')) return;
+  const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+  const txt = (e.clipboardData || window.clipboardData).getData('text');
+  if (!txt || !/[\t\n]/.test(txt.trim())) return;
+  e.preventDefault(); openPaste(txt);
+});
+
+/* ───────── 바깥(crm.html) 연동 : 다시 읽기 · 전체인쇄용 표 ───────── */
+function updTabs(){
+  ['G', 'P'].forEach(d => {
+    const b = $('#dsTabs [data-ds="' + d + '"]'); if (!b) return;
+    b.classList.toggle('on', d === ds);
+    b.innerHTML = (d === 'G' ? '단체 <small>(법인·개인사업자)</small>' : '개인') + ' <span class="cnt">' + rowsOf(d).length + '</span>';
+  });
+}
+function setDs(d){
+  if (cellEd) endCellEdit(true, 'switch');
+  closePick(); closeColMenu();
+  loadDs(d); $('#q').value = state.q = ''; render(); updTabs(); updCtBtn();
+  if ($('#drawer').classList.contains('on')) renderDrawer();
+}
+function printHtml(){
+  return keepView(() => {
+    state.q = ''; let out = '';
+    ['G', 'P'].forEach(d => {
+      loadDs(d); const vis = visCols(), rows = state.rows;
+      out += '<h3 class="mdbh">Master DB · ' + DSN[d] + ' (' + rows.length + '명) <small>조회일 ' + esc(state.asOf) + '</small></h3><table class="mdbt"><thead>' + (vis.some(c => c.grp) ? '<tr><th class="gb0"></th>' + (() => { let s = ''; for (let i = 0; i < vis.length;){ const g = vis[i].grp || ''; let j = i; while (j < vis.length && (vis[j].grp || '') === g) j++; s += '<th class="' + (g ? 'g' + g : 'gb0') + '" colspan="' + (j - i) + '">' + (g ? GRPN[g] : '') + '</th>'; i = j; } return s; })() + '</tr>' : '') + '<tr><th>No.</th>' + vis.map(c => '<th class="' + (c.grp ? 'g' + c.grp : '') + '">' + esc(c.hd || c.label) + '</th>').join('') + '</tr></thead><tbody>' +
+        rows.map((r0, i) => { const nn = Math.max(cntOf(r0, 'my'), d === 'P' ? cntOf(r0, 'ex') : 0, 1), lst = [r0]; for (let k = 1; k < nn; k++) lst.push(subRow(r0, k)); return lst.map((r, q) => '<tr><td class="c">' + (q ? '' : i + 1) + '</td>' + vis.map(c => { if (q && !c.grp) return '<td></td>'; const v = cellVal(r, c); return '<td class="' + (['age', 'insage', 'tenure', 'num', 'fin', 'elap', 'paid'].indexOf(c.type) >= 0 ? 'r' : '') + (c.grp ? ' g' + c.grp : '') + '">' + esc(dispVal(c, v, r)) + '</td>'; }).join('') + '</tr>').join(''); }).join('') + '</tbody></table>';
+    });
+    return out;
+  });
+}
+window.MDB = {
+  refresh: function(){ if (cellEd) return; loadDs(ds); render(); updTabs(); if ($('#drawer').classList.contains('on')) renderDrawer(); },
+  printHtml: printHtml, openPrint: function(){ openPrint(); }, state: state, _t: { gv: gv, applyCell: applyCell, cols: () => state.cols }
+};
+
+function cellErr(c, v, row){
+  if (c.key === '고객명' && !v) return '고객명은 비울 수 없습니다.';
+  if (c.key === '생년월일' && v && !(/^\d{8}$/.test(v) && parseYMD(v))) return '생년월일 형식을 확인해 주세요. (예: 19920414)';
+  if (c.key === '대표유형' && row && v === '단독' && (row.reps || []).length > 1) return '공동·각자 대표가 ' + row.reps.length + '명 등록되어 있어 단독으로 바꿀 수 없습니다. [대표·계약 상세]에서 대표를 먼저 정리해 주세요.';
+  if (c.key === '유형' && !v) return '유형은 비울 수 없습니다.';
+  return '';
+}
+function applyCell(row, c, v){
+  const cur = String(gv(row, c) == null ? '' : gv(row, c));
+  if (cur !== v){ sv(row, c, v); save(); return true; }
+  return false;
+}
+
+
+/* ───────── 시작 ───────── */
+$('#dsTabs').addEventListener('click', e => { const b = e.target.closest('[data-ds]'); if (b && b.dataset.ds !== ds) setDs(b.dataset.ds); });
+$('#bAdd').onclick = () => openForm();
+$('#bUp').onclick = () => $('#fileX').click();
+$('#bDown').onclick = exportXlsx;
+$('#bTpl').onclick = templateXlsx;
+$('#bCt').onclick = toggleAll;
+gridEl.addEventListener('click', e => {
+  const b = e.target.closest('button[data-sa]'); if (!b) return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  const id = b.closest('tr').dataset.id.split('~')[0], a = b.dataset.sa;
+  if (a === 'tog') toggleOpen(id); else if (a === 'cadd') ctAdd(id, b.dataset.g); else if (a === 'cdel') ctDel(id, b.dataset.g, +b.dataset.k);
+}, true);
+$('#bSet').onclick = () => { renderDrawer(); drawer.classList.toggle('on'); };
+$('#fileX').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) readXlsx(f); };
+loadDs('G'); $('#asof').value = state.asOf; render(); updTabs();
+})();
+</script>
+<script id="popup-drag">
+/* popup-drag: 팝업(모달·dialog·플로팅 패널) 헤더 영역을 끌어 이동 (마우스·터치 공통) */
+(function () {
+  if (window.__popupDrag) return;
+  window.__popupDrag = 1;
+  var INTER = 'input,textarea,select,button,a,label,option,summary,[contenteditable],[role=button]';
+  var SKIP = /toast|copy|drawer|menu|tooltip|banner|navbar|fmtpanel|pd-skip/i;
+  var NAME = /pop|modal|dlg|dialog|panel|sheet|layer/i;
+  var moved = [], drag = null, lastDrag = 0, lastMove = 0;
+
+  var st = document.createElement('style');
+  st.textContent =
+    'html.pd-can *:not(input):not(textarea):not(select):not(button):not(a):not(label){cursor:move!important}' +
+    'html.pd-drag,html.pd-drag *{cursor:move!important;user-select:none!important;-webkit-user-select:none!important}';
+  (document.head || document.documentElement).appendChild(st);
+
+  function alpha(c) {
+    var m = /rgba?\(([^)]+)\)/.exec(c || '');
+    if (!m) return 0;
+    var p = m[1].split(',');
+    return p.length > 3 ? parseFloat(p[3]) : 1;
+  }
+  function nm(el) { return (el.id || '') + ' ' + (el.getAttribute('class') || ''); }
+
+  function findPanel(t) {
+    if (!t || !t.closest) return null;
+    var d = t.closest('dialog');
+    if (d) return d.open && !SKIP.test(nm(d)) ? d : null;
+    var prev = null, el = t, vw = innerWidth, vh = innerHeight;
+    while (el && el !== document.body && el !== document.documentElement) {
+      var cs = getComputedStyle(el);
+      if (cs.position === 'fixed') {
+        var r = el.getBoundingClientRect();
+        if (r.width >= vw * 0.9 && r.height >= vh * 0.9) {
+          if (!prev || SKIP.test(nm(el))) return null;
+          var ok = NAME.test(nm(el)) || el.getAttribute('role') === 'dialog' ||
+            el.getAttribute('aria-modal') === 'true' ||
+            (alpha(cs.backgroundColor) > 0 && alpha(cs.backgroundColor) < 1);
+          if (!ok) return null;
+          var pr = prev.getBoundingClientRect();
+          if (pr.width >= r.width * 0.98 && pr.height >= r.height * 0.98) return null;
+          return prev;
+        }
+        return NAME.test(nm(el)) && !SKIP.test(nm(el)) ? el : null;
+      }
+      prev = el;
+      el = el.parentElement;
+    }
+    return null;
+  }
+
+  function isHandle(p, cx, cy, t) {
+    if (t.closest(INTER)) return false;
+    var r = p.getBoundingClientRect(), y = cy - r.top;
+    if (cx < r.left || cx > r.right || y < 0 || y > r.height) return false;
+    if (y <= 64) return true;
+    return y <= 120 && !!t.closest('h1,h2,h3,h4,h5,header');
+  }
+
+  function tr(p) {
+    var m = /(-?[\d.]+)px\s+(-?[\d.]+)px/.exec(p.style.translate || '');
+    return m ? [parseFloat(m[1]), parseFloat(m[2])] : [0, 0];
+  }
+
+  function start(cx, cy, t) {
+    var p = findPanel(t);
+    if (!p || !isHandle(p, cx, cy, t)) return null;
+    var o = tr(p);
+    return { p: p, sx: cx, sy: cy, ox: o[0], oy: o[1], r: p.getBoundingClientRect(), moved: false };
+  }
+
+  function move(cx, cy) {
+    var d = drag, dx = cx - d.sx, dy = cy - d.sy;
+    if (!d.moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+    if (!d.moved) {
+      d.moved = true;
+      document.documentElement.classList.add('pd-drag');
+      if (moved.indexOf(d.p) < 0) moved.push(d.p);
+    }
+    dx = Math.max(40 - d.r.right, Math.min(innerWidth - 40 - d.r.left, dx));
+    dy = Math.max(-d.r.top, Math.min(innerHeight - 40 - d.r.top, dy));
+    d.p.style.translate = (d.ox + dx) + 'px ' + (d.oy + dy) + 'px';
+  }
+
+  function end() {
+    if (!drag) return;
+    if (drag.moved) lastDrag = Date.now();
+    drag = null;
+    document.documentElement.classList.remove('pd-drag');
+  }
+
+  window.addEventListener('mousedown', function (e) {
+    if (e.button !== 0) return;
+    var d = start(e.clientX, e.clientY, e.target);
+    if (d) { drag = d; e.preventDefault(); }
+  }, true);
+  window.addEventListener('mousemove', function (e) {
+    if (drag) { move(e.clientX, e.clientY); return; }
+    var n = Date.now();
+    if (n - lastMove < 80) return;
+    lastMove = n;
+    var p = findPanel(e.target);
+    document.documentElement.classList.toggle('pd-can', !!(p && isHandle(p, e.clientX, e.clientY, e.target)));
+  }, true);
+  window.addEventListener('mouseup', end, true);
+  window.addEventListener('click', function (e) {
+    if (lastDrag && Date.now() - lastDrag < 350) { lastDrag = 0; e.stopPropagation(); e.preventDefault(); }
+  }, true);
+
+  window.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) return;
+    var t = e.touches[0], d = start(t.clientX, t.clientY, e.target);
+    if (d) { drag = d; e.preventDefault(); }
+  }, { capture: true, passive: false });
+  window.addEventListener('touchmove', function (e) {
+    if (!drag) return;
+    e.preventDefault();
+    move(e.touches[0].clientX, e.touches[0].clientY);
+  }, { capture: true, passive: false });
+  window.addEventListener('touchend', end, true);
+  window.addEventListener('touchcancel', end, true);
+
+  /* 팝업이 닫히면 위치 초기화 */
+  new MutationObserver(function () {
+    if (!moved.length) return;
+    moved = moved.filter(function (p) {
+      if (p.getClientRects().length) return true;
+      p.style.translate = '';
+      return false;
+    });
+  }).observe(document.documentElement, {
+    attributes: true, subtree: true, childList: true,
+    attributeFilter: ['class', 'style', 'open', 'hidden']
+  });
+})();
+</script>
+<script src="../pagenum.js"></script>
+<script src="../copyright.js"></script>
+</body>
+</html>
