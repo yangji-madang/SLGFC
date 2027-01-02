@@ -362,7 +362,7 @@ function rToday(){
  var open=EV().filter(function(e){return !e.done}),w=weekRange(TODAY),nw=weekRange(off(7));
  var td=open.filter(function(e){return e.d===TODAY}),ov=open.filter(function(e){return e.d<TODAY}),wk=open.filter(function(e){return e.d>TODAY&&e.d<=w[1]}),nx=open.filter(function(e){return e.d>=nw[0]&&e.d<=nw[1]});
  /* 표시용 : 완료 항목도 취소선으로 남김(오늘·금주·다음주, 지난 일정은 이번주 시작일부터) */
- var vtd=EV().filter(function(e){return e.d===TODAY}),vov=EV().filter(function(e){return e.d<TODAY&&(!e.done||e.d>=w[0])}),vwk=EV().filter(function(e){return e.d>TODAY&&e.d<=w[1]}),vnx=EV().filter(function(e){return e.d>=nw[0]&&e.d<=nw[1]});
+ var vtd=EV().filter(function(e){return e.d===TODAY}),vov=EV().filter(function(e){return e.d<TODAY&&!e.done}),vwk=EV().filter(function(e){return e.d>TODAY&&e.d<=w[1]}),vnx=EV().filter(function(e){return e.d>=nw[0]&&e.d<=nw[1]});
  var cnt=function(a){return a.filter(function(e){return !e.done}).length+'/'+a.length};
  var run=K.filter(function(k){return k.st==='진행'||k.st==='착수'}).length,iss=K.filter(function(k){return k.issue&&k.st!=='클로징'&&k.st!=='Drop'}).length;
  $('#kpis').innerHTML=[['red','지연 일정',ov.length,'cal'],['blue','오늘 일정',td.length,'cal'],['amb','금주 · 다음주',wk.length+' · '+nx.length,'cal'],['','진행·착수 컨설팅 / 이슈',run+' / '+iss,'cons']].map(function(a){return '<div class="kpi '+a[0]+'" data-t="'+a[3]+'"><b>'+a[2]+'</b><span>'+a[1]+'</span></div>'}).join('');
